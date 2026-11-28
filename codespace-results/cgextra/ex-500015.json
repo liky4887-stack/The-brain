@@ -1,0 +1,187 @@
+{
+ "seed": 500015,
+ "sha": "3d6b039f5ed9a481fc2afe83dba8949a23408735",
+ "machine": "runnervm3lb7s",
+ "class": {
+  "n": 2,
+  "seed_base": 500015,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "f93f841ff8f35ccb",
+ "pools_verdict": "pools_same",
+ "concurrency_note": "one job per 4-vCPU Actions runner, 1 solver thread",
+ "cg": {
+  "status": "converged (certified: exact pricing)",
+  "converged": true,
+  "certified": true,
+  "lp": 1945.1305924113894,
+  "columns_per_plant": [
+   87,
+   89
+  ]
+ },
+ "reference": {
+  "source": "wfix2",
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 2353.3735735911287
+ },
+ "monolith_plans": [
+  {
+   "limit_s": 10.0,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 2429.360389038347,
+   "gap": 0.23807068628908035,
+   "wall_s": 10.0
+  },
+  {
+   "limit_s": 60.0,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 2362.100182442302,
+   "gap": 0.11716398343811613,
+   "wall_s": 60.0
+  },
+  {
+   "limit_s": 120.0,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 2362.100182442302,
+   "gap": 0.0914359008118341,
+   "wall_s": 120.0
+  },
+  {
+   "limit_s": 300.0,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 2362.100182442302,
+   "gap": 0.05589845347204131,
+   "wall_s": 300.0
+  },
+  {
+   "limit_s": 2400.0,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 2353.373573591129,
+   "gap": 0.0,
+   "wall_s": 667.9
+  }
+ ],
+ "rows": [
+  {
+   "config": "base_cg_columns_only",
+   "extra_columns_per_plant": 0,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.003,
+   "upper_bound": 1724945692.3220596,
+   "ratio_to_reference": 732967.2227473346,
+   "problems_tail": []
+  },
+  {
+   "config": "b_alone_incumbent_10s",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.003,
+   "upper_bound": 2429.36038917659,
+   "ratio_to_reference": 1.032288463012487,
+   "problems_tail": []
+  },
+  {
+   "config": "b_alone_incumbent_60s",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "b_alone_incumbent_120s",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "b_alone_incumbent_300s",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "c_cumulative_first_1_incumbents",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2429.36038917659,
+   "ratio_to_reference": 1.032288463012487,
+   "problems_tail": []
+  },
+  {
+   "config": "c_cumulative_first_2_incumbents",
+   "extra_columns_per_plant": 2,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 1,
+   "im_wall_s": 0.003,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "c_cumulative_first_3_incumbents",
+   "extra_columns_per_plant": 3,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 1,
+   "im_wall_s": 0.003,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "c_cumulative_first_4_incumbents",
+   "extra_columns_per_plant": 4,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 1,
+   "im_wall_s": 0.003,
+   "upper_bound": 2362.1003907529694,
+   "ratio_to_reference": 1.0037082158394954,
+   "problems_tail": []
+  },
+  {
+   "config": "a_TRIVIAL_optimal_plan_added",
+   "extra_columns_per_plant": 1,
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2353.373580150411,
+   "ratio_to_reference": 1.0000000027871827,
+   "problems_tail": []
+  }
+ ],
+ "note": "Does not show that CG generates these columns; shows only what the integer master can reach from them. (a) is trivial."
+}
