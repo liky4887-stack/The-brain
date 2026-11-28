@@ -119,3 +119,31 @@ Class: pools 0.9/0.9, n=2, 7 d, linking-M v2, weights 50/1000/0.001 (in rows), p
 
 Reading: 400012 is the only seed where the monolith is proven optimal within 3300 s (1437 s, 352,168 nodes). Its 600 s incumbent was within 0.1% of the optimum, so on this seed the 15-19% CG-vs-monolith difference is NOT incumbent slack: the CG converged LP sits 18.7% below a proven optimum, a measured integrality gap of the CG bound. On 300009 and 600018 the monolith is still not optimal at 3300 s ; the optimum is unknown and only bracketed (300009: between 2502.78 and 2728.06; 600018: between 2199.32 and 2429.53), and part of the 600 s difference is incumbent slack of unknown size within those brackets. No single percentage is written for these two seeds: the optimum is unknown, so the distance of the incumbents and of the CG LP to it is only bracketed. Not measured: the optimum on 300009 and 600018; the cause of the integrality gap on 400012 (setup integrality remains a hypothesis; the deciding measurement, the CG integer master on the same columns, is not built).
 Scope: n=3 seeds, one class. The 4e-6 agreement stays scoped to 100003/200006/700021.
+
+## Monolith trajectory, same row (run 46184113438, SHA 1ccd270, MONO_TRAJECTORY=1, limit 3300 s) - a NEW run, cross-run to 46178759926
+Incumbent and bound read from the HiGHS log of the same solve (values as printed by HiGHS). Pools 0.9/0.9, n=2, v2, weights 50/1000/0.001, pools_hash equal to earlier rows.
+
+| seed | status at end | t=60 s: bound / incumbent | 600 s | 1800 s | 3300 s (or end) | nodes |
+|---|---|---|---|---|---|---|
+| 300009 | time limit, incumbent | 2269.53 / 2798.01 (t=58.3) | 2397.10 / 2735.76 (t=589.3) | 2445.64 / 2735.76 (t=1799.3) | 2478.53 / 2735.76 (t=3300.0) | 775160 |
+| 400012 | Optimal | 2180.45 / 2495.92 (t=54.0) | 2330.44 / 2439.93 (t=598.8) | 2436.63 / 2436.63 (t=1642.3) | 2436.63 / 2436.63 (t=1642.3) | 352168 |
+| 600018 | time limit, incumbent | 2073.18 / 2452.77 (t=59.0) | 2155.75 / 2452.77 (t=599.5) | 2158.65 / 2429.53 (t=1798.3) | 2199.32 / 2429.53 (t=3300.0) | 660092 |
+
+Reading: on 300009 and 600018 the bound is still rising at 3300 s (300009: 2269.53 -> 2397.10 -> 2445.64 -> 2478.53; 600018: 2073.18 -> 2155.75 -> 2158.65 -> 2199.32), so it has not flattened; the incumbent stopped improving on 300009 after 60 s-600 s (2735.76 from 589 s on) and on 600018 after 1800 s. 400012 was solved to optimality at 1642 s in this run (1437 s in run 46178759926). This run's 300009 incumbent at 3300 s (2735.76) differs from run 46178759926 (2728.06): different runs, different machine load (775,160 vs 1,224,175 nodes), so wall times and node counts are not comparable. Across both runs of the same instance (same pools_hash), the optimum of 300009 is unknown, between 2502.78 (best bound seen) and 2728.06 (best incumbent seen); of 600018, between 2199.32 and 2429.53. No single percentage is written.
+
+
+## CG integer master on the same columns (cg_integer_master, run 46189485505, SHA 03eb58e)
+Guard per pair FIRST: all 6 pairs weights_comparable and pools_same (pools_hash equal to the reference monolith row of the same seed). Pools 0.9/0.9, n=2, 7 d, v2, weights 50/1000/0.001. CG 900 s limit, integer master 600 s limit, one job per runner. All 6 CG runs: converged (certified: exact pricing), final master artificial usage 0.
+
+| seed | CG LP | reference (source, status) | integer master UB over the generated columns | columns per plant | final master: support / fractional lambdas per plant |
+|---|---|---|---|---|---|
+| 400012 | 1980.45 | 2436.63 (monolong, Optimal) | 7.60753e+08 | [91, 89] | 13/13 (max 0.47) ; 16/16 (max 0.25) |
+| 300009 | 2295.41 | 2728.06 (monolong, incumbent, not optimum) | 1.33672e+09 | [80, 86] | 14/14 (max 0.31) ; 13/13 (max 0.28) |
+| 600018 | 2043.06 | 2429.53 (monolong, incumbent, not optimum) | 1.61809e+09 | [53, 49] | 14/14 (max 0.54) ; 11/11 (max 0.26) |
+| 500015 | 1945.13 | 2353.37 (wfix2, Optimal) | 1.72495e+09 | [87, 89] | 15/15 (max 0.32) ; 16/16 (max 0.45) |
+| 800024 | 2268.58 | 2669.81 (wfix2, incumbent, not optimum) | 1.76609e+09 | [86, 91] | 15/15 (max 0.23) ; 18/18 (max 0.37) |
+| 900027 | 2175.05 | 2605.35 (wfix2, incumbent, not optimum) | 1.05326e+09 | [77, 71] | 16/16 (max 0.18) ; 13/13 (max 0.19) |
+
+What the numbers show: (a) CG LP is below the reference on all 6 (never above; 0 of 6 errors). (b) In every final master all supported lambdas are fractional (11-18 columns per plant, max lambda 0.18-0.54): the LP optimum is a genuine fractional combination of many plant plans. (c) The best one-column-per-plant integer combination of the generated columns costs 7.6e8 to 1.8e9 (400012: 760,752,988.9), about 10^5 to 10^6 times the reference: no cheap feasible integer combination exists inside the generated column set.
+What it does NOT show: the integer master is only an upper bound over plans buildable from those columns. Its failure to reproduce the proven optimum 2436.63 on 400012 shows that the generated column set lacks the optimal combination; by itself it neither confirms nor refutes any cause of the CG-LP gap. Not measured: the integer master solver status (integer_master does not return it; its wall time rounds to 0 s, limit 600 s), whether adding columns around the optimum changes the result, a branch-and-price or cut result. v3/cuts stay parked.
+Hypotheses, kept separate: (H1, earlier wording) "setup integrality" as the cause: not tested by this; the CG columns come from plant MIP pricing (exact pricing), so integrality of each plant's setups is already inside the CG LP and H1 as worded is doubtful. (H2) convexification across the shared pool rows: consistent with (b) and (c), not confirmed. 4e-6 agreement stays scoped to 100003/200006/700021.
