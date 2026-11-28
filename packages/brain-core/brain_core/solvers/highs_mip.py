@@ -136,7 +136,7 @@ def read_mps(path: str) -> MIP:
 
 
 def solve_mip(mip: MIP, time_limit_s: float = 60.0,
-              mip_rel_gap: float = 0.0) -> dict:
+              mip_rel_gap: float = 0.0, disp: bool = False) -> dict:
     """Solve with HiGHS via scipy.optimize.milp. Honest statuses:
     objective is recomputed from the returned x, never trusted from
     the solver's fun field alone."""
@@ -149,13 +149,15 @@ def solve_mip(mip: MIP, time_limit_s: float = 60.0,
                bounds=Bounds(mip.lb, mip.ub),
                constraints=LinearConstraint(mip.A, lo, hi),
                options={"time_limit": time_limit_s,
-                        "mip_rel_gap": mip_rel_gap})
+                        "mip_rel_gap": mip_rel_gap, "disp": bool(disp)})
     if res.x is None:
-        return {"status": res.message, "objective": None, "x": None}
+        return {"status": res.message, "objective": None, "x": None,
+                "dual_bound": getattr(res, "mip_dual_bound", None)}
     objective = float(mip.c @ res.x)  # recomputed from the assignment
     return {"status": res.message, "objective": objective, "x": res.x,
             "node_count": getattr(res, "mip_node_count", None),
-            "gap": getattr(res, "mip_gap", None)}
+            "gap": getattr(res, "mip_gap", None),
+            "dual_bound": getattr(res, "mip_dual_bound", None)}
 
 
 def _milp_feasible(mip: MIP, keep: np.ndarray, time_limit_s: float):
