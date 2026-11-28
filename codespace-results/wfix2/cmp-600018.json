@@ -1,0 +1,30 @@
+{
+ "weights_verdict": "weights_comparable",
+ "pools_verdict": "pools_same",
+ "pools_hash": "ae9d0c72262ef285",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "cg": {
+  "status": "converged (certified: exact pricing)",
+  "iterations": 54,
+  "lower_bound": 2043.0566714892045,
+  "upper_bound": null,
+  "value_source": "master_final_converged_lp",
+  "sha": "d2e7c50a192fe03b046650e500fa41426a04a2c3"
+ },
+ "monolith": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 2452.772400495094,
+  "gap": 0.12109603761687178,
+  "sha": "d2e7c50a192fe03b046650e500fa41426a04a2c3",
+  "limit_s": 600.0,
+  "wall_s": 600.0
+ },
+ "monolith_minus_cg_lb": 409.71572900588967,
+ "rel_diff": 0.1670418865293772,
+ "cg_lb_not_above_monolith": true
+}
