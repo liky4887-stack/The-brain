@@ -50,3 +50,44 @@ What this settles, and what it does not:
 - 200006 stalls again at the same bound; it is the seed `tol_rel` handled (explicit option, not default).
 - The old cgv2 / cgv2b / mlt / trace / cg2-cg7 rows still carry no weights and still do not count as results. Only rows from SHA 9615471 or later with weights in the manifest count.
 - No weight difference was found for these seeds, so no old CG comparison is removed on this evidence. The calibration monolith rows (per-row EOQ setup weights 2.3-24.8) stay non-comparable with CG.
+
+
+## CG vs monolith, 6 more seeds (run 46174161341, SHA d2e7c50)
+Class: pools 0.9/0.9, n=2, 7 days, linking-M v2, weights 50/1000/0.001 (both sides, in rows). CG 900 s, monolith 600 s, side by side on one 4-vCPU Actions runner (not wall-comparable with codespace rows). Raw: monolith-results codespace-results/wfix2/.
+Guard: every pair weights_comparable and pools_same (hash matched per pair).
+
+| seed | pools_hash | guard (weights/pools) | CG converged LP | monolith objective | monolith status | mono wall s | rel_diff |
+|---|---|---|---|---|---|---|---|
+| 300009 | aeb5b7a5ca972328 | weights_comparable / pools_same | 2295.41 (86 it, converged certified) | 2735.76 | Time limit (incumbent), gap 12.39% | 600.0 | 16.1% |
+| 400012 | 5535f5a3209663d0 | weights_comparable / pools_same | 1980.45 (92 it, converged certified) | 2439.93 | Time limit (incumbent), gap 4.49% | 600.0 | 18.8% |
+| 500015 | f93f841ff8f35ccb | weights_comparable / pools_same | 1945.13 (90 it, converged certified) | 2353.37 | Optimal, gap 0.00% | 589.4 | 17.3% |
+| 600018 | ae9d0c72262ef285 | weights_comparable / pools_same | 2043.06 (54 it, converged certified) | 2452.77 | Time limit (incumbent), gap 12.11% | 600.0 | 16.7% |
+| 800024 | 8a60844c25683c38 | weights_comparable / pools_same | 2268.58 (91 it, converged certified) | 2669.81 | Time limit (incumbent), gap 7.95% | 600.0 | 15.0% |
+| 900027 | 2ac84e7e9d50b3d7 | weights_comparable / pools_same | 2175.05 (89 it, converged certified) | 2605.35 | Time limit (incumbent), gap 7.07% | 600.0 | 16.5% |
+
+rel_diff = (monolith - CG LP) / monolith. Worst 18.8%, mean 16.8%. Only seed 500015 is a proven optimum; the other five are time-limited incumbents (gap > 0), not optima.
+Result: the 4e-6 agreement of seeds 100003/200006/700021 does NOT carry to these seeds. The CG value is a converged LP value and sits 15-19% (of the monolith value) below the monolith integer value. The guard shows weights are not the cause here. Not measured: why. Hypothesis only: integrality gap of the setup terms (uncoupled sum for 500015 is 1721.7, physical lateness bound 0, so lateness does not dominate the objective as it did at ~1e8). The earlier agreement is therefore scoped to lateness-dominated instances.
+
+## Physical lateness bound on more classes (benchmarks/physical_bound_classes.py, SHA d2e7c50, linking-M v2, n=2, 7 d, weights 50/1000/0.001)
+Any validator-passed plan must have backlog >= bound; monolith run with a short limit (10-15 s, local, 2 cores), so some plans are incumbents (still a valid test). Bound 0 = vacuous (cannot fail).
+
+| supplier/labor | seed | bound | plan backlog | monolith status | verdict |
+|---|---|---|---|---|---|
+| 0.75/0.8 | 100003 | 323265.859 | 323265.859 | Optimal | holds |
+| 0.75/0.8 | 200006 | 393892.632 | 393892.632 | Optimal | holds |
+| 0.75/0.8 | 400012 | 510.812 | 510.812 | time limit (incumbent) | holds |
+| 0.75/0.8 | 500015 | 0.000 | 0.000 | time limit (incumbent) | holds_vacuous_bound_0 |
+| 0.9/0.9 | 100003 | 134175.336 | 134175.336 | Optimal | holds |
+| 0.9/0.9 | 200006 | 152744.682 | 152744.682 | Optimal | holds |
+| 0.9/0.9 | 400012 | 0.000 | 0.000 | time limit (incumbent) | holds_vacuous_bound_0 |
+| 0.9/0.9 | 500015 | 0.000 | 0.000 | time limit (incumbent) | holds_vacuous_bound_0 |
+| 1.0/1.0 | 100003 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.0/1.0 | 200006 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.0/1.0 | 400012 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.0/1.0 | 500015 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.1/1.1 | 100003 | 0.000 | 0.000 | time limit (incumbent) | holds_vacuous_bound_0 |
+| 1.1/1.1 | 200006 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.1/1.1 | 400012 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+| 1.1/1.1 | 500015 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
+
+16 rows: 5 hold with bound>0, 11 vacuous (bound 0), 0 violated/untested. Not measured: classes beyond pools 0.75/0.8, 0.9/0.9, 1.0/1.0, 1.1/1.1; n>2; other linking-M. Seeds 300009/600018 only at 0.75/0.8 and 0.9/0.9 where the run finished within the local time budget (see rows). Only 5 rows are non-vacuous, all in the binding classes.
