@@ -1,0 +1,49 @@
+{
+ "seed": 900027,
+ "sha": "5d723538d6b210bdc4dc2ee2202c11c3b6cdc375",
+ "machine": "runnervm3lb7s",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "pools_hash": "2ac84e7e9d50b3d7",
+ "weights_verdict": "weights_comparable",
+ "pools_verdict": "pools_same",
+ "class": {
+  "n": 2,
+  "seed_base": 900027,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "concurrency_note": "one job per runner, 4-vCPU Actions runner, 1 solver thread",
+ "cg_converged_lp": 2175.0472169484383,
+ "uncoupled_objective_sum": 1913.4489750124449,
+ "monolith_lp_relaxation": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 1980.9628670515824,
+  "wall_s": 0.0
+ },
+ "monolith": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 2605.351272828301,
+  "gap": 0.07315968533505421,
+  "nodes": 197431,
+  "limit_s": 600.0,
+  "wall_s": 600.0,
+  "int_violation": null
+ },
+ "incumbent_terms": {
+  "setup": 1500.0,
+  "late": 0.0,
+  "early": 1105.351273,
+  "setups": 30,
+  "backlog_unit_days": 0.0,
+  "early_unit_days": 1105351.273,
+  "sum_terms": 2605.351273,
+  "residual_vs_objective": -1.7169941202155314e-07,
+  "validator_problems": 0
+ }
+}
