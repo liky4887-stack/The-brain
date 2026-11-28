@@ -208,7 +208,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                      unit_cost_extra: dict | None = None,
                      mat_cap: dict | None = None,
-                     lab_cap: dict | None = None
+                     lab_cap: dict | None = None,
+                     y_fix: dict | None = None
                      ) -> tuple[MIP, dict]:
     """Assemble the level-1 MIP over [horizon_start, +days).
 
@@ -324,17 +325,38 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent_e.append((eidx[(s, t)], -1.0))
             add_row(ent_e, "L", target, "earliness")
 
+    # branch-and-price fixings {(sku, day): 0 or 1} of the setup binary.
+    # 0: no production of that sku-day (x = 0 through the linking row).
+    # 1: the sku-day must produce at least 1 unit, so the column's own
+    # setup pattern (qty > 0) agrees with y=1; without this row y=1 could
+    # pay a setup for nothing and the column would violate its branch.
+    y_infeasible = False
+    for (s_f, t_f), v_f in sorted((y_fix or {}).items()):
+        if (s_f, t_f) not in yidx:
+            if v_f == 1:
+                y_infeasible = True
+            continue
+        if v_f == 1:
+            add_row([(xidx[(s_f, t_f, l)], 1.0) for l in sku[s_f][1]],
+                    "G", 1.0, "branch min production")
+
     lb = np.zeros(n_vars)
     ub = np.full(n_vars, np.inf)
     integ = np.zeros(n_vars)
     for j in yidx.values():
         ub[j] = 1.0
         integ[j] = 1
+    for (s_f, t_f), v_f in (y_fix or {}).items():
+        if (s_f, t_f) in yidx:
+            if v_f == 0:
+                ub[yidx[(s_f, t_f)]] = 0.0
+            else:
+                lb[yidx[(s_f, t_f)]] = 1.0
     A = coo_matrix((vals, (rows, cols)), shape=(len(rhs), n_vars)).tocsr()
     mip = MIP("buckets", c, A, tuple(sense), np.array(rhs, dtype=float),
               lb, ub, integ, tuple(fam_rows))
     return mip, {"x": xidx, "y": yidx, "active": active, "sku": sku,
-                 "skipped": skipped}
+                 "skipped": skipped, "y_infeasible": y_infeasible}
 
 
 def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
@@ -345,7 +367,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                   weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                   unit_cost_extra: dict | None = None,
                   mat_cap: dict | None = None,
-                  lab_cap: dict | None = None
+                  lab_cap: dict | None = None,
+                  y_fix: dict | None = None
                   ) -> BucketResult:
     """Level 1 solve; objective recomputed from the assignment.
 
@@ -358,7 +381,12 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
     mip, maps = build_bucket_mip(factory, horizon_start, days, cap_min,
                                  chg_allowance, inv0, extra_due_day0,
                                  cap_override, weights, unit_cost_extra,
-                                 mat_cap=mat_cap, lab_cap=lab_cap)
+                                 mat_cap=mat_cap, lab_cap=lab_cap,
+                                 y_fix=y_fix)
+    if maps.get("y_infeasible"):
+        return BucketResult("The problem is infeasible (branch forces a "
+                            "setup on an inactive sku)", None, None, {},
+                            maps["skipped"], 0, 0)
     if not maps["active"]:
         return BucketResult("no-demand", 0.0, 0.0, {}, maps["skipped"], 0, 0)
     res = solve_mip(mip, time_limit_s=time_limit_s, mip_rel_gap=0.0)
