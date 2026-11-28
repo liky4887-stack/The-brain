@@ -1,0 +1,39 @@
+{
+ "class": {
+  "n": 2,
+  "seed_base": 600018,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "sha": "43ef3dd2a427dfed0e48b68d0fe12562aa26e1f8",
+ "machine": "runnervm3lb7s",
+ "uncoupled_objective_sum": 1798.42,
+ "concurrency_note": "one job per 4-vCPU Actions runner, 1 solver thread, limit 3300 s",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "pools_hash": "ae9d0c72262ef285",
+ "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+ "objective": 2429.5321761655487,
+ "gap": 0.09475606995376698,
+ "limit_s": 3300.0,
+ "wall_s": 3300.1,
+ "int_violation": null,
+ "nodes": 660092,
+ "solves": {
+  "monolith": {
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "incumbent": 2429.5321761655487,
+   "mip_gap": 0.09475606995376698,
+   "nodes": 660092,
+   "int_violation": null,
+   "wall_s": 3300.1,
+   "time_limit_s": 3300.0,
+   "has_incumbent": true
+  }
+ }
+}
