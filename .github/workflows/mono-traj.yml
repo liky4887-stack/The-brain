@@ -1,0 +1,43 @@
+name: mono-traj
+# Same as mono-long plus MONO_TRAJECTORY=1: the HiGHS progress table is parsed into the same row (incumbent and bound at 60/600/1800/3300 s). Measures how far the 600 s incumbents
+# sit from the optimum. Pools 0.9/0.9, n=2, v2, weights 50/1000/0.001 (in the
+# row). One job per runner, 1 solver thread. Trigger: push to mono-traj/run.
+on:
+  push:
+    branches: [mono-traj/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [300009, 600018, 400012]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: monolith 3300 s
+        env:
+          PYTHONPATH: packages/brain-core
+          CMP_SIZE: "2"
+          CMP_SUPPLIER_FACTOR: "0.9"
+          CMP_LABOR_FACTOR: "0.9"
+          BRAIN_LINKING_M: v2
+          MONO_TRAJECTORY: "1"
+          CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner, 1 solver thread, limit 3300 s"
+        run: |
+          mkdir -p out
+          python benchmarks/mono_only.py ${{ matrix.seed }} 3300 out/mono-${{ matrix.seed }}.json | tee out/mono.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mt-${{ matrix.seed }}
+          path: out
+          retention-days: 30
