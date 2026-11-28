@@ -1,0 +1,88 @@
+{
+ "seed": 500015,
+ "sha": "d3bc672e9b5ec0a406a3ff18506039cd33b3191f",
+ "machine": "runnervm3lb7s",
+ "class": {
+  "n": 2,
+  "seed_base": 500015,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "f93f841ff8f35ccb",
+ "pools_verdict": "pools_same",
+ "concurrency_note": "one job per 4-vCPU Actions runner, 1 solver thread",
+ "warm_start": {
+  "independent_monolith_incumbent": {
+   "limit_s": 10.0,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 2429.360389038347,
+   "gap": 0.20060455000148994,
+   "wall_s": 10.0
+  },
+  "seed_column_costs_recomputed": [
+   1162.911433188238,
+   1266.448955988352
+  ],
+  "sum_seed_column_costs": 2429.36038917659,
+  "not_a_cg_result": true
+ },
+ "cg": {
+  "status": "converged (certified: exact pricing)",
+  "converged": true,
+  "certified": true,
+  "iterations": 79,
+  "lp": 1945.1305924354815,
+  "wall_s": 182.7,
+  "columns_per_plant": [
+   79,
+   77
+  ],
+  "unseeded_lp_run_46191027864": 1945.1305924113894,
+  "lp_minus_unseeded": 2.4092059902613983e-08
+ },
+ "reference": {
+  "source": "wfix2",
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 2353.3735735911287
+ },
+ "rows": [
+  {
+   "config": "all_columns_seed_included_TRIVIAL_le_seed_cost",
+   "columns_per_plant": [
+    79,
+    77
+   ],
+   "im_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "im_gap": 0.0,
+   "im_nodes": 0,
+   "im_wall_s": 0.002,
+   "upper_bound": 2429.36038917659,
+   "ratio_to_reference": 1.032288463012487,
+   "problems_tail": []
+  },
+  {
+   "config": "cg_generated_columns_only_seed_removed",
+   "columns_per_plant": [
+    78,
+    76
+   ],
+   "im_status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+   "im_gap": null,
+   "im_nodes": null,
+   "im_wall_s": 0.002,
+   "upper_bound": null,
+   "ratio_to_reference": null,
+   "problems_tail": [
+    "integer master: status 'The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)'; no incumbent, UB stays UNKNOWN"
+   ]
+  }
+ ]
+}
