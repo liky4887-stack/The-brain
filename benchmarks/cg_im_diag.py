@@ -40,7 +40,8 @@ from brain_core.solvers.highs_mip import MIP, solve_mip  # noqa: E402
 from scipy.sparse import lil_matrix  # noqa: E402
 
 
-def master(colsets, pools, caps, elastic, integer, plain_pick=False):
+def master(colsets, pools, caps, elastic, integer, plain_pick=False,
+           art=False):
     cols = []
     for p_i, cs in enumerate(colsets):
         for j, c in enumerate(cs):
@@ -61,7 +62,13 @@ def master(colsets, pools, caps, elastic, integer, plain_pick=False):
     for r in range(n_s):
         A[r, n_c + r] = -1.0
     c = np.zeros(n)
-    if elastic:
+    if art:
+        # the CG master LP itself: real costs scaled by 1/max cost, artificial
+        # pool borrowing at BIGM_REL (1e3) x max cost, as in coupled_dw
+        mc = max([abs(x[2]) for x in cols] + [1.0])
+        c[:n_c] = [x[2] / mc for x in cols]
+        c[n_c:] = 1000.0
+    elif elastic:
         for r in range(n_r):
             c[n_c + r] = 1.0 / max(float(caps[r]), 1.0)
     else:
@@ -81,7 +88,17 @@ def master(colsets, pools, caps, elastic, integer, plain_pick=False):
         use = np.zeros(n_r)
         for j, (_p, _j, _c, u) in enumerate(cols):
             use += u * x[j]
-        if elastic:
+        if art:
+            sl = x[n_c:]
+            out["artificial_total"] = float(sl.sum())
+            out["artificial_rows"] = int((sl > 1e-9).sum())
+            out["artificial_pools"] = sorted(
+                [(repr(pools[r]), float(caps[r]), float(use[r]),
+                  float(sl[r])) for r in range(n_r) if sl[r] > 1e-9],
+                key=lambda t: -t[3])[:40]
+            out["real_cost_of_lp"] = float(sum(
+                cols[j][2] * x[j] for j in range(n_c)))
+        if elastic and not art:
             over = [(repr(pools[r]), float(caps[r]), float(use[r]),
                      float(use[r] - caps[r])) for r in range(n_r)
                     if use[r] - caps[r] > 1e-6 * max(caps[r], 1.0)]
@@ -134,7 +151,9 @@ def variant(label, colsets, pools, caps, ctx=None):
     return {"label": label, "describe": describe(colsets),
             "integer_plain": ip,
             "elastic_integer": master(colsets, pools, caps, True, True),
-            "elastic_lp": master(colsets, pools, caps, True, False)}
+            "elastic_lp": master(colsets, pools, caps, True, False),
+            "final_master_lp": master(colsets, pools, caps, True, False,
+                                      art=True)}
 
 
 def main(seed, inc_limit, out, mr_dir):
@@ -183,10 +202,14 @@ def main(seed, inc_limit, out, mr_dir):
            "n_pool_rows": len(pools), "master_rows": "pool rows + 1 convexity row per plant; no demand-cover row",
            "cg_unseeded": {"status": dw0.status, "certified": dw0.bound_certified,
                            "iterations": dw0.iterations,
-                           "lp": dw0.master_series[-1] if dw0.master_series else None},
+                           "lp": dw0.master_series[-1] if dw0.master_series else None,
+                           "artificial_msgs": [m for m in dw0.problems
+                                               if "artificial" in m][-3:]},
            "cg_seeded": {"status": dw1.status, "certified": dw1.bound_certified,
                          "iterations": dw1.iterations,
                          "lp": dw1.master_series[-1] if dw1.master_series else None,
+                         "artificial_msgs": [m for m in dw1.problems
+                                             if "artificial" in m][-3:],
                          "seed_incumbent_limit_s": inc_limit},
            "variants": vs}
     json.dump(res, open(out, "w"), indent=1, default=str)
