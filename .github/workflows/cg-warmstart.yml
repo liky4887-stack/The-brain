@@ -1,0 +1,51 @@
+name: cg-warmstart
+# Warm-start CG (labelled test, see the script docstring). Seeds 400012 and
+# 500015 (references Optimal), seed plan = independent monolith incumbent at
+# 10 s or 60 s (NOT a CG result). Guard first. CG 900 s, IM 600 s per config.
+# Trigger: push to cg-warmstart/run. Artifacts if: always().
+on:
+  push:
+    branches: [cg-warmstart/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [400012, 500015]
+        inc: [10, 60]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: monolith-results
+          path: mr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: warm-start cg
+        env:
+          PYTHONPATH: packages/brain-core
+          CMP_SIZE: "2"
+          CMP_SUPPLIER_FACTOR: "0.9"
+          CMP_LABOR_FACTOR: "0.9"
+          BRAIN_LINKING_M: v2
+          CG_WALL_S: "900"
+          CG_ITERS: "400"
+          IM_LIMIT_S: "600"
+          CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner, 1 solver thread"
+        run: |
+          mkdir -p out
+          python benchmarks/cg_warmstart.py ${{ matrix.seed }} ${{ matrix.inc }} out/ws-${{ matrix.seed }}-${{ matrix.inc }}.json mr | tee out/ws.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ws-${{ matrix.seed }}-${{ matrix.inc }}
+          path: out
+          retention-days: 30
