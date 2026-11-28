@@ -1,0 +1,71 @@
+{
+ "seed": 300009,
+ "sha": "03eb58e6e8cd42849d876891b58db9bee85447a4",
+ "machine": "runnervm3lb7s",
+ "class": {
+  "n": 2,
+  "seed_base": 300009,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "aeb5b7a5ca972328",
+ "pools_verdict": "pools_same",
+ "concurrency_note": "one job per 4-vCPU Actions runner, 1 solver thread",
+ "cg": {
+  "status": "converged (certified: exact pricing)",
+  "converged": true,
+  "certified": true,
+  "iterations": 86,
+  "lp": 2295.4116323345756,
+  "wall_s": 213.6,
+  "columns_per_plant": [
+   80,
+   86
+  ],
+  "final_master_artificial": 0.0,
+  "lambda": [
+   {
+    "columns": 80,
+    "support": 14,
+    "fractional": 14,
+    "max_lambda": 0.30923399269581464
+   },
+   {
+    "columns": 86,
+    "support": 13,
+    "fractional": 13,
+    "max_lambda": 0.27500328213299496
+   }
+  ]
+ },
+ "integer_master": {
+  "upper_bound": 1336716872.5487566,
+  "limit_s": 600.0,
+  "wall_s": 0.0,
+  "problems_tail": [
+   "iter 0: master used artificial columns (1.65e+05); column pool does not yet span a feasible plan"
+  ]
+ },
+ "reference": {
+  "source": "monolong",
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 2728.0640341370013,
+  "gap": 0.08258001853152598,
+  "limit_s": 3300.0,
+  "optimal": false,
+  "sha": "43ef3dd2a427dfed0e48b68d0fe12562aa26e1f8"
+ },
+ "uncoupled_objective_sum": 2041.014325667465,
+ "verdict": [
+  "cg_lp_not_above_reference",
+  "im_above_reference"
+ ]
+}
