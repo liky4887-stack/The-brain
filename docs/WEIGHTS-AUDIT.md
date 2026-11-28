@@ -161,3 +161,32 @@ Guard per pair first: all 6 weights_comparable and pools_same; CG certified in a
 | 900027 | 2175.05 | 1.05326e+09 | 2605.35 (incumbent, not optimum) |
 
 Reading: on these seeds the set of columns CG generated contains no integer combination (one column per plant) that is feasible and cheap; the best one costs 1.05e9 to 1.77e9 (7.6e8 on 400012), proven optimal over the set. So the non-reproduction of 2436.63 on 400012 is now "the generated column set contains no cheap feasible combination", an exact statement about the set. It still does not identify the cause of the CG-LP gap, and it does not show that no column set could reproduce the optimum. H2 (convexification across the shared pool rows) remains the working hypothesis, unconfirmed; H1 is dropped as a stated cause.
+
+## Integer master with extra columns (cg_im_extra_columns, run 46191244291, SHA 3d6b039) - LABELLED TEST
+Guard per pair first: 400012 and 500015 both weights_comparable and pools_same; CG certified (400012: 91+89 columns, LP 1980.45; 500015: 87+89 columns, LP 1945.13). Reference objective: 400012 2436.63 (Optimal, 3300 s run), 500015 2353.37 (Optimal, run 46174161341). Class: pools 0.9/0.9, n=2, 7 d, v2, weights 50/1000/0.001. Every row below: integer master status Optimal, gap 0 over the columns in that row (exact minimum over the set). Ratio = UB / reference objective.
+
+| seed | configuration | columns added per plant | IM UB | ratio to reference |
+|---|---|---|---|---|
+| 400012 | CG columns only | 0 | 7.60753e+08 | 312216 |
+| 400012 | (b) monolith incumbent alone, limit 10s | 1 | 2546.62 | 1.04514 |
+| 400012 | (b) monolith incumbent alone, limit 60s | 1 | 2495.92 | 1.02433 |
+| 400012 | (b) monolith incumbent alone, limit 120s | 1 | 2439.93 | 1.00136 |
+| 400012 | (b) monolith incumbent alone, limit 300s | 1 | 2439.93 | 1.00136 |
+| 400012 | (c) cumulative, first 1 incumbents (10,60,120,300 s order) | 1 | 2546.62 | 1.04514 |
+| 400012 | (c) cumulative, first 2 incumbents (10,60,120,300 s order) | 2 | 2495.92 | 1.02433 |
+| 400012 | (c) cumulative, first 3 incumbents (10,60,120,300 s order) | 3 | 2439.93 | 1.00136 |
+| 400012 | (c) cumulative, first 4 incumbents (10,60,120,300 s order) | 4 | 2439.93 | 1.00136 |
+| 400012 | (a) TRIVIAL: proven-optimal plan added | 1 | 2436.63 | 1 |
+| 500015 | CG columns only | 0 | 1.72495e+09 | 732967 |
+| 500015 | (b) monolith incumbent alone, limit 10s | 1 | 2429.36 | 1.03229 |
+| 500015 | (b) monolith incumbent alone, limit 60s | 1 | 2362.1 | 1.00371 |
+| 500015 | (b) monolith incumbent alone, limit 120s | 1 | 2362.1 | 1.00371 |
+| 500015 | (b) monolith incumbent alone, limit 300s | 1 | 2362.1 | 1.00371 |
+| 500015 | (c) cumulative, first 1 incumbents (10,60,120,300 s order) | 1 | 2429.36 | 1.03229 |
+| 500015 | (c) cumulative, first 2 incumbents (10,60,120,300 s order) | 2 | 2362.1 | 1.00371 |
+| 500015 | (c) cumulative, first 3 incumbents (10,60,120,300 s order) | 3 | 2362.1 | 1.00371 |
+| 500015 | (c) cumulative, first 4 incumbents (10,60,120,300 s order) | 4 | 2362.1 | 1.00371 |
+| 500015 | (a) TRIVIAL: proven-optimal plan added | 1 | 2353.37 | 1 |
+
+Each added column is a whole feasible plan from an independent monolith solve (incumbents at 10/60/120/300 s, all time-limited, not optimal; the 2400 s solve ended Optimal on both seeds: 400012 in 1577.6 s, 500015 in 667.9 s). Adding a complete feasible plan makes the master's UB at most that plan's cost by construction, so rows (b) and (c) reproduce the added incumbent's own cost: the UB equals it, and (c) is a step function of which incumbents are added and in what order. Row (a) is trivial: it shows only that the master selects the optimum when the optimum is in the set (UB equals the reference up to 3e-9 relative, solver tolerance).
+What each row shows: the UB reached, with IM status, per added column. What it does NOT show: it does not show that CG generates such columns or would with more iterations; it is not a measure of CG's distance from a sufficient column set (the count depends on which independent columns are added and in what order; with 2 seeds and one class there is no spread); and it does not identify a cause. In particular "few columns suffice" is not read as "CG is close", and "many" would not be read as "the generation gap is large". H2 (convexification across the shared pool rows) remains the working hypothesis, unconfirmed; H1 dropped.
