@@ -1,0 +1,50 @@
+name: cg-weights
+# Same-pool CG vs monolith at the recorded weights 50/1000/0.001, one job per
+# seed (pools 0.9/0.9, n=2, 7 days, linking-M v2). CG (cg_trace, 900 s) and
+# the monolith (mono_only, 600 s) run side by side in the job; the guarded
+# compare_cg_monolith.py produces the verdicts. Results are artifacts
+# (upload-artifact if: always()). Free tier only. Trigger: push to
+# cg-weights/run.
+on:
+  push:
+    branches: [cg-weights/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [400012, 500015, 800024, 300009, 600018, 900027]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: cg + monolith + guarded comparison
+        env:
+          PYTHONPATH: packages/brain-core
+          CMP_SIZE: "2"
+          CMP_SUPPLIER_FACTOR: "0.9"
+          CMP_LABOR_FACTOR: "0.9"
+          BRAIN_LINKING_M: v2
+          CG_WALL_S: "900"
+          CG_ITERS: "400"
+          CONCURRENCY_NOTE: "CG and monolith side by side on one 4-vCPU Actions runner, 1 thread each"
+        run: |
+          mkdir -p out
+          python benchmarks/cg_trace.py ${{ matrix.seed }} out/cg-${{ matrix.seed }}.json > out/cg.log 2>&1 &
+          python benchmarks/mono_only.py ${{ matrix.seed }} 600 out/mono-${{ matrix.seed }}.json > out/mono.log 2>&1 &
+          wait
+          python benchmarks/compare_cg_monolith.py out/cg-${{ matrix.seed }}.json out/mono-${{ matrix.seed }}.json --out out/cmp-${{ matrix.seed }}.json | tee out/cmp.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cgw-${{ matrix.seed }}
+          path: out
+          retention-days: 30
