@@ -1,0 +1,51 @@
+name: cg-im
+# CG integer master on the same columns, one job per seed (pools 0.9/0.9, n=2,
+# 7 days, linking-M v2, weights 50/1000/0.001). Guard first (weights and
+# pools_hash vs the reference monolith row in branch monolith-results; exit
+# 2/3 on refusal). Same CG limits as cg-weights (900 s, 400 iterations);
+# integer master 600 s. Trigger: push to cg-im/run. Artifacts if: always().
+on:
+  push:
+    branches: [cg-im/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [400012, 300009, 600018, 500015, 800024, 900027]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: monolith-results
+          path: mr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: cg + integer master
+        env:
+          PYTHONPATH: packages/brain-core
+          CMP_SIZE: "2"
+          CMP_SUPPLIER_FACTOR: "0.9"
+          CMP_LABOR_FACTOR: "0.9"
+          BRAIN_LINKING_M: v2
+          CG_WALL_S: "900"
+          CG_ITERS: "400"
+          IM_LIMIT_S: "600"
+          CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner, 1 solver thread"
+        run: |
+          mkdir -p out
+          python benchmarks/cg_integer_master.py ${{ matrix.seed }} out/im-${{ matrix.seed }}.json mr | tee out/im.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: im-${{ matrix.seed }}
+          path: out
+          retention-days: 30
