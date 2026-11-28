@@ -147,3 +147,17 @@ Guard per pair FIRST: all 6 pairs weights_comparable and pools_same (pools_hash 
 What the numbers show: (a) CG LP is below the reference on all 6 (never above; 0 of 6 errors). (b) In every final master all supported lambdas are fractional (11-18 columns per plant, max lambda 0.18-0.54): the LP optimum is a genuine fractional combination of many plant plans. (c) The best one-column-per-plant integer combination of the generated columns costs 1.05e9 to 1.77e9 on 5 seeds and 7.6e8 on 400012 (760,752,988.9), i.e. 3.1e5 to 6.6e5 times the REFERENCE monolith objective of the same seed (the ratio is to that reference, which is the proven optimum only on 400012 and 500015, not to a bound): no cheap feasible integer combination exists inside the generated column set.
 What it does NOT show: the integer master is only an upper bound over plans buildable from those columns. Its failure to reproduce the proven optimum 2436.63 on 400012 shows that the generated column set lacks the optimal combination; by itself it neither confirms nor refutes any cause of the CG-LP gap. Not measured in run 46189485505: the integer master solver status (integer_master did not return it then; fixed in the next commit, re-run pending), whether adding columns around the optimum changes the result, a branch-and-price or cut result. v3/cuts stay parked.
 Hypotheses, kept separate: (H1, earlier wording) "setup integrality" as the cause: not tested by this; the CG columns come from plant MIP pricing (exact pricing), so integrality of each plant's setups is already inside the CG LP and H1 as worded is doubtful. (H2, the working hypothesis, labelled as such) convexification across the shared pool rows: consistent with (b) and (c), not confirmed. 4e-6 agreement stays scoped to 100003/200006/700021.
+
+### Integer master solve record (run 46191027864, SHA 5d530b6)
+Guard per pair first: all 6 weights_comparable and pools_same; CG certified in all 6. The integer master was solved to proven optimality over the generated columns on every seed (status Optimal, gap 0, 0 nodes, 0.001-0.002 s, limit 600 s), so the UB below is the exact minimum over plans buildable from these columns, not a time-limited incumbent.
+
+| seed | CG LP | IM over generated columns (Optimal, gap 0) | reference objective (status) |
+|---|---|---|---|
+| 400012 | 1980.45 | 7.60753e+08 | 2436.63 (Optimal) |
+| 300009 | 2295.41 | 1.33672e+09 | 2728.06 (incumbent, not optimum) |
+| 600018 | 2043.06 | 1.61809e+09 | 2429.53 (incumbent, not optimum) |
+| 500015 | 1945.13 | 1.72495e+09 | 2353.37 (Optimal) |
+| 800024 | 2268.58 | 1.76609e+09 | 2669.81 (incumbent, not optimum) |
+| 900027 | 2175.05 | 1.05326e+09 | 2605.35 (incumbent, not optimum) |
+
+Reading: on these seeds the set of columns CG generated contains no integer combination (one column per plant) that is feasible and cheap; the best one costs 1.05e9 to 1.77e9 (7.6e8 on 400012), proven optimal over the set. So the non-reproduction of 2436.63 on 400012 is now "the generated column set contains no cheap feasible combination", an exact statement about the set. It still does not identify the cause of the CG-LP gap, and it does not show that no column set could reproduce the optimum. H2 (convexification across the shared pool rows) remains the working hypothesis, unconfirmed; H1 is dropped as a stated cause.
