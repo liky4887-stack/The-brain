@@ -275,7 +275,7 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
                      labor_cap=None, weights=None, wall_s=600.0,
                      rel_gap=0.01, max_nodes=10 ** 9, time_limit_s=30.0,
                      root_dw=None, root_kwargs=None, inv0s=None,
-                     tol_rel=1e-9):
+                     tol_rel=1e-9, node_select="dfs"):
     """See the module docstring. root_dw: an already converged
     column_generation result to reuse as the root column pool (its
     columns are valid for every node whose fixings they satisfy)."""
@@ -314,6 +314,13 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
             exhausted = False
             limit_reason = f"node limit {max_nodes}"
             break
+        if node_select == "best":
+            # LABELLED VARIANT (not the design's depth first): open node
+            # with the smallest valid bound; ties -> deeper first
+            k = min(range(len(stack)), key=lambda i: (
+                stack[i][1] if stack[i][1] is not None else -1e300,
+                -stack[i][2]))
+            stack[k], stack[-1] = stack[-1], stack[k]
         fixes, parent_lb, depth, label = stack.pop()
         node_id += 1
         tn = _time.monotonic()
