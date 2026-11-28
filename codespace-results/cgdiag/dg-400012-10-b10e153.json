@@ -1,0 +1,288 @@
+{
+ "seed": 400012,
+ "sha": "b10e153ef5be78198a0e8c4598cf783359b8e6f5",
+ "machine": "runnervm3lb7s",
+ "class": {
+  "n": 2,
+  "seed_base": 400012,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "5535f5a3209663d0",
+ "pools_verdict": "pools_same",
+ "n_pool_rows": 36,
+ "master_rows": "pool rows + 1 convexity row per plant; no demand-cover row",
+ "cg_unseeded": {
+  "status": "converged (certified: exact pricing)",
+  "certified": true,
+  "iterations": 92,
+  "lp": 1980.4546194698532,
+  "artificial_msgs": [
+   "iter 0: master used artificial columns (2.13e+05); column pool does not yet span a feasible plan"
+  ]
+ },
+ "cg_seeded": {
+  "status": "converged (certified: exact pricing)",
+  "certified": true,
+  "iterations": 82,
+  "lp": 1980.4546194871489,
+  "artificial_msgs": [
+   "iter 39: optimal after retry (attempts: highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)) 0.00s | highs-ipm: status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal)) 0.01s; master size: 38 rows, 116 cols (80 real columns + 36 artificial); solved with highs-ipm)"
+  ],
+  "seed_incumbent_limit_s": 10.0
+ },
+ "variants": [
+  {
+   "label": "unseeded_all_columns",
+   "describe": [
+    {
+     "columns": 91,
+     "n_cost_gt_1e5": 2,
+     "min_cost": 847.5100000109139,
+     "max_cost": 626540537.5603877,
+     "qty_of_costliest": 128743.29877426913,
+     "qty_of_cheapest": 455270.0,
+     "qty_median": 455270.0
+    },
+    {
+     "columns": 89,
+     "n_cost_gt_1e5": 10,
+     "min_cost": 842.6547467569567,
+     "max_cost": 760751648.9758509,
+     "qty_of_costliest": 104435.77767514085,
+     "qty_of_cheapest": 464919.99999999994,
+     "qty_median": 464920.0
+    }
+   ],
+   "integer_plain": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 760752988.9342694,
+    "selected": [
+     [
+      0,
+      13,
+      1339.9584184632026
+     ],
+     [
+      1,
+      1,
+      760751648.9758509
+     ]
+    ],
+    "breakdown": {
+     "validator_problems": 0,
+     "terms": {
+      "setup": 900.0,
+      "late": 760751112.0,
+      "early": 977.309974
+     },
+     "sum_terms": 760752989.309974,
+     "sum_selected_column_costs": 760752988.9342694,
+     "backlog_unit_days": 760751.112,
+     "setups": 18
+    }
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1980.4546194698532,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 29,
+    "n_fractional_weights": 29
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 2.6104653540827044e-06,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1985.9158227127461,
+    "selected": []
+   }
+  },
+  {
+   "label": "seeded_all_columns",
+   "describe": [
+    {
+     "columns": 79,
+     "n_cost_gt_1e5": 0,
+     "min_cost": 847.51,
+     "max_cost": 1533.342046234004,
+     "qty_of_costliest": 455270.0,
+     "qty_of_cheapest": 455269.99999999994,
+     "qty_median": 455270.0
+    },
+    {
+     "columns": 82,
+     "n_cost_gt_1e5": 0,
+     "min_cost": 855.0294933465666,
+     "max_cost": 1734.0129108516137,
+     "qty_of_costliest": 464920.0,
+     "qty_of_cheapest": 464920.00000000006,
+     "qty_median": 464920.0
+    }
+   ],
+   "integer_plain": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 2546.6249730630884,
+    "selected": [
+     [
+      0,
+      0,
+      1097.2820536772215
+     ],
+     [
+      1,
+      0,
+      1449.342919385867
+     ]
+    ],
+    "breakdown": {
+     "validator_problems": 0,
+     "terms": {
+      "setup": 1600.0,
+      "late": 0.0,
+      "early": 946.6249730000001
+     },
+     "sum_terms": 2546.624973,
+     "sum_selected_column_costs": 2546.6249730630884,
+     "backlog_unit_days": 0.0,
+     "setups": 32
+    }
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1980.4546194871489,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 29,
+    "n_fractional_weights": 29
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 1.1421221878430425,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1980.454619489928,
+    "selected": []
+   }
+  },
+  {
+   "label": "seeded_seed_column_removed",
+   "describe": [
+    {
+     "columns": 78,
+     "n_cost_gt_1e5": 0,
+     "min_cost": 847.51,
+     "max_cost": 1533.342046234004,
+     "qty_of_costliest": 455270.0,
+     "qty_of_cheapest": 455269.99999999994,
+     "qty_median": 455270.0
+    },
+    {
+     "columns": 81,
+     "n_cost_gt_1e5": 0,
+     "min_cost": 855.0294933465666,
+     "max_cost": 1734.0129108516137,
+     "qty_of_costliest": 464920.0,
+     "qty_of_cheapest": 464920.00000000006,
+     "qty_median": 464920.0
+    }
+   ],
+   "integer_plain": {
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "objective": null
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 1.7021380824397216,
+    "violated_rows": 17,
+    "top_violated_pools": [
+     [
+      "('RAW-04', 6)",
+      30008.71440749887,
+      33343.01600833208,
+      3334.3016008332124
+     ],
+     [
+      "('RAW-00', 5)",
+      33466.935592501126,
+      37185.48399166792,
+      3718.5483991667934
+     ],
+     [
+      "('RAW-01', 5)",
+      137171.23559250112,
+      152412.48399166792,
+      15241.248399166798
+     ],
+     [
+      "('RAW-01', 4)",
+      21772.8,
+      24192.0,
+      2419.2000000000007
+     ],
+     [
+      "('RAW-02', 4)",
+      21772.8,
+      24192.0,
+      2419.2000000000007
+     ]
+    ]
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1980.4546194871477,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 29,
+    "n_fractional_weights": 29
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 1.142122187841439,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1980.4546194871466,
+    "selected": []
+   }
+  }
+ ]
+}

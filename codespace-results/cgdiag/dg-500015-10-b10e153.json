@@ -1,0 +1,298 @@
+{
+ "seed": 500015,
+ "sha": "b10e153ef5be78198a0e8c4598cf783359b8e6f5",
+ "machine": "runnervm3lb7s",
+ "class": {
+  "n": 2,
+  "seed_base": 500015,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001,
+  "energy": 0.0
+ },
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "f93f841ff8f35ccb",
+ "pools_verdict": "pools_same",
+ "n_pool_rows": 34,
+ "master_rows": "pool rows + 1 convexity row per plant; no demand-cover row",
+ "cg_unseeded": {
+  "status": "converged (certified: exact pricing)",
+  "certified": true,
+  "iterations": 90,
+  "lp": 1945.1305924113894,
+  "artificial_msgs": [
+   "iter 0: master used artificial columns (1.77e+05); column pool does not yet span a feasible plan"
+  ]
+ },
+ "cg_seeded": {
+  "status": "converged (certified: exact pricing)",
+  "certified": true,
+  "iterations": 79,
+  "lp": 1945.1305924354815,
+  "artificial_msgs": [],
+  "seed_incumbent_limit_s": 10.0
+ },
+ "variants": [
+  {
+   "label": "unseeded_all_columns",
+   "describe": [
+    {
+     "columns": 87,
+     "n_cost_gt_1e5": 4,
+     "min_cost": 796.35,
+     "max_cost": 870465231.4052879,
+     "qty_of_costliest": 102490.86539426298,
+     "qty_of_cheapest": 441970.0,
+     "qty_median": 441970.0
+    },
+    {
+     "columns": 89,
+     "n_cost_gt_1e5": 5,
+     "min_cost": 925.3600000363799,
+     "max_cost": 854480460.9167717,
+     "qty_of_costliest": 110272.00918744932,
+     "qty_of_cheapest": 436709.99999999994,
+     "qty_median": 436710.0
+    }
+   ],
+   "integer_plain": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 1724945692.3220596,
+    "selected": [
+     [
+      0,
+      1,
+      870465231.4052879
+     ],
+     [
+      1,
+      1,
+      854480460.9167717
+     ]
+    ],
+    "breakdown": {
+     "validator_problems": 0,
+     "terms": {
+      "setup": 500.0,
+      "late": 1724944762.0,
+      "early": 430.624884
+     },
+     "sum_terms": 1724945692.624884,
+     "sum_selected_column_costs": 1724945692.3220596,
+     "backlog_unit_days": 1724944.762,
+     "setups": 10
+    }
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1945.1305924113894,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 31,
+    "n_fractional_weights": 31
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 2.2346475387574745e-06,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1945.182986933782,
+    "selected": []
+   }
+  },
+  {
+   "label": "seeded_all_columns",
+   "describe": [
+    {
+     "columns": 79,
+     "n_cost_gt_1e5": 1,
+     "min_cost": 796.35,
+     "max_cost": 278793761.6097058,
+     "qty_of_costliest": 292975.4145683522,
+     "qty_of_cheapest": 441970.0,
+     "qty_median": 441970.0
+    },
+    {
+     "columns": 77,
+     "n_cost_gt_1e5": 1,
+     "min_cost": 925.3600000363799,
+     "max_cost": 297051850.2925545,
+     "qty_of_costliest": 271834.7863533431,
+     "qty_of_cheapest": 436709.99999999994,
+     "qty_median": 436710.0
+    }
+   ],
+   "integer_plain": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 2429.36038917659,
+    "selected": [
+     [
+      0,
+      0,
+      1162.911433188238
+     ],
+     [
+      1,
+      0,
+      1266.448955988352
+     ]
+    ],
+    "breakdown": {
+     "validator_problems": 0,
+     "terms": {
+      "setup": 1800.0,
+      "late": 0.0,
+      "early": 629.3603889999999
+     },
+     "sum_terms": 2429.360389,
+     "sum_selected_column_costs": 2429.36038917659,
+     "backlog_unit_days": 0.0,
+     "setups": 36
+    }
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1945.1305924354815,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 31,
+    "n_fractional_weights": 31
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 6.6519795353835475e-06,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1975.9828290938894,
+    "selected": [
+     [
+      0,
+      1,
+      796.35
+     ]
+    ]
+   }
+  },
+  {
+   "label": "seeded_seed_column_removed",
+   "describe": [
+    {
+     "columns": 78,
+     "n_cost_gt_1e5": 1,
+     "min_cost": 796.35,
+     "max_cost": 278793761.6097058,
+     "qty_of_costliest": 292975.4145683522,
+     "qty_of_cheapest": 441970.0,
+     "qty_median": 441970.0
+    },
+    {
+     "columns": 76,
+     "n_cost_gt_1e5": 1,
+     "min_cost": 925.3600000363799,
+     "max_cost": 297051850.2925545,
+     "qty_of_costliest": 271834.7863533431,
+     "qty_of_cheapest": 436709.99999999994,
+     "qty_median": 436710.0
+    }
+   ],
+   "integer_plain": {
+    "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "objective": null
+   },
+   "elastic_integer": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 1.6324728158129571,
+    "violated_rows": 12,
+    "top_violated_pools": [
+     [
+      "('RAW-03', 5)",
+      69429.15000000001,
+      97912.50000000004,
+      28483.350000000035
+     ],
+     [
+      "('RAW-01', 4)",
+      74163.6,
+      82404.00000000003,
+      8240.400000000023
+     ],
+     [
+      "('RAW-00', 6)",
+      69325.2,
+      77028.0,
+      7702.800000000003
+     ],
+     [
+      "('RAW-03', 4)",
+      45501.75,
+      50557.5,
+      5055.75
+     ],
+     [
+      "('RAW-05', 3)",
+      70686.0,
+      78540.0,
+      7854.0
+     ]
+    ]
+   },
+   "elastic_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 0.0,
+    "violated_rows": 0,
+    "top_violated_pools": []
+   },
+   "cg_solve_master": {
+    "objective": 1945.130592442301,
+    "artificial_total": 0.0,
+    "status": "optimal",
+    "n_weights_gt_1e-9": 31,
+    "n_fractional_weights": 31
+   },
+   "final_master_lp": {
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": 6.660516220624496e-06,
+    "artificial_total": 0.0,
+    "artificial_rows": 0,
+    "artificial_pools": [],
+    "real_cost_of_lp": 1978.5186672400785,
+    "selected": [
+     [
+      0,
+      0,
+      796.35
+     ]
+    ]
+   }
+  }
+ ]
+}
