@@ -51,7 +51,12 @@ def test_cg_exact_on_nonbinding_caps():
     assert dw.converged, dw.status
     assert dw.lower_bound is not None
     assert abs(dw.lower_bound - solo_sum) <= 1e-4 * abs(solo_sum) + 1
+    assert dw.im_status is None            # not run yet
     dw = integer_master(dw, [p.factory for p in ps], hs, days)
+    # the solve record is reported (fail-before: these attributes did not
+    # exist, so the integer master's status was unknown to every caller)
+    assert "Optimal" in dw.im_status and dw.im_gap == 0
+    assert dw.im_nodes is not None and dw.im_wall_s >= 0
     assert dw.upper_bound is not None
     assert abs(dw.upper_bound - solo_sum) <= 1e-4 * abs(solo_sum) + 1
     assert dw.proven_gap is not None and dw.proven_gap <= 1e-4 + 1e-9

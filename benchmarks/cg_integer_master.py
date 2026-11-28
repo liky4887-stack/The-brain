@@ -126,6 +126,9 @@ def main(seed, out, mr_dir):
                   "columns_per_plant": [len(c) for c in colsets],
                   "final_master_artificial": art, "lambda": frac},
            "integer_master": {"upper_bound": dw.upper_bound,
+                              "status": dw.im_status, "gap": dw.im_gap,
+                              "nodes": dw.im_nodes,
+                              "solver_wall_s": dw.im_wall_s,
                               "limit_s": float(os.environ.get(
                                   "IM_LIMIT_S", "600")),
                               "wall_s": round(im_wall, 1),

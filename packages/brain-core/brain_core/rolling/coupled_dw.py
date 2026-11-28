@@ -71,6 +71,12 @@ class DWResult:
                                     # measured number, not a bound.
     status: str = ""
     selected_qtys: list | None = None  # per-plant qty maps of the UB
+    # integer master solve record (None until integer_master ran): the
+    # solver status, gap, nodes and wall are reported, never dropped
+    im_status: str | None = None
+    im_gap: float | None = None
+    im_nodes: int | None = None
+    im_wall_s: float | None = None
     problems: list[str] = field(default_factory=list)
 
     @property
@@ -625,7 +631,13 @@ def integer_master(dw: DWResult, factories: list, horizon_start,
     c = np.array([cc for _p, cc, _u in cols])
     mip = MIP("dw-integer-master", c, A.tocsr(), sense, rhs,
               np.zeros(n), np.ones(n), np.ones(n))
+    import time as _t_im
+    _t0 = _t_im.monotonic()
     sol = solve_mip(mip, time_limit_s=time_limit_s)
+    dw.im_wall_s = round(_t_im.monotonic() - _t0, 3)
+    dw.im_status = str(sol["status"])
+    dw.im_gap = sol.get("gap")
+    dw.im_nodes = sol.get("node_count")
     if sol["x"] is None:
         dw.problems.append(f"integer master: status "
                            f"{sol['status']!r}; no incumbent, UB "
