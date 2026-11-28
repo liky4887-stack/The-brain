@@ -90,4 +90,20 @@ Any validator-passed plan must have backlog >= bound; monolith run with a short 
 | 1.1/1.1 | 400012 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
 | 1.1/1.1 | 500015 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
 
-16 rows: 5 hold with bound>0, 11 vacuous (bound 0), 0 violated/untested. Not measured: classes beyond pools 0.75/0.8, 0.9/0.9, 1.0/1.0, 1.1/1.1; n>2; other linking-M. Seeds 300009 and 600018 are not in the table: the local runs were cut by my time budget before reaching them (seeds tested: 100003, 200006, 400012, 500015). Only 5 rows are non-vacuous, all in the binding classes.
+Result: 5 non-vacuous holds of 16 rows, 11 vacuous (bound 0, cannot fail), 0 violated. This is NOT "tested on 16 rows". Not measured: classes beyond pools 0.75/0.8, 0.9/0.9, 1.0/1.0, 1.1/1.1; n>2; other linking-M. Seeds 300009 and 600018 are not in the table: the local runs were cut by my time budget before reaching them (seeds tested: 100003, 200006, 400012, 500015). Only 5 rows are non-vacuous, all in the binding classes.
+
+## Where the CG-LP vs monolith difference sits (gap_decomp, run 46177418331, code SHA b919149, same-seed guard)
+Class: pools 0.9/0.9, n=2, 7 d, linking-M v2, weights 50/1000/0.001. Each pair passed the guard first: weights_comparable and pools_same (hash equal to the cmp row of the same seed). Monolith 600 s, one job per 4-vCPU runner (NOT the same concurrency as run 46174161341, so incumbents differ: 500015 was Optimal at 589.4 s there and hit the limit with gap 2.49% here, same objective 2353.37).
+
+| seed | monolith LP relaxation | CG converged LP | monolith integer (status, gap) | setups x50 | late | early | uncoupled sum |
+|---|---|---|---|---|---|---|---|
+| 300009 | 1863.90 | 2295.41 | 2735.76 (time limit, incumbent, gap 12.37%) | 34 = 1700 | 0 | 1035.76 | 2041.01 |
+| 400012 | 1863.97 | 1980.45 | 2439.93 (time limit, incumbent, gap 3.91%) | 29 = 1450 | 0 | 989.93 | 1690.16 |
+| 500015 | 1667.49 | 1945.13 | 2353.37 (time limit, incumbent, gap 2.49%) | 33 = 1650 | 0 | 703.37 | 1721.71 |
+| 600018 | 1793.92 | 2043.06 | 2452.77 (time limit, incumbent, gap 12.11%) | 31 = 1550 | 0 | 902.77 | 1798.42 |
+| 800024 | 1993.81 | 2268.58 | 2669.81 (time limit, incumbent, gap 7.74%) | 33 = 1650 | 0 | 1019.81 | 2030.41 |
+| 900027 | 1980.96 | 2175.05 | 2605.35 (time limit, incumbent, gap 7.32%) | 30 = 1500 | 0 | 1105.35 | 1913.45 |
+
+Reading (measured ordering, every seed): monolith LP relaxation < CG converged LP < monolith integer value. A relaxation value below the integer value is the expected ordering (that difference is an integrality gap); a CG value ABOVE the monolith value would be the error, and it did not occur in 0 of 12 comparisons (6 here, 6 in run 46174161341). The CG bound is tighter than the plain LP relaxation on all 6 seeds. In every incumbent the late term is 0 and the cost is setups (29-34 setups x 50) plus early production, so these instances are setup/early dominated, not lateness dominated.
+Not measured: the CG integer master value on the same columns (it needs the CG run to export its columns; not done), so "the remaining difference is integrality of setups" is a hypothesis consistent with the decomposition, not confirmed. The monolith values are time-limited incumbents (gap > 0) so they overstate the optimum by an unknown amount up to the gap; a 3300 s monolith run on 300009, 600018, 400012 is separate (see below when recorded).
+Scope: the 4e-6 CG-vs-monolith agreement holds only on the 3 lateness-dominated instances (100003, 200006, 700021, pools 0.9/0.9). CG is not claimed to converge to the integer optimum anywhere else; the weight question is not closed outside those 3.
