@@ -90,4 +90,4 @@ Any validator-passed plan must have backlog >= bound; monolith run with a short 
 | 1.1/1.1 | 400012 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
 | 1.1/1.1 | 500015 | 0.000 | 0.000 | Optimal | holds_vacuous_bound_0 |
 
-16 rows: 5 hold with bound>0, 11 vacuous (bound 0), 0 violated/untested. Not measured: classes beyond pools 0.75/0.8, 0.9/0.9, 1.0/1.0, 1.1/1.1; n>2; other linking-M. Seeds 300009/600018 only at 0.75/0.8 and 0.9/0.9 where the run finished within the local time budget (see rows). Only 5 rows are non-vacuous, all in the binding classes.
+16 rows: 5 hold with bound>0, 11 vacuous (bound 0), 0 violated/untested. Not measured: classes beyond pools 0.75/0.8, 0.9/0.9, 1.0/1.0, 1.1/1.1; n>2; other linking-M. Seeds 300009 and 600018 are not in the table: the local runs were cut by my time budget before reaching them (seeds tested: 100003, 200006, 400012, 500015). Only 5 rows are non-vacuous, all in the binding classes.
