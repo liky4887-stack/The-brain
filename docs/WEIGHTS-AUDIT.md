@@ -223,3 +223,24 @@ The second run (b10e153) reproduced the first (75a7740) for the elastic values (
 Unseeded integer master (~7.6e8 and ~1.7e9): real plan cost, no penalty. 400012 = plant-0 column 13 + plant-1 column 1; plant-1 column 1 makes 104,436 units against 464,920 normal; late term 760,751,112 of 760,752,989 (validator problems 0). These are columns priced while the first master still used artificial pool borrowing ("iter 0: master used artificial columns"); seeded CG never generates such columns on 400012.
 
 What this shows: over the generated columns the LP is feasible with zero artificial and the 0-1 selection is not (seed removed). What it does not show: the cause. H2 remains unconfirmed and untested; H1 doubtful. Not shown for any other seed.
+
+## Branch-and-price: tiny-instance gate FAILED (branch feat/bp SHA 34b2f1a, WIP, NOT merged) - LABELLED TEST
+Decision (user, 29 Nov 2026): stop. 400012 and 500015 were NOT run, nothing is tuned further, and the code stays unmerged on feat/bp. The cause of the failure is unmeasured.
+
+What was built: branching on the setup binary of the most fractional plant (fixed before the first result); a child fixes y=0 (no production of that sku-day) or y=1 (at least 1 unit) in the plant's pricing MIP; node column generation with exact pricing; a leaf is an integral setup pattern, aggregated and gated by the independent validator. Two node orders: depth first (the design) and best bound first (allowed by the user, search change only).
+
+Gate rule: B&P must equal the monolith (Optimal) on a tiny instance, at factors 0.98, 0.95 and 0.9, with the same limits. Instance: 2 plants, 8 SKUs, 7 days, caps = factor x uncoupled usage; B&P wall 300 s, rel_gap 0, pricing 30 s, root CG max 60 iterations; two jobs on 2 cores at the same time (wall times not comparable across rows). The instances are lateness-dominated (costs 1e6 to 1e7), unlike 400012.
+
+| factor | monolith (Optimal) | root LP | node order | nodes | incumbent (ratio to monolith) | LB | gap | status |
+|---|---|---|---|---|---|---|---|---|
+| 0.98 | 3,057,190.74 | 3,056,907.21 | depth first | 1891 | 6,250,639.90 (2.044) | 3,056,907.21 | 51.1% | incumbent found, not proven within limit |
+| 0.98 | 3,057,190.74 | 3,056,907.21 | best bound | 1061 | 3,626,588.71 (1.186) | 3,057,189.88 | 15.7% | incumbent found, not proven within limit |
+| 0.95 | 7,641,339.74 | 7,641,080.93 | depth first | 428 (68 s, stopped by a node that did not converge; run before the duplicate-column fix, not repeated) | 22,011,037 (2.88) | 7,641,080.93 | 65.3% | incumbent found, not proven; not at the same limits |
+| 0.95 | 7,641,339.74 | 7,641,080.93 | best bound | 1169 | none | 7,641,335.97 | n/a | no solution found within limit |
+| 0.9 | 15,814,087.55 | 15,813,856.50 | depth first | not finished (stopped for time) | no number | no number | no number | not measured |
+| 0.9 | 15,814,087.55 | 15,813,856.50 | best bound | 1236 | 15,814,087.553 (1.0000, equal to 1e-9 relative) | 15,814,087.553 | 0.0000% | incumbent found, not proven within limit (wall limit 300 s) |
+| 1.0 (non-binding) | 791.4 | 791.4 | depth first | 1 | 791.4 | 791.4 | 0 | tree exhausted, certified (trivial, no coupling) |
+
+Result: B&P does not match the monolith on the gate under either node order (0.98 and 0.95 fail with both; 0.9 matches in value only and is not closed within the limit). Time-limit exits are written "no solution found within limit" or "not proven within limit", never "infeasible".
+
+Not measured: the cause of the failure (pricing time per node, branching rule quality, nodes needed, node order effects are all unmeasured); depth first at 0.9; 400012 and 500015 (stopped by the user's rule). Known defects: a pricing duplicate-column loop was found and fixed in the WIP code (a column already in the master is no longer re-added; counted per node); the gap-0 prune tolerance is NOT fixed (at 0.9 the incumbent equals the bound but open nodes with equal bound were not pruned; why is unconfirmed) and is not to be addressed without a new decision.
