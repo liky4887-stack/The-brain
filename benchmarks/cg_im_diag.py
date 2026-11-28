@@ -35,6 +35,7 @@ from brain_core.guards.weights_guard import (ComparisonRefused,  # noqa: E402
                                              require_comparable)
 from brain_core.rolling.coupled import (build_coupled_mip,  # noqa: E402
                                         validate_coupled_plan)
+from brain_core.rolling import coupled_dw as cdw  # noqa: E402
 from brain_core.rolling.coupled_dw import column_generation  # noqa: E402
 from brain_core.solvers.highs_mip import MIP, solve_mip  # noqa: E402
 from scipy.sparse import lil_matrix  # noqa: E402
@@ -144,6 +145,15 @@ def breakdown(sel, colsets, facs, hs, cap, sup, lab):
             "setups": k["setups"]}
 
 
+def _cg_master(colsets, pools, caps):
+    # the CG code's own restricted master on this column set: objective,
+    # artificial total, status (the quantity the CG loop itself saw)
+    r = cdw._solve_master(colsets, pools, caps)
+    return {"objective": r[0], "artificial_total": r[3], "status": r[4],
+            "n_weights_gt_1e-9": int((r[5] > 1e-9).sum()) if r[5] is not None else None,
+            "n_fractional_weights": int(((r[5] > 1e-6) & (r[5] < 1 - 1e-6)).sum()) if r[5] is not None else None}
+
+
 def variant(label, colsets, pools, caps, ctx=None):
     ip = master(colsets, pools, caps, False, True)
     if ctx and ip.get("selected"):
@@ -152,6 +162,7 @@ def variant(label, colsets, pools, caps, ctx=None):
             "integer_plain": ip,
             "elastic_integer": master(colsets, pools, caps, True, True),
             "elastic_lp": master(colsets, pools, caps, True, False),
+            "cg_solve_master": _cg_master(colsets, pools, caps),
             "final_master_lp": master(colsets, pools, caps, True, False,
                                       art=True)}
 
