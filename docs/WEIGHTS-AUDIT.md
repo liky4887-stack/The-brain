@@ -377,3 +377,33 @@ Measured, 0.98 best-bound instrumented row (UB 3,626,588.71, monolith 3,057,190.
 Not measured: why the Farley value of the unfinished node is invalid (0.98: far below, 0.95: above the optimum); whether the other earlier gate rows (0.98 dfs, 0.95 dfs, 0.9 rows) had the same artefact (their node logs were not stored; their reported LB values were not re-derived); a fix is not implemented (a proposed reporting rule, not applied: a node cut by the wall keeps its inherited bound).
 
 Decision (user, 29 Nov 2026, 12:09): B&P is closed. The gap reported for unfinished (cut) nodes had a reporting defect; the correct gap for the 0.98 best-bound row is 15.70% (derived, not re-run). The fix is not applied unless B&P is reopened.
+
+## H2 ladder: where the CG-vs-monolith gap appears (cg_h2_ladder, run 46254615446, SHA 384cf98) - LABELLED TEST
+
+Decision (user, 29 Nov 2026, 12:52): measure which pool rows carry the CG-LP gap; H2 (convexification across the shared pool rows) is the working hypothesis and was not confirmed before this. Code: feat/h2-ladder 384cf98 (benchmarks/cg_h2_ladder.py, workflow cg-h2; no solver code changed). Raw rows: monolith-results 41594ff, codespace-results/h2ladder/ (10 files). Class: n=2, 7 d, linking-M v2, weights 50/1000/0.001, seeds 400012 and 500015 only; one job per 4-vCPU ubuntu-latest runner (runnervm3lb7s family), 1 solver thread; CG limit 900 s (all 10 CG runs converged, certified, final artificial 0); monolith limit 600 s, gap target 0, LP relaxation on the same model. Guard per row first: weights_comparable on all 10 rows. pools_hash equals the reference row only for the base class (0.9/0.9, pools_same true on both seeds); the other 8 rows use different pools on purpose (not a refusal; each row names its pools).
+
+Pool configuration is set by the supplier and labor factors (factor 1e6 = the rows exist but never bind). U = sum of the plants priced alone (pool rows ignored). D = converged CG LP. M = monolith integer at 600 s.
+
+| seed | pools (supplier/labor factor) | U (plants alone) | CG LP D (certified, it) | monolith LP relax | monolith integer M (status, gap) | monolith bound | (M-D)/M | IM over CG columns |
+|---|---|---|---|---|---|---|---|---|
+| 400012 | none binding (1e6/1e6) | 1690.16 | 1690.16 (certified, 1) | 1344.01 | 1690.16 (Optimal, gap 0.00%) | 1690.16 | -0.00% | 1690.16 |
+| 400012 | 1.0/1.0 | 1690.16 | 1690.16 (certified, 1) | 1585.69 | 1690.16 (Optimal, gap 0.00%) | 1690.16 | -0.00% | 1690.16 |
+| 400012 | labor 0.9 only (1e6/0.9) | 1690.16 | 1924.49 (certified, 29) | 1702.29 | 2003.99 (Optimal, gap 0.00%) | 2003.99 | 3.97% | 6.26541e+08 |
+| 400012 | supplier 0.9 only (0.9/1e6) | 1690.16 | 1922.76 (certified, 84) | 1801.48 | 2353.92 (Optimal, gap 0.00%) | 2353.92 | 18.32% | 1.11491e+09 |
+| 400012 | 0.9/0.9 (base class) | 1690.16 | 1980.45 (certified, 92) | 1863.97 | 2439.93 (time limit, gap 4.11%) | 2339.69 | 18.83% | 7.60753e+08 |
+| 500015 | none binding (1e6/1e6) | 1721.71 | 1721.71 (certified, 1) | 1195.13 | 1721.71 (Optimal, gap 0.00%) | 1721.71 | -0.00% | 1721.71 |
+| 500015 | 1.0/1.0 | 1721.71 | 1721.71 (certified, 1) | 1442.60 | 1721.71 (Optimal, gap 0.00%) | 1721.71 | -0.00% | 1721.71 |
+| 500015 | labor 0.9 only (1e6/0.9) | 1721.71 | 1877.73 (certified, 20) | 1604.16 | 1976.88 (Optimal, gap 0.00%) | 1976.88 | 5.02% | 8.54481e+08 |
+| 500015 | supplier 0.9 only (0.9/1e6) | 1721.71 | 1914.41 (certified, 94) | 1570.52 | 2321.23 (time limit, gap 4.87%) | 2208.26 | 17.53% | 1.25423e+09 |
+| 500015 | 0.9/0.9 (base class) | 1721.71 | 1945.13 (certified, 90) | 1667.49 | 2353.37 (time limit, gap 2.33%) | 2298.52 | 17.35% | 1.72495e+09 |
+
+(M-D)/M uses the monolith incumbent M. Where the monolith was cut by the limit (base class both seeds, supplier-only 500015) M is an incumbent with gap > 0, so the true optimum lies in [monolith bound, M]. Measured lower side: D is below the monolith bound in every such row (400012 base: D 1980.45 < bound 2339.69; 500015 base: D 1945.13 < bound 2298.52; 500015 supplier-only: D 1914.41 < bound 2208.26), so D is strictly below the optimum by at least 15.3%, 15.4% and 13.3% of the bound respectively. The 1.0/1.0 class is vacuous (D = U exactly: the plants' uncoupled optima already fit the caps, so no row binds); it is not a coupled test.
+
+What was measured:
+1. With no binding pool row (1e6/1e6 and 1.0/1.0) D = M = U on both seeds (Optimal, gap 0) and the integer master over the CG columns equals D: there is no gap and the CG column set contains the optimum. The gap needs binding pool rows.
+2. With only the labor rows at 0.9: D is 3.97% (400012, M Optimal) and 5.02% (500015, M Optimal) below M.
+3. With only the supplier rows at 0.9: D is 18.32% (400012, M Optimal 2353.92) and 17.53% (500015, M incumbent, gap 4.87%) below M. These are about the size of the base-class gap (18.83% and 17.35% on incumbents). So in these two instances the supplier rows carry most of the gap and the labor rows a small part; the two sets of rows together are not additive in an obvious way (not tested beyond these configurations).
+4. In every configuration with a binding row the integer master over the CG columns is 6e8 to 1.7e9 (real plan cost from junk first-round columns, as in the earlier diagnosis), i.e. no cheap one-column-per-plant combination exists in the generated set; with no binding row it equals D.
+5. Rows with a positive dual in the final CG master: base 30 of 36 (400012) and 30 of 34 (500015); supplier-only 26 and 24; labor-only 6 and 6; none 0.
+
+What this shows and does not show. It shows that the gap is created by the shared pool rows (no binding row: gap 0, with exact CG columns) and that on these two seeds the supplier-material rows carry most of it. That is consistent with H2 and rules out the gap being a property of the plants alone (the "none" rows reproduce D = M = U). It does NOT show the mechanism: that the LP optimum is a fractional combination that time-shares pool capacity (convexification) is consistent with the earlier measured fractional weights and the infeasible integer master, but this ladder does not isolate it; by construction any gap between the DW bound and the integer optimum can only come from the linking rows, so the ladder narrows WHERE, not WHY. Not measured, with reasons: other pool factors than 0.9 and 1.0 (no run was made; each row costs a 900 s CG plus a 600 s monolith); other seeds and n > 2 (the class is fixed to the existing reference rows); the true optimum for the base and supplier-only 500015 rows (the 600 s monolith is not proven); the split of the supplier-row effect by material or day (no per-row relaxation run); whether branch-and-price or cuts close it (B&P was closed by the user; cuts are item 4).
