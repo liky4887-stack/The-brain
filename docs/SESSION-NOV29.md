@@ -176,3 +176,27 @@ Consequence: still no isolated target for a cut or reformulation; G5 solver chan
 - Result: "stalled: bound flat (progress guard)", not converged, bound not certified, 182 iterations, lower bound 1980.4545306543 (uncertified), master 1980.4546267. Attempt 1 gave 182 iterations and 1980.4545307. Wall 131.8 s against 107.6 s (runner load; not compared).
 - Status: the stall was seen in 2 of 2 runs of this configuration with identical iteration count and bound, so it is deterministic in this configuration, not a one-off. Cause not isolated; no hypothesis was tested. Only one repeat was run.
 - Decision: the v3-with-CG line on 400012 is closed here. The default stays v2. v3 with CG stays MIXED. Investigating the cause needs a new hypothesis and a guard or solver change, which is a separate decision.
+
+## 12. Seed 400012 CG with v3: what the stall was (user decision 10:35 PM; hypotheses labelled)
+Class for every row: seed 400012, n=2, pools 0.9/0.9, 7 days, wall limit 1500 s, pricing limit 30 s, max_iter 400, tol_rel 0 unless stated, 1 solver thread, runner family runnervm3lb7s, weights_comparable, pools_same (hash 5535f5a3209663d0). Diagnostic runs: SHA 085a35c (run 46307756511), 5eb723e/20ffca7/a1d2a66 (runs 46308218483, 46308509867, 46308793557) and 80752ed (run 46309068093). Opt-in fix and test: SHA ff6617e (run 46309559569).
+
+Measured:
+1. Progress guard OFF (diagnostic only, progress_window=None): v3 does not converge. 400 iterations, master flat at 1980.4546267283, 401 columns on plant 0 of which 84 distinct. v2 converged in 92 iterations to 1980.4546194699 (certified). So the guard is not the cause; it stops a loop that cannot end.
+2. At the stall, a column already in the master has reduced cost -9.6e-5 at the master's own final duals (plant 0). Pricing returns that same plan again every iteration (pricing objective equals recomputed cost plus dual surcharge to 4e-8). For an optimal LP no column can have a negative reduced cost of that size.
+3. Re-solving that same final master: HiGHS default, highs-ds and highs-ipm all return 1980.4546267283 (min reduced cost -9.6e-5). The same master with presolve off returns 1980.4546195690 (min reduced cost -9.5e-8), equal to v2's certified 1980.4546194699 to 5e-11 relative.
+4. tol_rel=1e-7 (existing parameter, guard unchanged): v3 converged, 83 iterations, certified under that tolerance, 1980.4546254. tol_rel=1e-9: stalled as before (182 iterations).
+
+Hypothesis (supported by item 3 on this one master; NOT shown for other seeds or masters): HiGHS presolve returns status optimal for a master that is not optimal by about 7e-6, so the plan that would improve it is priced again and again.
+
+Opt-in change (default OFF, BRAIN_CG_MASTER_CHECK=1, merged at ff6617e): after the master LP, measure the minimum reduced cost over the master's own columns. If it is below -1e-6 (original cost units), re-solve once with presolve off, use the result only if its minimum reduced cost is better, and record the event in the iteration status. Tests: default path unchanged (a master with bad duals gives status "optimal" and the same objective), a healthy master gives identical results with the check on, a violation is re-solved. Full test suite and ci green on ff6617e.
+
+Result with the check ON (one run each, same class, certified bounds, guard unchanged):
+| seed | M | status | certified | iterations | lower bound |
+|---|---|---|---|---|---|
+| 400012 | v3 | converged (exact pricing) | yes | 84 | 1980.4546195918 |
+| 400012 | v2 | converged (exact pricing) | yes | 92 | 1980.4546194699 |
+| 500015 | v3 | converged (exact pricing) | yes | 86 | 1945.1305924520 |
+| 500015 | v2 | converged (exact pricing) | yes | 90 | 1945.1305924114 |
+Bounds agree between v2 and v3 to 6e-11 (400012) and 2e-10 (500015) relative. Judged by certified bound, not by silencing the guard. Wall times are not compared (different runner load, one run each).
+
+Open: (a) 1 run per cell, not repeated; (b) the check also fires at iteration 0 on masters full of artificial columns and logs a retry there; harmless to the results but noisy; (c) only seeds 400012 and 500015 were tested, so v3 with CG is no longer shown as MIXED on these two seeds but no wider claim is made; (d) the default stays v2 and the check stays OFF by default, and changing either is the user's decision; (e) the cause of the presolve error inside HiGHS is not investigated.
