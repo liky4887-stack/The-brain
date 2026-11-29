@@ -1,5 +1,7 @@
 # Market notes (public sources only)
 
+UPDATE 2026-11-29: the owner asked for a full named comparison including Makkook and o9. The full, labelled comparison is docs/COMPETITOR-COMPARISON.md. The no-named-claims decision below was the 2026-11-26 outside-review decision and is superseded for that doc. Correction: SAP IBP does document an optimality tolerance (1e-6) and a technical gap in run details; the "no public bounds" cell for SAP below is outdated.
+
 Review decision (2026-11-26, outside review accepted): we publish NO
 claims about named competitors - specifically none about o9 or
 Makkook. Comparisons are made on matched business outcomes with

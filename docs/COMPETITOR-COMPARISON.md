@@ -1,0 +1,138 @@
+# Competitor comparison (public sources, 2026-11-29)
+
+Owner request 2026-11-29 7:18 PM (relayed): compare all the competitors he sent (Makkook/DIOS, o9, and the rest of his 2026-11-25 5:00 PM list), deeply, against The-brain's measured state. This reverses the 2026-11-26 outside-review decision to publish no named-competitor claims. The owner's latest word applies. Every competitor statement below is attributed and labelled; no vendor statement is presented as fact.
+
+## Labels
+- **measured**: a result seen in this repo's runs, with SHA, run id or docs section.
+- **vendor-claim**: stated by the vendor on its own page. Not verified.
+- **third-party-opinion**: stated by someone else. Lokad reviews are written by a competing vendor and are labelled as such.
+- **customer-report**: a user's own post in a vendor forum. Not independently verified.
+- **inference**: my reading. Marked as judgment.
+- **not verified**: could not be checked, reason given.
+
+Method: public web search and page fetch on 2026-11-29. No sign-ups, no logins, no leaked or confidential material, no spend. Pages were read once; vendors change pages without notice.
+
+## 1. The-brain, measured state (the yardstick)
+All from this repo. Class matters: nothing here is real-customer data.
+- Data: synthetic only (measured fact about the inputs). No real plant data has been run. Docs: HANDOFF.md, COUPLED-MEASUREMENTS.md.
+- Scale ladder: 2048 independent plants, 141,608,152 vars, 49,501,928 rows, 666,396 assignments validated by an independent validator, 0 problems (run 45737026860, HANDOFF.md). This is a throughput and reliability test on independent plants, not a coupled-optimization result.
+- Coupled problems (shared raw material and labor pools), n=2, 7 days, weights 50/1000/0.001: the monolith MIP proves optimality at about 2436.6 (seed 400012) and 2353.4 (seed 500015). The column-generation path on the same class carries a measured gap of about 17-19% on the base rows, driven by binding pool rows (supplier-only 18.3% / 17.5%, labor-only 4.0% / 5.0%). Mechanism not isolated (docs/WEIGHTS-AUDIT.md "H2 ladder", docs/SESSION-NOV29.md).
+- v3 linking (exact reformulation, unmerged test branch): same optimum as v2, nodes 21,976 vs 352,168 and 13,363 vs 146,608, wall 81.4 vs 1564.6 s and 52.3 vs 687.9 s on two seeds (run 46258031633, docs/SESSION-NOV29.md section 3).
+- Dense-day exact sequencing: plant 2245 day 5 is UNKNOWN at the default very-dense budget with 1 worker and decided with larger budgets. The input differs between runs (137 or 139 chunks) because the window-1 bucket MIP ends at a time limit (docs/SESSION-NOV29.md sections 2, 4-6).
+- Pieces present in code (docs/ROADMAP.md, status as written there): rolling two-level planner, plant decomposition, local re-solve on machine-down (0.4 s, 0.968% units moved at Makkook-size synthetic), objective weight sliders and side-by-side scenarios, forecast zoo with ranges feeding safety stock, append-only audit log with decision latency, plain-words explanations, simulation twin and robustness score, copilot Q&A, routing, staffing, multi-tenant on-prem, commercial-solver pass-through, serving layer, CSV ingestion with data report. A web UI and a connector layer are placeholders (apps/web and apps/api hold README files only; measured by listing the directories).
+- Stated limits: the "capstone" 2M constraint / 30 min single-server gate is OPEN in ROADMAP.md; judged limits are 600 s and a 1% gap; every MIP row carries status, nodes, gap and bound.
+
+## 2. Makkook (DIOS)
+Sources (all fetched 2026-11-29): makkook.ai/dios, makkook.ai/suites/manufacturing, makkook.ai/cases/multi-horizon-production-planning-for-high-complexity-glass-manufacturing, makkook.ai/resources/6-5-million-decisions-inside-one-hour-of-f-b-production-planning, makkook.ai/resources/is-it-just-another-ai-tool-what-we-told-the-sharks-on-shark-tank-egypt, sharktank.ahmed-ibrahim.com/en/makkook-ai/.
+
+| Topic | What they say | Label |
+|---|---|---|
+| Core claim | DIOS encodes the operation into a decision model and returns "the mathematically provable best answer. Not a recommendation. The optimal decision." Also "billions of possible permutations in milliseconds". | vendor-claim |
+| Method | Case page lists "Constraint Optimization (MILP/CP-SAT)", multi-horizon planning, execution-aware replanning, containerized microservices, deployed on-premise. | vendor-claim |
+| Scope | Manufacturing suite lists 16 capabilities: capacity planning 6-18 months, lot sizing and BOM, shift-level sequencing, workforce, maintenance, quality, energy (time-of-use tariffs), multi-site, perishables and shelf life, campaigns, forecasting, inventory, procurement, real-time re-optimization, carbon. Blog: "more than 50 families of operational decisions". | vendor-claim |
+| Size example | F&B plant: 17 lines, 96 slots, 4,001 SKUs, "6.5 million possible combinations", "more than 500,000 active constraints", nine competing goals. The 6.5M is a product of three counts, not a model size. | vendor-claim; the arithmetic is mine (17 x 96 x 4,001 = 6,529,632, measured by calculation) |
+| Evidence | Glass-maker case lists impacts qualitatively ("changeover hours reduced", "OTIF improved") with no numbers. Blog: six implementations, 14 million EGP contract value, "more than 200% [return] in the first month" for one client. | vendor-claim; no number is published for gap, objective, solve time or baseline |
+| Commercial | Annual license per engine plus implementation fee; go live in about 3 months; on-premise or private cloud; ERP, MES, WMS, SCADA integration. Shark Tank Egypt: ask 35M EGP for 5%, deal 35M EGP for 7% (third-party fan site). | vendor-claim; the deal is third-party, not verified |
+| Team | Offices Cairo and Manama; Clutch lists 10-49 staff (via the fan site). | third-party, not verified |
+
+Differences from The-brain:
+- Same solver family (MILP and CP-SAT) as ours (measured fact about our stack; their stack is a vendor-claim).
+- They publish no gap, no solver status, no benchmark, no bound. We publish status, nodes, gap and bound on every MIP row (measured). The claim "provably optimal" is not testable from public material. Our own data shows why it needs a bound: on the coupled class our CG path alone left 17-19% gap and dense days hit time limits (measured). Whether theirs do is not known.
+- They sell a product with live integrations, a cockpit and customers; we have synthetic data, no UI, and CSV ingestion (measured by directory listing).
+- Where they are better (judgment, from claims): breadth of decision families, on-prem deployment story with OT security, customer references, execution integration (ERP/MES/PLC), a planner-facing cockpit with Gantt, constraint explanations and audit (their glass case).
+- Where we are better (measured): published, independently validated plan sizes, reproducible runs with pinned versions, stated gaps.
+- Not verified: any DIOS performance number, the 2M constraints / 1.4M variables figure from the pitch (earlier memory note, auto-transcript, not found on their pages this time), customer results, staff size.
+
+## 3. o9 Solutions
+Sources: o9solutions.com/solutions/supply-chain-planning-docs, /solutions/production-scheduling, /news/o9-solutions-demonstrates-over-10x-faster-optimization-for-enterprise-supply-chain-planning-with-nvidia-cuopt (2026-07-23), lokad.com/review-of-o9solutions-com/ (2026-11-03).
+- Platform (vendor-claim): "Digital Brain" with an Enterprise Knowledge Graph, unified data model across monthly, weekly, daily horizons, 30+ industries, scenario planning, order promising (ATP/CTP), drag-and-drop production scheduling, intra-day replanning, in-transit material visibility, sustainability constraints, AI agents, "touchless" automation.
+- Solvers (vendor-claim): "heuristics, linear programming, mixed-integer programming, and third-party solvers"; production scheduling has a "constraint-based optimization solver". Solver-agnostic.
+- Benchmark (vendor-claim, press release): NVIDIA cuOpt v26.06 on a B200 GPU solved an LP of about 30 million variables, 15.7 million constraints, 94 million nonzeros in 57.4 s, optimal status, vs 661.7 s for a CPU LP solver; objective within 0.008%. This is an LP (no integers). The release says cuOpt's MIP solver is "under active development". Not independently verified; dataset not public.
+- Customer examples (vendor-claim): ABInBev, Estee Lauder ("approximately $400 million in inventory" redeployed).
+- Third-party-opinion (Lokad, a competing vendor): scores o9 4.1/10 overall, says the public material does not specify the joint economic calculation; treat as opinion.
+Differences: o9 spans demand, inventory, S&OP, financial planning and scheduling; The-brain is production planning and scheduling for plants only (measured scope). o9 states a bigger single LP (30M vars) than our largest single coupled MIP (tens of thousands of vars), but ours is an exact MIP with integers and gap reporting; theirs is LP with a stated 0.008% objective difference. Not the same class, so no comparison of sizes (rule: never compare across classes).
+Where better (judgment): breadth, GPU path, templates, agents, financial integration. Where we are better (measured): MIP gap and bound reporting, validated assignments. Not verified: any customer outcome, solver internals, how often their MIP runs stop at a time limit.
+
+## 4. Kinaxis (Maestro)
+Sources: kinaxis.com/en/maestro-solver-studio, /en/solutions/enterprise-scheduling, press release 2026-03-16 (NVIDIA), lokad.com/review-of-kinaxis-com/.
+- vendor-claim: concurrent planning in one in-memory model; scheduling with constraint-aware schedules and re-optimization; Solver Studio lets customers write heuristics and optimization, with Gurobi-powered "Advanced Solver Studio".
+- vendor-claim (press release): on a semiconductor model of nearly 50 million decision variables, 40,000+ SKUs, six quarters daily, planning cycle from over 3 hours to about 17 minutes (up to 12x), core solve 23x faster with cuOpt "while maintaining comparable solution quality"; 400+ enterprises, 250,000 scenarios a month. No gap or status published.
+- third-party-opinion (Lokad): 4.6/10; strongest contribution is the computational engine.
+Differences: their headline is speed of replan and scenario volume; ours is bound and gap. They allow customer algorithms inside the platform; we have solver pass-through (measured, ROADMAP). Where better (judgment): scenario throughput, ecosystem, 400+ customers (claimed). Not verified: quality claim ("comparable") since no number or bound is given.
+
+## 5. RELEX
+Sources: relexsolutions.com/resources/production-planning-and-scheduling-software/ (2026-03-17), news of the Optimity acquisition (2024-01-04).
+- vendor-claim: production planning balances constraints and costs through "optimization, heuristics, and automation"; scheduling to reduce changeover; Optimity acquired (80+ customers in food and beverage and complex manufacturing, per the release) to add planning and scheduling to a demand and retail platform. IDC MarketScape leader status for advanced production planning and scheduling appears in a page title seen in search only (not opened).
+Differences: closest to our food and beverage focus after acquisition. Forecast and inventory heritage; no public gap. Where better (judgment): integration of demand forecast with production, retail data, customers. Not verified: solver quality.
+
+## 6. Blue Yonder
+Sources: blueyonder.com/solutions/supply-chain-planning/production-planning, info.blueyonder.com FAQ on APS (2026-11-26).
+- vendor-claim: "LP optimization and capacity constraints", balances fill rates against changeovers, in-memory planning, "20% improvement in order fill rate", "up to 30% reduction in production scheduling and inventory" (no baseline or study named on the page), "a wide range of optimization and heuristic techniques".
+Differences: states heuristics openly; no bound. Where better (judgment): suite breadth, MES integration. Not verified: the percentages (no source or baseline).
+
+## 7. SAP IBP
+Sources: learning.sap.com order-based Supply Optimizer lesson, community.sap.com blog "IBP for Supply Optimizer: the mathematics behind" (2015-04-17), community.sap.com Q&A on a technical gap (2024-09-03, SAP staff answers), existing note COMPETITIVE-NOTES.md (SAP MIP paper DOI 10.4208/jcm.1905-m2019-0055).
+- vendor documentation: the optimizer builds a MILP and "can be solved to a mathematically proven optimal solution"; minimizes total cost; hard constraints are semi-hard (pseudo-hard, very high violation cost) to avoid infeasibility; non-deliveries carry penalty costs and demand priority is expressed by cost; lot size handled with binaries; discretization horizon limits binaries; product decomposition into subproblems; setup costs are explicitly not modeled in the supply optimizer (they belong to PP/DS).
+- vendor-staff statement (Q&A): optimality tolerance is 1e-6 (raised to 1e-5 on numerical trouble) and not user-configurable; a "technical gap" is reported in the run details.
+- customer-report (same Q&A): a run with 8 million continuous, 28,000 discrete, 16,000 binary variables and 2 million linear constraints solved in 2,500 s against a 15,000 s limit.
+Correction to earlier notes: COMPETITIVE-NOTES.md said no public bound is found for SAP. SAP documents an optimality tolerance and a reported gap in run details. It still publishes no customer-plan gap. Of the whole list, SAP is the closest on method (MILP with a stated tolerance).
+Differences: we judge at 1% gap and 600 s and report bound per row; SAP uses 1e-6 with a runtime cap, product decomposition, and soft-violation penalties. They do not model setups in this optimizer; we do (sequence-dependent changeovers in the day model, measured in our validator). Where better (judgment): demand priority by cost, pegging, deployment optimizer, network scope, enterprise integration.
+
+## 8. Oracle Supply Chain Planning
+Sources: docs.oracle.com constraint-based supply planning overview (25d).
+- vendor documentation: a constrained plan moves orders earlier or to alternates; "as a last resort, overloads resource and supplier capacity"; resource and supplier capacities are soft constraints; lead times are hard constraints. Fusion Cloud SCM also lists production scheduling (docs pages seen in search).
+Differences: documented behavior is heuristic-style constraint handling with soft capacity, not an exact optimum with a bound (inference from the page; the page does not say what algorithm runs). We treat capacity as hard in the validator (measured). Where better (judgment): ERP-native.
+
+## 9. Anaplan
+Sources: anaplan.com/use-case/production-planning-software/.
+- vendor-claim: scenario modeling for production, materials and capacity; "optimized production plan based on objectives"; customer quotes (4-6 days or 10 days inventory removed); IDC MarketScape Leader (supply chain planning overall 2024).
+- Inference: connected-planning spreadsheet-style platform; the page names no solver. Not verified: any exact optimization.
+
+## 10. ToolsGroup
+Sources: toolsgroup.com/industries/manufacturing/.
+- vendor-claim: probabilistic forecasting and multi-echelon inventory, "decision intelligence that models every constraint", and aggregate outcomes: 17% service increase, $8.5M working capital release, 20% inventory reduction; "99%+ product availability", "40% reduction in inventory", "90% less planner workload" (aggregate, no study named).
+Differences: strength is probabilistic demand and inventory under uncertainty, which we only touch through forecast ranges and safety stock. Not verified: all percentages.
+
+## 11. Slimstock (Slim4)
+Sources: slimstock.com/platform/.
+- vendor-claim: 1,700+ customers; up to 30% inventory reduction; forecasting, inventory optimization, MEIO, network balancing, shelf-life management.
+Differences: inventory and replenishment, no production sequencing. Not a one-for-one competitor (the owner said the same). Not verified: percentages.
+
+## 12. DELMIA Quintiq
+Sources: 3ds.com/products/delmia/quintiq/optimized-planning, events.3ds.com Quintiq optimizer webinar PDF (2024-09-26).
+- vendor-claim: five optimization technologies (mathematical programming, constraint programming, path optimization, graph programming, proprietary language Quill); "world records" on VRPTW and flexible job shop; "guaranteed 5% improvement in operational efficiency"; ROI within six months.
+- vendor statement (webinar, notable honesty): some techniques guarantee optimality within the model, others return the best solution found within a time limit, heuristics return one solution without evaluating quality; most optimizers combine optimization and heuristics.
+Differences: strongest optimization culture on the list; large custom-solution model. Where better (judgment): metaheuristics and route/scheduling craft, per-customer tailored optimizers, decades of deployments. We have a routing module solved to a published instance (ROADMAP, X-n101-k25) but have not compared to their records. Not verified: record claims, the 5% guarantee terms.
+
+## 13. Cross-cutting (judgment unless labelled)
+1. Nobody publishes a gap on a customer plan (not verified beyond the public pages read). The exception that matters is SAP's documented tolerance and technical gap, plus Quintiq's honest webinar slide. Our edge (measured): stated bounds and independent validation on every row. Our weakness (measured): synthetic data only and no customer deployment.
+2. Everyone sells breadth: demand, inventory, S&OP, execution integration, UI. We have plant-level planning engine only. That is a scope choice, not a defect.
+3. GPU solvers: two vendors (o9, Kinaxis) claim 10-23x on large LPs with NVIDIA cuOpt. Both say MIP on GPU is still developing. Our class is MIP with integers; the GPU claim does not apply to it yet. Free runners have no GPU (measured fact about the GitHub-hosted runners we use), so we cannot test it at no cost.
+4. Heuristic honesty: Oracle (soft capacity), Blue Yonder ("optimization and heuristic techniques"), Quintiq (webinar) are open that plans are not always optimal. Makkook is the most absolute ("provably best").
+
+## 14. Gap list: what The-brain lacks that is worth adding
+Priority is judgment, ranked by (a) a measured weakness in our own results, (b) the number of vendors that offer the feature, (c) cost to build and test on free compute.
+
+| # | Gap | Evidence | Vendors | Cost |
+|---|---|---|---|---|
+| G1 | Demand priority and hard max-lateness in the rolling solver (priority and maxlateness fields exist in records but are ignored; rolling code has no use of them) | FREPLE-MAP.md (checked by grep 2026-11-25; recheck before work) | SAP (non-delivery cost by priority), Makkook (customer priority goal), frePPLe | low |
+| G2 | Safety-stock soft term in the bucket objective (buffer.minimum ignored by the objective today; forecast ranges already compute it) | FREPLE-MAP.md, ROADMAP Stage 3 | SAP, Slimstock, ToolsGroup, Makkook | medium |
+| G3 | Per-demand pegging and "why late" lists (only aggregate problem strings exist) | FREPLE-MAP.md | SAP order-based pegging, Makkook constraint explanations | medium |
+| G4 | Real or public-benchmark validation: our data is synthetic. Run published instances with known best objectives (MIPLIB 2017 planning instances, Trigeiro lot-sizing, the Zenodo process-industries dataset after its license is verified) | COMPETITIVE-NOTES.md open resources list; licenses for Zenodo, EMRPS, Mendeley not verified | all, since customers are their evidence | medium, free |
+| G5 | Coupled-resource convergence (CG gap 17-19% with binding pools; mechanism not isolated) | WEIGHTS-AUDIT.md H2 ladder | none publish; our own weakness | high, research |
+| G6 | v3 linking for rolling windows (inv0 empty is required today) and CG (v3 test is monolith-only, n=2) | SESSION-NOV29.md section 3; branch unmerged by the owner's decision | none | medium; merge needs the owner |
+| G7 | Order promising (ATP/CTP) from the committed plan | o9, Kinaxis | o9 | medium |
+| G8 | Shelf-life and perishables constraints, campaign grouping, maintenance windows (absent from model spec per FREPLE-MAP) | FREPLE-MAP.md table | Makkook, Slimstock, o9 | medium each |
+| G9 | Execution-aware replanning loop with ERP/MES connectors and a cockpit UI (placeholders only) | directory listing | Makkook, Kinaxis, o9 | high; no spend, no customer systems to connect |
+| G10 | Probabilistic or stochastic planning under demand and lead-time uncertainty (only forecast ranges today) | ROADMAP Stage 3 | ToolsGroup, Kinaxis (partner) | high |
+| G11 | Dense-day budget scaling with chunk count | SESSION-NOV29.md sections 2, 4-6 | none | owner decided the default stays; a config option is not a default change |
+Not pursued (reasons): GPU MIP (no GPU on free runners, vendors themselves say MIP is immature); route-optimization records (no comparison data); sustainability and carbon constraints (no measured need, no customer).
+
+## 15. What could not be verified, and why
+- All vendor performance, customer and percentage claims: no independent source; no access to their products (no sign-ups allowed).
+- Makkook staff size, deal terms, customer list: only from the vendor and a fan site.
+- Which algorithm Oracle, Anaplan and ToolsGroup run: not stated on the public pages read.
+- Makkook's 2M constraints / 1.4M variables figure: not on their pages this time; the earlier memory is an auto-transcript.
+- RELEX's IDC ranking: seen in a search result title only.
+- Lokad scores: third-party opinion from a competing vendor, not used as a fact.
+- Pages were read once on 2026-11-29; vendors change them.
