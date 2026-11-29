@@ -1,0 +1,26 @@
+{
+ "factor": 0.9,
+ "order": "dfs",
+ "monolith": 15814087.55299988,
+ "mono_status": "Optimization terminated successfully. (H",
+ "status": "incumbent found, not proven within limit (wall limit 300s); gap 60.2748%",
+ "nodes": 2490,
+ "ub": 39808133.60803102,
+ "lb": 15813856.497809518,
+ "gap": 0.6027481053615842,
+ "ratio_ub_to_monolith": 2.517257696633882,
+ "root_lp": 15813856.497809518,
+ "uncertified": 0,
+ "open_nodes": 35,
+ "open_ub_minus_lb": [
+  89.36903738975525,
+  23994277.1102215
+ ],
+ "wall": 300.01,
+ "problems": [],
+ "first_incumbent": {
+  "node": 82,
+  "value": 98214784.62199979,
+  "wall_s": 28.82
+ }
+}

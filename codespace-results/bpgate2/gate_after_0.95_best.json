@@ -1,0 +1,19 @@
+{
+ "factor": 0.95,
+ "order": "best",
+ "monolith": 7641339.742749952,
+ "mono_status": "Optimization terminated successfully. (H",
+ "status": "no solution found within limit (wall limit 300s)",
+ "nodes": 1150,
+ "ub": null,
+ "lb": 7641334.3575173,
+ "gap": null,
+ "ratio_ub_to_monolith": null,
+ "root_lp": 7641080.92863914,
+ "uncertified": 0,
+ "open_nodes": 1151,
+ "open_ub_minus_lb": null,
+ "wall": 300.02,
+ "problems": [],
+ "first_incumbent": null
+}

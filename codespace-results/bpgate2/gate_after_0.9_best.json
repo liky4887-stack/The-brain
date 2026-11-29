@@ -1,0 +1,23 @@
+{
+ "factor": 0.9,
+ "order": "best",
+ "monolith": 15814087.55299988,
+ "mono_status": "Optimization terminated successfully. (H",
+ "status": "tree exhausted: incumbent proven within the 0% gap",
+ "nodes": 1373,
+ "ub": 15814087.55300006,
+ "lb": 15814087.55300006,
+ "gap": 0.0,
+ "ratio_ub_to_monolith": 1.0000000000000113,
+ "root_lp": 15813856.497809518,
+ "uncertified": 0,
+ "open_nodes": 0,
+ "open_ub_minus_lb": null,
+ "wall": 280.15,
+ "problems": [],
+ "first_incumbent": {
+  "node": 419,
+  "value": 15814087.55300006,
+  "wall_s": 140.35
+ }
+}
