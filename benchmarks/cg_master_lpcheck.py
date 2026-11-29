@@ -72,6 +72,24 @@ def exact_art_rc(c, A_ub, A_eq, mi, me, n_real):
 b_ub_g, b_eq_g = [None], [None]
 
 
+def identity_parts(c, A_ub, A_eq, b_ub, b_eq, x, mi, me, scale):
+    """EXACT identity c.x - D = sum_j rc_j x_j + sum_i mi_i (A_ub x - b_ub)_i
+    + sum_k me_k (A_eq x - b_eq)_k. Returns the parts in original cost units."""
+    rc = _rc_exact(c, A_ub, A_eq, mi, me)
+    X = [Fraction(float(v)) for v in x]
+    part_rc = sum((r * v for r, v in zip(rc, X)), Fraction(0))
+    Au = A_ub.tocsr(); part_ub = Fraction(0)
+    for i in range(Au.shape[0]):
+        ax = sum((Fraction(float(Au.data[k])) * X[Au.indices[k]] for k in range(Au.indptr[i], Au.indptr[i + 1])), Fraction(0))
+        part_ub += Fraction(float(mi[i])) * (ax - Fraction(float(b_ub[i])))
+    Ae = A_eq.tocsr(); part_eq = Fraction(0)
+    for i in range(Ae.shape[0]):
+        ax = sum((Fraction(float(Ae.data[k])) * X[Ae.indices[k]] for k in range(Ae.indptr[i], Ae.indptr[i + 1])), Fraction(0))
+        part_eq += Fraction(float(me[i])) * (ax - Fraction(float(b_eq[i])))
+    return {"sum_rc_x": float(part_rc) / scale, "sum_mi_viol_ub": float(part_ub) / scale,
+            "sum_me_viol_eq": float(part_eq) / scale}
+
+
 def main(seed, limit, out, mr_dir):
     n = int(os.environ.get("CMP_SIZE", "2"))
     src, ref = find_ref(mr_dir, seed)
@@ -143,6 +161,9 @@ def main(seed, limit, out, mr_dir):
                 "exact_dual_obj_orig": exact_dual(b_ub, b_eq, mi, me) / scale,
                 "exact_LB_real_cols_orig": exact_lb(c, A_ub, A_eq, mi, me, A_ub.shape[1] - A_ub.shape[0]) / scale,
                 "exact_min_rc_art_orig": exact_art_rc(c, A_ub, A_eq, mi, me, A_ub.shape[1] - A_ub.shape[0]) / scale,
+                "max_abs_dual_ub_orig": float(np.abs(mi).max()) / scale,
+                "max_dual_ub_sign_pos_orig": float(mi.max()) / scale,
+                "identity_parts_orig": identity_parts(c, A_ub, A_eq, b_ub, b_eq, x, mi, me, scale),
                 "artificial_usage": float(x[len(x) - A_ub.shape[0]:].sum()),
             })
         rows.append(row)
