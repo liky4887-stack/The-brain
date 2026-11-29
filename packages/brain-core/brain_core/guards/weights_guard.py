@@ -30,7 +30,8 @@ def row_weights(row: dict) -> dict | None:
         out = {k: float(w[k]) for k in KEYS if k in w}
         # opt-in objective switches (absent = False = the default objective)
         for flag in FLAGS:
-            out[flag] = 1.0 if w.get(flag) else 0.0
+            if w.get(flag):          # only when on: old rows keep their dict
+                out[flag] = 1.0
         return out
     cal = row.get("calibration")
     if isinstance(cal, dict) and "setup_weight" in cal:
@@ -50,7 +51,9 @@ def compare_weights(a: dict, b: dict) -> list[Finding]:
                                "comparison undecidable, not a pass"))
     if wa is None or wb is None:
         return out
-    diffs = {k: (wa[k], wb[k]) for k in KEYS + FLAGS
+    diffs = {k: (wa.get(k, 0.0), wb.get(k, 0.0)) for k in FLAGS
+             if wa.get(k, 0.0) != wb.get(k, 0.0)}
+    diffs |= {k: (wa[k], wb[k]) for k in KEYS
              if k in wa and k in wb
              and abs(wa[k] - wb[k]) > 1e-9 * max(1.0, abs(wa[k]))}
     if diffs:
