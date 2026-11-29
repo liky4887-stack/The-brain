@@ -1,64 +1,24 @@
-"""READ-ONLY diagnostic: run A = CG with linking-M v2, master dual check OFF
-(the run whose bound is 2043.0566715 on 600018); run B = CG with v3, dual
-check ON (bound 2043.0532992). Then price EVERY column of pool B at the final
-master duals of run A (and the reverse). Reduced cost of a column of plant p:
-cost - u.usage - sigma[p], evaluated in exact rational arithmetic from the
-floats. Column cost and usage are model-version independent (_column).
-python benchmarks/cg_reprice.py SEED LIMIT_S OUT.json MR_DIR"""
-import json, os, sys
+"""READ-ONLY diagnostic, two modes (each CG run in its OWN process, because a
+second CG run in the same process did not reproduce the stand-alone result):
+  dump:    python benchmarks/cg_reprice.py dump SEED LIMIT_S OUT.json MR_DIR
+           (env BRAIN_LINKING_M, BRAIN_CG_MASTER_CHECK) runs CG and writes the
+           final pool: per plant, per column: cost, usage per pool, qty key.
+  compare: python benchmarks/cg_reprice.py compare A.json B.json OUT.json
+           master duals of each pool are re-solved from its dumped columns;
+           every column of the other pool is priced at them. Reduced cost
+           cost - u.usage - sigma[p] in exact rational arithmetic."""
+import ast, json, os, sys
 from fractions import Fraction
-import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coupled_comparison as cc  # noqa: E402
-from cg_integer_master import find_ref  # noqa: E402
-from brain_core.guards.pool_identity import pools_hash  # noqa: E402
-from brain_core.guards.weights_guard import require_comparable  # noqa: E402
 from brain_core.rolling import coupled_dw as dwm  # noqa: E402
 
 
-def run(facs, hs, cap, sup, lab, ver, check, limit):
-    os.environ["BRAIN_LINKING_M"] = ver
-    dwm.MASTER_DUAL_CHECK = check
-    dw = dwm.column_generation(facs, hs, cc.DAYS, cap, supplier_cap=sup,
-                               labor_cap=lab, max_iter=400, time_limit_s=30.0,
-                               seed_qtys=None, wall_s=float(limit), tol_rel=0.0,
-                               weights=cc.WEIGHTS)
-    return dw
-
-
-def duals(dw):
-    dwm.MASTER_DUAL_CHECK = False
-    obj, u, sigma, art, st, lam = dwm._solve_master(dw._colsets, dw._pools, dw._caps)
-    return obj, u, sigma
-
-
-def reprice(pool_dw, u, sigma, pools):
-    out = []
-    for p, cs in enumerate(pool_dw._colsets):
-        for j, c in enumerate(cs):
-            use = [Fraction(float(c["mat"].get(k, 0.0) + c["lab"].get(k, 0.0))) for k in pools]
-            rc = Fraction(float(c["cost"])) - sum((Fraction(float(a)) * b for a, b in zip(u, use)), Fraction(0)) - Fraction(float(sigma[p]))
-            out.append((float(rc), p, j, c))
-    return out
-
-
-def qkey(c):
-    return tuple(sorted((str(k), round(float(v), 6)) for k, v in c["qty"].items()))
-
-
-def summarize(rows, other_dw):
-    other_keys = [set(qkey(c) for c in cs) for cs in other_dw._colsets]
-    rows = sorted(rows, key=lambda r: r[0])
-    below = [r for r in rows if r[0] < -dwm.TOL]
-    return {"columns_priced": len(rows), "min_rc": rows[0][0],
-            "n_below_minus_tol": len(below),
-            "tol": dwm.TOL,
-            "worst5": [{"rc": r[0], "plant": r[1], "col_index": r[2], "cost": r[3]["cost"],
-                        "present_in_other_pool": qkey(r[3]) in other_keys[r[1]]} for r in rows[:5]],
-            "n_in_pool_not_in_other_pool": sum(1 for r in rows if qkey(r[3]) not in other_keys[r[1]])}
-
-
-def main(seed, limit, out, mr_dir):
+def dump(seed, limit, out, mr_dir):
+    import coupled_comparison as cc
+    from cg_integer_master import find_ref
+    from brain_core.guards.pool_identity import pools_hash
+    from brain_core.guards.weights_guard import require_comparable
+    from brain_core.rolling.two_level import linking_m_version
     n = int(os.environ.get("CMP_SIZE", "2"))
     src, ref = find_ref(mr_dir, seed)
     mine = {"weights": {"setup": cc.WEIGHTS.setup, "late": cc.WEIGHTS.late,
@@ -69,24 +29,77 @@ def main(seed, limit, out, mr_dir):
     h = pools_hash(sup, lab)
     assert ref.get("pools_hash") == h
     facs = [p.factory for p in ps]
-    A = run(facs, hs, cap, sup, lab, "v2", False, limit)
-    B = run(facs, hs, cap, sup, lab, "v3", True, limit)
-    res = {"seed": seed, "sha": cc._sha(), "machine": os.uname().nodename,
-           "weights_verdict": wv, "pools_hash": h,
-           "A_v2_checkoff": {"status": A.status, "iterations": A.iterations, "certified": A.bound_certified,
-                             "lower_bound": A.lower_bound, "columns": A.columns_per_plant},
-           "B_v3_checkon": {"status": B.status, "iterations": B.iterations, "certified": B.bound_certified,
-                            "lower_bound": B.lower_bound, "columns": B.columns_per_plant}}
+    dw = dwm.column_generation(facs, hs, cc.DAYS, cap, supplier_cap=sup,
+                               labor_cap=lab, max_iter=400, time_limit_s=30.0,
+                               seed_qtys=None, wall_s=float(limit), tol_rel=0.0,
+                               weights=cc.WEIGHTS)
+    pools = dw._pools
+    plants = []
+    for cs in dw._colsets:
+        plants.append([{"cost": c["cost"],
+                        "usage": [c["mat"].get(k, 0.0) + c["lab"].get(k, 0.0) for k in pools],
+                        "qkey": repr(sorted((str(k), round(float(v), 6)) for k, v in c["qty"].items()))}
+                       for c in cs])
+    res = {"seed": seed, "linking_m": linking_m_version(),
+           "master_dual_check": dwm.MASTER_DUAL_CHECK, "sha": cc._sha(),
+           "machine": os.uname().nodename, "weights_verdict": wv, "pools_hash": h,
+           "status": dw.status, "iterations": dw.iterations,
+           "certified": dw.bound_certified, "lower_bound": dw.lower_bound,
+           "columns": dw.columns_per_plant,
+           "pools": [repr(k) for k in pools], "caps": list(map(float, dw._caps)),
+           "plants": plants}
+    json.dump(res, open(out, "w"))
+    print(json.dumps({k: v for k, v in res.items() if k not in ("plants", "pools", "caps")}))
+
+
+def as_colsets(d):
+    pools = [ast.literal_eval(k) for k in d["pools"]]
+    cs = [[{"cost": c["cost"], "mat": {pools[i]: u for i, u in enumerate(c["usage"]) if u},
+            "lab": {}, "qty": {}} for c in pl] for pl in d["plants"]]
+    return pools, cs
+
+
+def duals(d):
+    pools, cs = as_colsets(d)
+    dwm.MASTER_DUAL_CHECK = False
+    obj, u, sigma, art, st, lam = dwm._solve_master(cs, pools, d["caps"])
+    return obj, u, sigma
+
+
+def reprice(pool_d, other_d, u, sigma):
+    other_keys = [set(c["qkey"] for c in pl) for pl in other_d["plants"]]
+    rows = []
+    for p, pl in enumerate(pool_d["plants"]):
+        for j, c in enumerate(pl):
+            rc = Fraction(float(c["cost"])) - sum((Fraction(float(a)) * Fraction(float(b)) for a, b in zip(u, c["usage"])), Fraction(0)) - Fraction(float(sigma[p]))
+            rows.append((float(rc), p, j, c))
+    rows.sort(key=lambda r: r[0])
+    below = [r for r in rows if r[0] < -dwm.TOL]
+    return {"columns_priced": len(rows), "min_rc": rows[0][0], "n_below_minus_tol": len(below),
+            "tol": dwm.TOL,
+            "worst5": [{"rc": r[0], "plant": r[1], "col_index": r[2], "cost": r[3]["cost"],
+                        "present_in_other_pool": r[3]["qkey"] in other_keys[r[1]]} for r in rows[:5]],
+            "n_not_in_other_pool": sum(1 for r in rows if r[3]["qkey"] not in other_keys[r[1]])}
+
+
+def compare(fa, fb, out):
+    A, B = json.load(open(fa)), json.load(open(fb))
+    assert A["pools"] == B["pools"], "pool rows differ"
     oa, ua, sa = duals(A)
     ob, ub, sb = duals(B)
-    res["A_master_obj"], res["B_master_obj"] = oa, ob
-    res["B_columns_at_A_duals"] = summarize(reprice(B, ua, sa, A._pools), A)
-    res["A_columns_at_A_duals_sanity"] = summarize(reprice(A, ua, sa, A._pools), A)
-    res["A_columns_at_B_duals"] = summarize(reprice(A, ub, sb, B._pools), B)
-    res["B_columns_at_B_duals_sanity"] = summarize(reprice(B, ub, sb, B._pools), B)
+    res = {"A": {k: A[k] for k in ("linking_m", "master_dual_check", "sha", "status", "iterations", "certified", "lower_bound", "columns")},
+           "B": {k: B[k] for k in ("linking_m", "master_dual_check", "sha", "status", "iterations", "certified", "lower_bound", "columns")},
+           "A_master_obj_resolved": oa, "B_master_obj_resolved": ob,
+           "B_columns_at_A_duals": reprice(B, A, ua, sa),
+           "A_columns_at_A_duals_sanity": reprice(A, A, ua, sa),
+           "A_columns_at_B_duals": reprice(A, B, ub, sb),
+           "B_columns_at_B_duals_sanity": reprice(B, B, ub, sb)}
     json.dump(res, open(out, "w"), indent=1, default=str)
     print(json.dumps(res, default=str))
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), float(sys.argv[2]), sys.argv[3], sys.argv[4])
+    if sys.argv[1] == "dump":
+        dump(int(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5])
+    else:
+        compare(sys.argv[2], sys.argv[3], sys.argv[4])
