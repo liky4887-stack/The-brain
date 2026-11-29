@@ -221,3 +221,27 @@ Measured:
 
 NOT established (hypotheses, untested): (a) the v2 and v3-check-off values on 600018 could be too high because presolve left the final master suboptimal (the check-on value would then be the right one); (b) the check-on value could be wrong. No measurement here separates the two. A test would be re-solving the final 600018 master with and without presolve, which was not run because the user's rule was to stop on a failure.
 Status: the check stays opt-in, the default stays v2. The claim "the check fixes the stall on three seeds" is NOT made. Seeds 800024 and 900027 were not run.
+
+## 14. Seed 600018: final master solved with and without presolve (read-only test, user approval 11:33 PM)
+Class and guard as in section 13 (seed 600018, n=2, pools 0.9/0.9, 7 days, 1500 s, 1 thread, runner family runnervm3lb7s, weights_comparable, pools_same). SHA 1333e6a (diagnostic script and workflow only; solver code identical to main at ff6617e), run 46312879677, one run per cell. For each run the FINAL restricted master (its own columns) was re-solved with HiGHS default, ds, ipm and presolve off. Objective and minimum reduced cost over the master's columns are reported.
+
+Measured difference to state first: the check-on v3 bound on 600018 (2043.0532992371) differs from v2 (2043.0566714892) by 1.65e-6 relative (3.4e-3 absolute). The differences recorded on the other seeds were at most 2e-10 relative. This is a measured difference ABOVE the tolerance recorded so far, not "fine".
+
+| run | final master solved | objective | min reduced cost (plant 0 / plant 1) |
+|---|---|---|---|
+| v2, check off | default / ds | 2043.0566714892 | -1.3e-7 / -2.3e-7 |
+| v2, check off | ipm | 2043.0566715021 | -6.0e-7 / -2.3e-7 |
+| v2, check off | presolve off | 2043.0566714892 | -1.3e-7 / -2.3e-7 |
+| v3, check off | default / ds | 2043.0566715367 | -3.0e-7 / -3.7e-7 |
+| v3, check off | ipm | 2043.0566715349 | -2.9e-7 / -2.3e-7 |
+| v3, check off | presolve off | 2043.0566715442 | -4.4e-7 / -3.7e-7 |
+| v3, check ON | default / ds / ipm | 2043.0532992371 | -4.8e-7 / -1.9e-7 |
+| v3, check ON | presolve off | 2043.0613898133 | -7.8e-7 / -2.1e-11 |
+
+Measured:
+- Hypothesis (a) (the v2 and v3-check-off values are too high because presolve left their final master suboptimal) is NOT supported: for both of those masters the four solves agree to 1e-8 or better, with presolve on or off.
+- The check-on run ended on a different column pool. For that pool, presolve-on solves (three methods) give 2043.0532992 and the presolve-off solve gives 2043.0613898, 8.1e-3 higher. Both have a minimum reduced cost of -1e-6 or smaller. Two solves of the same LP that differ by 8.1e-3 cannot both be optimal. This test did not check primal feasibility or which of the two is the LP optimum, so it does not say which is right.
+- Hypothesis (b) (the check-on value is wrong) is therefore neither shown nor ruled out: its converged bound 2043.0532992 is the presolve-on value and the presolve-off solve of the same master is higher than both it and v2's value.
+- The check re-solved without presolve once at iteration 51 in the check-on run (section 13) and took that result; the later iterations then went a different way (different columns), ending at a pool whose two solves disagree.
+
+Status: the check is NOT said to fix 600018. It stays opt-in, the default stays v2. The claim "the check fixes the stall on three seeds" is not made. For 600018 the certified bound of the check-on run is not confirmed as correct: open. A next test (not run, needs a decision): check primal feasibility and objective of both solutions of the check-on final master (for example exact rational or tightened tolerances). 800024 and 900027 were not run.
