@@ -38,6 +38,40 @@ def exact_obj(c, x):
     return float(sum((Fraction(float(a)) * Fraction(float(b)) for a, b in zip(c, x)), Fraction(0)))
 
 
+def _rc_exact(c, A_ub, A_eq, mi, me):
+    n = A_ub.shape[1]
+    rc = [Fraction(float(v)) for v in c]
+    Au = A_ub.tocsc(); Ae = A_eq.tocsc()
+    for j in range(n):
+        for k in range(Au.indptr[j], Au.indptr[j + 1]):
+            rc[j] -= Fraction(float(Au.data[k])) * Fraction(float(mi[Au.indices[k]]))
+        for k in range(Ae.indptr[j], Ae.indptr[j + 1]):
+            rc[j] -= Fraction(float(Ae.data[k])) * Fraction(float(me[Ae.indices[k]]))
+    return rc
+
+
+def exact_dual(b_ub, b_eq, mi, me):
+    return float(sum((Fraction(float(a)) * Fraction(float(b)) for a, b in zip(b_ub, mi)), Fraction(0))
+                 + sum((Fraction(float(a)) * Fraction(float(b)) for a, b in zip(b_eq, me)), Fraction(0)))
+
+
+def exact_lb(c, A_ub, A_eq, mi, me, n_real):
+    """Exact dual objective + sum over REAL columns of min(0, rc) (each real
+    column weight <= 1 by convexity). Artificial columns excluded (reported
+    separately), so this is a lower bound only if their rc >= 0."""
+    rc = _rc_exact(c, A_ub, A_eq, mi, me)
+    d = Fraction(exact_dual(b_ub_g[0], b_eq_g[0], mi, me)) if False else None
+    return float(sum((min(Fraction(0), r) for r in rc[:n_real]), Fraction(0))) + exact_dual(b_ub_g[0], b_eq_g[0], mi, me)
+
+
+def exact_art_rc(c, A_ub, A_eq, mi, me, n_real):
+    rc = _rc_exact(c, A_ub, A_eq, mi, me)
+    return float(min(rc[n_real:]))
+
+
+b_ub_g, b_eq_g = [None], [None]
+
+
 def main(seed, limit, out, mr_dir):
     n = int(os.environ.get("CMP_SIZE", "2"))
     src, ref = find_ref(mr_dir, seed)
@@ -86,6 +120,7 @@ def main(seed, limit, out, mr_dir):
         "ipm_tight": ("highs-ipm", {"ipm_optimality_tolerance": 1e-12, "primal_feasibility_tolerance": 1e-10, "dual_feasibility_tolerance": 1e-10}),
         "ipm_tight_nopresolve": ("highs-ipm", {"ipm_optimality_tolerance": 1e-12, "primal_feasibility_tolerance": 1e-10, "dual_feasibility_tolerance": 1e-10, "presolve": False}),
     }
+    b_ub_g[0], b_eq_g[0] = b_ub, b_eq
     rows = []
     for name, (method, opts) in variants.items():
         try:
@@ -105,6 +140,9 @@ def main(seed, limit, out, mr_dir):
                 "dual_obj_orig": float(np.dot(b_ub, mi) + np.dot(b_eq, me)) / scale,
                 "max_viol_ub_exact": vu, "max_viol_eq_exact": ve, "max_neg_x_exact": vx,
                 "min_rc_orig": float(rc.min()) / scale,
+                "exact_dual_obj_orig": exact_dual(b_ub, b_eq, mi, me) / scale,
+                "exact_LB_real_cols_orig": exact_lb(c, A_ub, A_eq, mi, me, A_ub.shape[1] - A_ub.shape[0]) / scale,
+                "exact_min_rc_art_orig": exact_art_rc(c, A_ub, A_eq, mi, me, A_ub.shape[1] - A_ub.shape[0]) / scale,
                 "artificial_usage": float(x[len(x) - A_ub.shape[0]:].sum()),
             })
         rows.append(row)
