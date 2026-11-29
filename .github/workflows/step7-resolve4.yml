@@ -1,9 +1,9 @@
-name: step7-resolve3
-# Plant 2245, 1 worker, MERGED dense-day code (main), dense and very-dense budget raised to start 1800 s cap 5400 s by harness override only. Trigger: push to step7-resolve3/run.
-# budget (resolve_dense.py). Plant solved alone on a clean free runner. Trigger: push to step7-resolve3/run.
+name: step7-resolve4
+# Plant 2245, 1 worker, MERGED dense-day code (main), dense and very-dense budget raised to start 900 s cap 900 s by harness override only. Trigger: push to step7-resolve4/run.
+# budget (resolve_dense.py). Plant solved alone on a clean free runner. Trigger: push to step7-resolve4/run.
 on:
   push:
-    branches: [step7-resolve3/run]
+    branches: [step7-resolve4/run]
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           echo "SHA $GITHUB_SHA"; nproc; grep -m1 "model name" /proc/cpuinfo
           mkdir -p out
           cd benchmarks/gate2m
-          PYTHONPATH=../../packages/brain-core:. python resolve_dense.py ${{ matrix.plant }} ${{ matrix.workers }} 1800 5400 ../../out/d-${{ matrix.plant }}-w${{ matrix.workers }}.json | tee ../../out/dlog-${{ matrix.plant }}-w${{ matrix.workers }}.txt
+          PYTHONPATH=../../packages/brain-core:. python resolve_dense.py ${{ matrix.plant }} ${{ matrix.workers }} 900 900 ../../out/d-${{ matrix.plant }}-w${{ matrix.workers }}.json | tee ../../out/dlog-${{ matrix.plant }}-w${{ matrix.workers }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
