@@ -287,11 +287,51 @@ def _aggregate(sets, lam):
     return qtys
 
 
+def _probe_candidates(factories, hs, days, cap_min, supplier_cap, pools,
+                      caps, pool, fixes, weights, inv0s, time_limit_s,
+                      tol_rel, zbars, lp, probe, chosen):
+    cands = []
+    for p_i, zb in enumerate(zbars):
+        for k, v in sorted(zb.items()):
+            fr = min(v, 1.0 - v)
+            if fr > FRAC_TOL:
+                cands.append((fr, p_i, k, v))
+    cands.sort(key=lambda c: (-c[0], c[1], c[2]))
+    k_top = probe.get("k_top", 5)
+    sel = cands[:k_top]
+    rest = cands[k_top:]
+    n_sp = min(probe.get("k_spread", 3), len(rest))
+    if n_sp:
+        step = len(rest) / n_sp
+        sel += [rest[int(i * step)] for i in range(n_sp)]
+    out = []
+    for fr, p_i, k, v in sel:
+        row = {"plant": p_i, "sku": k[0], "day": k[1], "zbar": round(v, 6),
+               "frac": round(fr, 6), "is_chosen": (p_i, k) == chosen,
+               "children": {}}
+        for val in (0, 1):
+            fx = [dict(d) for d in fixes]
+            fx[p_i][k] = val
+            cp = [list(c) for c in pool]
+            r = node_lp(factories, hs, days, cap_min, supplier_cap, pools,
+                        caps, cp, fx, weights, inv0s, time_limit_s,
+                        _time.monotonic() + probe.get("per_child_s", 60.0),
+                        tol_rel=tol_rel)
+            ch = {"status": r["status"], "certified": r.get("certified")}
+            if r["status"] == "converged":
+                ch["lp"] = r["lp"]
+                ch["move"] = r["lp"] - lp
+                ch["art"] = r["art"]
+            row["children"][str(val)] = ch
+        out.append(row)
+    return out
+
+
 def branch_and_price(factories, hs, days, cap_min, supplier_cap,
                      labor_cap=None, weights=None, wall_s=600.0,
                      rel_gap=0.01, max_nodes=10 ** 9, time_limit_s=30.0,
                      root_dw=None, root_kwargs=None, inv0s=None,
-                     tol_rel=1e-9, node_select="dfs"):
+                     tol_rel=1e-9, node_select="dfs", probe=None):
     """See the module docstring. root_dw: an already converged
     column_generation result to reuse as the root column pool (its
     columns are valid for every node whose fixings they satisfy)."""
@@ -317,7 +357,7 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
     ub = None
     lbs_closed: list[float] = []     # lbs of leaf / bound-pruned nodes
     # stack items: (fixes list-of-dict, parent_lb, depth, label)
-    stack = [([{} for _ in range(n_p)], None, 0, "root")]
+    stack = [([{} for _ in range(n_p)], None, 0, "root", None, None)]
     node_id = 0
     exhausted = True
     limit_reason = None
@@ -337,7 +377,7 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
                 stack[i][1] if stack[i][1] is not None else -1e300,
                 -stack[i][2]))
             stack[k], stack[-1] = stack[-1], stack[k]
-        fixes, parent_lb, depth, label = stack.pop()
+        fixes, parent_lb, depth, label, parent_lp, bmeta = stack.pop()
         if _prunable(parent_lb, ub, rel_gap):
             node_id += 1
             out.node_log.append({"node": node_id, "depth": depth,
@@ -369,7 +409,7 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
                                 f"{r.get('why', '')}")
             out.uncertified_nodes += 1
             # an unfinished node stays OPEN with its best valid bound
-            stack.append((fixes, rec["lb"], depth, label))
+            stack.append((fixes, rec["lb"], depth, label, parent_lp, bmeta))
             exhausted = False
             limit_reason = ("wall limit inside node" if r["status"] == "wall"
                             else f"node failure: {r.get('why')}")
@@ -380,6 +420,12 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
             lb = parent_lb if parent_lb is not None else lb
         if parent_lb is not None and lb is not None:
             lb = max(lb, parent_lb)
+        if bmeta is not None:
+            # INSTRUMENTATION ONLY: bound movement of the real child
+            rec["branch_meta"] = bmeta
+            rec["parent_lp"] = parent_lp
+            rec["lp_move_vs_parent"] = (lp - parent_lp
+                                        if parent_lp is not None else None)
         rec.update({"lp": lp, "lb": lb, "certified": cert,
                     "duplicate_column_events": r.get("dups", 0),
                     "art": r["art"]})
@@ -429,6 +475,18 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
         _fr, p_i, key, val = mf
         rec["branch_on"] = {"plant": p_i, "sku": key[0], "day": key[1],
                             "zbar": round(val, 6)}
+        if probe and node_id <= probe.get("max_nodes", 0):
+            # INSTRUMENTATION ONLY. Child LPs of candidate variables are
+            # solved on COPIES of the column pool and do not touch the
+            # search state; the probe time is added to the deadline so the
+            # search keeps its full wall budget.
+            tp = _time.monotonic()
+            rec["probes"] = _probe_candidates(
+                factories, hs, days, cap_min, supplier_cap, pools, caps,
+                pool, fixes, weights, inv0s, time_limit_s, tol_rel, zbars,
+                lp, probe, (p_i, key))
+            deadline += _time.monotonic() - tp
+            rec["probe_wall_s"] = round(_time.monotonic() - tp, 2)
         out.node_log.append(rec)
         first = 1 if val >= 0.5 else 0
         children = []
@@ -436,7 +494,9 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
             fx = [dict(d) for d in fixes]
             fx[p_i][key] = v
             children.append((fx, lb, depth + 1,
-                             f"plant {p_i} y[{key[0]},{key[1]}]={v}"))
+                             f"plant {p_i} y[{key[0]},{key[1]}]={v}",
+                             lp, {"plant": p_i, "sku": key[0],
+                                  "day": key[1], "value": v}))
         # depth first: the preferred child is popped first
         stack.extend(reversed(children))
     out.nodes = node_id
