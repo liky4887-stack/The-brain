@@ -200,3 +200,24 @@ Result with the check ON (one run each, same class, certified bounds, guard unch
 Bounds agree between v2 and v3 to 6e-11 (400012) and 2e-10 (500015) relative. Judged by certified bound, not by silencing the guard. Wall times are not compared (different runner load, one run each).
 
 Open: (a) 1 run per cell, not repeated; (b) the check also fires at iteration 0 on masters full of artificial columns and logs a retry there; harmless to the results but noisy; (c) only seeds 400012 and 500015 were tested, so v3 with CG is no longer shown as MIXED on these two seeds but no wider claim is made; (d) the default stays v2 and the check stays OFF by default, and changing either is the user's decision; (e) the cause of the presolve error inside HiGHS is not investigated.
+
+## 13. Dual check on two more seeds (user decision 11:20 PM): 300009 certifies, 600018 does NOT match v2. STOPPED, no "fixes the stall on three seeds" claim
+Seed choice (fixed before running): the seeds with a reference row in monolith-results (monolong or wfix2) other than 400012 and 500015 are 300009, 600018, 800024 and 900027. The two lowest-numbered were taken: 300009 and 600018. Not chosen for stalling or for any result; whether either stalled with v3 was unknown beforehand.
+Class: n=2, pools 0.9/0.9, 7 days, wall limit 1500 s, pricing limit 30 s, max_iter 400, tol_rel 0, 1 solver thread, runner family runnervm3lb7s, weights_comparable, pools_same on every row. SHA b5dae9d (workflow-only change over main, code identical to ff6617e), run 46311678057, one run per cell.
+
+| seed | M | check | status | certified | iterations | lower bound | rel. diff to v2 (check on) |
+|---|---|---|---|---|---|---|---|
+| 300009 | v2 | on | converged | yes | 86 | 2295.4116323346 | |
+| 300009 | v3 | off | STALLED (progress guard) | NO | 183 | 2295.4116303067 (not certified) | |
+| 300009 | v3 | on | converged | yes | 85 | 2295.4116324418 | 4.7e-11 |
+| 600018 | v2 | on | converged | yes | 54 | 2043.0566714892 | |
+| 600018 | v3 | off | converged | yes | 62 | 2043.0566715367 | |
+| 600018 | v3 | on | converged | yes | 62 | 2043.0532992371 | 1.65e-6 (3.4e-3 absolute, v3 lower) |
+
+Measured:
+- 300009: v3 with the check off stalls (a second seed with the stall); with the check on it certifies at v2's value. The check fired at iterations 6, 8, 9, 11 and the re-solve without presolve was NOT used (its minimum reduced cost was equal to the one with presolve).
+- 600018: v3 with the check on certifies at 2043.0532992, which differs from v2 with the check on (2043.0566715) and from v3 with the check off (2043.0566715). The difference is 3.4e-3, much larger than the 6e-11 and 2e-10 of the earlier seeds. The re-solve without presolve was used once, at iteration 51 (minimum reduced cost -7.03e-6 with presolve, -1.6e-12 without). The check was off in the rows that agree with v2.
+- So the check does not "give v2's value" on all tested seeds. It changes a certified bound on 600018 by 1.65e-6 relative.
+
+NOT established (hypotheses, untested): (a) the v2 and v3-check-off values on 600018 could be too high because presolve left the final master suboptimal (the check-on value would then be the right one); (b) the check-on value could be wrong. No measurement here separates the two. A test would be re-solving the final 600018 master with and without presolve, which was not run because the user's rule was to stop on a failure.
+Status: the check stays opt-in, the default stays v2. The claim "the check fixes the stall on three seeds" is NOT made. Seeds 800024 and 900027 were not run.
