@@ -136,3 +136,11 @@ Not pursued (reasons): GPU MIP (no GPU on free runners, vendors themselves say M
 - RELEX's IDC ranking: seen in a search result title only.
 - Lokad scores: third-party opinion from a competing vendor, not used as a fact.
 - Pages were read once on 2026-11-29; vendors change them.
+
+## 15. Implementation log
+
+### G1 implemented (opt-in), merged at 0e21394 (CI green on that SHA)
+- What: `ObjectiveWeights.priority_weighting` and `enforce_maxlateness`, both default off, in rolling/two_level.py. Both are covered by the weights guard, so rows with different switches are not comparable.
+- Tested (measured): 8 new tests in tests/test_priority_maxlateness.py plus guard tests; a bit-identity test shows the default objective is unchanged.
+- Not measured: effect on plant-scale rows (no run done; reason: no new 2245 runs without a measured reason).
+- Limits (inference from code): priority is resolved per SKU, not per demand; backlog carried into a later rolling window loses its maxlateness bound; the 1/(1+p) mapping is judgment, not calibrated.
