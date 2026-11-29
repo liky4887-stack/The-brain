@@ -68,6 +68,8 @@ class BPResult:
     columns_total: int = 0
     int_violation: float | None = None    # max setup-binary fractionality of the incumbent
     lam_frac_max: float | None = None
+    open_nodes_at_end: int = 0
+    open_ub_minus_lb: list | None = None   # [min, max] of ub - lb over open nodes
 
 
 def _z(col) -> frozenset:
@@ -229,6 +231,20 @@ def node_lp(factories, hs, days, cap_min, supplier_cap, pools, caps, pool,
                     "trace": trace[-12:]}
 
 
+PRUNE_TOL_ABS = 1e-9
+
+
+def _prunable(lb, ub, rel_gap) -> bool:
+    """A node is closed when its bound reaches the incumbent (within the
+    gap). Applied after a node LP AND when a node is popped with the bound
+    it inherited from its parent: measured on the 0.9 gate row, 162 open
+    nodes all had inherited bound > incumbent but were still solved one by
+    one until the wall limit."""
+    if ub is None or lb is None:
+        return False
+    return lb >= ub * (1.0 - rel_gap) - PRUNE_TOL_ABS
+
+
 def _zbar(sets, lam):
     out = []
     idx = 0
@@ -322,6 +338,14 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
                 -stack[i][2]))
             stack[k], stack[-1] = stack[-1], stack[k]
         fixes, parent_lb, depth, label = stack.pop()
+        if _prunable(parent_lb, ub, rel_gap):
+            node_id += 1
+            out.node_log.append({"node": node_id, "depth": depth,
+                                 "branch": label, "status": "not solved",
+                                 "closed": "pruned at pop by inherited bound",
+                                 "parent_lb": parent_lb})
+            lbs_closed.append(parent_lb)
+            continue
         node_id += 1
         tn = _time.monotonic()
         r = node_lp(factories, hs, days, cap_min, supplier_cap, pools, caps,
@@ -365,8 +389,7 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
         rec["n_cols"] = [len(s) for s in r["sets"]]
         if node_id == 1:
             out.root_frac_max = rec["frac_max"]
-        if ub is not None and lb is not None and \
-                lb >= ub * (1.0 - rel_gap) - 1e-9:
+        if _prunable(lb, ub, rel_gap):
             rec["closed"] = "pruned by bound"
             out.node_log.append(rec)
             lbs_closed.append(lb)
@@ -420,6 +443,10 @@ def branch_and_price(factories, hs, days, cap_min, supplier_cap,
     out.wall_s = round(_time.monotonic() - t0, 2)
     out.columns_total = sum(len(c) for c in pool)
     out.upper_bound = ub
+    out.open_nodes_at_end = len(stack)
+    if ub is not None and stack:
+        d = [ub - x[1] for x in stack if x[1] is not None]
+        out.open_ub_minus_lb = [min(d), max(d)] if d else None
     open_lbs = [x[1] for x in stack if x[1] is not None]
     cands = open_lbs + lbs_closed
     if cands:

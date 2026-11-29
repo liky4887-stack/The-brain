@@ -83,3 +83,42 @@ def test_time_limit_without_incumbent_is_never_called_infeasible():
     assert r.upper_bound is None
     assert r.status.startswith("no solution found within limit"), r.status
     assert "infeasible" not in r.status
+
+
+def test_open_node_with_inherited_bound_above_incumbent_is_not_solved(
+        monkeypatch):
+    """Fail-before: nodes were pruned only AFTER their LP was solved, so
+    open nodes whose inherited bound already exceeded the incumbent were
+    still solved (measured: 162 such nodes on the 0.9 gate row)."""
+    from types import SimpleNamespace
+    from brain_core.rolling import branch_price as bp
+    calls = []
+
+    def fake_node_lp(*a, **k):
+        fixes = a[8]
+        calls.append(fixes)
+        n = len(calls)
+        if n == 1:    # root: fractional, bound 20
+            return {"status": "converged", "lp": 20.0, "lb": 20.0,
+                    "certified": True, "art": 0.0, "lam": [0.5, 0.5],
+                    "sets": "root", "iters": 1, "new_cols": 0}
+        return {"status": "converged", "lp": 20.0, "lb": 20.0,
+                "certified": True, "art": 0.0, "lam": [1.0],
+                "sets": "leaf", "iters": 1, "new_cols": 0}
+    monkeypatch.setattr(bp, "node_lp", fake_node_lp)
+    monkeypatch.setattr(bp, "_zbar", lambda sets, lam: (
+        [{("S", 0): 0.5}] if sets == "root" else [{}]))
+    monkeypatch.setattr(bp, "_aggregate", lambda sets, lam: [{}, {}])
+    monkeypatch.setattr(bp, "_base_objective", lambda *a, **k: 5.0)
+    monkeypatch.setattr(bp, "_ub_plan_valid", lambda *a, **k: True)
+    dw = SimpleNamespace(_pools=[], _caps=[], _colsets=[[], []],
+                         bound_certified=True, lower_bound=20.0)
+    r = bp.branch_and_price([object(), object()], None, 7, 1.0, {}, {},
+                            wall_s=60.0, rel_gap=0.0, root_dw=dw)
+    # root + first child (leaf, cost 10) solved; the sibling inherits bound
+    # 20 >= incumbent 10 and must be closed WITHOUT a node LP solve
+    assert len(calls) == 2, len(calls)
+    assert r.upper_bound == 10.0
+    assert any(n.get("closed") == "pruned at pop by inherited bound"
+               for n in r.node_log)
+    assert r.status.startswith("tree exhausted"), r.status
