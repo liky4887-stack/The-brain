@@ -15,7 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {seed: 400012, ver: v2}
           - {seed: 400012, ver: v3}
     steps:
       - uses: actions/checkout@v4

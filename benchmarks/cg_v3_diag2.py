@@ -93,6 +93,33 @@ def main(seed, limit, out, mr_dir):
                     "min_rc_over_pool_columns": minrc,
                     "tol": dwm.TOL})
     res["final_check"] = chk
+    # H4 test: re-solve the FINAL restricted master (same columns) with other
+    # HiGHS methods; report objective and min reduced cost over pool columns.
+    import scipy.optimize as so
+    real = so.linprog
+    h4 = []
+    for label, over in (("default", {}), ("ds", {"method": "highs-ds"}),
+                        ("ipm", {"method": "highs-ipm"}),
+                        ("default_nopresolve", {"options_extra": {"presolve": False}})):
+        def lp(*a, _o=over, **k):
+            if "method" in _o:
+                k["method"] = _o["method"]
+            if "options_extra" in _o:
+                k["options"] = dict(k.get("options") or {}, **_o["options_extra"])
+            return real(*a, **k)
+        so.linprog = lp
+        try:
+            o2, u2, s2, a2, st2, l2 = dwm._solve_master(dw._colsets, dw._pools, dw._caps)
+        finally:
+            so.linprog = real
+        if o2 is None:
+            h4.append({"variant": label, "failed": st2}); continue
+        mins = []
+        for p in (0, 1):
+            mins.append(min(c["cost"] - float(np.dot(u2, np.array([c["mat"].get(k, 0.0) + c["lab"].get(k, 0.0) for k in dw._pools]))) - float(s2[p]) for c in dw._colsets[p]))
+        h4.append({"variant": label, "obj": o2, "min_rc_plant0": mins[0],
+                   "min_rc_plant1": mins[1], "status": st2})
+    res["h4_master_resolves"] = h4
     for p in (0, 1):
         for c in res[f"plant{p}_last5"]: c.pop("_qty", None)
     json.dump(res, open(out, "w"), indent=1, default=str)
