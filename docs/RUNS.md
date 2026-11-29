@@ -74,3 +74,5 @@ A row with no plan cannot be re-validated by the independent validator. Reason p
 | mono-plan/, mpv2/ (18 plans) | yes | saved on purpose by `mono_plan.py`; 0 validator problems, 0 guard findings (validated with `BRAIN_LINKING_M` set per row) | validated |
 
 Scope of the opt/ check, so it can be repeated: `git grep -l "mono-opt\|mono_opt"` over the whole tree of all 152 remote branches (the only hits are the result and `.guard.json` files on `origin/monolith-results`, no script, none on main); `git log --all -S"mono-opt"` (only the results sync commit 8c01d6e); local `/tmp` and `/downloads` in the working sandbox. Not searched: the codespace filesystem outside its git worktrees, and any machine other than the sandbox and the codespace.
+
+- 2026-11-29 (EET): the repository Actions secret name BRANCH_GUARD_TOKEN is present (name only checked, value never read). This docs-only commit exists to trigger a repo-hygiene run on main; its result is recorded in the run itself, not here.
