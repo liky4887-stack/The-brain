@@ -34,8 +34,8 @@ def main(seed, limit, out, mr_dir):
                "has_extra": bool(extra)}
         if extra is not None and b.objective is not None and b.qty is not None:
             col = dwm._column(f, hs_, days, b.qty, kw.get("inv0"), cc.WEIGHTS)
-            sur = sum(extra.get(k, 0.0) * v for k, v in b.qty.items()) \
-                if hasattr(b.qty, "items") else None
+            sur = sum(extra.get((k[0], k[1]), 0.0) * v
+                      for k, v in b.qty.items())
             rec["col_cost"] = col["cost"]
             rec["surcharge"] = sur
             rec["obj_minus_cost_minus_surcharge"] = (
