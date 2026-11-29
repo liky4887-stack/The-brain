@@ -375,3 +375,5 @@ Measured, 0.98 best-bound instrumented row (UB 3,626,588.71, monolith 3,057,190.
 - Conclusion (measured): the 162% is a bound-reporting artefact of using an unfinished node's Farley value as its bound. The search itself (nodes, incumbent 3,626,588.71, ratio 1.18625) is unchanged by it. With the artefact removed the 0.98 best-bound row is still not proven: gap 15.70%.
 
 Not measured: why the Farley value of the unfinished node is invalid (0.98: far below, 0.95: above the optimum); whether the other earlier gate rows (0.98 dfs, 0.95 dfs, 0.9 rows) had the same artefact (their node logs were not stored; their reported LB values were not re-derived); a fix is not implemented (a proposed reporting rule, not applied: a node cut by the wall keeps its inherited bound).
+
+Decision (user, 29 Nov 2026, 12:09): B&P is closed. The gap reported for unfinished (cut) nodes had a reporting defect; the correct gap for the 0.98 best-bound row is 15.70% (derived, not re-run). The fix is not applied unless B&P is reopened.
