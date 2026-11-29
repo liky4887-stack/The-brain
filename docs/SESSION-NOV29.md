@@ -26,7 +26,8 @@ Measurement of the merged code on plant 2245 (run 46260627263, SHA 31c12f5 = mai
 | 1 | 137 | UNKNOWN after 120 s, then two INFEASIBLE exits (bucket mix not realizable), then UNKNOWN after 707 s: undecided, not disproven | 1 | 853.7 |
 | 4 | 139 | 139 assignments in 154.3 s, validated | 0 | 300.1 |
 
-So the merged code does not decide 2245 with 1 worker, where the old code (1800 s budget) returned a feasible plan. Cause not measured; a shorter escalation budget is a hypothesis only. Whether to keep, revert or raise the budget is the owner's decision (open).
+So the merged code does not decide 2245 with 1 worker, where the old code (1800 s budget) returned a feasible plan. Cause not measured; a shorter escalation budget is a hypothesis only. Decision (supervising agent, under the owner's standing instruction to decide gaps, 1:29 PM): keep the merge as it is; no revert, no budget change. The workers=1 UNKNOWN on 2245 is recorded as a measured limit of the merged code. The owner can override.
+Open option, not run: raise the dense budget and rerun 2245 with 1 worker.
 
 ## 3. Linking v3 (BRAIN_LINKING_M=v3), labelled test, NOT merged
 v3 is an exact facility-location reformulation (w[s,tau,u] <= y) with the same M as v2. It raises NotImplementedError when inv0 or extra_due_day0 are non-empty. Branch feat/linking-v3 f4035f1 (CI green), never default.
