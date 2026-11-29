@@ -40,6 +40,7 @@ def main(seed, limit, out, mr_dir):
             rec["surcharge"] = sur
             rec["obj_minus_cost_minus_surcharge"] = (
                 None if sur is None else b.objective - col["cost"] - sur)
+            rec["_qty"] = b.qty
             rec["qty_key"] = hash(tuple(sorted((str(k), round(float(v), 6))
                                   for k, v in b.qty.items())))
         calls.append(rec)
@@ -66,12 +67,34 @@ def main(seed, limit, out, mr_dir):
     for p in (0, 1):
         pc = [c for c in calls if c["plant"] == p and c["has_extra"]]
         res[f"plant{p}_calls"] = len(pc)
-        res[f"plant{p}_last5"] = pc[-5:]
+        res[f"plant{p}_last5"] = [dict(x) for x in pc[-5:]]
         d = [c["obj_minus_cost_minus_surcharge"] for c in pc
              if c.get("obj_minus_cost_minus_surcharge") is not None]
         res[f"plant{p}_resid_minmax"] = [min(d), max(d)] if d else None
         res[f"plant{p}_distinct_plans_in_calls"] = len({c.get("qty_key") for c in pc})
         res[f"plant{p}_statuses"] = sorted({c["status"] for c in pc})
+    # master-side check of the last priced plan of each plant, at the final duals
+    import numpy as np
+    obj, u, sigma, art, st, lam = dwm._solve_master(dw._colsets, dw._pools, dw._caps)
+    res["master_obj_final"] = obj
+    chk = []
+    for p in (0, 1):
+        pc = [c for c in calls if c["plant"] == p and c["has_extra"]]
+        last = pc[-1]
+        col = dwm._column(facs[p], hs, cc.DAYS, last["_qty"], None, cc.WEIGHTS)
+        use = np.array([col["mat"].get(k, 0.0) + col["lab"].get(k, 0.0) for k in dw._pools])
+        rc_master_side = col["cost"] - float(np.dot(u, use)) - float(sigma[p])
+        rc_pricing_side = last["obj"] - float(sigma[p])
+        minrc = min(c["cost"] - float(np.dot(u, np.array([c["mat"].get(k, 0.0) + c["lab"].get(k, 0.0) for k in dw._pools]))) - float(sigma[p]) for c in dw._colsets[p])
+        chk.append({"plant": p, "rc_pricing_side": rc_pricing_side,
+                    "rc_master_side_same_plan": rc_master_side,
+                    "surcharge_recorded": last["surcharge"],
+                    "minus_u_dot_usage": -float(np.dot(u, use)),
+                    "min_rc_over_pool_columns": minrc,
+                    "tol": dwm.TOL})
+    res["final_check"] = chk
+    for p in (0, 1):
+        for c in res[f"plant{p}_last5"]: c.pop("_qty", None)
     json.dump(res, open(out, "w"), indent=1, default=str)
     print(json.dumps(res, default=str))
 
