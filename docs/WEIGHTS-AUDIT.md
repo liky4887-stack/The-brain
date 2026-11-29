@@ -362,3 +362,16 @@ Per probed node (first 30 solved nodes). Move = child LP minus node LP (certifie
 | 28 | 8484401.31 | (0,SKU-0007,0) 0.211 | -0.00 / 38.20 | (1,SKU-0006,2) 0.205 | 2422981.70 / 37.86 | 4 |
 | 29 | 7641172.83 | (1,SKU-0006,2) 0.277 | 3266221.51 / 35.29 | (0,SKU-0006,1) 0.085 | 165249.62 / 45.57 | 2 |
 | 30 | 7641208.13 | (0,SKU-0007,0) 0.251 | -0.00 / 37.46 | (0,SKU-0006,1) 0.045 | 165248.57 / 46.44 | 7 |
+
+### B&P gap 162% versus 15.7% at 0.98 best-bound: a bound-reporting question (user decision 29 Nov 2026, 12:07)
+
+This is a REPORTING question. No search change, no code change, no rerun. Source: the node logs in monolith-results codespace-results/bpinstr/ (this run) and the summary rows of codespace-results/bpgate2/ (earlier run; it did not store a node log).
+
+Measured, 0.98 best-bound instrumented row (UB 3,626,588.71, monolith 3,057,190.74 proven optimal):
+- The wall limit fell inside node 1061 (status wall after 2 CG iterations, 0.3 s of node time). That node was popped with inherited bound 3,057,189.88 (its parent's bound). The code set its stored bound to the Farley value of the unfinished node, -2,260,719.54, instead of keeping the inherited bound. The global LB is the minimum over open nodes, so it became -2,260,719.54 and the gap 162.3%.
+- A bound below the inherited bound is not usable: the inherited bound 3,057,189.88 is a valid lower bound (it is below the proven optimum by 0.86).
+- Reconstruction, labelled as derived and not re-run: in best-bound order the popped node has the smallest inherited bound among open nodes, so with the wall node kept at its inherited bound the global LB is 3,057,189.88 and the gap (UB - LB)/UB = 15.70%. This agrees with the earlier row (LB 3,057,189.54, gap 15.7007%, 1029 nodes), where the wall-cut node had no usable Farley value and kept its inherited bound.
+- The 0.95 row shows the Farley value of a wall-cut node can also be invalid on the other side: node 1171 got 11,013,956.48, above the proven optimum 7,641,339.74, so it is not a lower bound at all. It did not change the reported LB (7,641,335.99, valid, below the optimum) only because the global LB is a minimum.
+- Conclusion (measured): the 162% is a bound-reporting artefact of using an unfinished node's Farley value as its bound. The search itself (nodes, incumbent 3,626,588.71, ratio 1.18625) is unchanged by it. With the artefact removed the 0.98 best-bound row is still not proven: gap 15.70%.
+
+Not measured: why the Farley value of the unfinished node is invalid (0.98: far below, 0.95: above the optimum); whether the other earlier gate rows (0.98 dfs, 0.95 dfs, 0.9 rows) had the same artefact (their node logs were not stored; their reported LB values were not re-derived); a fix is not implemented (a proposed reporting rule, not applied: a node cut by the wall keeps its inherited bound).
