@@ -163,3 +163,22 @@ User decision: licences first; if a licence is unclear, run nothing.
 - MIPLIB 2017 (https://miplib.zib.de/; paper https://link.springer.com/article/10.1007/s12532-020-00194-3): the paper states each submission carries its own licence, with CC BY-SA 4.0 as the default and others allowed. The licence is per instance and not checked for any instance here, so UNCLEAR per instance; nothing run.
 - Trigeiro lot-sizing instances: no source or licence page read in this session. UNCLEAR; nothing run.
 - Status: G4 not done. Reason: no licence verified. To proceed, pick specific instances and read their licence file first.
+
+## 16. Priority from the measurements (written 2026-11-29, after G1 to G4 and G6)
+User instruction (8:36 to 8:38 PM, via the parent): choose the order from what the measurements show is weakest; where a measurement does not support a stage, write "not supported" with the reason and move on.
+
+Evidence used (all measured, in this repo):
+- E1: CG LP bound vs monolith integer, n=2, pools 0.9/0.9: 18.83% (400012, monolith incumbent, gap 4.11%) and 17.35% (500015, incumbent, gap 2.33%). With no binding pool row the gap is 0 on both seeds. Supplier rows alone: 18.32% and 17.53%. Labor rows alone: 3.97% and 5.02%. (docs/WEIGHTS-AUDIT.md, H2 ladder, run 46254615446.)
+- E2: linking v3 vs v2 on the monolith (docs/SESSION-NOV29.md section 3) and in rolling and CG (section 7: rolling supported at one size, CG mixed).
+- E3: G1 to G3 are default-off or read-only. No plant-scale effect was measured for G1 or G2.
+
+| Rank | Gap | Status | Evidence and reason |
+|---|---|---|---|
+| 1 | G6 v3 for rolling and CG | done, merged opt-in, CG mixed | E2 |
+| 2 | G5 coupled-resource convergence | SUPPORTED as measurement, NOT SUPPORTED as a solver change | E1 is the largest measured weakness (17 to 19%), and it sits in the supplier pool rows. The per-material diagnostic (SESSION-NOV29 section 8, run 46297034928) found no single material carries it (1.36 to 8.13% each) and the effects are not additive; mechanism still not isolated, so a cut or reformulation would be a guess. Supported next step: leave-one-out and pair runs, free CI. |
+| 3 | G7 ATP from the plan | NOT SUPPORTED by measurement | No measurement in this repo shows a weakness here; the only evidence is vendor claims (o9, Kinaxis). Judgment: cheap as a read-only analysis like G3. Not started. |
+| 4 | G8 shelf life, campaign grouping, maintenance windows | NOT SUPPORTED by measurement | Model-spec absence (FREPLE-MAP), no measured effect on any result. |
+| 5 | G9 ERP/MES connectors and cockpit | NOT SUPPORTED | Needs customer systems and a UI; no measurement; free-compute and no-signup limits leave nothing to test. |
+| 6 | G10 stochastic planning | NOT SUPPORTED | Only forecast ranges exist; no measurement of a decision gap; high effort. |
+| 7 | G11 dense-day budget scaling | stays a documented limit | User decision: the default stays. |
+Labels: ranks are judgment ordered by E1 and E2; each "not supported" is about the evidence, not about whether the feature is useful.

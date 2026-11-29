@@ -107,3 +107,29 @@ Rolling, synthetic plant 3 lines / 30 SKUs / 14 days, window 7, freeze 3, 4 wind
 Reading (measured): v3 ran every rolling window with inv0 and backlog, 0 problems, backlog at end about 1e-11. n=2 seeds only; on 202 same cost and shorter wall.
 Not measured: more seeds, larger rolling classes, CG classes beyond n=2, 900 s limit. Reason: not run in this session.
 Status: monolith supported (section 3), rolling supported at this size, CG mixed. v3 stays opt-in and labelled.
+
+
+## 8. G5 diagnostic: one supplier material binding at a time (no solver change)
+Run 46297034928, SHA c700715 (benchmarks/cg_h2_material.py, workflow cg-h2-material). Class: n=2, 7 days, linking-M v2, weights 50/1000/0.001 (guard accepted), supplier factor 0.9 on the named material only, every other material row and all labor rows relaxed to 1e6 x their loose cap (present, never binding), CG wall limit 900 s, monolith limit 600 s with gap target 0, 1 solver thread, one job per 4-vCPU runner (runnervm3lb7s family). The pools differ from the reference class on purpose (pools_hash recorded, not a refusal). All 12 CG runs converged and were certified; all 12 monolith integer solves ended Optimal with gap 0, so M is a proven optimum in every row.
+
+| seed | material | U | CG D | monolith M (Optimal) | (M-D)/M | D-U | M-U |
+|---|---|---|---|---|---|---|---|
+| 400012 | RAW-00 | 1690.16 | 1774.67 | 1866.38 | 4.91% | 84.51 | 176.22 |
+| 400012 | RAW-01 | 1690.16 | 1830.60 | 1934.29 | 5.36% | 140.44 | 244.12 |
+| 400012 | RAW-02 | 1690.16 | 1710.45 | 1777.43 | 3.77% | 20.28 | 87.26 |
+| 400012 | RAW-03 | 1690.16 | 1855.90 | 1963.91 | 5.50% | 165.73 | 273.75 |
+| 400012 | RAW-04 | 1690.16 | 1778.69 | 1901.63 | 6.46% | 88.53 | 211.46 |
+| 400012 | RAW-05 | 1690.16 | 1697.20 | 1750.78 | 3.06% | 7.03 | 60.62 |
+| 500015 | RAW-00 | 1721.71 | 1735.36 | 1770.88 | 2.01% | 13.65 | 49.17 |
+| 500015 | RAW-01 | 1721.71 | 1828.32 | 1990.10 | 8.13% | 106.61 | 268.39 |
+| 500015 | RAW-02 | 1721.71 | 1730.35 | 1754.21 | 1.36% | 8.64 | 32.50 |
+| 500015 | RAW-03 | 1721.71 | 1813.33 | 1953.14 | 7.16% | 91.62 | 231.43 |
+| 500015 | RAW-04 | 1721.71 | 1764.18 | 1842.84 | 4.27% | 42.47 | 121.13 |
+| 500015 | RAW-05 | 1721.71 | 1779.32 | 1905.61 | 6.63% | 57.61 | 183.90 |
+
+Measured reading:
+1. Each single material alone gives (M-D)/M between 1.36% and 8.13%. The H2 ladder with ALL supplier rows at 0.9 gave 18.32% (400012, M Optimal) and 17.53% (500015, M incumbent, gap 4.87%, so not a proven optimum). No single material reproduces that.
+2. The cost increase is not additive: the six single-material M-U values sum to 1053.4 (400012) and 886.5 (500015), against 663.8 (400012, all rows, Optimal) and 600.5 (500015, all rows, incumbent) when all supplier rows bind together. The same holds for D-U (506.5 and 320.6 summed against 232.6 and 192.7 together).
+3. Materials differ in weight: RAW-01 and RAW-03 carry the largest D-U and M-U on both seeds, RAW-02 and RAW-05 (400012) or RAW-00 and RAW-02 (500015) the smallest. The ranking is not the same on the two seeds in every place.
+Not shown: why. This does not isolate the mechanism (H2 convexification across the shared rows stays a hypothesis; the measured facts are only that a gap needs a binding pool row, it is carried by the supplier rows, no single material carries it and the effects are not additive). Not measured, with reasons: per-day splits (not run), pair or leave-one-out combinations (not run), other pool factors, other seeds, n > 2 (each row costs up to 900 s CG plus 600 s monolith; no run made).
+Consequence: a solver change for G5 (cuts, reformulation) has no isolated target, so it is NOT SUPPORTED by this measurement. A cut would be a guess. Supported next measurements, if the owner wants to continue: leave-one-out and pair runs on these two seeds (free CI, about 25 minutes per job).
