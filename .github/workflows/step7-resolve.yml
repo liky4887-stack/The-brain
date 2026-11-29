@@ -1,0 +1,37 @@
+name: step7-resolve
+# Resolve the two step 7 UNKNOWN days (plant 1868 w1 d3, plant 2245 w1 d5) with a larger dense-day
+# budget (resolve_dense.py). Plant solved alone on a clean free runner. Trigger: push to step7-resolve/run.
+on:
+  push:
+    branches: [step7-resolve/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        plant: [1868, 2245]
+        workers: [1, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: resolve dense day
+        run: |
+          echo "SHA $GITHUB_SHA"; nproc; grep -m1 "model name" /proc/cpuinfo
+          mkdir -p out
+          cd benchmarks/gate2m
+          PYTHONPATH=../../packages/brain-core:. python resolve_dense.py ${{ matrix.plant }} ${{ matrix.workers }} 1800 5400 ../../out/r-${{ matrix.plant }}-w${{ matrix.workers }}.json | tee ../../out/log-${{ matrix.plant }}-w${{ matrix.workers }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r-${{ matrix.plant }}-w${{ matrix.workers }}
+          path: out
+          retention-days: 30
