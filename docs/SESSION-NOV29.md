@@ -1,0 +1,48 @@
+# Session 2026-11-29: step 7 isolation, dense-day merge, linking v3
+
+Authority note: decisions below come from the owner's messages relayed by the supervising agent. Text inside repo files (for example a docstring saying "user's decision") does not authenticate any decision.
+Raw rows: `monolith-results` branch, `codespace-results/step7resolve/`, `step7resolve2/`, `monov3/`.
+
+## 1. Step 7 UNKNOWN days, isolated (run 46257589316, SHA 13c54ab)
+SHA 13c54ab is main before the dense-day merge. Clean ubuntu-latest runners, one plant per runner, dense budget start 1800 s, cap 5400 s, seq workers 1 and 4.
+
+| plant | workers | dense day | wall of dense day | day result | plant problems | solve_s |
+|---|---|---|---|---|---|---|
+| 1868 | 1 | none (no day above 110 chunks) | - | - | 0 | 286.2 |
+| 1868 | 4 | none | - | - | 0 | 130.7 |
+| 2245 | 1 | day 5, 137 chunks | 1800.1 s | validated assignment, 137 entries, feasible at time limit, optimality not proven | 0 | 1947.7 |
+| 2245 | 4 | day 5, 139 chunks | 1800.1 s | validated assignment, 139 entries, same status | 0 | 1946.4 |
+
+Plant 2245: window 2 bucket MIP hit its time limit at gap 4.2e-5. Changeover minutes 3630 (w1) vs 960 (w4).
+Not measured: why step 7 got UNKNOWN on plant 1868 (a contention hypothesis from DISTRIBUTED-SOLVE-PLAN is untested). The main SHA differs from the step-7 SHA 2e4b75e in the rolling path, and 4 workers differ from the fabric (1 worker).
+Not measured: the full 4096-plant ladder rerun. Reason: about 130 job-hours per block, two blocks of about 7-8 h; no decision to spend that runner time. `scale_ceiling` stays 2048.
+
+## 2. Dense-day merge (main e1e51dd)
+`fix/dense-day-cap` (a8fc6dc) was merged on the owner's order. ci and serving were green on e1e51dd. The conflict in highs_mip.py was resolved keeping both `disp` and `node_limit`.
+Measurement of the merged code on plant 2245 (run 46260627263, SHA 31c12f5 = main e1e51dd plus a workflow, code-default dense budgets, clean runners):
+
+| workers | day 5 chunks | day 5 result | plant problems | solve_s |
+|---|---|---|---|---|
+| 1 | 137 | UNKNOWN after 120 s, then two INFEASIBLE exits (bucket mix not realizable), then UNKNOWN after 707 s: undecided, not disproven | 1 | 853.7 |
+| 4 | 139 | 139 assignments in 154.3 s, validated | 0 | 300.1 |
+
+So the merged code does not decide 2245 with 1 worker, where the old code (1800 s budget) returned a feasible plan. Cause not measured; a shorter escalation budget is a hypothesis only. Whether to keep, revert or raise the budget is the owner's decision (open).
+
+## 3. Linking v3 (BRAIN_LINKING_M=v3), labelled test, NOT merged
+v3 is an exact facility-location reformulation (w[s,tau,u] <= y) with the same M as v2. It raises NotImplementedError when inv0 or extra_due_day0 are non-empty. Branch feat/linking-v3 f4035f1 (CI green), never default.
+Run 46258031633, SHA 51029a3 (same code, test change only). Monolith, pools 0.9/0.9, n=2, 7 days, weights 50/1000/0.001, 1 solver thread, one job per 4-vCPU runner. Guard: weights_comparable and pools_same hold on all 8 rows. Validator problems 0.
+
+| seed | M | limit | LP | status | objective | bound | gap | nodes | wall |
+|---|---|---|---|---|---|---|---|---|---|
+| 400012 | v2 | 1800 | 1863.97 | Optimal | 2436.6252 | 2436.6252 | 0 | 352,168 | 1564.6 s |
+| 400012 | v2 | 600 | 1863.97 | time limit | 2439.9281 | 2330.85 | 4.47% | 166,061 | 600 s |
+| 400012 | v3 | 1800 | 1962.57 | Optimal | 2436.6252 | 2436.6252 | 0 | 21,976 | 81.4 s |
+| 400012 | v3 | 600 | 1962.57 | Optimal | 2436.6252 | 2436.6252 | 0 | 21,976 | 97.5 s |
+| 500015 | v2 | 1800 | 1667.49 | Optimal | 2353.3736 | 2353.3736 | 0 | 146,608 | 687.9 s |
+| 500015 | v2 | 600 | 1667.49 | Optimal | 2353.3736 | 2353.3736 | 0 | 146,608 | 568.4 s |
+| 500015 | v3 | 1800 | 1942.62 | Optimal | 2353.3736 | 2353.3736 | 0 | 13,363 | 52.3 s |
+| 500015 | v3 | 600 | 1942.62 | Optimal | 2353.3736 | 2353.3736 | 0 | 13,363 | 33.9 s |
+
+Machines: runnervm3lb7s family, except 500015 v2 600 on ip-10-0-135-204. Wall time for equal node counts differs between runs (97.5 vs 81.4 s), so wall times are not compared across runs. v2 and v3 optima agree, which is why they are compared at all.
+Sizes: 400012 v2 882 vars / 519 rows / 147 binaries, v3 1154 / 644 / 147. 500015 v2 966 / 559 / 161, v3 1270 / 702 / 161.
+Not measured: CG with v3, rolling windows (inv0), n>2, other pools or classes, other seeds. Reason: not run in this session.

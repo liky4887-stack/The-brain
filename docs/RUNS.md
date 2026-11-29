@@ -77,3 +77,4 @@ Scope of the opt/ check, so it can be repeated: `git grep -l "mono-opt\|mono_opt
 
 - 2026-11-29 (EET): the repository Actions secret name BRANCH_GUARD_TOKEN is present (name only checked, value never read). This docs-only commit exists to trigger a repo-hygiene run on main; its result is recorded in the run itself, not here.
 - 2026-11-29 (EET): BRANCH_GUARD_TOKEN secret updated at 2:21:45 (name and time only checked). Docs-only commit to trigger a second repo-hygiene run; result is in the run.
+- 2026-11-29: see docs/SESSION-NOV29.md (step 7 isolation runs 46257589316 and 46260627263, v3 run 46258031633).
