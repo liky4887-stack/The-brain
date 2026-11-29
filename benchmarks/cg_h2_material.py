@@ -1,6 +1,6 @@
 """G5 diagnostic: which supplier material carries the CG-vs-monolith gap?
 
-python benchmarks/cg_h2_material.py SEED OUT.json MR_DIR   (env CMP_ONLY_MATERIAL=RAW-0x)
+python benchmarks/cg_h2_material.py SEED OUT.json MR_DIR   (env CMP_ONLY_MATERIAL=RAW-0x[,RAW-0y...]: the materials that bind)
 Only the named material's supplier rows keep the base cap (factor 0.9); every other
 material row and every labor row is relaxed to 1e6 x its loose cap (present, never binding). Same class,
 weights, limits as the H2 ladder (docs/WEIGHTS-AUDIT.md). The pools differ from the
@@ -56,7 +56,8 @@ def main(seed, out, mr_dir):
     ps, hs, cap = cc.build_cluster(n, seed_base=seed)
     sup, lab, solo = cc.binding_caps(ps, hs, cap)
     only = os.environ["CMP_ONLY_MATERIAL"]
-    sup = {k: (v if k[0] == only else v * 1e6 / 0.9) for k, v in sup.items()}
+    bind = set(only.split(","))   # comma list of materials that keep the 0.9 cap
+    sup = {k: (v if k[0] in bind else v * 1e6 / 0.9) for k, v in sup.items()}
     lab = {k: v * 1e6 / 0.9 for k, v in lab.items()}
     h = pools_hash(sup, lab)
     facs = [p.factory for p in ps]
