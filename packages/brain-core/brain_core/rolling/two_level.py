@@ -74,6 +74,15 @@ class ObjectiveWeights:
         reported infeasible, never silently late. Demands carried
         into a later rolling window as backlog lose their bound there
         (backlog is folded into day-0 demand), a documented limit.
+    safety_weight: opt-in (default 0.0 = no safety-stock term, model
+        bit-identical). When > 0, each active SKU's Buffer.minimum
+        (records) is a soft target: a shortfall variable sh[s,t] >=
+        cum demand + minimum - inv0 - cum production, priced at
+        safety_weight per unit-day. Soft, so it never makes a window
+        infeasible. SKUs without demand in the window are not active
+        and get no term (documented limit). The earliness term still
+        prices stock above demand at `early`, so safety_weight should
+        exceed `early` to hold stock.
     """
     setup: float = SETUP_W
     late: float = LATE_W
@@ -81,6 +90,7 @@ class ObjectiveWeights:
     energy: float = 0.0
     priority_weighting: bool = False
     enforce_maxlateness: bool = False
+    safety_weight: float = 0.0
 
 
 DEFAULT_WEIGHTS = ObjectiveWeights()
@@ -283,6 +293,15 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             yidx[(s, t)] = n; n += 1
             loidx[(s, t)] = n; n += 1
             eidx[(s, t)] = n; n += 1
+    sidx = {}
+    ss_min: dict[str, float] = {}
+    if weights.safety_weight > 0:
+        for b in factory.buffers:
+            ss_min[b.item] = ss_min.get(b.item, 0.0) + b.minimum
+        for s in active:
+            if ss_min.get(s, 0.0) > 0:
+                for t in range(days):
+                    sidx[(s, t)] = n; n += 1
     n_vars = n
 
     eff = {r.name: r.efficiency for r in factory.resources}
@@ -303,6 +322,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                 c[j] = weights.late * num[s_] / den[s_]
     for j in eidx.values():
         c[j] = weights.early
+    for j in sidx.values():
+        c[j] = weights.safety_weight
     if weights.energy:
         for (s, t, l), j in xidx.items():
             c[j] = weights.energy * (2.0 - eff.get(l, 1.0)) / sku[s][0]
@@ -371,6 +392,12 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      for tau in range(t + 1) for l in sku[s][1]]
             ent_e.append((eidx[(s, t)], -1.0))
             add_row(ent_e, "L", target, "earliness")
+            if (s, t) in sidx:
+                ent_s = [(xidx[(s, tau, l)], 1.0)
+                         for tau in range(t + 1) for l in sku[s][1]]
+                ent_s.append((sidx[(s, t)], 1.0))
+                add_row(ent_s, "G", target + ss_min[s],
+                        "safety-stock shortfall")
 
     lb = np.zeros(n_vars)
     ub = np.full(n_vars, np.inf)

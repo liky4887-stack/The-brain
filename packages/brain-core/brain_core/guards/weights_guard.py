@@ -32,6 +32,8 @@ def row_weights(row: dict) -> dict | None:
         for flag in FLAGS:
             if w.get(flag):          # only when on: old rows keep their dict
                 out[flag] = 1.0
+        if float(w.get("safety_weight", 0.0)) > 0:
+            out["safety_weight"] = float(w["safety_weight"])
         return out
     cal = row.get("calibration")
     if isinstance(cal, dict) and "setup_weight" in cal:
@@ -53,6 +55,9 @@ def compare_weights(a: dict, b: dict) -> list[Finding]:
         return out
     diffs = {k: (wa.get(k, 0.0), wb.get(k, 0.0)) for k in FLAGS
              if wa.get(k, 0.0) != wb.get(k, 0.0)}
+    if wa.get("safety_weight", 0.0) != wb.get("safety_weight", 0.0):
+        diffs["safety_weight"] = (wa.get("safety_weight", 0.0),
+                                  wb.get("safety_weight", 0.0))
     diffs |= {k: (wa[k], wb[k]) for k in KEYS
              if k in wa and k in wb
              and abs(wa[k] - wb[k]) > 1e-9 * max(1.0, abs(wa[k]))}
