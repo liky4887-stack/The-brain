@@ -56,3 +56,19 @@ Unexplained: the two INFEASIBLE exits (0.1 s each) in the default 1-worker run 4
 Owner decisions (relayed 4:22 PM): do not change the default now (one run, 2231 s is near the 5400 s cap, smallest sufficient budget unknown). The constants override stays in the harness and is not merged as a behaviour change.
 Second measurement (approved by the supervising agent under the owner's standing instruction): run 46272539063, SHA d67b8fc (harness only, as above), clean runner, 1 worker, dense and very-dense budget start 900 s and cap 900 s, one run. Result: plant problems none; day 5 returned 139 validated assignments in 1089.5 s (one record, max_limit 900 s); solve 1235.4 s. Raw rows: monolith-results codespace-results/step7resolve4/.
 Reading: day 5 was decided at a 900 s budget, so the smallest sufficient budget for the default-code failure lies somewhere between 120 s and 900 s of the budget setting; not narrowed further. The call's wall (1089.5 s) is above the 900 s setting, so the setting is not a hard wall-clock cap; why is not measured. Chunk count on day 5 was 139 here, against 137 in runs 46260627263 and 46262755315 (1 worker) and 139 in the 4-worker runs, so the day input is not identical across these 1-worker runs; why is not measured. One run per setting, no variance claim; optimality of the day not recorded.
+
+## 5. Why day 5 has 137 or 139 chunks on plant 2245 (from stored artefacts, no new run)
+Same seed (3245) and same window model sizes (window 1 bucket MIP 43,778 vars / 15,281 rows / 5,054 binaries) in all six runs. The window 1 bucket MIP ends at a HiGHS time limit (status 13) in every run, with a gap that differs between two values. The gap value lines up with the day 5 chunk count in all six runs:
+
+| run | workers | budget setting | window 1 bucket gap | day 5 chunks | changeover minutes |
+|---|---|---|---|---|---|
+| 46257589316 | 1 | 1800 s | 4.169e-5 | 137 | 3630 |
+| 46257589316 | 4 | 1800 s | 4.077e-5 | 139 | 960 |
+| 46260627263 | 1 | default | 4.169e-5 | 137 | 3480 |
+| 46260627263 | 4 | default | 4.077e-5 | 139 | 960 |
+| 46262755315 | 1 | 1800 s | 4.169e-5 | 137 | 3630 |
+| 46272539063 | 1 | 900 s | 4.077e-5 | 139 | 2970 |
+
+Finding (measured): the difference is in the input to the day 5 exact call, not in the dense budget or the worker count. Run 46272539063 used 1 worker and got the 139-chunk, 4.077e-5 variant, so workers do not decide it. The budget setting only reaches the day 5 call and cannot change the bucket MIP result that came before it. The bucket MIP is a time-limited solve, so it returned two different incumbents across runs.
+Not measured: why the bucket MIP returns different incumbents (a wall-clock limit on runners of different speed or load is a hypothesis only; the runner CPU and load were not compared per run). Not measured: the day 5 input itself (the chunk lists were not stored, only counts). A new job was not run: it is not needed to state the finding, and a repeat would show variance only, not the cause.
+Correction: the 900 s row in section 4 (139 chunks) and the 1800 s row (137 chunks) are NOT like-for-like inputs. The 900 s run decided a 139-chunk day, the 1800 s run decided a 137-chunk day. The two default-budget 1-worker UNKNOWN (137 chunks) and the 900 s result (139 chunks) are likewise different inputs. What stands: the same 137-chunk input was UNKNOWN at the default budget (run 46260627263) and decided at 1800 s (run 46262755315). What does not stand as a budget comparison: the 900 s result, because its input had 139 chunks; the 139-chunk input was decided at the default budget with 4 workers (run 46260627263 w4, 154 s) so it was not shown to be UNKNOWN at the default with 1 worker. The smallest sufficient budget for the 137-chunk input is unknown (owner decision 5:17 PM: default stays; 900 s suffices for the 139-chunk day 5 on this plant).
