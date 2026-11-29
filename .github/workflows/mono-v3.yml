@@ -1,0 +1,47 @@
+name: mono-v3
+# Linking-M v3 (exact facility-location reformulation) vs v2 on the monolith, same instance/pools/weights/limit.
+# LABELLED TEST. Trigger: push to mono-v3/run.
+on:
+  push:
+    branches: [mono-v3/run]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [400012, 500015]
+        ver: [v2, v3]
+        limit: [600, 1800]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: monolith-results
+          path: mr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544"
+      - name: monolith
+        env:
+          PYTHONPATH: packages/brain-core
+          CMP_SIZE: "2"
+          CMP_SUPPLIER_FACTOR: "0.9"
+          CMP_LABOR_FACTOR: "0.9"
+          BRAIN_LINKING_M: ${{ matrix.ver }}
+          CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner, 1 solver thread"
+        run: |
+          mkdir -p out
+          python benchmarks/mono_v3.py ${{ matrix.seed }} ${{ matrix.limit }} out/m3-${{ matrix.seed }}-${{ matrix.ver }}-${{ matrix.limit }}.json mr | tee out/ws.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m3-${{ matrix.seed }}-${{ matrix.ver }}-${{ matrix.limit }}
+          path: out
+          retention-days: 30

@@ -168,7 +168,7 @@ class WindowPlan:
     problems: list[str] = field(default_factory=list)
 
 
-LINKING_M_VERSIONS = ("v1", "v2")
+LINKING_M_VERSIONS = ("v1", "v2", "v3")
 
 
 def linking_m_version() -> str:
@@ -181,6 +181,14 @@ def linking_m_version() -> str:
           delivered with 3 lines idle enough to make all of it).
       v2  M = min(sum over eligible lines of cap_eff_l * rate_l,
           total demand + 1): the true per-line sum, still tight.
+      v3  same M as v2 (so the validator accepts the same plans) PLUS the
+          extended (facility-location) reformulation of the demand
+          coverage: w[s,tau,u] = share of the demand due on day u produced
+          on day tau, w <= y[s,tau]. It replaces the cumulative coverage
+          and earliness rows and is an EXACT reformulation of the same
+          integer problem (same optimum) with a tighter LP. Needs inv0 and
+          extra_due_day0 empty (monolith / fresh window); otherwise
+          NotImplementedError. LABELLED TEST, never default.
     Numbers of different versions are never compared (the version is in
     the run manifest and the regression class key)."""
     import os
@@ -282,6 +290,28 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     lines = sorted({l for s in active for l in sku[s][1]})
     cap_eff = cap_min * (1.0 - chg_allowance)
 
+    v3 = linking_m_version() == "v3"
+    dem3: dict[str, list[float]] = {}
+    if v3:
+        if (weights.priority_weighting or weights.enforce_maxlateness
+                or weights.safety_weight > 0):
+            raise NotImplementedError(
+                "linking-M v3 does not combine with priority_weighting, "
+                "enforce_maxlateness or safety_weight")
+        # opening stock serves the earliest demand first (FIFO, the order
+        # the cumulative rows use); the demand left over is what
+        # production must cover. Backlog (extra_due_day0) is already in
+        # dem[s][0]. The opening-stock holding charge is a constant, so
+        # it does not move the argmin; the returned objective is
+        # recomputed from the assignment anyway.
+        for s in active:
+            left = inv0.get(s, 0.0)
+            red = list(dem[s])
+            for u in range(days):
+                use = min(left, red[u])
+                red[u] -= use
+                left -= use
+            dem3[s] = red
     xidx, yidx, loidx, eidx = {}, {}, {}, {}
     n = 0
     for s in active:
@@ -302,28 +332,50 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             if ss_min.get(s, 0.0) > 0:
                 for t in range(days):
                     sidx[(s, t)] = n; n += 1
+    widx, wun = {}, {}
+    if v3:
+        # w[s,tau,u]: share of the demand due on day u produced on day tau;
+        # wun[s,u]: share never produced inside the window
+        for s in active:
+            for u in range(days):
+                if dem3[s][u] > 0:
+                    for tau in range(days):
+                        widx[(s, tau, u)] = n; n += 1
+                    wun[(s, u)] = n; n += 1
     n_vars = n
 
     eff = {r.name: r.efficiency for r in factory.resources}
     c = np.zeros(n_vars)
     for j in yidx.values():
         c[j] = weights.setup
-    for j in loidx.values():
-        c[j] = weights.late
-    if weights.priority_weighting and dem_meta:
-        pmin = min(m[3] for m in dem_meta)
-        num: dict[str, float] = {}
-        den: dict[str, float] = {}
-        for (s_, _day, q_, p_, _ml) in dem_meta:
-            num[s_] = num.get(s_, 0.0) + q_ * (1.0 + pmin) / (1.0 + p_)
-            den[s_] = den.get(s_, 0.0) + q_
-        for (s_, t_), j in loidx.items():
-            if s_ in num:
-                c[j] = weights.late * num[s_] / den[s_]
-    for j in eidx.values():
-        c[j] = weights.early
-    for j in sidx.values():
-        c[j] = weights.safety_weight
+    if not v3:
+        for j in loidx.values():
+            c[j] = weights.late
+        if weights.priority_weighting and dem_meta:
+            pmin = min(m[3] for m in dem_meta)
+            num: dict[str, float] = {}
+            den: dict[str, float] = {}
+            for (s_, _day, q_, p_, _ml) in dem_meta:
+                num[s_] = num.get(s_, 0.0) + q_ * (1.0 + pmin) / (1.0 + p_)
+                den[s_] = den.get(s_, 0.0) + q_
+            for (s_, t_), j in loidx.items():
+                if s_ in num:
+                    c[j] = weights.late * num[s_] / den[s_]
+        for j in eidx.values():
+            c[j] = weights.early
+        for j in sidx.values():
+            c[j] = weights.safety_weight
+    else:
+        # FIFO transport costs: a unit due on day u produced on day tau
+        # costs late*(tau-u) days if tau > u, early*(u-tau) days if tau < u;
+        # never produced costs late*(days-u) (the model's cumulative
+        # shortfall charge on every remaining day)
+        for (s, tau, u), j in widx.items():
+            d = dem3[s][u]
+            c[j] = d * (weights.late * (tau - u) if tau > u
+                        else weights.early * (u - tau))
+        for (s, u), j in wun.items():
+            c[j] = dem3[s][u] * weights.late * (days - u)
     if weights.energy:
         for (s, t, l), j in xidx.items():
             c[j] = weights.energy * (2.0 - eff.get(l, 1.0)) / sku[s][0]
@@ -360,6 +412,24 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
             add_row(ent, "L", 0.0, "setup linking (includes line capacity)")
+    if v3:
+        for s in active:
+            for u in range(days):
+                if dem3[s][u] > 0:
+                    ent = [(widx[(s, tau, u)], 1.0) for tau in range(days)]
+                    ent.append((wun[(s, u)], 1.0))
+                    add_row(ent, "E", 1.0, "v3 demand assignment")
+            for tau in range(days):
+                # w <= y (disaggregated setup linking, the strength of v3)
+                for u in range(days):
+                    if (s, tau, u) in widx:
+                        add_row([(widx[(s, tau, u)], 1.0),
+                                 (yidx[(s, tau)], -1.0)], "L", 0.0,
+                                "v3 w <= y")
+                ent = [(xidx[(s, tau, l)], 1.0) for l in sku[s][1]]
+                ent += [(widx[(s, tau, u)], -dem3[s][u])
+                        for u in range(days) if (s, tau, u) in widx]
+                add_row(ent, "E", 0.0, "v3 production = assigned demand")
     # hard shared-resource limits (allocate-then-solve shares):
     # mat_cap[(material, day)] caps material consumed by that day's
     # production; lab_cap[day] caps line-minutes used that day
@@ -379,7 +449,7 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             if ent:
                 add_row(ent, "L", capv, "shared labour cap")
     # coverage with lateness / earliness (cumulative, per SKU-day)
-    for s in active:
+    for s in (active if not v3 else []):
         cum = 0.0
         for t in range(days):
             cum += dem[s][t]
