@@ -1,0 +1,23 @@
+{
+ "instances": 92,
+ "findings": [
+  "G1-21: b^II triangle inequality fails at (5,4,13)",
+  "G1-22: b^II triangle inequality fails at (2,5,16)",
+  "G1-23: b^II triangle inequality fails at (12,3,14)",
+  "G2-21: b^II triangle inequality fails at (5,4,13)",
+  "G2-22: b^II triangle inequality fails at (2,5,16)",
+  "G2-23: b^II triangle inequality fails at (12,3,14)",
+  "G3-21: b^II triangle inequality fails at (5,4,13)",
+  "G3-22: b^II triangle inequality fails at (2,5,16)",
+  "G3-23: b^II triangle inequality fails at (12,3,14)",
+  "G4-21: b^II triangle inequality fails at (5,4,13)",
+  "G4-22: b^II triangle inequality fails at (2,5,16)",
+  "G4-23: b^II triangle inequality fails at (12,3,14)",
+  "G3-3: h- 45.2233345 differs from 20*h+ + max c = 49.73",
+  "G3-6: h- 22.06 differs from 20*h+ + max c = 20.66",
+  "G3-6: h- 33.38 differs from 20*h+ + max c = 31.98",
+  "G3-6: h- 33.44 differs from 20*h+ + max c = 32.04",
+  "G3-6: h- 46.23 differs from 20*h+ + max c = 44.83"
+ ],
+ "n_findings": 17
+}
