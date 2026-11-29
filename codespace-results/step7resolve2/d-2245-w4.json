@@ -1,0 +1,42 @@
+{
+ "plant": 2245,
+ "seq_workers": 4,
+ "budget_s": 0.0,
+ "max_s": 0.0,
+ "seed": 3245,
+ "solve_s": 300.1,
+ "problems": [],
+ "kpis": {
+  "changeover_minutes": 960.0,
+  "backlog_units_end": 0.0,
+  "setups": 329
+ },
+ "windows": [
+  {
+   "vars": 25263,
+   "rows": 8897,
+   "binaries": 2926,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0
+  },
+  {
+   "vars": 43778,
+   "rows": 15281,
+   "binaries": 5054,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "gap": 4.077429207734264e-05
+  }
+ ],
+ "dense_days": [
+  {
+   "day": 5,
+   "chunks": 139,
+   "wall_s": 154.3,
+   "problems": [],
+   "n_assignments": 139,
+   "time_limit_s": null,
+   "max_limit_s": 120.0
+  }
+ ],
+ "wall_total_s": 300.3
+}
