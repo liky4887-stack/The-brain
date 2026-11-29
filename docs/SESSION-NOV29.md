@@ -170,3 +170,9 @@ Consequence: still no isolated target for a cut or reformulation; G5 solver chan
 - v3 is merged as opt-in only (BRAIN_LINKING_M=v3, labelled test). The default stays v2.
 - v3 with column generation is MIXED: on seed 400012 v3 stalled on the progress guard (182 iterations, bound not certified) while v2 converged and was certified; on seed 500015 both were certified and v3 was faster (57.0 s against 155.0 s). See section 7. Cause not isolated.
 - The default does not change until the 400012 stall is resolved. No claim that v3 is better for CG is made anywhere in this repo.
+
+## 11. v3 with CG, seed 400012: repeat of the stall (user decision, 2026-11-29 10:34 PM)
+- Repeat (measured): job "cg (400012, v3)" of run 46296592733 was re-run once (run attempt 2, job 141484019992), same SHA 7fc13e1, same workflow file and packages, progress guard and budget unchanged, free GitHub runner (family runnervm3lb7s, 1 solver thread). Guard: weights_comparable, pools_same (hash 5535f5a3209663d0). Class: n=2, pools 0.9/0.9, 7 days, wall limit 1500 s, pricing limit 30 s, max_iter 400.
+- Result: "stalled: bound flat (progress guard)", not converged, bound not certified, 182 iterations, lower bound 1980.4545306543 (uncertified), master 1980.4546267. Attempt 1 gave 182 iterations and 1980.4545307. Wall 131.8 s against 107.6 s (runner load; not compared).
+- Status: the stall was seen in 2 of 2 runs of this configuration with identical iteration count and bound, so it is deterministic in this configuration, not a one-off. Cause not isolated; no hypothesis was tested. Only one repeat was run.
+- Decision: the v3-with-CG line on 400012 is closed here. The default stays v2. v3 with CG stays MIXED. Investigating the cause needs a new hypothesis and a guard or solver change, which is a separate decision.
