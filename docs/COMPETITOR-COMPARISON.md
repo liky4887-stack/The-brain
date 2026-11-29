@@ -156,3 +156,10 @@ Not pursued (reasons): GPU MIP (no GPU on free runners, vendors themselves say M
 - Reason codes are measured facts about the plan (`eligible_lines_full`, `capacity_free_before_due`, `not_produced_in_window`, `on_time`), not causes reported by the solver. For `capacity_free_before_due` the reason for the solver's choice is not determined.
 - Tested (measured): 5 tests in tests/test_why_late.py on toy plants.
 - Not measured: behaviour on plant-scale plans and rolling windows (reason: no run done). Limits (inference from code): bucket plans only, day granularity, no multi-level material causes, only demands due inside the window.
+
+### G4 licence check (2026-11-29): nothing run
+User decision: licences first; if a licence is unclear, run nothing.
+- Zenodo process-industries benchmark (doi 10.5281/zenodo.16545118, record page https://zenodo.org/records/16545118): the page text read by the fetch tool shows "Open" access but no licence name. Licence UNCLEAR, so nothing run. Open access is not a licence.
+- MIPLIB 2017 (https://miplib.zib.de/; paper https://link.springer.com/article/10.1007/s12532-020-00194-3): the paper states each submission carries its own licence, with CC BY-SA 4.0 as the default and others allowed. The licence is per instance and not checked for any instance here, so UNCLEAR per instance; nothing run.
+- Trigeiro lot-sizing instances: no source or licence page read in this session. UNCLEAR; nothing run.
+- Status: G4 not done. Reason: no licence verified. To proceed, pick specific instances and read their licence file first.
