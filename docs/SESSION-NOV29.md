@@ -47,3 +47,11 @@ Run 46258031633, SHA 51029a3 (same code, test change only). Monolith, pools 0.9/
 Machines: runnervm3lb7s family, except 500015 v2 600 on ip-10-0-135-204. Wall time for equal node counts differs between runs (97.5 vs 81.4 s), so wall times are not compared across runs. v2 and v3 optima agree, which is why they are compared at all.
 Sizes: 400012 v2 882 vars / 519 rows / 147 binaries, v3 1154 / 644 / 147. 500015 v2 966 / 559 / 161, v3 1270 / 702 / 161.
 Not measured: CG with v3, rolling windows (inv0), n>2, other pools or classes, other seeds. Reason: not run in this session.
+
+## 4. Dense-day budget measurement on plant 2245 day 5 (1 worker)
+Run 46262755315, SHA adaa62d (main be52027 plus a harness-only change to benchmarks/gate2m/resolve_dense.py), clean ubuntu-latest runner, 1 worker, same plant, seed and window plan. Dense and very-dense budget overridden in the harness (constants only, no solver edit) to start 1800 s, cap 5400 s. Day 5 has 137 chunks, above VERY_DENSE_DAY_CHUNKS (130), so the very-dense constants are the ones that matter.
+Result: plant problems none; day 5 one exact call of 2231.1 s returned 137 validated assignments; solve 2378.8 s. Optimality of the day was not recorded. Raw rows: monolith-results codespace-results/step7resolve3/.
+Reading: with the default very-dense budget (120 s) the same code was UNKNOWN (section 2); with a larger budget the day was decided. This run changed the budget only, so it does not separate the budget from the pin-fraction and escalation path. One run per config, no variance claim.
+Unexplained: the two INFEASIBLE exits (0.1 s each) in the default 1-worker run 46260627263 (bucket mix not realizable with true changeovers). Recorded as unexplained, not investigated.
+Owner decisions (relayed 4:22 PM): do not change the default now (one run, 2231 s is near the 5400 s cap, smallest sufficient budget unknown). The constants override stays in the harness and is not merged as a behaviour change.
+Next measurement (approved by the supervising agent under the owner's standing instruction): same day, 1 worker, budget 900 s start and cap, one run (branch step7-resolve4). Result will be added when available.
