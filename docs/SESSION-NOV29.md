@@ -133,3 +133,35 @@ Measured reading:
 3. Materials differ in weight: RAW-01 and RAW-03 carry the largest D-U and M-U on both seeds, RAW-02 and RAW-05 (400012) or RAW-00 and RAW-02 (500015) the smallest. The ranking is not the same on the two seeds in every place.
 Not shown: why. This does not isolate the mechanism (H2 convexification across the shared rows stays a hypothesis; the measured facts are only that a gap needs a binding pool row, it is carried by the supplier rows, no single material carries it and the effects are not additive). Not measured, with reasons: per-day splits (not run), pair or leave-one-out combinations (not run), other pool factors, other seeds, n > 2 (each row costs up to 900 s CG plus 600 s monolith; no run made).
 Consequence: a solver change for G5 (cuts, reformulation) has no isolated target, so it is NOT SUPPORTED by this measurement. A cut would be a guess. Supported next measurements, if the owner wants to continue: leave-one-out and pair runs on these two seeds (free CI, about 25 minutes per job).
+
+
+## 9. G5 leave-one-out and pair runs (measurement only, no solver change)
+Run 46300123981, SHA aae24f1, code on feat/g5-loo (same script as section 8, CMP_ONLY_MATERIAL now a list of the materials that bind). Class, weights (guard accepted), limits and machine family as in section 8 (n=2, 7 days, M v2, supplier factor 0.9 on the listed materials, others and all labor rows relaxed to 1e6 x loose cap, CG limit 900 s, monolith limit 600 s, gap target 0, 1 thread). "All but X" means the other five materials bind. All 14 jobs finished. The pools differ from the reference class on purpose.
+
+| seed | config | CG D (status, certified, iterations) | monolith M (status, gap) | (M-D)/M | note |
+|---|---|---|---|---|---|
+| 400012 | all but RAW-05 | 1922.76 (converged, true, 68) | 2314.89 (Optimal, gap 0) | 16.94% |  |
+| 400012 | all but RAW-04 | 1907.50 (converged, true, 68) | 2312.60 (time limit, gap 8.27%) | 17.52% | M is an incumbent (gap 8.27%, bound 2121.32); true optimum in [bound, M] |
+| 400012 | all but RAW-03 | 1862.34 (converged, true, 56) | 2249.92 (Optimal, gap 0) | 17.23% |  |
+| 400012 | all but RAW-02 | 1898.37 (STALLED, false, 156) | 2235.80 (Optimal, gap 0) | 15.09% | CG stalled, D is NOT a certified bound |
+| 400012 | all but RAW-01 | 1902.41 (converged, true, 57) | 2308.53 (time limit, gap 3.27%) | 17.59% | M is an incumbent (gap 3.27%, bound 2233.08); true optimum in [bound, M] |
+| 400012 | all but RAW-00 | 1918.63 (converged, true, 68) | 2340.72 (Optimal, gap 0) | 18.03% |  |
+| 400012 | pair RAW-01+RAW-03 bind | 1862.38 (converged, true, 31) | 2076.48 (Optimal, gap 0) | 10.31% |  |
+| 500015 | all but RAW-05 | 1888.42 (STALLED, false, 140) | 2257.07 (Optimal, gap 0) | 16.33% | CG stalled, D is NOT a certified bound |
+| 500015 | all but RAW-04 | 1914.06 (converged, true, 56) | 2321.15 (time limit, gap 5.47%) | 17.54% | M is an incumbent (gap 5.47%, bound 2194.30); true optimum in [bound, M] |
+| 500015 | all but RAW-03 | 1878.89 (converged, true, 43) | 2231.99 (time limit, gap 4.15%) | 15.82% | M is an incumbent (gap 4.15%, bound 2139.43); true optimum in [bound, M] |
+| 500015 | all but RAW-02 | 1913.79 (converged, true, 71) | 2312.76 (time limit, gap 4.83%) | 17.25% | M is an incumbent (gap 4.83%, bound 2201.08); true optimum in [bound, M] |
+| 500015 | all but RAW-01 | 1869.39 (converged, true, 51) | 2195.03 (time limit, gap 7.13%) | 14.84% | M is an incumbent (gap 7.13%, bound 2038.55); true optimum in [bound, M] |
+| 500015 | all but RAW-00 | 1899.26 (converged, true, 60) | 2256.88 (Optimal, gap 0) | 15.85% |  |
+| 500015 | pair RAW-01+RAW-03 bind | 1860.60 (converged, true, 37) | 2165.66 (Optimal, gap 0) | 14.09% |  |
+
+Reference rows (H2 ladder, all six supplier materials binding, same class): 400012 D 1922.76, M 2353.92 Optimal, 18.32%; 500015 D 1914.41, M 2321.23 incumbent (gap 4.87%), 17.53%.
+
+Measured reading:
+1. The pair RAW-01+RAW-03, the two heaviest single materials in section 8, gives 10.31% (400012) and 14.09% (500015), both with M Optimal. That is above either alone (400012: 5.36% and 5.50%; 500015: 8.13% and 7.16%) and below all six (18.32%, 17.53%).
+2. Dropping one material from the six lowers D and M, but the gap stays between 14.84% and 18.03% on all 12 "all but X" rows. Rows with a certified D and a proven-Optimal M: 16.94%, 17.23%, 18.03% (400012) and 15.85% (500015). The other rows carry the caveats in their notes (stalled CG or an incumbent M). No single removal brings the gap near the single-material values of section 8.
+3. Taken with section 8: single material 1.4 to 8.1%, the heaviest pair 10.3% and 14.1%, five materials 14.8 to 18.0%, all six 17.5 and 18.3%. So the gap rises as more materials bind together on these two seeds. Not claimed: monotonicity in general (pairs other than RAW-01+RAW-03 and triples were not run), or anything at other pool factors, seeds or n.
+4. Two CG runs stalled (400012 without RAW-02, 500015 without RAW-05): their D is a measured number, not a certified bound; their gap is shown for completeness only and is not used above.
+Hypothesis, not tested: the gap needs several binding rows at once because each plant can time-share a pool across days and the integer plans cannot (the convexification idea, H2). These runs do not isolate it.
+Not measured, with reasons: other pairs and triples (15 pairs per seed, not run: each job costs up to 900 s CG plus 600 s monolith); per-day splits; other seeds, factors and n > 2 (class fixed to the reference rows); proven optima where M is an incumbent (600 s limit).
+Consequence: still no isolated target for a cut or reformulation; G5 solver change stays NOT SUPPORTED by measurement.
