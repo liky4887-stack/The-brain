@@ -1,0 +1,863 @@
+{
+ "factor": 0.98,
+ "order": "best",
+ "monolith": 3057190.7370962035,
+ "mono_status": "Optimization terminated successfully. (H",
+ "status": "no solution found within limit (node limit 25)",
+ "nodes": 25,
+ "ub": null,
+ "lb": 3056997.8671832937,
+ "gap": null,
+ "ratio_ub_to_monolith": null,
+ "root_lp": 3056907.211455656,
+ "uncertified": 0,
+ "open_nodes": 26,
+ "open_ub_minus_lb": null,
+ "wall": 21.44,
+ "problems": [],
+ "first_incumbent": null,
+ "node_log": [
+  {
+   "node": 1,
+   "depth": 0,
+   "branch": "root",
+   "status": "converged",
+   "iters": 1,
+   "new_cols": 0,
+   "wall_s": 0.2,
+   "parent_lb": null,
+   "lp": 3056907.211455656,
+   "lb": 3056907.211455656,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.22933884297520596,
+   "n_cols": [
+    22,
+    25
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 2,
+    "zbar": 0.229339
+   }
+  },
+  {
+   "node": 2,
+   "depth": 1,
+   "branch": "plant 1 y[SKU-0005,2]=1",
+   "status": "converged",
+   "iters": 13,
+   "new_cols": 13,
+   "wall_s": 2.06,
+   "parent_lb": 3056907.211455656,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056907.211455656,
+   "lp_move_vs_parent": 38.53638393711299,
+   "lp": 3056945.7478395933,
+   "lb": 3056945.7478395933,
+   "certified": true,
+   "duplicate_column_events": 2,
+   "art": 0.0,
+   "frac_max": 0.07647159090909084,
+   "n_cols": [
+    23,
+    27
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 1,
+    "zbar": 0.923528
+   }
+  },
+  {
+   "node": 3,
+   "depth": 1,
+   "branch": "plant 1 y[SKU-0005,2]=0",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 1,
+   "wall_s": 0.35,
+   "parent_lb": 3056907.211455656,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056907.211455656,
+   "lp_move_vs_parent": 832488.9199558729,
+   "lp": 3889396.131411529,
+   "lb": 3889396.131411529,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.10283250026289192,
+   "n_cols": [
+    23,
+    11
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 1,
+    "zbar": 0.897167
+   }
+  },
+  {
+   "node": 4,
+   "depth": 2,
+   "branch": "plant 1 y[SKU-0000,1]=1",
+   "status": "converged",
+   "iters": 11,
+   "new_cols": 12,
+   "wall_s": 1.92,
+   "parent_lb": 3056945.7478395933,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 1,
+    "value": 1
+   },
+   "parent_lp": 3056945.7478395933,
+   "lp_move_vs_parent": 0.7624469054862857,
+   "lp": 3056946.510286499,
+   "lb": 3056946.510286499,
+   "certified": true,
+   "duplicate_column_events": 1,
+   "art": 0.0,
+   "frac_max": 0.24961403508772173,
+   "n_cols": [
+    25,
+    22
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 1,
+    "zbar": 0.750386
+   }
+  },
+  {
+   "node": 5,
+   "depth": 2,
+   "branch": "plant 1 y[SKU-0000,1]=0",
+   "status": "converged",
+   "iters": 10,
+   "new_cols": 10,
+   "wall_s": 1.0,
+   "parent_lb": 3056945.7478395933,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 1,
+    "value": 0
+   },
+   "parent_lp": 3056945.7478395933,
+   "lp_move_vs_parent": 1320789.5107190534,
+   "lp": 4377735.258558647,
+   "lb": 4377735.258558647,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.45046831955922895,
+   "n_cols": [
+    26,
+    24
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 1,
+    "zbar": 0.549532
+   }
+  },
+  {
+   "node": 6,
+   "depth": 3,
+   "branch": "plant 0 y[SKU-0000,1]=1",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 1,
+   "wall_s": 0.4,
+   "parent_lb": 3056946.510286499,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 1,
+    "value": 1
+   },
+   "parent_lp": 3056946.510286499,
+   "lp_move_vs_parent": 1.9368143836036325,
+   "lp": 3056948.4471008824,
+   "lb": 3056948.4471008824,
+   "certified": true,
+   "duplicate_column_events": 1,
+   "art": 0.0,
+   "frac_max": 0.06612026359143416,
+   "n_cols": [
+    10,
+    23
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 2,
+    "zbar": 0.06612
+   }
+  },
+  {
+   "node": 7,
+   "depth": 3,
+   "branch": "plant 0 y[SKU-0000,1]=0",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 1,
+   "wall_s": 0.24,
+   "parent_lb": 3056946.510286499,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 1,
+    "value": 0
+   },
+   "parent_lp": 3056946.510286499,
+   "lp_move_vs_parent": 8.428729464765638,
+   "lp": 3056954.9390159636,
+   "lb": 3056954.9390159636,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.28164912280702603,
+   "n_cols": [
+    16,
+    24
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 0,
+    "zbar": 0.718351
+   }
+  },
+  {
+   "node": 8,
+   "depth": 4,
+   "branch": "plant 1 y[SKU-0003,2]=0",
+   "status": "converged",
+   "iters": 8,
+   "new_cols": 13,
+   "wall_s": 0.97,
+   "parent_lb": 3056948.4471008824,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056948.4471008824,
+   "lp_move_vs_parent": 12.147271397989243,
+   "lp": 3056960.5943722804,
+   "lb": 3056960.5943722804,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.28174798174798993,
+   "n_cols": [
+    17,
+    25
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 2,
+    "zbar": 0.281748
+   }
+  },
+  {
+   "node": 9,
+   "depth": 4,
+   "branch": "plant 1 y[SKU-0003,2]=1",
+   "status": "converged",
+   "iters": 30,
+   "new_cols": 36,
+   "wall_s": 2.56,
+   "parent_lb": 3056948.4471008824,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056948.4471008824,
+   "lp_move_vs_parent": 46.69056219467893,
+   "lp": 3056995.137663077,
+   "lb": 3056995.137663077,
+   "certified": true,
+   "duplicate_column_events": 1,
+   "art": 0.0,
+   "frac_max": 0.053003011534498046,
+   "n_cols": [
+    24,
+    34
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 2,
+    "zbar": 0.053003
+   }
+  },
+  {
+   "node": 10,
+   "depth": 4,
+   "branch": "plant 0 y[SKU-0000,0]=1",
+   "status": "converged",
+   "iters": 1,
+   "new_cols": 0,
+   "wall_s": 0.22,
+   "parent_lb": 3056954.9390159636,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 0,
+    "value": 1
+   },
+   "parent_lp": 3056954.9390159636,
+   "lp_move_vs_parent": 3.3060132660903037,
+   "lp": 3056958.2450292297,
+   "lb": 3056958.2450292297,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.17616144975288206,
+   "n_cols": [
+    3,
+    59
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 1,
+    "zbar": 0.176161
+   }
+  },
+  {
+   "node": 11,
+   "depth": 4,
+   "branch": "plant 0 y[SKU-0000,0]=0",
+   "status": "converged",
+   "iters": 1,
+   "new_cols": 0,
+   "wall_s": 0.18,
+   "parent_lb": 3056954.9390159636,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 0,
+    "value": 0
+   },
+   "parent_lp": 3056954.9390159636,
+   "lp_move_vs_parent": 2047289.6809975556,
+   "lp": 5104244.620013519,
+   "lb": 5104244.620013519,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.11086354647330177,
+   "n_cols": [
+    13,
+    59
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0005",
+    "day": 1,
+    "zbar": 0.889136
+   }
+  },
+  {
+   "node": 12,
+   "depth": 5,
+   "branch": "plant 1 y[SKU-0003,1]=0",
+   "status": "converged",
+   "iters": 7,
+   "new_cols": 12,
+   "wall_s": 0.64,
+   "parent_lb": 3056958.2450292297,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 1,
+    "value": 0
+   },
+   "parent_lp": 3056958.2450292297,
+   "lp_move_vs_parent": 15.925083735957742,
+   "lp": 3056974.1701129656,
+   "lb": 3056974.1701129656,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.32600609756097704,
+   "n_cols": [
+    9,
+    52
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0001",
+    "day": 1,
+    "zbar": 0.326006
+   }
+  },
+  {
+   "node": 13,
+   "depth": 5,
+   "branch": "plant 1 y[SKU-0003,1]=1",
+   "status": "converged",
+   "iters": 15,
+   "new_cols": 18,
+   "wall_s": 1.67,
+   "parent_lb": 3056958.2450292297,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 1,
+    "value": 1
+   },
+   "parent_lp": 3056958.2450292297,
+   "lp_move_vs_parent": 39.62215406401083,
+   "lp": 3056997.8671832937,
+   "lb": 3056997.8671832937,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.07647593613267845,
+   "n_cols": [
+    14,
+    26
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 2,
+    "zbar": 0.076476
+   }
+  },
+  {
+   "node": 14,
+   "depth": 5,
+   "branch": "plant 0 y[SKU-0000,2]=0",
+   "status": "converged",
+   "iters": 3,
+   "new_cols": 3,
+   "wall_s": 0.47,
+   "parent_lb": 3056960.5943722804,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056960.5943722804,
+   "lp_move_vs_parent": 802683.9607233377,
+   "lp": 3859644.555095618,
+   "lb": 3859644.555095618,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.0745338983050818,
+   "n_cols": [
+    19,
+    38
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "zbar": 0.074534
+   }
+  },
+  {
+   "node": 15,
+   "depth": 5,
+   "branch": "plant 0 y[SKU-0000,2]=1",
+   "status": "converged",
+   "iters": 12,
+   "new_cols": 19,
+   "wall_s": 1.19,
+   "parent_lb": 3056960.5943722804,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0000",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056960.5943722804,
+   "lp_move_vs_parent": 35.91260090004653,
+   "lp": 3056996.5069731805,
+   "lb": 3056996.5069731805,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.09529661016948979,
+   "n_cols": [
+    18,
+    46
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "zbar": 0.095297
+   }
+  },
+  {
+   "node": 16,
+   "depth": 6,
+   "branch": "plant 0 y[SKU-0001,1]=0",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 2,
+   "wall_s": 0.19,
+   "parent_lb": 3056974.1701129656,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0001",
+    "day": 1,
+    "value": 0
+   },
+   "parent_lp": 3056974.1701129656,
+   "lp_move_vs_parent": 15.298541165422648,
+   "lp": 3056989.468654131,
+   "lb": 3056989.468654131,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.41085399449035953,
+   "n_cols": [
+    9,
+    59
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 1,
+    "zbar": 0.589146
+   }
+  },
+  {
+   "node": 17,
+   "depth": 6,
+   "branch": "plant 0 y[SKU-0001,1]=1",
+   "status": "converged",
+   "iters": 3,
+   "new_cols": 4,
+   "wall_s": 0.46,
+   "parent_lb": 3056974.1701129656,
+   "branch_meta": {
+    "plant": 0,
+    "sku": "SKU-0001",
+    "day": 1,
+    "value": 1
+   },
+   "parent_lp": 3056974.1701129656,
+   "lp_move_vs_parent": 33.69969515316188,
+   "lp": 3057007.869808119,
+   "lb": 3057007.869808119,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.20982074263764397,
+   "n_cols": [
+    8,
+    61
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0007",
+    "day": 0,
+    "zbar": 0.209821
+   }
+  },
+  {
+   "node": 18,
+   "depth": 7,
+   "branch": "plant 1 y[SKU-0005,1]=1",
+   "status": "converged",
+   "iters": 13,
+   "new_cols": 14,
+   "wall_s": 1.28,
+   "parent_lb": 3056989.468654131,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 1,
+    "value": 1
+   },
+   "parent_lp": 3056989.468654131,
+   "lp_move_vs_parent": 20.53975396603346,
+   "lp": 3057010.008408097,
+   "lb": 3057010.008408097,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.3467349551856582,
+   "n_cols": [
+    11,
+    20
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0007",
+    "day": 0,
+    "zbar": 0.346735
+   }
+  },
+  {
+   "node": 19,
+   "depth": 7,
+   "branch": "plant 1 y[SKU-0005,1]=0",
+   "status": "converged",
+   "iters": 1,
+   "new_cols": 0,
+   "wall_s": 0.08,
+   "parent_lb": 3056989.468654131,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0005",
+    "day": 1,
+    "value": 0
+   },
+   "parent_lp": 3056989.468654131,
+   "lp_move_vs_parent": 1069269.343558025,
+   "lp": 4126258.812212156,
+   "lb": 4126258.812212156,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.20982074263764386,
+   "n_cols": [
+    11,
+    53
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0007",
+    "day": 0,
+    "zbar": 0.209821
+   }
+  },
+  {
+   "node": 20,
+   "depth": 5,
+   "branch": "plant 1 y[SKU-0000,2]=0",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 1,
+   "wall_s": 0.23,
+   "parent_lb": 3056995.137663077,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056995.137663077,
+   "lp_move_vs_parent": 1.523803032003343,
+   "lp": 3056996.661466109,
+   "lb": 3056996.661466109,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.11405932203389858,
+   "n_cols": [
+    37,
+    33
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "zbar": 0.114059
+   }
+  },
+  {
+   "node": 21,
+   "depth": 5,
+   "branch": "plant 1 y[SKU-0000,2]=1",
+   "status": "converged",
+   "iters": 17,
+   "new_cols": 19,
+   "wall_s": 2.24,
+   "parent_lb": 3056995.137663077,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0000",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056995.137663077,
+   "lp_move_vs_parent": 47.30097739305347,
+   "lp": 3057042.43864047,
+   "lb": 3057042.43864047,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.058415584415584525,
+   "n_cols": [
+    40,
+    32
+   ],
+   "branch_on": {
+    "plant": 0,
+    "sku": "SKU-0003",
+    "day": 0,
+    "zbar": 0.058416
+   }
+  },
+  {
+   "node": 22,
+   "depth": 6,
+   "branch": "plant 1 y[SKU-0006,2]=0",
+   "status": "converged",
+   "iters": 2,
+   "new_cols": 1,
+   "wall_s": 0.23,
+   "parent_lb": 3056996.5069731805,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056996.5069731805,
+   "lp_move_vs_parent": 3.0613371515646577,
+   "lp": 3056999.568310332,
+   "lb": 3056999.568310332,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.10014827018121907,
+   "n_cols": [
+    19,
+    41
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0003",
+    "day": 1,
+    "zbar": 0.100148
+   }
+  },
+  {
+   "node": 23,
+   "depth": 6,
+   "branch": "plant 1 y[SKU-0006,2]=1",
+   "status": "converged",
+   "iters": 12,
+   "new_cols": 13,
+   "wall_s": 1.05,
+   "parent_lb": 3056996.5069731805,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056996.5069731805,
+   "lp_move_vs_parent": 44.82755646808073,
+   "lp": 3057041.3345296485,
+   "lb": 3057041.3345296485,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.06379924953095586,
+   "n_cols": [
+    21,
+    24
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0001",
+    "day": 0,
+    "zbar": 0.063799
+   }
+  },
+  {
+   "node": 24,
+   "depth": 6,
+   "branch": "plant 1 y[SKU-0006,2]=0",
+   "status": "converged",
+   "iters": 1,
+   "new_cols": 0,
+   "wall_s": 0.19,
+   "parent_lb": 3056996.661466109,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "value": 0
+   },
+   "parent_lp": 3056996.661466109,
+   "lp_move_vs_parent": 1345892.951133885,
+   "lp": 4402889.612599994,
+   "lb": 4402889.612599994,
+   "certified": true,
+   "duplicate_column_events": 0,
+   "art": 0.0,
+   "frac_max": 0.11695410292072261,
+   "n_cols": [
+    43,
+    26
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0004",
+    "day": 1,
+    "zbar": 0.883046
+   }
+  },
+  {
+   "node": 25,
+   "depth": 6,
+   "branch": "plant 1 y[SKU-0006,2]=1",
+   "status": "converged",
+   "iters": 16,
+   "new_cols": 18,
+   "wall_s": 1.43,
+   "parent_lb": 3056996.661466109,
+   "branch_meta": {
+    "plant": 1,
+    "sku": "SKU-0006",
+    "day": 2,
+    "value": 1
+   },
+   "parent_lp": 3056996.661466109,
+   "lp_move_vs_parent": 44.300800329074264,
+   "lp": 3057040.962266438,
+   "lb": 3057040.962266438,
+   "certified": true,
+   "duplicate_column_events": 1,
+   "art": 0.0,
+   "frac_max": 0.07183588317107015,
+   "n_cols": [
+    46,
+    22
+   ],
+   "branch_on": {
+    "plant": 1,
+    "sku": "SKU-0004",
+    "day": 1,
+    "zbar": 0.928164
+   }
+  }
+ ]
+}
