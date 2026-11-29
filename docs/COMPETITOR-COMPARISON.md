@@ -144,3 +144,9 @@ Not pursued (reasons): GPU MIP (no GPU on free runners, vendors themselves say M
 - Tested (measured): 8 new tests in tests/test_priority_maxlateness.py plus guard tests; a bit-identity test shows the default objective is unchanged.
 - Not measured: effect on plant-scale rows (no run done; reason: no new 2245 runs without a measured reason).
 - Limits (inference from code): priority is resolved per SKU, not per demand; backlog carried into a later rolling window loses its maxlateness bound; the 1/(1+p) mapping is judgment, not calibrated.
+
+### G2 implemented (opt-in), merged at 6df3a7a (CI green on that SHA)
+- What: `ObjectiveWeights.safety_weight` (default 0.0). When above 0, each active SKU's `Buffer.minimum` is a soft target; a shortfall variable per SKU-day is priced at `safety_weight`. Soft, so it cannot make a window infeasible. The weights guard refuses rows with different values.
+- Tested (measured): 6 tests in tests/test_safety_stock.py: default bit-identical, stock built when on (80 vs 50 units on a toy case), soft with an unreachable minimum, zero minimum adds nothing, guard.
+- Not measured: plant-scale effect and rolling windows (reason: no run done; no new 2245 runs).
+- Limits (inference from code): SKUs with no demand in the window get no term; `safety_weight` must exceed `early` to hold stock.
