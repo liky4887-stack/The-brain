@@ -165,3 +165,8 @@ Measured reading:
 Hypothesis, not tested: the gap needs several binding rows at once because each plant can time-share a pool across days and the integer plans cannot (the convexification idea, H2). These runs do not isolate it.
 Not measured, with reasons: other pairs and triples (15 pairs per seed, not run: each job costs up to 900 s CG plus 600 s monolith); per-day splits; other seeds, factors and n > 2 (class fixed to the reference rows); proven optima where M is an incumbent (600 s limit).
 Consequence: still no isolated target for a cut or reformulation; G5 solver change stays NOT SUPPORTED by measurement.
+
+## 10. Linking v3 status statement (user decision, 2026-11-29 9:59 PM)
+- v3 is merged as opt-in only (BRAIN_LINKING_M=v3, labelled test). The default stays v2.
+- v3 with column generation is MIXED: on seed 400012 v3 stalled on the progress guard (182 iterations, bound not certified) while v2 converged and was certified; on seed 500015 both were certified and v3 was faster (57.0 s against 155.0 s). See section 7. Cause not isolated.
+- The default does not change until the 400012 stall is resolved. No claim that v3 is better for CG is made anywhere in this repo.
