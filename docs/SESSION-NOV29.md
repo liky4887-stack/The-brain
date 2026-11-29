@@ -78,3 +78,32 @@ Correction: the 900 s row in section 4 (139 chunks) and the 1800 s row (137 chun
 - The 137 vs 139 comparison is two different inputs.
 - 900 s suffices for the 139-chunk input only. The 137-chunk input was never tried at 900 s. The smallest sufficient budget for either input is unknown.
 - Default unchanged. No further run on plant 2245 until the owner decides.
+
+## 7. Linking v3 in rolling windows and CG (G6), labelled test, opt-in only
+Code: v3 now accepts opening stock (inv0) and backlog (extra_due_day0): opening stock serves the earliest demand first, and the demand left over is what production covers. Tests (tests/test_linking_v3.py) show the same optimum as v2 on 4 plants (v2 objective = v3 objective + the constant holding charge of the opening stock, computed in the test), a rolling run (valid, covered, no wild overproduction) and CG (same converged bound as v2 on the test plants). v3 refuses priority_weighting, enforce_maxlateness and safety_weight (not modelled); it is never the default (BRAIN_LINKING_M=v3).
+
+Benchmarks, run 46296592733, SHA 7fc13e1, runner family runnervm3lb7s, one job per runner, 1 solver thread. Weights 50/1000/0.001 (the guard accepted the reference rows), pools_same on all CG rows.
+
+CG, n=2, pools 0.9/0.9, 7 days, wall limit 1500 s, pricing limit 30 s, max_iter 400:
+
+| seed | M | status | certified | iterations | lower bound | wall |
+|---|---|---|---|---|---|---|
+| 400012 | v2 | converged (exact pricing) | yes | 92 | 1980.4546195 | 108.9 s |
+| 400012 | v3 | STALLED, bound flat (progress guard) | NO | 182 | 1980.4545307 (not a certified bound) | 107.6 s |
+| 500015 | v2 | converged (exact pricing) | yes | 90 | 1945.1305924 | 155.0 s |
+| 500015 | v3 | converged (exact pricing) | yes | 86 | 1945.1305925 | 57.0 s |
+
+Reading (measured): on 500015 both are certified and agree to 7e-8 relative; v3 took 57.0 s against 155.0 s. On 400012 v3 did NOT converge: the progress guard stopped it with the master value 4.5e-8 relative below v2's certified value; that number is not a certified bound. So CG with v3 is MIXED (1 of 2 seeds stalled). Cause not isolated (hypothesis only: not tested). Wall times of different runs are not compared as proof of speed (two seeds, one run each).
+
+Rolling, synthetic plant 3 lines / 30 SKUs / 14 days, window 7, freeze 3, 4 windows, chg allowance 0.3, bucket limit 60 s, seq limit 10 s (class differs from the CG rows; not compared with them):
+
+| seed | M | wall | problems | proxy cost | note |
+|---|---|---|---|---|---|
+| 101 | v2 | 63.1 s | 0 | 2135.168 | at least one window ended at the 60 s bucket limit |
+| 101 | v3 | 60.5 s | 0 | 2122.820 | same; plans differ, so the cost difference is NOT a claim |
+| 202 | v2 | 7.1 s | 0 | 2029.5628306881 | |
+| 202 | v3 | 2.1 s | 0 | 2029.5628307209 | equal to 1.6e-8 relative |
+
+Reading (measured): v3 ran every rolling window with inv0 and backlog, 0 problems, backlog at end about 1e-11. n=2 seeds only; on 202 same cost and shorter wall.
+Not measured: more seeds, larger rolling classes, CG classes beyond n=2, 900 s limit. Reason: not run in this session.
+Status: monolith supported (section 3), rolling supported at this size, CG mixed. v3 stays opt-in and labelled.
