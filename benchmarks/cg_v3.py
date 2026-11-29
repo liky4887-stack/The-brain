@@ -50,7 +50,7 @@ def main(seed, limit, out, mr_dir):
         return 3
     facs = [p.factory for p in ps]
     res = {"seed": seed, "linking_m": ver, "wall_limit_s": limit,
-           "sha": cc._sha(), "machine": os.uname().nodename,
+           "sha": cc._sha(), "master_dual_check": os.environ.get("BRAIN_CG_MASTER_CHECK", "0"), "machine": os.uname().nodename,
            "weights_verdict": wv, "pools_hash": h,
            "pools_verdict": "pools_same",
            "class": {"n": n, "supplier": cc.SUPPLIER_FACTOR,

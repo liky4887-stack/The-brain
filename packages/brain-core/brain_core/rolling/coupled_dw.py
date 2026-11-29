@@ -104,6 +104,26 @@ def _proven_optimal(b) -> bool:
         ("Optimal" in b.status or b.status == "no-demand")
 
 
+# OPT-IN (default OFF, BRAIN_CG_MASTER_CHECK=1): after the restricted master
+# LP, measure the most negative reduced cost over the master's OWN columns at
+# the returned duals. For an optimal LP it is >= -MASTER_DUAL_TOL. MEASURED on
+# seed 400012 with linking-M v3 (docs/SESSION-NOV29.md section 12): HiGHS with
+# presolve returned status "optimal" with a column at -9.6e-5, and the same
+# master re-solved with presolve off gave a lower objective and min reduced
+# cost -9.5e-8. With the check on, a violation triggers one re-solve without
+# presolve; the better result is used and the event is recorded in status.
+import os as _os  # noqa: E402
+MASTER_DUAL_CHECK = _os.environ.get("BRAIN_CG_MASTER_CHECK", "0") == "1"
+MASTER_DUAL_TOL = 1e-6
+
+
+def _min_rc(res, c, A_ub, A_eq):
+    import numpy as np
+    rc = c - A_ub.T @ np.asarray(res.ineqlin.marginals) \
+        - A_eq.T @ np.asarray(res.eqlin.marginals)
+    return float(rc.min())
+
+
 def _solve_master(colsets, pools, caps):
     """Restricted master LP. pools: ordered pool keys; caps: aligned.
     Returns (objective, link_duals (u_r <= 0), conv_duals (sigma_p),
@@ -163,8 +183,31 @@ def _solve_master(colsets, pools, caps):
                         f"({res.message}) {_t.monotonic() - t0:.2f}s")
         if res.status == 0:
             break
-    first_msg = None if len(attempts) == 1 and res.status == 0 else \
-        "attempts: " + " | ".join(attempts) + f"; {size}"
+    dual_note = None
+    if MASTER_DUAL_CHECK and res.status == 0:
+        _A_ub, _A_eq = A_ub.tocsr(), A_eq.tocsr()
+        rc0 = _min_rc(res, c, _A_ub, _A_eq) / scale
+        if rc0 < -MASTER_DUAL_TOL:
+            r2 = linprog(c, A_ub=_A_ub, b_ub=np.array(caps, dtype=float),
+                         A_eq=_A_eq, b_eq=np.ones(n_plants),
+                         bounds=(0.0, None), method="highs",
+                         options={"primal_feasibility_tolerance": MASTER_LP_TOL,
+                                  "dual_feasibility_tolerance": MASTER_LP_TOL,
+                                  "presolve": False})
+            rc1 = _min_rc(r2, c, _A_ub, _A_eq) / scale if r2.status == 0 \
+                else None
+            used = r2.status == 0 and rc1 > rc0
+            dual_note = (f"dual check: min reduced cost {rc0:.3g} < "
+                         f"-{MASTER_DUAL_TOL:g} with presolve; re-solve "
+                         f"without presolve gave "
+                         f"{'status ' + str(r2.status) if rc1 is None else format(rc1, '.3g')}"
+                         f"{'; used' if used else '; NOT used'}")
+            if used:
+                res = r2
+    first_msg = None if (len(attempts) == 1 and res.status == 0
+                         and dual_note is None) else \
+        "attempts: " + " | ".join(attempts) + f"; {size}" + \
+        (f"; {dual_note}" if dual_note else "")
     if res.status != 0:
         return (None, None, None, None,
                 f"master LP failed; retries highs-ipm/highs-ds also failed; "
