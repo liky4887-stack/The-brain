@@ -150,3 +150,9 @@ Not pursued (reasons): GPU MIP (no GPU on free runners, vendors themselves say M
 - Tested (measured): 6 tests in tests/test_safety_stock.py: default bit-identical, stock built when on (80 vs 50 units on a toy case), soft with an unreachable minimum, zero minimum adds nothing, guard.
 - Not measured: plant-scale effect and rolling windows (reason: no run done; no new 2245 runs).
 - Limits (inference from code): SKUs with no demand in the window get no term; `safety_weight` must exceed `early` to hold stock.
+
+### G3 implemented (analysis only), branch feat/why-late
+- What: `brain_core/rolling/why_late.py`, `why_late(...)`: pegs a bucket plan's production to demands FIFO per SKU and returns, per demand, covered day, lateness in days and a reason code. No solver input changes.
+- Reason codes are measured facts about the plan (`eligible_lines_full`, `capacity_free_before_due`, `not_produced_in_window`, `on_time`), not causes reported by the solver. For `capacity_free_before_due` the reason for the solver's choice is not determined.
+- Tested (measured): 5 tests in tests/test_why_late.py on toy plants.
+- Not measured: behaviour on plant-scale plans and rolling windows (reason: no run done). Limits (inference from code): bucket plans only, day granularity, no multi-level material causes, only demands due inside the window.
