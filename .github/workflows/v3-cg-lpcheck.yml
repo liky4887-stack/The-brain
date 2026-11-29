@@ -1,8 +1,8 @@
 name: v3-cg-lpcheck
-# CG with the opt-in master dual check ON (BRAIN_CG_MASTER_CHECK=1). LABELLED TEST. Trigger: push to v3-cg-lpcheck/run.
+# CG with the opt-in master dual check ON (BRAIN_CG_MASTER_CHECK=1). LABELLED TEST. Trigger: push to v3-cg-lpcheck2/run.
 on:
   push:
-    branches: [v3-cg-lpcheck/run]
+    branches: [v3-cg-lpcheck2/run]
 
 permissions:
   contents: read
@@ -34,14 +34,14 @@ jobs:
           CMP_SUPPLIER_FACTOR: "0.9"
           CMP_LABOR_FACTOR: "0.9"
           BRAIN_LINKING_M: ${{ matrix.ver }}
-          BRAIN_CG_MASTER_CHECK: "1"
+          BRAIN_CG_MASTER_CHECK: ${{ matrix.chk }}
           CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner, 1 solver thread"
         run: |
           mkdir -p out
-          python benchmarks/cg_master_lpcheck.py ${{ matrix.seed }} 1500 out/cgc-${{ matrix.seed }}-${{ matrix.ver }}.json mr | tee out/ws.txt
+          python benchmarks/cg_master_lpcheck.py ${{ matrix.seed }} 1500 out/lp-${{ matrix.seed }}-${{ matrix.ver }}-${{ matrix.chk }}.json mr | tee out/ws.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lp-${{ matrix.seed }}-${{ matrix.ver }}
+          name: lp-${{ matrix.seed }}-${{ matrix.ver }}-${{ matrix.chk }}
           path: out
           retention-days: 30
