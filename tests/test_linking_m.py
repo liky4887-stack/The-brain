@@ -51,7 +51,7 @@ def test_v2_is_the_per_line_sum_and_stays_tight():
 
 
 def test_bad_version_refused(monkeypatch):
-    monkeypatch.setenv("BRAIN_LINKING_M", "v3")
+    monkeypatch.setenv("BRAIN_LINKING_M", "v9")
     with pytest.raises(ValueError):
         T.linking_m_version()
 
