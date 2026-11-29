@@ -261,3 +261,22 @@ Conclusions that follow from the measurements (the first two are measured, the t
 3. INFERENCE (not separately tested): the "certified" bound of v2 and v3-check-off on 600018 (2043.0566715) is then ABOVE a feasible value of the full LP, by 3.4e-3 (1.65e-6 relative), so it cannot be the exact LP optimum. Possible explanation (hypothesis, untested): in those runs the final pricing found no column below -1e-6 although a column existed that improves the master; the final masters of those runs themselves solve consistently (section 14). Which of the two runs' pricing missed which columns was not examined.
 Effect on earlier statements: the sentence in section 13 that v2's value is the reference is withdrawn for 600018. On 400012, 500015 and 300009 the check-on and v2 bounds agree to 2e-10 or better; those agreements are unchanged but say nothing about whether those v2 bounds are exact LP optima.
 Status: check stays opt-in, default v2. 600018 stays OPEN: the exact LP optimum is not established (it is at most 2043.0532992). Not run: 800024, 900027, and a pricing check (re-pricing the v2 final duals against the columns of the check-on pool).
+
+## 16. 600018 re-pricing test (read-only, no solver or model change)
+
+Class: seed 600018, n=2, pools 0.9/0.9, 7 days, 1500 s limit, weights 50/1000/0.001 (weights_comparable, pools_hash ae9d0c72262ef285), GitHub Actions runner runnervm3lb7s, one job per 4-vCPU runner, 1 solver thread. Script `benchmarks/cg_reprice.py`, bench SHA 1032c5caa8bd9a652ff09caee7932ebc503f209c, run 46317642716.
+
+Precision point (measured from the columns themselves, not a hypothesis): a valid solution on real columns proves the full optimum is <= 2043.0532992, so v2's 2043.0566715 cannot be a valid lower bound on this instance. "v2 pricing missed a column" was a hypothesis until this test.
+
+Method: each CG run in its own process (A: v2, check off; B: v3, check on). An earlier attempt that ran A and B in one process (run 46317252484, SHA fc84762) did NOT reproduce B (56 iterations, 2043.0566716 instead of 62 iterations, 2043.0532992). That is a finding: check-on results depend on process state, and the cause is untested. The separate-process run reproduced B exactly. Each final pool was dumped, its master re-solved, and every column of the other pool priced at those duals in exact rational arithmetic (reduced cost = cost - u.usage - sigma).
+
+Measured, separate processes:
+- A (v2, check off): 54 iterations, certified, 2043.0566714892, columns [53, 49]. Re-solved master 2043.0566714892.
+- B (v3, check on): 62 iterations, certified, 2043.0532992371, columns [61, 55]. Re-solved master 2043.0532992371.
+- B's 116 columns priced at A's final duals: min reduced cost -1.82e-7, 0 below -tolerance (1e-6).
+- A's 102 columns priced at B's final duals: min reduced cost -5.82e-7, 0 below -tolerance.
+- Sanity, each pool at its own duals: A min -2.26e-7, B min -4.84e-7, 0 below -tolerance.
+
+Result: no column of the check-on pool has reduced cost below -tolerance at v2's final duals. The test did not find a missed column. "v2 pricing missed a column" is NOT supported by this test (within the pool B generated). Limits of this test: it prices only the columns B generated, not the full column space, and the reduced costs of up to -1.8e-7 are within the tolerance, so a larger-scale miss would show only if B's pool contained it. The cause of v2's too-high bound on this instance therefore remains OPEN, with the master solve (HiGHS suboptimal "optimal", sections 12 to 15) as the measured candidate, not a proven cause.
+
+Status: check opt-in (BRAIN_CG_MASTER_CHECK, default off), default linking M v2, 600018 OPEN, seeds 800024 and 900027 not run.
