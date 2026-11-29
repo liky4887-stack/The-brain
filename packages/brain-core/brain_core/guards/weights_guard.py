@@ -19,6 +19,7 @@ from __future__ import annotations
 from .anomaly import Finding
 
 KEYS = ("setup", "late", "early")
+FLAGS = ("priority_weighting", "enforce_maxlateness")
 
 
 def row_weights(row: dict) -> dict | None:
@@ -26,7 +27,11 @@ def row_weights(row: dict) -> dict | None:
     if w is None and isinstance(row.get("manifest"), dict):
         w = row["manifest"].get("weights")        # cg_trace rows seal it here
     if isinstance(w, dict) and all(k in w for k in ("setup", "late")):
-        return {k: float(w[k]) for k in KEYS if k in w}
+        out = {k: float(w[k]) for k in KEYS if k in w}
+        # opt-in objective switches (absent = False = the default objective)
+        for flag in FLAGS:
+            out[flag] = 1.0 if w.get(flag) else 0.0
+        return out
     cal = row.get("calibration")
     if isinstance(cal, dict) and "setup_weight" in cal:
         return {"setup": float(cal["setup_weight"]),
@@ -45,7 +50,7 @@ def compare_weights(a: dict, b: dict) -> list[Finding]:
                                "comparison undecidable, not a pass"))
     if wa is None or wb is None:
         return out
-    diffs = {k: (wa[k], wb[k]) for k in KEYS
+    diffs = {k: (wa[k], wb[k]) for k in KEYS + FLAGS
              if k in wa and k in wb
              and abs(wa[k] - wb[k]) > 1e-9 * max(1.0, abs(wa[k]))}
     if diffs:

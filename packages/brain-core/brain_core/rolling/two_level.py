@@ -57,11 +57,30 @@ class ObjectiveWeights:
         (2 - efficiency) - a documented PROXY: the records carry
         line efficiency, not power draw, so "energy" here means
         "prefer the efficient lines".
+    priority_weighting: opt-in (default False, objective unchanged).
+        Scales each SKU's lateness weight by its quantity-weighted
+        demand priority factor (frePPLe convention, lower number =
+        more important): factor(p) = (1 + pmin) / (1 + p), where pmin
+        is the lowest priority number among the window's demands, so
+        the most important demand keeps weight `late` and every
+        factor is in (0, 1]. All priorities equal gives factor 1 for
+        every SKU, i.e. the unchanged objective. Resolution is per
+        SKU: demands of one SKU share one weight (the bucket model
+        aggregates demand per SKU-day). The mapping 1/(1+p) is a
+        judgment, not a measured calibration.
+    enforce_maxlateness: opt-in (default False). A demand with
+        maxlateness m must be covered by due day + ceil(m / 1 day)
+        (hard bound, FIFO per SKU). A window that cannot meet it is
+        reported infeasible, never silently late. Demands carried
+        into a later rolling window as backlog lose their bound there
+        (backlog is folded into day-0 demand), a documented limit.
     """
     setup: float = SETUP_W
     late: float = LATE_W
     early: float = EARLY_W
     energy: float = 0.0
+    priority_weighting: bool = False
+    enforce_maxlateness: bool = False
 
 
 DEFAULT_WEIGHTS = ObjectiveWeights()
@@ -238,12 +257,14 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     back0 = extra_due_day0 or {}
     dem: dict[str, list[float]] = {}
     skipped = 0
+    dem_meta: list[tuple] = []   # (sku, due day, qty, priority, maxlateness)
     for d in factory.demands:
         day = due_day(d.due, horizon_start)
         if not (0 <= day < days):
             skipped += 1
             continue
         dem.setdefault(d.item, [0.0] * days)[day] += d.quantity
+        dem_meta.append((d.item, day, d.quantity, d.priority, d.maxlateness))
     for s, q in back0.items():
         dem.setdefault(s, [0.0] * days)[0] += q
     active = sorted(s for s, ds in dem.items()
@@ -270,6 +291,16 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
         c[j] = weights.setup
     for j in loidx.values():
         c[j] = weights.late
+    if weights.priority_weighting and dem_meta:
+        pmin = min(m[3] for m in dem_meta)
+        num: dict[str, float] = {}
+        den: dict[str, float] = {}
+        for (s_, _day, q_, p_, _ml) in dem_meta:
+            num[s_] = num.get(s_, 0.0) + q_ * (1.0 + pmin) / (1.0 + p_)
+            den[s_] = den.get(s_, 0.0) + q_
+        for (s_, t_), j in loidx.items():
+            if s_ in num:
+                c[j] = weights.late * num[s_] / den[s_]
     for j in eidx.values():
         c[j] = weights.early
     if weights.energy:
@@ -347,6 +378,25 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     for j in yidx.values():
         ub[j] = 1.0
         integ[j] = 1
+    if weights.enforce_maxlateness:
+        # hard lateness bound: by day dd + L the cumulative coverage
+        # must include every demand due <= dd (FIFO per SKU), so the
+        # lateness variable at day t is at most cum(t) - required(t)
+        for s_ in active:
+            cum_s, run = [], 0.0
+            for t_ in range(days):
+                run += dem[s_][t_]
+                cum_s.append(run)
+            hard = []   # (deadline day, cumulative demand due by then)
+            for (ms, dd, _q, _p, ml) in dem_meta:
+                if ms != s_ or ml is None:
+                    continue
+                L = max(0, -(-int(ml.total_seconds()) // 86400))
+                hard.append((dd + L, cum_s[dd]))
+            for t_ in range(days):
+                req = max([r for (dl, r) in hard if dl <= t_], default=None)
+                if req is not None:
+                    ub[loidx[(s_, t_)]] = max(0.0, cum_s[t_] - req)
     A = coo_matrix((vals, (rows, cols)), shape=(len(rhs), n_vars)).tocsr()
     mip = MIP("buckets", c, A, tuple(sense), np.array(rhs, dtype=float),
               lb, ub, integ, tuple(fam_rows))
