@@ -1,0 +1,2 @@
+DENSE {"day": 5, "chunks": 137, "wall_s": 1800.1, "problems": [], "n_assignments": 137, "time_limit_s": null, "max_limit_s": 5400.0}
+RESULT {"plant": 2245, "seq_workers": 1, "problems": [], "dense_days": [{"day": 5, "chunks": 137, "wall_s": 1800.1, "problems": [], "n_assignments": 137, "time_limit_s": null, "max_limit_s": 5400.0}], "wall_total_s": 1947.9}

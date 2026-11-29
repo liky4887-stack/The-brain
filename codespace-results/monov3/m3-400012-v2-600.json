@@ -1,0 +1,36 @@
+{
+ "seed": 400012,
+ "linking_m": "v2",
+ "limit_s": 600.0,
+ "sha": "51029a38b1c298de6e58e3db8af163634eddeb05",
+ "machine": "runnervm3lb7s",
+ "weights_verdict": "weights_comparable",
+ "pools_hash": "5535f5a3209663d0",
+ "pools_verdict": "pools_same",
+ "class": {
+  "n": 2,
+  "supplier": 0.9,
+  "labor": 0.9,
+  "days": 7
+ },
+ "model": {
+  "vars": 882,
+  "rows": 519,
+  "binaries": 147
+ },
+ "lp_relaxation": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 1863.9728048789611,
+  "wall_s": 0.0
+ },
+ "integer": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 2439.9281074971454,
+  "dual_bound": 2330.8519547654896,
+  "gap": 0.04470465846780406,
+  "nodes": 166061,
+  "wall_s": 600.0
+ },
+ "validator_problems": 0,
+ "validator_first": []
+}

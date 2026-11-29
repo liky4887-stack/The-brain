@@ -1,0 +1,32 @@
+{
+ "plant": 1868,
+ "seq_workers": 4,
+ "budget_s": 1800.0,
+ "max_s": 5400.0,
+ "seed": 2868,
+ "solve_s": 130.7,
+ "problems": [],
+ "kpis": {
+  "changeover_minutes": 690.0,
+  "backlog_units_end": 0.0,
+  "setups": 304
+ },
+ "windows": [
+  {
+   "vars": 24871,
+   "rows": 8729,
+   "binaries": 2870,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0
+  },
+  {
+   "vars": 40607,
+   "rows": 14189,
+   "binaries": 4690,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0
+  }
+ ],
+ "dense_days": [],
+ "wall_total_s": 131.0
+}

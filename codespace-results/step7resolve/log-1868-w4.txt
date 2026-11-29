@@ -1,0 +1,1 @@
+RESULT {"plant": 1868, "seq_workers": 4, "problems": [], "dense_days": [], "wall_total_s": 131.0}
