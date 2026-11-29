@@ -267,3 +267,98 @@ Result: the gate FAILS. Only one of six rows closes: 0.9 with best bound first (
 Not measured: the cause of the failures at 0.98 and 0.95 (pricing time per node, branching rule quality, nodes needed, interaction of the node order are all unmeasured); how the 0.9 best-bound result depends on the 300 s limit; 400012 and 500015. Fully independent of this gate: nothing here says anything about 400012.
 
 Decision (user, 29 Nov 2026, 11:33): stop B&P here, no more tuning. Only the 0.9 best-bound row closes (ratio 1.0000000000000113 to the monolith, tree exhausted, proven). The other five rows do not close within the limits; cause unmeasured. The prune-at-pop fix is measured only on the 0.9 row and is not evidence that B&P solves the gate. feat/bp2 stays WIP and unmerged. Reopening B&P is the user's decision and needs new evidence.
+
+## B&P branching-variable measurement (instrumentation only, 29 Nov 2026)
+
+Decision (user, 29 Nov 2026, 11:48): one measurement, no code behaviour change, no rule switch and no gate rerun before his next word. Code: feat/bp2-instr aeb4bff (feat/bp2 9a83087 plus probes; NOT merged). Raw rows: monolith-results 9e26b61, codespace-results/bpinstr/. Class: tiny gate instance (2 plants, 8 SKUs, 7 days), factors 0.98 and 0.95, best-bound order, search wall 300 s, rel_gap 0, pricing 30 s, root CG 60 it, setup-binary branching unchanged, 2 jobs at a time on 2 cores. Scope: these two instances only.
+
+Method. At each of the first 30 solved nodes, up to 8 candidate setup binaries (5 most fractional plus 3 spread over the rest) were each branched both ways and the child master was solved by exact column generation on a COPY of the column pool. Move = child converged LP minus node LP. The probes do not touch the search state; their time is added to the search deadline (reported wall of ~580-610 s = 300 s search + ~280-310 s probes). Non-alteration check: 25 nodes, 0.98 best-bound, probes on for 8 nodes vs off: node-by-node identical branch labels and LP values (25 of 25; files bpinstr/gate_offt_* and gate_onT_*). It was not checked at 300 s wall (wall-limited runs depend on timing). All 460 (0.98) and 470 (0.95) probed child LPs converged; all certified.
+
+Rows (search part identical in rule to the failed gate; not comparable with the earlier gate rows, the node counts differ slightly: timing):
+| factor | monolith | status | nodes | UB ratio to monolith | first incumbent | root LP below monolith by |
+|---|---|---|---|---|---|---|
+| 0.98 | 3,057,190.74 | incumbent found, not proven within limit | 1061 | 1.18625 | node 362 (search time about 150 s; 460 s recorded includes probe time) | 283.53 |
+| 0.95 | 7,641,339.74 | no solution found within limit | 1171 | none | none | 258.81 |
+The 0.98 row reports gap 162.3% with LB -2,260,719.54: the LB is the minimum over open nodes and the node cut by the wall carries a weak Farley bound. It is not comparable with the 15.7% of the earlier row; cause of the difference not investigated.
+
+Results (probed nodes only, 30 per instance; tables below):
+- Rank of the rule's variable among the 8 probed candidates by the smaller child move (1 = best): 0.98: rank 1 at 13 of 30 nodes, rank 2 at 7, rank 3-8 at 10. 0.95: rank 1 at 14, rank 2 at 4, rank 3-8 at 12.
+- At 11 (0.98) and 9 (0.95) of 30 nodes, the chosen variable has a child that moves the LP by less than 1 (value in the LP units of the objective), while a probed alternative moves both children more.
+- Scale: root LP is 283.53 (0.98) and 258.81 (0.95) below the monolith. The smaller child move is mostly 0 to about 47 at the probed nodes for both the chosen and the best probed variable, with the other child large (10^5 to 10^6) or also small. The largest smaller-child move over all probed candidates is about 47.
+- Over all real children solved in the search (0.98: 1059, 0.95: 1169): median LP move vs the parent 40.7 (0.98) and 35.2 (0.95); 160 (0.98) and 123 (0.95) moved by less than 1.
+
+NOT measured: any search with another rule (so "another rule closes the gate" is a hypothesis, untested); candidates beyond the 8 probed per node; nodes after the 30th; the effect of node order; the cause of the 0.98/0.95 failures. The measurement shows only how much the LP moves for the probed candidates, on these two instances.
+
+#### Factor 0.98 (monolith 3057190.74, root LP 3056907.21, root LP below monolith by 283.53)
+
+Per probed node (first 30 solved nodes). Move = child LP minus node LP (certified converged LP). Chosen = rule's variable (most fractional). Rank = rank of the chosen variable among the probed candidates (8 per node) by the smaller of its two child moves (1 = largest).
+
+| node | node LP | chosen (plant,sku,day) zbar | chosen move y=0 / y=1 | best probed (plant,sku,day) zbar | best move y=0 / y=1 | rank of chosen |
+|---|---|---|---|---|---|---|
+| 1 | 3056907.21 | (1,SKU-0005,2) 0.229 | 832488.92 / 38.54 | (1,SKU-0005,2) 0.229 | 832488.92 / 38.54 | 1 |
+| 2 | 3056945.75 | (1,SKU-0000,1) 0.924 | 1320789.51 / 0.76 | (1,SKU-0000,2) 0.076 | 1.07 / 45.97 | 2 |
+| 3 | 3889396.13 | (1,SKU-0000,1) 0.897 | 488311.43 / 0.22 | (1,SKU-0000,1) 0.897 | 488311.43 / 0.22 | 1 |
+| 4 | 3056946.51 | (0,SKU-0000,1) 0.750 | 8.43 / 1.94 | (1,SKU-0006,2) 0.095 | 3.06 / 44.82 | 3 |
+| 5 | 4377735.26 | (1,SKU-0005,1) 0.550 | 1994755.30 / 16.65 | (1,SKU-0000,2) 0.126 | 1420894.78 / 43.69 | 5 |
+| 6 | 3056948.45 | (1,SKU-0003,2) 0.066 | 12.15 / 46.69 | (1,SKU-0003,2) 0.066 | 12.15 / 46.69 | 1 |
+| 7 | 3056954.94 | (0,SKU-0000,0) 0.718 | 2047289.68 / 3.31 | (1,SKU-0003,1) 0.176 | 15.93 / 39.62 | 3 |
+| 8 | 3056960.59 | (0,SKU-0000,2) 0.282 | 802683.96 / 35.91 | (0,SKU-0000,2) 0.282 | 802683.96 / 35.91 | 1 |
+| 9 | 3056995.14 | (1,SKU-0000,2) 0.053 | 1.52 / 47.30 | (1,SKU-0000,2) 0.053 | 1.52 / 47.30 | 1 |
+| 10 | 3056958.25 | (1,SKU-0003,1) 0.176 | 15.93 / 39.62 | (1,SKU-0003,1) 0.176 | 15.93 / 39.62 | 1 |
+| 11 | 5104244.62 | (0,SKU-0005,1) 0.889 | 125.49 / 0.00 | (1,SKU-0003,1) 0.100 | 1.36 / 44.29 | 2 |
+| 12 | 3056974.17 | (0,SKU-0001,1) 0.326 | 15.30 / 33.70 | (1,SKU-0006,1) 0.162 | 797799.51 / 40.00 | 2 |
+| 13 | 3056997.87 | (1,SKU-0000,2) 0.076 | 2.10 / 46.18 | (1,SKU-0003,2) 0.066 | 10.78 / 46.69 | 2 |
+| 14 | 3859644.56 | (1,SKU-0006,2) 0.075 | 2.16 / 45.60 | (1,SKU-0006,2) 0.075 | 2.16 / 45.60 | 1 |
+| 15 | 3056996.51 | (1,SKU-0006,2) 0.095 | 3.06 / 44.83 | (1,SKU-0006,2) 0.095 | 3.06 / 44.83 | 1 |
+| 16 | 3056989.47 | (1,SKU-0005,1) 0.589 | 1069269.34 / 20.54 | (1,SKU-0006,1) 0.162 | 797799.51 / 40.00 | 2 |
+| 17 | 3057007.87 | (0,SKU-0007,0) 0.210 | -0.00 / 39.51 | (1,SKU-0006,1) 0.162 | 797799.51 / 40.00 | 5 |
+| 18 | 3057010.01 | (0,SKU-0007,0) 0.347 | -0.00 / 31.21 | (1,SKU-0006,1) 0.162 | 797799.51 / 40.00 | 8 |
+| 19 | 4126258.81 | (0,SKU-0007,0) 0.210 | -0.00 / 39.51 | (1,SKU-0006,1) 0.162 | 797794.54 / 41.49 | 6 |
+| 20 | 3056996.66 | (1,SKU-0006,2) 0.114 | 1345892.95 / 44.30 | (1,SKU-0006,2) 0.114 | 1345892.95 / 44.30 | 1 |
+| 21 | 3057042.44 | (0,SKU-0003,0) 0.058 | 3.06 / 47.08 | (0,SKU-0003,0) 0.058 | 3.06 / 47.08 | 1 |
+| 22 | 3056999.57 | (1,SKU-0003,1) 0.100 | 0.84 / 44.99 | (1,SKU-0000,2) 0.076 | 1345895.05 / 46.18 | 2 |
+| 23 | 3057041.33 | (1,SKU-0001,0) 0.064 | 0.00 / 46.71 | (0,SKU-0004,1) 0.983 | 63.71 / 0.41 | 5 |
+| 24 | 4402889.61 | (1,SKU-0004,1) 0.883 | 114.36 / -0.00 | (1,SKU-0002,1) 0.931 | 105.58 / 0.71 | 4 |
+| 25 | 3057040.96 | (1,SKU-0004,1) 0.928 | 294327.38 / -0.00 | (1,SKU-0002,1) 0.947 | 121.93 / 0.71 | 7 |
+| 26 | 3056999.97 | (1,SKU-0004,1) 0.885 | 294300.14 / -0.00 | (1,SKU-0006,2) 0.114 | 1345890.21 / 44.30 | 6 |
+| 27 | 3057044.04 | (1,SKU-0003,2) 0.066 | 10.78 / 46.69 | (1,SKU-0003,2) 0.066 | 10.78 / 46.69 | 1 |
+| 28 | 3057000.41 | (1,SKU-0006,1) 0.103 | 969196.57 / 44.85 | (1,SKU-0000,2) 0.076 | 1345895.57 / 46.18 | 2 |
+| 29 | 3057044.56 | (1,SKU-0000,2) 0.076 | 1345895.05 / 46.18 | (1,SKU-0000,2) 0.076 | 1345895.05 / 46.18 | 1 |
+| 30 | 3056999.97 | (1,SKU-0006,2) 0.114 | 1345890.21 / 44.30 | (1,SKU-0006,2) 0.114 | 1345890.21 / 44.30 | 1 |
+
+#### Factor 0.95 (monolith 7641339.74, root LP 7641080.93, root LP below monolith by 258.81)
+
+Per probed node (first 30 solved nodes). Move = child LP minus node LP (certified converged LP). Chosen = rule's variable (most fractional). Rank = rank of the chosen variable among the probed candidates (8 per node) by the smaller of its two child moves (1 = largest).
+
+| node | node LP | chosen (plant,sku,day) zbar | chosen move y=0 / y=1 | best probed (plant,sku,day) zbar | best move y=0 / y=1 | rank of chosen |
+|---|---|---|---|---|---|---|
+| 1 | 7641080.93 | (1,SKU-0005,2) 0.573 | 2081222.30 / 21.33 | (1,SKU-0005,2) 0.573 | 2081222.30 / 21.33 | 1 |
+| 2 | 9722303.23 | (1,SKU-0003,2) 0.190 | 0.00 / 40.49 | (1,SKU-0000,1) 0.858 | 71.21 / 0.55 | 3 |
+| 3 | 7641102.26 | (1,SKU-0000,2) 0.191 | 2.68 / 39.91 | (1,SKU-0000,2) 0.191 | 2.68 / 39.91 | 1 |
+| 4 | 7641142.17 | (0,SKU-0000,1) 0.350 | 3.47 / -0.00 | (1,SKU-0000,1) 0.798 | 46832.26 / 10.09 | 8 |
+| 5 | 7641104.94 | (0,SKU-0000,1) 0.296 | 3.47 / 7.32 | (1,SKU-0006,2) 0.285 | 3364744.51 / 35.74 | 3 |
+| 6 | 7641112.27 | (1,SKU-0006,2) 0.285 | 3364737.18 / 35.74 | (1,SKU-0006,2) 0.285 | 3364737.18 / 35.74 | 1 |
+| 7 | 7641108.41 | (0,SKU-0000,0) 0.296 | 843243.86 / 8.26 | (1,SKU-0006,2) 0.285 | 3364741.04 / 35.74 | 2 |
+| 8 | 7641116.68 | (1,SKU-0006,2) 0.285 | 3364744.51 / 35.74 | (1,SKU-0006,2) 0.285 | 3364744.51 / 35.74 | 1 |
+| 9 | 8484352.27 | (1,SKU-0006,2) 0.214 | 2521497.18 / 37.70 | (1,SKU-0006,2) 0.214 | 2521497.18 / 37.70 | 1 |
+| 10 | 11005849.45 | (1,SKU-0003,2) 0.250 | 0.79 / 36.93 | (1,SKU-0002,2) 0.132 | 1.78 / 33.78 | 3 |
+| 11 | 7641148.01 | (1,SKU-0003,2) 0.165 | 27.89 / 41.74 | (1,SKU-0003,2) 0.165 | 27.89 / 41.74 | 1 |
+| 12 | 11005861.19 | (1,SKU-0003,2) 0.343 | 0.79 / 27.88 | (1,SKU-0003,2) 0.343 | 0.79 / 27.88 | 1 |
+| 13 | 7641152.42 | (1,SKU-0003,2) 0.165 | 26.95 / 41.74 | (1,SKU-0003,2) 0.165 | 26.95 / 41.74 | 1 |
+| 14 | 7641145.65 | (1,SKU-0003,1) 0.320 | 8.63 / 34.01 | (1,SKU-0000,1) 0.798 | 46832.45 / 10.09 | 2 |
+| 15 | 7641142.17 | (1,SKU-0000,1) 0.798 | 46832.25 / 10.09 | (1,SKU-0003,2) 0.165 | 35.22 / 41.73 | 2 |
+| 16 | 7687974.43 | (1,SKU-0005,1) 0.414 | 750973.33 / 29.10 | (0,SKU-0006,1) 0.085 | 174334.73 / 39.63 | 5 |
+| 17 | 7641152.26 | (1,SKU-0003,2) 0.165 | 35.22 / 41.73 | (1,SKU-0003,2) 0.165 | 35.22 / 41.73 | 1 |
+| 18 | 7641154.28 | (1,SKU-0006,1) 0.329 | 10.29 / 33.55 | (1,SKU-0006,1) 0.329 | 10.29 / 33.55 | 1 |
+| 19 | 7641179.65 | (0,SKU-0000,0) 0.296 | 843247.30 / 8.27 | (0,SKU-0003,0) 0.146 | 11.91 / 29.47 | 3 |
+| 20 | 7641175.90 | (0,SKU-0000,2) 0.704 | 2006711.83 / 14.78 | (0,SKU-0000,2) 0.704 | 2006711.83 / 14.78 | 1 |
+| 21 | 7641189.74 | (1,SKU-0004,1) 0.866 | 95858.82 / 0.00 | (1,SKU-0000,1) 0.969 | 3599051.96 / 0.55 | 4 |
+| 22 | 7641187.48 | (0,SKU-0000,2) 0.704 | 2006708.52 / 14.78 | (0,SKU-0000,2) 0.704 | 2006708.52 / 14.78 | 1 |
+| 23 | 7641194.00 | (0,SKU-0003,0) 0.146 | 7.66 / 42.70 | (0,SKU-0003,0) 0.146 | 7.66 / 42.70 | 1 |
+| 24 | 7641179.37 | (0,SKU-0000,2) 0.704 | 2006713.69 / 14.78 | (0,SKU-0000,2) 0.704 | 2006713.69 / 14.78 | 1 |
+| 25 | 7641194.16 | (1,SKU-0001,0) 0.124 | 0.00 / 42.33 | (1,SKU-0003,1) 0.088 | 5.15 / 45.58 | 4 |
+| 26 | 7641164.57 | (0,SKU-0000,0) 0.296 | 843236.74 / 8.26 | (0,SKU-0006,1) 0.085 | 165248.94 / 45.57 | 3 |
+| 27 | 7641187.82 | (1,SKU-0000,0) 0.417 | -0.00 / 27.51 | (1,SKU-0000,1) 0.381 | 3432746.66 / 10.09 | 8 |
+| 28 | 8484401.31 | (0,SKU-0007,0) 0.211 | -0.00 / 38.20 | (1,SKU-0006,2) 0.205 | 2422981.70 / 37.86 | 4 |
+| 29 | 7641172.83 | (1,SKU-0006,2) 0.277 | 3266221.51 / 35.29 | (0,SKU-0006,1) 0.085 | 165249.62 / 45.57 | 2 |
+| 30 | 7641208.13 | (0,SKU-0007,0) 0.251 | -0.00 / 37.46 | (0,SKU-0006,1) 0.045 | 165248.57 / 46.44 | 7 |
