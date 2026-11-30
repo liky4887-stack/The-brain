@@ -280,3 +280,14 @@ Measured, separate processes:
 Result: no column of the check-on pool has reduced cost below -tolerance at v2's final duals. The test did not find a missed column. "v2 pricing missed a column" is NOT supported by this test (within the pool B generated). Limits of this test: it prices only the columns B generated, not the full column space, and the reduced costs of up to -1.8e-7 are within the tolerance, so a larger-scale miss would show only if B's pool contained it. The cause of v2's too-high bound on this instance therefore remains OPEN, with the master solve (HiGHS suboptimal "optimal", sections 12 to 15) as the measured candidate, not a proven cause.
 
 Status: check opt-in (BRAIN_CG_MASTER_CHECK, default off), default linking M v2, 600018 OPEN, seeds 800024 and 900027 not run.
+
+## 13. CG gap diagnosis, Hn: does the gap need 2 or more plants? (user go-ahead 2026-11-30 3:49 PM; measurement only, no solver change)
+Hypothesis Hn: the 17-19% gap needs at least 2 plants competing for the shared pools. Prediction that would support it: at one plant the monolith-vs-CG gap is near 0. Prediction that would refute it: the gap persists at one plant.
+Run 46432744985, SHA ddc9aa4 (workflow cg-n1, script benchmarks/cg_h2_material.py unchanged, CMP_SIZE=1). Class: n=1 (not the n=2 class of sections 8-9, no comparison across classes is made), 7 days, M v2, weights 50/1000/0.001 (guard accepted), all six supplier materials at 0.9 and labor 0.9, CG limit 900 s, monolith limit 600 s, gap target 0, 1 solver thread, one job per 4-vCPU runner.
+| seed | U | CG D (certified, iterations) | monolith LP relaxation | monolith M (status, gap) | (M-D)/M |
+|---|---|---|---|---|---|
+| 400012 | 847.51 | 883.10 (converged, true, 33) | 691.47 | 1027.05 (Optimal, 0) | 14.02% |
+| 500015 | 796.35 | 886.51 (converged, true, 54) | 718.34 | 1227.87 (Optimal, 0) | 27.80% |
+Result: Hn is REFUTED on these two seeds. With one plant the gap is not near 0: 14.0% and 27.8%, with D certified and M proven optimal. So cross-plant competition is not required. Ordering monolith LP < D < M holds in both rows, as in the n=2 data.
+Not shown: the cause. What remains consistent with the data is a hypothesis only, not tested here: the pool rows (shared across days within one plant) let the LP combine several plans fractionally, which one integer plan cannot. The n=1 case is the smallest instance where the gap is reproducible (about 33 to 54 CG iterations), which makes it the cheaper place for the next test. Next falsifiable test, not run: the same n=1 class with only the labor rows binding, and only the supplier rows binding, to see which family carries it (section 8 did this per material at n=2).
+Stopped at this evidence by the user's rule (one cycle). Two seeds, one class. No solver change; none is supported.
