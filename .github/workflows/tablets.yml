@@ -22,6 +22,7 @@ jobs:
       - name: smoke MODEL001, 2 windows
         env:
           PYTHONPATH: packages/brain-core
+          BRAIN_LINKING_M: v2
           CONCURRENCY_NOTE: "one job per Actions runner, 1 solver thread"
         run: python benchmarks/tablets_run.py out/data.xlsx MODEL001 out/smoke.json 2 20 5
       - uses: actions/upload-artifact@v4
@@ -50,6 +51,7 @@ jobs:
       - name: full, 10 windows (50 periods), 60 s bucket / 10 s sequencing per window
         env:
           PYTHONPATH: packages/brain-core
+          BRAIN_LINKING_M: v2
           TABLETS_CHG: ${{ matrix.chg }}
           CONCURRENCY_NOTE: "4 matrix jobs in parallel, one per Actions runner, 1 solver thread"
         run: python benchmarks/tablets_run.py out/data.xlsx ${{ matrix.inst }} out/${{ matrix.inst }}-${{ matrix.chg }}.json 10 60 10
