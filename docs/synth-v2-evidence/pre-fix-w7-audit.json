@@ -1,0 +1,214 @@
+{
+ "problems": [],
+ "lots": 143,
+ "over_capacity_line_days": 0,
+ "ineligible_lots": 0,
+ "unknown_sku_lots": 0,
+ "changeovers": 17,
+ "changeover_minutes": 435.0,
+ "setups": 65,
+ "backlog_unit_days": 80897.79055933317,
+ "early_unit_days": 387879.773792444,
+ "backlog_units_end": 31331.330982222178,
+ "proxy_objective": 80901428.43910696,
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001
+ },
+ "late_order_lines": [
+  {
+   "order": "ORD-ACTUATOR-2",
+   "sku": "ACTUATOR",
+   "due_day": 12,
+   "short_units": 924.857
+  },
+  {
+   "order": "ORD-GEAR-48-3",
+   "sku": "GEAR-48",
+   "due_day": 12,
+   "short_units": 3689.0
+  },
+  {
+   "order": "ORD-GEAR-64-1",
+   "sku": "GEAR-64",
+   "due_day": 10,
+   "short_units": 1720.0
+  },
+  {
+   "order": "ORD-GEAR-64-2",
+   "sku": "GEAR-64",
+   "due_day": 11,
+   "short_units": 1522.7
+  },
+  {
+   "order": "ORD-GEARBOX-L-1",
+   "sku": "GEARBOX-L",
+   "due_day": 8,
+   "short_units": 950.0
+  },
+  {
+   "order": "ORD-GEARBOX-M-3",
+   "sku": "GEARBOX-M",
+   "due_day": 11,
+   "short_units": 627.143
+  },
+  {
+   "order": "ORD-GEARBOX-S-2",
+   "sku": "GEARBOX-S",
+   "due_day": 7,
+   "short_units": 260.0
+  },
+  {
+   "order": "ORD-HOUSING-A-1",
+   "sku": "HOUSING-A",
+   "due_day": 8,
+   "short_units": 160.5
+  },
+  {
+   "order": "ORD-HOUSING-A-2",
+   "sku": "HOUSING-A",
+   "due_day": 10,
+   "short_units": 1710.5
+  },
+  {
+   "order": "ORD-HOUSING-COAT-2",
+   "sku": "HOUSING-COAT",
+   "due_day": 8,
+   "short_units": 790.0
+  },
+  {
+   "order": "ORD-HOUSING-COAT-3",
+   "sku": "HOUSING-COAT",
+   "due_day": 13,
+   "short_units": 1080.0
+  },
+  {
+   "order": "ORD-PANEL-FLAT-3",
+   "sku": "PANEL-FLAT",
+   "due_day": 13,
+   "short_units": 27378.333
+  },
+  {
+   "order": "ORD-PANEL-FORM-0",
+   "sku": "PANEL-FORM",
+   "due_day": 8,
+   "short_units": 20231.25
+  },
+  {
+   "order": "ORD-PANEL-FORM-1",
+   "sku": "PANEL-FORM",
+   "due_day": 11,
+   "short_units": 1061.25
+  }
+ ],
+ "late_order_lines_count": 14,
+ "utilisation": {
+  "ASM1:1": 0.743,
+  "ASM1:2": 0.82,
+  "ASM1:3": 0.85,
+  "ASM1:4": 0.85,
+  "ASM1:5": 0.86,
+  "ASM1:6": 0.85,
+  "ASM1:7": 0.85,
+  "ASM1:8": 0.86,
+  "ASM1:9": 0.86,
+  "ASM1:10": 0.85,
+  "ASM1:11": 0.85,
+  "ASM1:12": 0.86,
+  "ASM1:13": 0.86,
+  "CNC1:0": 1.0,
+  "CNC1:1": 0.924,
+  "CNC1:2": 1.0,
+  "CNC1:3": 1.0,
+  "CNC1:4": 0.601,
+  "CNC1:5": 0.736,
+  "CNC1:6": 1.0,
+  "CNC1:7": 1.0,
+  "CNC1:8": 1.0,
+  "CNC1:9": 1.0,
+  "CNC1:10": 1.0,
+  "CNC1:11": 1.0,
+  "CNC1:12": 1.0,
+  "CNC1:13": 1.0,
+  "CNC2:0": 0.508,
+  "CNC2:1": 0.787,
+  "CNC2:2": 0.993,
+  "CNC2:3": 0.628,
+  "CNC2:6": 0.346,
+  "CNC2:7": 0.71,
+  "CNC2:8": 0.7,
+  "CNC2:9": 0.7,
+  "CNC2:10": 0.7,
+  "CNC2:11": 0.762,
+  "CNC2:12": 0.71,
+  "CNC2:13": 0.7,
+  "PRS1:0": 1.0,
+  "PRS1:1": 1.0,
+  "PRS1:2": 0.938,
+  "PRS1:3": 1.0,
+  "PRS1:5": 1.0,
+  "PRS1:6": 0.737,
+  "PRS1:7": 1.0,
+  "PRS1:8": 1.0,
+  "PRS1:9": 1.0,
+  "PRS1:10": 1.0,
+  "PRS1:11": 1.0,
+  "PRS1:12": 0.969,
+  "PRS1:13": 0.967,
+  "PRS2:0": 0.266,
+  "PRS2:1": 0.71,
+  "PRS2:2": 0.552,
+  "PRS2:3": 0.7,
+  "PRS2:5": 0.356,
+  "PRS2:7": 0.7,
+  "PRS2:8": 0.721,
+  "PRS2:9": 0.71,
+  "PRS2:10": 0.71,
+  "PRS2:11": 0.7,
+  "PRS2:12": 0.741,
+  "PRS2:13": 0.744
+ },
+ "line_utilisation_mean": {
+  "ASM1": 0.7832,
+  "CNC1": 0.9472,
+  "CNC2": 0.5889,
+  "PRS1": 0.9008,
+  "PRS2": 0.5437
+ },
+ "demand_units": 1040500.0,
+ "produced_units_in_horizon": 1009168.6690177778,
+ "calendar_probe": {
+  "closed_line_day_buckets_declared": 0,
+  "lots_on_closed_days": 0,
+  "minutes_on_closed_days": 0
+ },
+ "bom_probe": {
+  "parents_with_produced_children": [
+   "ACTUATOR",
+   "FRAME-KIT",
+   "GEARBOX-L",
+   "GEARBOX-M",
+   "GEARBOX-S"
+  ],
+  "child_units_needed_by_planned_parents": 112429.9,
+  "child_units_planned_for_own_demand": 893503.7,
+  "child_day_buckets_with_cumulative_shortage": 15,
+  "max_cumulative_shortage_units": 10390.0
+ },
+ "onhand_probe": {
+  "skus_with_declared_onhand": 0,
+  "declared_onhand_units": 0,
+  "total_demand_units_of_these": 0,
+  "total_production_units_of_these": 0,
+  "overproduction_vs_demand_minus_onhand_units": 0
+ },
+ "raw_material_planned_use": {
+  "ALU-BAR": 12665.2,
+  "BEARING": 32265.2,
+  "FASTENER": 372095.2,
+  "PAINT": 4626.2,
+  "STEEL-BAR": 61700.1,
+  "STEEL-SHEET": 504672.9
+ }
+}

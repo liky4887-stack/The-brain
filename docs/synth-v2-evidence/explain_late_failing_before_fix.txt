@@ -1,0 +1,37 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_explain_late_matches_independent_cumulative_audit ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-sandbox/pytest-4/test_explain_late_matches_inde0')
+
+    def test_explain_late_matches_independent_cumulative_audit(tmp_path):
+        """Plan produces only the first order's quantity of a multi-order SKU. The audit (cumulative, FIFO)
+        flags every later order; explain_late must report the same order lines and units."""
+        from brain_core.explain.why import explain_late
+        from brain_core.rolling.two_level import LotAssignment, WindowPlan
+        fac = _factory(tmp_path)
+        sku = "SHAFT-20"
+        ds = sorted((d for d in fac.demands if d.item == sku), key=lambda d: d.due)
+        assert len(ds) >= 2
+        lots = [LotAssignment("CNC1", 0, sku, ds[0].quantity, 0, 0.0)]
+        plan = WindowPlan(G.START, G.DAYS, lots, None, "frozen")
+        a = audit(tmp_path, [{"line": "CNC1", "day": 0, "sku": sku, "qty": ds[0].quantity, "seq_pos": 0}], G.START, G.DAYS)
+        expected = {r["order"]: r["short_units"] for r in a["late_order_lines"] if r["sku"] == sku}
+        got = {}
+        for line in explain_late(fac, plan, G.CAP_MIN):
+            m = re.search(r"\((ORD-[^)]+)\).* - (\d+) late", line)
+            if m and m.group(1).startswith(f"ORD-{sku}-"):
+                got[m.group(1)] = float(m.group(2))
+>       assert {k: round(v) for k, v in expected.items()} == got
+E       AssertionError: assert {'ORD-SHAFT-2...-20-2': 22430} == {'ORD-SHAFT-20-1': 1000.0}
+E         
+E         Differing items:
+E         {'ORD-SHAFT-20-1': 13760} != {'ORD-SHAFT-20-1': 1000.0}
+E         Left contains 1 more item:
+E         {'ORD-SHAFT-20-2': 22430}
+E         Use -v to get more diff
+
+tests/test_synth_v2.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_synth_v2.py::test_explain_late_matches_independent_cumulative_audit
+1 failed, 2 passed in 0.41s
