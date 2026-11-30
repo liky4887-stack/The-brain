@@ -1,7 +1,6 @@
 """SYNTHETIC v2: solve repeatability. Runs the digest N times as fresh processes on the SAME code, inputs and
 settings (no seed, thread or solver change) and reports what differs between runs.
 python benchmarks/synth_v2_repeat.py OUT.json WORKDIR N SEED UTIL WINDOW"""
-import hashlib
 import json
 import os
 import subprocess
