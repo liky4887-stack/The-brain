@@ -261,7 +261,7 @@ def main(out, work):
 
     def s6():
         asg = [{"line": a.line, "day": a.day, "sku": a.sku, "qty": a.qty, "seq_pos": a.seq_pos} for a in res.assignments]
-        raw = raw_check(d, asg, res.days)
+        raw = raw_check(d, asg, res.days); ctx['raw'] = raw
         per = []
         for i, w in enumerate(res.windows[:1]):   # window 0 only: later windows need carried inventory, which this
             p, k = validate_window_plan(fac, w, CAP_MIN, day0=0)   # script does not pass; the rolling driver's own
@@ -272,35 +272,59 @@ def main(out, work):
     stage(rec, "S6_independent_validation", s6)
 
     w0 = res.windows[0]
+    from brain_core.rolling.two_level import WindowPlan
+    full = WindowPlan(res.horizon_start, res.days, list(res.assignments), None, "frozen")   # the WHOLE rolling result
+    import re
+    from brain_core.explain.why import explain_late
 
-    def s7():
-        pd = plan_to_dict(fac, w0, CAP_MIN); lr = late_order_report(fac, w0, CAP_MIN)
-        return {"plan_keys": sorted(pd)[:12], "plan_problems": pd.get("problems"), "late_report_keys": sorted(lr)[:8],
-                "late_skus": len([k for k, v in (lr.get("skus", lr) or {}).items()]) if isinstance(lr.get("skus", lr), dict) else None}
-    stage(rec, "S7_cockpit_payload", s7)
+    def s7():   # cockpit: whole rolling result vs window 0 alone
+        pf = plan_to_dict(fac, full, CAP_MIN); lf = late_order_report(fac, full, CAP_MIN)
+        p0 = plan_to_dict(fac, w0, CAP_MIN); l0 = late_order_report(fac, w0, CAP_MIN)
+        raw = ctx["raw"]["late_at_due_day_cumulative"]
+        # the cockpit reports the FIRST late day per SKU; compare the set of late SKUs with the CSV-only checker
+        raw_skus = sorted({r["sku"] for r in raw})
+        return {"full_result": {"days": pf["days"], "lots": len(pf["assignments"]), "plan_problems": pf.get("problems"),
+                                "late_skus": lf["total_late_skus"], "late_sku_names": sorted(x["sku"] for x in lf["late_skus"]),
+                                "backlog_units_end": lf["backlog_units_end"]},
+                "window0_only": {"days": p0["days"], "lots": len(p0["assignments"]), "late_skus": l0["total_late_skus"],
+                                 "late_sku_names": sorted(x["sku"] for x in l0["late_skus"]),
+                                 "backlog_units_end": l0["backlog_units_end"]},
+                "csv_only_checker_late_skus": raw_skus,
+                "full_result_late_skus_equal_checker": sorted(x["sku"] for x in lf["late_skus"]) == raw_skus}
+    stage(rec, "S7_cockpit_full_result_vs_window0", s7)
 
-    def s8():
-        ex = explain_plan(fac, w0, CAP_MIN)
-        qs = ["why is COLA-330 late?", "which lines are full?", "how many changeovers?", "when is PESTO produced?",
-              "what if L3 is down on day 2?", "what is the weather?"]
+    def s8():   # explain and copilot read the WHOLE rolling result
+        ex = explain_plan(fac, full, CAP_MIN)
+        qs = ["why is COLA-330 late?", "how much of COLA-330 is late?", "which lines are full?", "how many changeovers?",
+              "when is ORD-PESTO-0 produced?", "what if L3 is down on day 2?", "what is the weather?"]
         ans = []
         for q in qs:
-            a = answer(q, fac, w0, CAP_MIN)
+            a = answer(q, fac, res, CAP_MIN)
             ans.append({"q": q, "intent": a.intent, "text": a.text[:200]})
-        return {"explain_lines": len(ex), "explain_head": ex[:4], "copilot": ans}
-    stage(rec, "S8_explain_and_copilot", s8)
+        w0a = answer("why is COLA-330 late?", fac, w0, CAP_MIN)
+        el = explain_late(fac, full, CAP_MIN)
+        el_units = sum(float(re.search(r"- (\d+) late", l).group(1)) for l in el)
+        raw = ctx["raw"]["late_at_due_day_cumulative"]
+        return {"explain_lines": len(ex), "copilot_on_full_result": ans,
+                "copilot_on_window0_alone": {"intent": w0a.intent, "scope_refused": bool(w0a.evidence.get("scope_refused")),
+                                             "text": w0a.text[:200]} if w0.days < res.days else "n/a (window 0 is the whole horizon)",
+                "explain_late_lines": len(el), "explain_late_short_units": el_units,
+                "csv_only_checker_lines": len(raw), "csv_only_checker_short_units": sum(r["short_units"] for r in raw),
+                "explain_equals_checker": len(el) == len(raw) and abs(el_units - sum(r["short_units"] for r in raw)) < 1.0}
+    stage(rec, "S8_explain_and_copilot_full_result", s8)
 
-    def s9():
+    def s9():   # reschedule on the WHOLE rolling result (14 days), not one window
         out9 = {}
-        r = machine_down(fac, w0, "L1", 2, 4, CAP_MIN, seq_time_s=10.0, absorb_back=1)
+        r = machine_down(fac, full, "L1", 2, 4, CAP_MIN, seq_time_s=10.0, absorb_back=1)
         out9["machine_down_L1_days_2_to_4"] = {k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v)[:200])
                                               for k, v in vars(r).items() if k not in ("plan",)}
         o = Demand(name="RUSH-1", item="PESTO", location="PLANT-FIK", due=START + timedelta(days=4), quantity=20000, priority=1)
-        r2 = rush_order(fac, w0, o, CAP_MIN, seq_time_s=10.0)
+        r2 = rush_order(fac, full, o, CAP_MIN, seq_time_s=10.0)
         out9["rush_PESTO_20000_due_day3"] = {k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v)[:200])
                                              for k, v in vars(r2).items() if k not in ("plan",)}
+        out9["base_horizon_days"] = full.days
         return out9
-    stage(rec, "S9_reschedule", s9)
+    stage(rec, "S9_reschedule_full_result", s9)
 
     def s10():
         from serving.job_queue import JobQueue

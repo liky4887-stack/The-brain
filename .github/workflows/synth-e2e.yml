@@ -20,6 +20,8 @@ jobs:
           - {scale: "0.8", win: "14", label: "snack-0.8-w14"}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -34,6 +36,29 @@ jobs:
         run: |
           mkdir -p out
           python benchmarks/synthetic_company_e2e.py out/e2e-${{ matrix.label }}.json out 2>&1 | tee out/log.txt
+      - name: solution digest, current explain/copilot code
+        env:
+          PYTHONPATH: packages/brain-core
+          SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
+          BRAIN_LINKING_M: v2
+        run: python benchmarks/synth_digest.py out/digest-current.json out/dg1
+      - name: solution digest, explain/copilot code from before the fix (6c1a831)
+        env:
+          PYTHONPATH: packages/brain-core
+          SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
+          BRAIN_LINKING_M: v2
+        run: |
+          git checkout 6c1a831 -- packages/brain-core/brain_core/explain packages/brain-core/brain_core/copilot
+          python benchmarks/synth_digest.py out/digest-prefix.json out/dg2
+          python - <<'PY'
+          import json
+          a = json.load(open("out/digest-current.json")); b = json.load(open("out/digest-prefix.json"))
+          print("current", a["digest_sha256"]); print("pre-fix", b["digest_sha256"])
+          print("IDENTICAL" if a["digest_sha256"] == b["digest_sha256"] else "DIFFERENT")
+          json.dump({"identical": a["digest_sha256"] == b["digest_sha256"], "current": a["digest_sha256"], "prefix": b["digest_sha256"]}, open("out/digest-compare.json", "w"))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
