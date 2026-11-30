@@ -25,14 +25,39 @@ from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ..records.models import Factory
-from ..rolling.two_level import (LotAssignment, WindowPlan, due_day,
-                                 validate_window_plan)
+from ..rolling.two_level import (DEFAULT_CHG_ALLOWANCE, LotAssignment,
+                                 WindowPlan, due_day, validate_window_plan)
+from ..rolling.why_late import why_late
+
+
+def demand_reports(factory: Factory, plan: WindowPlan, cap_min: float,
+                   chg_allowance: float = DEFAULT_CHG_ALLOWANCE
+                   ) -> list[dict]:
+    """F4 (docs/COMPETITOR-COMPARISON.md section 18.4): per-demand
+    lateness cause for every demand in the shipped plan, from why_late
+    over the plan's own assignments (recomputed, read-only). Reason
+    codes are measured facts about the plan; `capacity_free_before_due`
+    and `eligible_lines_full` judge line fullness against
+    cap_min * (1 - chg_allowance), so pass the allowance the solve used
+    when it differs from the default."""
+    qty: dict = {}
+    for a in plan.assignments:
+        key = (a.sku, a.day, a.line)
+        qty[key] = qty.get(key, 0.0) + a.qty
+    reps = why_late(factory, plan.horizon_start, plan.days, qty,
+                    cap_min, chg_allowance)
+    return [{"demand": r.demand, "item": r.item, "due_day": r.due_day,
+             "quantity": r.quantity, "covered_day": r.covered_day,
+             "late_days": r.late_days, "reason": r.reason,
+             "detail": r.detail} for r in reps]
 
 
 def plan_to_dict(factory: Factory, plan: WindowPlan,
-                 cap_min: float) -> dict:
+                 cap_min: float,
+                 chg_allowance: float = DEFAULT_CHG_ALLOWANCE) -> dict:
     """The full plan payload: assignments, KPIs, problems, per-line-day
-    loads. All numbers recomputed by the independent validator."""
+    loads, per-demand lateness reports. All numbers recomputed by the
+    independent validator."""
     v_problems, kpis = validate_window_plan(factory, plan, cap_min)
     loads: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     matrices = {m.name: m for m in factory.setup_matrices}
@@ -71,6 +96,7 @@ def plan_to_dict(factory: Factory, plan: WindowPlan,
                                   sorted(loads.items())},
         "capacity_minutes_per_line_day": cap_min,
         "kpis": kpis,
+        "demands": demand_reports(factory, plan, cap_min, chg_allowance),
         "problems": sorted(set(plan.problems) | set(v_problems)),
     }
 
