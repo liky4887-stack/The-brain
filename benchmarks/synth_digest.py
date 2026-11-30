@@ -21,7 +21,7 @@ def main(out, work):
     kp = {k: repr(v) for k, v in sorted(res.kpis.items()) if isinstance(v, (int, float))}
     body = json.dumps({"assignments": asg, "windows": ws, "kpis": kp, "problems": sorted(res.problems)}, sort_keys=True)
     rec = {"digest_sha256": hashlib.sha256(body.encode()).hexdigest(), "lots": len(asg), "windows": ws, "kpis": kp,
-           "scale": m.SNACK_SCALE, "window": m.WINDOW}
+           "assignments": asg, "scale": m.SNACK_SCALE, "window": m.WINDOW}
     json.dump(rec, open(out, "w"), indent=1)
     print(json.dumps({k: rec[k] for k in ("digest_sha256", "lots", "scale", "window")}))
 

@@ -42,7 +42,9 @@ jobs:
           SYN_SNACK_SCALE: ${{ matrix.scale }}
           SYN_WINDOW: ${{ matrix.win }}
           BRAIN_LINKING_M: v2
-        run: python benchmarks/synth_digest.py out/digest-current.json out/dg1
+        run: |
+          python benchmarks/synth_digest.py out/digest-current.json out/dg1
+          python benchmarks/synth_digest.py out/digest-current2.json out/dg3
       - name: solution digest, explain/copilot code from before the fix (6c1a831)
         env:
           PYTHONPATH: packages/brain-core
@@ -55,9 +57,14 @@ jobs:
           python - <<'PY'
           import json
           a = json.load(open("out/digest-current.json")); b = json.load(open("out/digest-prefix.json"))
-          print("current", a["digest_sha256"]); print("pre-fix", b["digest_sha256"])
+          c = json.load(open("out/digest-current2.json"))
+          print("current", a["digest_sha256"]); print("current again", c["digest_sha256"]); print("pre-fix", b["digest_sha256"])
+          print("RUN-TO-RUN (same code twice):", "IDENTICAL" if a["digest_sha256"] == c["digest_sha256"] else "DIFFERENT")
+          if a["digest_sha256"] != b["digest_sha256"]:
+              diff = [(x, y) for x, y in zip(a["assignments"], b["assignments"]) if x != y]
+              print("differing lots:", len(diff), "of", len(a["assignments"]), "; kpis equal:", a["kpis"] == b["kpis"], "; windows equal:", a["windows"] == b["windows"])
           print("IDENTICAL" if a["digest_sha256"] == b["digest_sha256"] else "DIFFERENT")
-          json.dump({"identical": a["digest_sha256"] == b["digest_sha256"], "current": a["digest_sha256"], "prefix": b["digest_sha256"]}, open("out/digest-compare.json", "w"))
+          json.dump({"run_to_run_identical": a["digest_sha256"] == c["digest_sha256"], "identical": a["digest_sha256"] == b["digest_sha256"], "current": a["digest_sha256"], "prefix": b["digest_sha256"]}, open("out/digest-compare.json", "w"))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
