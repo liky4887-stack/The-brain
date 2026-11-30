@@ -1,0 +1,1 @@
+SYNTHETIC data. Measurement only. CI run 46512851778 (SHA d284756, branch synth-e2e-v2/classify1). Observation wrappers (SYNTH_TRACE=1) record every CP-SAT and scipy/HiGHS call: caller, status, objective, bound, workers. Wrappers call the original and return its result unchanged (w7 digest identical with and without trace, checked locally).

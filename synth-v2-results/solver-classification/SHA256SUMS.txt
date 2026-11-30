@@ -1,0 +1,3 @@
+cfc0daba850b5e0321e55e1aba0e880dfa22b5d94178227477ec5376b0f9bf99  classify-base-u80-s12-w14.classify.json
+547d358858e95ac5ffc1500525bcee2a6d642085330fbd5528565ddc3c265fb9  classify-onhandprobe-u80-s11-w14.classify.json
+9e224b2d2e05969cbc0b801f7c83feed27b2e88a1afe76e44ad672417f5d7378  classify-tight-u100-s11-w14.classify.json

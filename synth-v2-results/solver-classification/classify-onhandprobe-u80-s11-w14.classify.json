@@ -1,0 +1,114 @@
+{
+ "label": "onhandprobe-u80-s11-w14",
+ "stages_in_first_run": [
+  [
+   [
+    "HiGHS(scipy.milp)",
+    "solve_mip:149",
+    "GHS Status 13: Time limit reached)"
+   ],
+   1
+  ],
+  [
+   [
+    "CP-SAT",
+    "solve_day_exact:871",
+    "OPTIMAL"
+   ],
+   14
+  ]
+ ],
+ "cpsat_statuses_all_runs": {
+  "OPTIMAL": 112
+ },
+ "cpsat_workers_param_values": [
+  0
+ ],
+ "highs_calls": [
+  [
+   "base-1.json",
+   [
+    [
+     "Status 13: Time limit reached)",
+     "0.00054384",
+     "9300",
+     "540659.3333335"
+    ]
+   ]
+  ]
+ ],
+ "runs": [
+  {
+   "file": "base-1.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "base-2.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "base-3.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "base-4.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "head-1.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "head-2.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "head-3.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  },
+  {
+   "file": "head-4.json",
+   "assignments_sha": "c8fc406dbf",
+   "calls": 15,
+   "same_call_count_as_ref": true,
+   "bucket_qty_same_as_ref": true,
+   "calls_differing_status_or_objective_or_gap": [],
+   "cpsat_non_optimal_statuses": []
+  }
+ ]
+}
