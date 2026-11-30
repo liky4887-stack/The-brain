@@ -1,0 +1,1 @@
+SYNTHETIC data. Measurement only. CI run 46517103237 (SHA 5ffc15a, branch synth-e2e-v2/highsvar1): head code, defaults (60 s HiGHS limit), 8 separate jobs x 2 runs per scenario. Per run: HiGHS status, objective, MIP gap, dual bound, node count, bucket-qty digest, assignment digest.
