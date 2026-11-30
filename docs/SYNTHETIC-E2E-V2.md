@@ -112,3 +112,12 @@ FAIL (hard gate):
 - base-u80-s12-w14: assignment digest differs, base d70b709c12 vs head 4ec4efd783 (head = head-again). Bucket stage hit the 60 s limit, same objective, same gap, same bucket output.
 - onhandprobe-u80-s11-w14: window record differs: reported MIP gap 0.00058006 (base) vs 0.00055996 (head, head-again); status (time limit), objective and bucket output identical; assignments identical.
 In all three, the HiGHS bucket output digest is identical across base and head, so the differing assignments are not explained by a differing HiGHS bucket output; the stage producing them (CP-SAT day stage) is a hypothesis from the digests, not isolated. Production code differs between base and head only in explain/why.py (import check). Cause not established. Recorded as failures per the rule; nothing was loosened. Files: docs/synth-v2-evidence/gate-run7/.
+
+### Base d06d0d5 run twice (measurement, SYNTHETIC; CI run 46507744450, SHA d727b7b)
+
+Fresh process each, same job, per-stage digests. tight-u100-s11-w14, base-u80-s12-w14, onhandprobe-u80-s11-w14: base vs base identical in all stages (HiGHS bucket output, window status/objective/gap, assignments, KPIs). So within one job, base was stable (1 pair per scenario).
+Across jobs, base values differ from the earlier matrix run 46505720502 (base column) in all three:
+- tight: base 185ce95b73 there; 6b3d190c37 here (equal to that run's head).
+- onhandprobe: gap 0.00058006 there; 0.00055996 here (equal to that run's head).
+- s12-w14: base d70b709c12, objective 484746.82 there; 34ae9676c7, objective 484748.28 here (a third value, neither is that run's head 4ec4efd783).
+HiGHS bucket output digests were identical in the earlier run, so the earlier base/head difference is not isolated to a stage and is NOT attributed to the explain change: base differs from its own earlier-run values across jobs. Stability within a job does not show that the difference comes from changed code. No second round run without owner approval. Evidence: docs/synth-v2-evidence/base-twice/ and monolith-results synth-v2-results/base-twice-stage-compare/.

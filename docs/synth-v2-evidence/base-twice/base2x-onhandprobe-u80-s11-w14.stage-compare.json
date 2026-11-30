@@ -1,0 +1,32 @@
+{
+ "label": "onhandprobe-u80-s11-w14",
+ "code_a": "/tmp/base/packages/brain-core/brain_core",
+ "code_b": "/tmp/base/packages/brain-core/brain_core",
+ "stage1_highs_bucket_qty_identical": true,
+ "bucket_status_objective_gap_seqstatus_identical": true,
+ "windows_a": [
+  [
+   "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "540659.3333335747",
+   "0.0005599604152317708",
+   "ok"
+  ]
+ ],
+ "windows_b": [
+  [
+   "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "540659.3333335747",
+   "0.0005599604152317708",
+   "ok"
+  ]
+ ],
+ "stage2_assignments_identical": true,
+ "lots_a": 144,
+ "lots_b": 144,
+ "lots_differing_positionwise": 0,
+ "qty_per_day_sku_line_identical": true,
+ "differing_day_sku_line": [],
+ "kpis_identical_exact": true,
+ "assignments_sha256_a": "c8fc406dbf05bbac3462ff1af7a0e7d4355f16d488acd88978e239f66e5f01da",
+ "assignments_sha256_b": "c8fc406dbf05bbac3462ff1af7a0e7d4355f16d488acd88978e239f66e5f01da"
+}
