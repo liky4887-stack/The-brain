@@ -66,11 +66,8 @@ def test_copilot_reads_full_rolling_result():
     assert b.evidence["late_units"] == 50.0, b
 
 
-@pytest.mark.xfail(strict=True, reason="KNOWN LIMIT: explain_late tests each order alone against the SKU's "
-                   "total production, so a SKU with several orders can look on time. A cumulative (FIFO) fix "
-                   "was merged and then reverted (bit-identity of the solution was not shown in 2 of 8 "
-                   "comparisons). This test documents the wrong answer; it will fail strictly when fixed.")
-def test_explain_late_multi_order_sku_known_limit():
+# explain_late is cumulative (FIFO view, same definition as the CSV-only audit); fixed on feat/synth-e2e-v2
+def test_explain_late_multi_order_sku_cumulative():
     f, res = _rolling()
     full = WindowPlan(H0, 6, res.assignments, None, "frozen")
     lines = explain_late(f, full, CAP)

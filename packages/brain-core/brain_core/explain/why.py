@@ -94,9 +94,15 @@ def explain_late(factory: Factory, plan: WindowPlan,
         dd = due_day(d.due, plan.horizon_start)
         made = sum(q for (s, day), q in produced_by.items()
                    if s == d.item and day <= dd)
-        if made >= d.quantity - 1e-9:
+        # cumulative: everything of this SKU due by this day (incl. this
+        # order) competes for what was made by this day (FIFO view; same
+        # definition as the CSV-only audit)
+        due_cum = sum(o.quantity for o in factory.demands
+                      if o.item == d.item
+                      and due_day(o.due, plan.horizon_start) <= dd)
+        if made >= due_cum - 1e-9:
             continue
-        short = d.quantity - made
+        short = due_cum - made
         lines = sku.get(d.item, (None, [], None))[1]
         eligible = [(line, day) for line in lines
                     for day in range(dd + 1)]
