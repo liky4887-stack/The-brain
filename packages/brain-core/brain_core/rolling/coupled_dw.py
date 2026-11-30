@@ -53,6 +53,8 @@ class DWResult:
                                        # Farley bound when capped
     upper_bound: float | None = None   # integer restricted master
     lb_series: list[float] = field(default_factory=list)   # Farley
+    master_obj_at_stop: float | None = None  # primal master value, kept
+    dual_bound_note: str = ""   # set only when DUAL_BOUND is on
     iter_times: list[float] = field(default_factory=list)
     ub_series: list[float] = field(default_factory=list)
     first_ub_s: float | None = None   # wall time of first valid plan
@@ -115,6 +117,30 @@ def _proven_optimal(b) -> bool:
 import os as _os  # noqa: E402
 MASTER_DUAL_CHECK = _os.environ.get("BRAIN_CG_MASTER_CHECK", "0") == "1"
 MASTER_DUAL_TOL = 1e-6
+
+# OPT-IN (default OFF, BRAIN_CG_DUAL_BOUND=1). When ON, the reported lower
+# bound at a converged, exactly priced round is the Lagrangian bound
+# L(u) = u.caps + sum_p min_plans(cost - u.usage)   (Luebbecke and Desrosiers
+# 2005, eq. 16-18), computed from the returned duals u (<= 0) and the exact
+# pricing objectives, NOT the primal master value `obj`. L(u) is a valid lower
+# bound for ANY u <= 0, so it does not depend on HiGHS having solved the master
+# to optimality (docs/CG-GAP-RESEARCH.md, candidate C1).
+DUAL_BOUND = _os.environ.get("BRAIN_CG_DUAL_BOUND", "0") == "1"
+DUAL_BOUND_SIGN_TOL = 1e-12
+
+
+def lagrangian_bound(u, caps, priced_objectives):
+    """L(u) = u.caps + sum of exactly priced plant minima of
+    (cost - u.usage). Returns None if any u_r > DUAL_BOUND_SIGN_TOL (the
+    pricing used u, a positive entry would make the formula not a bound for
+    the <= rows), or if any priced objective is None. Never clips u: the
+    pricing was done at the unclipped u."""
+    if any(v is None for v in priced_objectives):
+        return None
+    if any(float(x) > DUAL_BOUND_SIGN_TOL for x in u):
+        return None
+    return float(sum(float(a) * float(b) for a, b in zip(u, caps))
+                 + sum(float(v) for v in priced_objectives))
 
 
 def _min_rc(res, c, A_ub, A_eq):
@@ -380,6 +406,7 @@ def column_generation(factories: list, horizon_start, days: int,
         # price every plant (the worker step)
         new_cols = 0
         farley = obj
+        priced_objs: list = []
         round_exact = True
         for p_i, f in enumerate(factories):
             # price only pools whose DAY matches t: a supplier pool
@@ -437,6 +464,7 @@ def column_generation(factories: list, horizon_start, days: int,
                     "valid column but this round certifies nothing")
                 round_exact = False
             rc = b.objective - sigma[p_i]
+            priced_objs.append(b.objective)
             farley += min(0.0, rc)
             if rc < -tol_eff:
                 colsets[p_i].append(_column(f, horizon_start, days,
@@ -447,8 +475,16 @@ def column_generation(factories: list, horizon_start, days: int,
         # master duals: rc from an incumbent upper-estimates the true
         # min reduced cost, which would overstate the bound; a
         # smoothed round's rc is not at u_master at all.
+        lag = None
+        if DUAL_BOUND and round_exact and at_master \
+                and len(priced_objs) == len(factories):
+            lag = lagrangian_bound(u, caps, priced_objs)
         res.lb_series.append(
-            farley if (round_exact and at_master) else None)
+            (lag if DUAL_BOUND and lag is not None else
+             None if DUAL_BOUND else farley)
+            if (round_exact and at_master) else None)
+        res.master_obj_at_stop = obj
+        res._lag_last = lag
         res.iter_times.append(round(_time.monotonic() - _it_t0, 3))
         res.iterations = it + 1
         if im_every and (it + 1) % im_every == 0:
@@ -490,6 +526,22 @@ def column_generation(factories: list, horizon_start, days: int,
                 res.bound_certified = True
                 res.lower_bound = obj   # certified convexification bd
                 res.status = "converged (certified: exact pricing)"
+                if DUAL_BOUND:
+                    lag_f = getattr(res, "_lag_last", None)
+                    if lag_f is None:
+                        res.bound_certified = False
+                        res.lower_bound = None
+                        res.status = ("converged but dual bound not "
+                                      "computable (u>0 or pricing "
+                                      "inexact): bound NOT certified")
+                    else:
+                        res.dual_bound_note = (
+                            f"dual bound L(u)={lag_f!r}; master primal "
+                            f"value {obj!r}; difference "
+                            f"{obj - lag_f:.6g}")
+                        res.lower_bound = lag_f
+                        res.status = ("converged (certified: exact "
+                                      "pricing, Lagrangian dual bound)")
             else:
                 # no new columns but the no-column proof is not exact:
                 # honest stop, NOT a certified convergence
