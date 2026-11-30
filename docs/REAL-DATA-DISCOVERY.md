@@ -39,7 +39,7 @@ Label: "anonymised real-world-derived", not raw plant data.
 
 ### Manifest (run SHAs on branch `feat/tablets-real-data`, not merged)
 - Source: https://data.mendeley.com/public-files/datasets/wt4s58xwj3/files/ff281dbf-063e-4ded-8867-3c3f054bb3d9/file_downloaded , data.xlsx, sha256 dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2 (verified locally and checked again inside every CI job).
-- Dataset version v5 (published 2024-09-06). Tools: Python 3.11, numpy 2.2.6, scipy 1.15.3, pydantic 2.11.7, ortools 9.12.4544, highspy 1.9.0, openpyxl 3.1.5. Linking M v2, weights 50/1000/0.001. No seeds (deterministic data; HiGHS single thread).
+- Dataset version v5 (published 2024-09-06). Tools: Python 3.11, numpy 2.2.6, scipy 1.15.3, pydantic 2.11.7, ortools 9.12.4544, highspy 1.9.0, openpyxl 3.1.5. Linking M for run1/run2: v1 (CORRECTED 2026-12-01: the run artifacts record linking_m v1; this doc and the report said v2 - that was wrong). Weights 50/1000/0.001. No seeds (deterministic data; HiGHS single thread).
 - Preprocessing: `benchmarks/tablets_adapter.py`. 1 week = 1 Brain day bucket; capacity days/periods x 1440 min; run rate and setup days x 1440 min. Rolling windows 10 periods, freeze 5, 10 windows = 50 periods.
 - Run1 SHA 39f866c, workflow run 46404748709 (changeover allowance 0.3). Run2 SHA 1d3d003, workflow run 46405329682 (allowance 0.15 and 0.3). Machine: GitHub Actions ubuntu-latest, one job each, 1 solver thread. Limits: bucket 60 s, sequencing 10 s per window; smoke 2 windows at 20/5 s.
 - No fields invented. The allowance value is a Brain parameter copied from the synthetic benchmark, not derived from this data; both values were run and are reported.
@@ -47,7 +47,7 @@ Label: "anonymised real-world-derived", not raw plant data.
 ### Deviations (not representable in the Brain; all disclosed)
 Same-product setup (dataset P->P > 0) charged 0; no setup before the first lot of a period; shelf life (shelflifefix 50, unit unverified) not modelled; dataset cost fields not usable in the fixed objective, recomputed independently only; zero-quantity demand rows dropped; weekly buckets mapped to day buckets. Multi-level SET1-5 not mapped.
 
-### Results (class: single-level instance, 10 windows, freeze 5, M v2, 50/1000/0.001, 60 s bucket / 10 s seq)
+### Results (class: single-level instance, 10 windows, freeze 5, M v1, 50/1000/0.001, 60 s bucket / 10 s seq)
 Guard: weights and M identical across all rows. Brain validator problems: none in every row. Second checker (raw sheets only, no adapter code): no capacity problems in any row.
 | Inst | allow | SHA | window statuses | prod days used of cap | backlog units at end | dataset-cost recompute: setup / holding / backorder | max FIFO age (d) |
 |---|---|---|---|---|---|---|---|
@@ -67,3 +67,22 @@ Guard: weights and M identical across all rows. Brain validator problems: none i
 - MEASURED: shelf life 50 is violated by FIFO stock age in several rows if the unit is days (unit unverified), so plan quality for pharma shelf-life is NOT claimed.
 - HYPOTHESIS (untested): the backlog in MODEL002 comes from the day-bucket mapping (weekly capacity 10 d in one bucket with chunked lots and setup allowance) rather than from the data; not tested, no run done.
 - NOT SUPPORTED: any comparison with the dataset authors' optimum or costs (cost fields are not the Brain objective); any generalisation claim from one anonymised dataset; any merge of the adapter. No weights, solver or model changes were made to fit the data.
+
+## Full-data run, 2026-12-01 (class: M v2, everything else as above)
+
+Owner instruction 2026-12-01 1:21 AM: hold ALL the data, then run and measure. Manifest: dataset v5 (latest, published 2024-09-06) holds exactly one file, data.xlsx (261,199 bytes, sha256 dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2, verified against the Mendeley public API record and in every CI job). 9 sheets: Material, Capacity, ProblemInstance, SimulationInstance, Demand, MaterialCost, SetupMatrix, BOMHeader, BOMItem. All 9 instances are in hand. Licence CC BY 4.0 (data); attribution: Michael Simonis, KIT, DOI 10.17632/wt4s58xwj3.5.
+
+Run: branch tablets/run3, SHA ee1ab1a, workflow tablets run 46537455441 (success), linking M v2 pinned in the workflow (BRAIN_LINKING_M=v2; run1/run2 did not pin it and recorded v1). Weights 50/1000/0.001. Class: single-level instance, 10 windows, freeze 5, M v2, 60 s bucket / 10 s sequencing, GitHub Actions ubuntu-latest, one job per instance-allowance pair, 1 solver thread. This class differs from run1/run2 (M v1); the rows are not comparable, though the measured values happen to coincide on every row.
+
+| Instance | Allowance | SHA | Windows | Backlog units at end | Dataset costs (setup/holding/backorder) | FIFO max age (shelf 50, unit unverified) |
+|---|---|---|---|---|---|---|
+| MODEL001 | 0.3 | ee1ab1a | 10 x OPTIMAL | 16800 | 565 / 873 / 670315 | 105 |
+| MODEL001 | 0.15 | ee1ab1a | 10 x OPTIMAL | 0 | 1864 / 24873 / 204000 | 126 |
+| MODEL002 | 0.3 | ee1ab1a | 10 x OPTIMAL | 341033 | 3672 / 13615 / 22333 | 63 |
+| MODEL002 | 0.15 | ee1ab1a | 10 x OPTIMAL | 129967 | 3164 / 11473 / 11542 | 49 |
+| MODEL003 | 0.3 | ee1ab1a | 10 x OPTIMAL | 0 | 5198 / 60771 / 2005 | 224 |
+| MODEL003 | 0.15 | ee1ab1a | 10 x OPTIMAL | 0 | 3164 / 67562 / 0 | 84 |
+| MODEL004 | 0.3 | ee1ab1a | 9 x TIME LIMIT (not proven within limit), 1 x OPTIMAL | 0 | 18419 / 1064083 / 0 | 63 |
+| MODEL004 | 0.15 | ee1ab1a | 9 x TIME LIMIT, 1 x OPTIMAL | 29800 | 19097 / 987696 / 48716 | 63 |
+
+Guards: the Brain validator and the second raw-sheet checker report zero problems in all 8 full rows and the smoke row. SET1-5 (multi-level, BOMHeader/BOMItem) remain unmappable in the current model - a measured limit, not run. Shelf-life ages above 50 (the dataset's shelflifefix, read as days, unit unverified) appear in 7 of 8 rows; plan quality against shelf life is not claimed, and the new opt-in shelf_days bound (F1) exists exactly for this.
