@@ -74,3 +74,10 @@ Same code, same inputs, fresh process per run; no solver, seed or thread change.
 - Local, 5 runs: 1 distinct assignments digest (e8e82c4d9d80...); window status/objective/gap identical; KPIs differ in `backlog_units_end` only (float string, runs 2-4).
 - CI (py 3.11.18, scipy 1.15.3, 4 vCPU), run 46497714885 at cda5452, two batches of 5: assignments digest differs in 1 of 5 in each batch (7c3d404a55e1..., 25 lots differ from the majority e8e82c4d9d80...). Window status, objective and gap identical in all 10 runs. Full digest has 2-3 distinct values.
 - Finding: assignments are NOT bit-reproducible run to run on identical code (2 of 10 CI runs, 0 of 5 local). Objective and statuses did not differ. Cause not confirmed. Whether to fix seed/threads or treat HiGHS as nondeterministic is the user's decision; nothing changed.
+
+## Pinned repeatability measurement (measured, SYNTHETIC, base-u80-s11-w7)
+
+Measurement only, opt-in via `SYNTH_PIN=1` in `benchmarks/synth_v2_digest.py`: `seq_num_workers=1` (CP-SAT single worker, library default seed) and `BUCKET_NODE_LIMIT=10000000` (non-binding, buckets OPTIMAL). No default changed. HiGHS threads and seed are not exposed by scipy.optimize.milp and are NOT pinned.
+- Pinned, local 5 runs: assignments digest e8e82c4d9d80 in 5 of 5.
+- Pinned, CI run 46499368081 (SHA 1222029), 10 runs: e8e82c4d9d80 in 10 of 10. Window status, objective, gap identical. `backlog_units_end` string differs by float last digit in 3 of 10 (same as unpinned).
+- Unpinned control in the same CI job, 5 runs: e8e82c4d9d80 in 5 of 5. So this job did not reproduce the earlier unpinned deviation (2 of 10 in run 46497714885), and the measurement does not show that pinning caused the stability. Not proven either way. Raw: `docs/synth-v2-evidence/pinned/`; also on branch monolith-results under synth-v2-results/repeat-pinned-w7/.
