@@ -11,7 +11,7 @@ dataset's capacity days / periods, expressed in minutes (1 dataset day =
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 DATA_URL = ("https://data.mendeley.com/public-files/datasets/wt4s58xwj3/"
             "files/ff281dbf-063e-4ded-8867-3c3f054bb3d9/file_downloaded")
