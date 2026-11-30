@@ -19,3 +19,49 @@ Not retrieved in full: IEEE Access 2025 paper (doi 10.1109/access.2025.3630184, 
 
 ## Result
 No candidate passed all three gates in this bounded pass. Per the instructions the real-data run is NOT started: no smoke test, no solver run, no manifest. This is a limitation, not a failure of the solver. Open items that could change it: (a) a licence statement for the nbsdc dataset and its access terms; (b) the later Zenodo versions of the parallel-machine workshop dataset (open access check only); (c) a dataset with orders, due dates, BOM/materials and capacity together, which was not found. Any of these needs the user (terms, access) before use.
+
+## Widened discovery and first run (2026-11-30, after the 12:51 instruction)
+
+### Candidate table (any country or industry, open licence)
+| Candidate | Licence (source) | Real provenance | Fields needed | Verdict |
+|---|---|---|---|---|
+| Mendeley Data wt4s58xwj3 v5 (KIT, tablets CLSP/MLCLSP) | CC BY 4.0 (public API `data_licence`, DOI 10.17632/wt4s58xwj3.5) | global tablets maker, collected 2018/19, FULLY ANONYMISED, capacity/demand/costs rescaled by the authors | demand with delivery dates, capacity, run rates, setup matrix, BOM, lot sizes, horizon, units | PASS for MODEL001-004 (single-level), run. SET1-5 not mapped (multi-level, shelf-life rules) |
+| Mendeley mfw36tn9xy (high-mix, 4 months) | CC BY 4.0 | real | no due dates | FAIL, gap documented |
+| Mendeley p7g96yvvgb (aerospace anodizing) | CC BY 4.0 | real | daily demand only, no due dates/BOM | FAIL |
+| Zenodo 22967319 (injection moulding) | CC BY 4.0 | real, pseudonymised | no BOM, no due dates, costs removed | FAIL |
+| Mendeley dhgbssb8ns bakery | CC BY 4.0 | "slightly modified" original | not checked in depth | not used |
+| Mendeley vntcx6zfc7, Zenodo 13912007, 22263092, 17493292, 3699808 | not verified | not verified | not examined | NOT EXAMINED (time) |
+
+Licence note: the data licence is CC BY 4.0. The accompanying Data in Brief article (doi 10.1016/j.dib.2023.109440) is CC BY-NC-ND 4.0; that is the article text, not the data. Attribution: Simonis, KIT.
+Label: "anonymised real-world-derived", not raw plant data.
+
+### Manifest (run SHAs on branch `feat/tablets-real-data`, not merged)
+- Source: https://data.mendeley.com/public-files/datasets/wt4s58xwj3/files/ff281dbf-063e-4ded-8867-3c3f054bb3d9/file_downloaded , data.xlsx, sha256 dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2 (verified locally and checked again inside every CI job).
+- Dataset version v5 (published 2024-09-06). Tools: Python 3.11, numpy 2.2.6, scipy 1.15.3, pydantic 2.11.7, ortools 9.12.4544, highspy 1.9.0, openpyxl 3.1.5. Linking M v2, weights 50/1000/0.001. No seeds (deterministic data; HiGHS single thread).
+- Preprocessing: `benchmarks/tablets_adapter.py`. 1 week = 1 Brain day bucket; capacity days/periods x 1440 min; run rate and setup days x 1440 min. Rolling windows 10 periods, freeze 5, 10 windows = 50 periods.
+- Run1 SHA 39f866c, workflow run 46404748709 (changeover allowance 0.3). Run2 SHA 1d3d003, workflow run 46405329682 (allowance 0.15 and 0.3). Machine: GitHub Actions ubuntu-latest, one job each, 1 solver thread. Limits: bucket 60 s, sequencing 10 s per window; smoke 2 windows at 20/5 s.
+- No fields invented. The allowance value is a Brain parameter copied from the synthetic benchmark, not derived from this data; both values were run and are reported.
+
+### Deviations (not representable in the Brain; all disclosed)
+Same-product setup (dataset P->P > 0) charged 0; no setup before the first lot of a period; shelf life (shelflifefix 50, unit unverified) not modelled; dataset cost fields not usable in the fixed objective, recomputed independently only; zero-quantity demand rows dropped; weekly buckets mapped to day buckets. Multi-level SET1-5 not mapped.
+
+### Results (class: single-level instance, 10 windows, freeze 5, M v2, 50/1000/0.001, 60 s bucket / 10 s seq)
+Guard: weights and M identical across all rows. Brain validator problems: none in every row. Second checker (raw sheets only, no adapter code): no capacity problems in any row.
+| Inst | allow | SHA | window statuses | prod days used of cap | backlog units at end | dataset-cost recompute: setup / holding / backorder | max FIFO age (d) |
+|---|---|---|---|---|---|---|---|
+| MODEL001 | 0.3 | 1d3d003 | 10 x OPTIMAL | 350.0/500 | 16800 | 565 / 873 / 670315 | 105 |
+| MODEL001 | 0.15 | 1d3d003 | 10 x OPTIMAL | 392.0/500 | 0 | 1864 / 24873 / 204000 | 126 |
+| MODEL002 | 0.3 | 1d3d003 | 10 x OPTIMAL | 311.1/500 | 341033 | 3672 / 13615 / 22333 | 63 |
+| MODEL002 | 0.15 | 1d3d003 | 10 x OPTIMAL | 327.0/500 | 129967 | 3164 / 11473 / 11542 | 49 |
+| MODEL003 | 0.3 | 1d3d003 | 10 x OPTIMAL | 465.2/750 | 0 | 5198 / 60771 / 2005 | 224 |
+| MODEL003 | 0.15 | 1d3d003 | 10 x OPTIMAL | 465.2/750 | 0 | 3164 / 67562 / 0 | 84 |
+| MODEL004 | 0.3 | 1d3d003 | 9 x TIME LIMIT (not proven within limit), 1 x OPTIMAL | 348.0/750 | 0 | 18476 / 1060141 / 0 | 63 |
+| MODEL004 | 0.15 | 1d3d003 | 9 x TIME LIMIT, 1 x OPTIMAL | 344.3/750 | 29800 | 19097 / 987696 / 48716 | 63 |
+(MODEL004 0.3 also run1 39f866c: same status pattern, 348.0 d, backlog 0.) Smoke (MODEL001, 2 windows): OPTIMAL, validators clean.
+
+### Failure analysis and honest reading
+- MEASURED: the pipeline runs end to end on this data with valid plans (no capacity violation by two independent checkers). Window MIPs are OPTIMAL within their window on MODEL001-003; MODEL004 hits the 60 s limit in 9 of 10 windows, so those incumbents are not proven.
+- MEASURED: backlog at the end of the horizon depends strongly on the allowance, and in MODEL001/002 the plan leaves demand unmet although total demand is below capacity (MODEL001 demand needs 392 of 500 days). Per window "OPTIMAL" is not horizon-optimal: rolling freezes 5 periods and the lateness weight 1000 vs setup 50 is per unit, which is not the dataset's cost ratio.
+- MEASURED: shelf life 50 is violated by FIFO stock age in several rows if the unit is days (unit unverified), so plan quality for pharma shelf-life is NOT claimed.
+- HYPOTHESIS (untested): the backlog in MODEL002 comes from the day-bucket mapping (weekly capacity 10 d in one bucket with chunked lots and setup allowance) rather than from the data; not tested, no run done.
+- NOT SUPPORTED: any comparison with the dataset authors' optimum or costs (cost fields are not the Brain objective); any generalisation claim from one anonymised dataset; any merge of the adapter. No weights, solver or model changes were made to fit the data.
