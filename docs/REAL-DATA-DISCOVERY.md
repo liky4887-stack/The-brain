@@ -20,12 +20,14 @@ Not retrieved in full: IEEE Access 2025 paper (doi 10.1109/access.2025.3630184, 
 ## Result
 No candidate passed all three gates in this bounded pass. Per the instructions the real-data run is NOT started: no smoke test, no solver run, no manifest. This is a limitation, not a failure of the solver. Open items that could change it: (a) a licence statement for the nbsdc dataset and its access terms; (b) the later Zenodo versions of the parallel-machine workshop dataset (open access check only); (c) a dataset with orders, due dates, BOM/materials and capacity together, which was not found. Any of these needs the user (terms, access) before use.
 
-## Widened discovery and first run (2026-11-30, after the 12:51 instruction)
+## Widened discovery and first real-derived SMOKE RUN (limited validation, not a validation stage) (2026-11-30)
+
+Label: this is the first real-derived SMOKE RUN with limited validation. Limits that go with it: anonymised real-derived data (not raw plant data; the plant and product type are not confirmed by this work); changeover allowance 0.15 vs 0.3 is a Brain parameter from the synthetic bench, not from this data, and the rows are not a comparison result; tuning stops at these two values; MODEL004 hit the time limit in 9 of 10 windows (not proven within limit); the MODEL002 backlog cause is a hypothesis; the plan does NOT respect shelf life (MODEL003 FIFO age 224 d at allowance 0.3, if the unit is days); no generalisation.
 
 ### Candidate table (any country or industry, open licence)
 | Candidate | Licence (source) | Real provenance | Fields needed | Verdict |
 |---|---|---|---|---|
-| Mendeley Data wt4s58xwj3 v5 (KIT, tablets CLSP/MLCLSP) | CC BY 4.0 (public API `data_licence`, DOI 10.17632/wt4s58xwj3.5) | global tablets maker, collected 2018/19, FULLY ANONYMISED, capacity/demand/costs rescaled by the authors | demand with delivery dates, capacity, run rates, setup matrix, BOM, lot sizes, horizon, units | PASS for MODEL001-004 (single-level), run. SET1-5 not mapped (multi-level, shelf-life rules) |
+| Mendeley Data wt4s58xwj3 v5 (KIT, tablets CLSP/MLCLSP) | CC BY 4.0 (public API `data_licence`, DOI 10.17632/wt4s58xwj3.5) | a manufacturer per the dataset description (plant and product type not confirmed here), collected 2018/19, FULLY ANONYMISED, capacity/demand/costs rescaled by the authors | demand with delivery dates, capacity, run rates, setup matrix, BOM, lot sizes, horizon, units | PASS for MODEL001-004 (single-level), run. SET1-5 not mapped (multi-level, shelf-life rules) |
 | Mendeley mfw36tn9xy (high-mix, 4 months) | CC BY 4.0 | real | no due dates | FAIL, gap documented |
 | Mendeley p7g96yvvgb (aerospace anodizing) | CC BY 4.0 | real | daily demand only, no due dates/BOM | FAIL |
 | Zenodo 22967319 (injection moulding) | CC BY 4.0 | real, pseudonymised | no BOM, no due dates, costs removed | FAIL |
