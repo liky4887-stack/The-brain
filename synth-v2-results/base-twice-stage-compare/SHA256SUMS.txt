@@ -1,0 +1,4 @@
+5b90f3452539ddd7635825f4ebf2186b938165b2d3b8015f46d7e47202b499b1  ./README.txt
+7f05d4b5749ac993a5a0e87bc5eec4aafb9b22a44154d0b554c583c524f4c63e  ./base2x-base-u80-s12-w14/stage-compare.json
+4ab232f6b705062e391fa799f4c67a3da02f1d4f667e04db42521e1dbdfbb971  ./base2x-onhandprobe-u80-s11-w14/stage-compare.json
+e370f0fc7c817c86c12b416ef2cd0547651a96e7b7fe0772e93c4c575f57a476  ./base2x-tight-u100-s11-w14/stage-compare.json

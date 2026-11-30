@@ -1,0 +1,1 @@
+SYNTHETIC data (Nordvik Metalworks, invented). Measurement only. Base d06d0d5 code run twice per scenario in fresh processes, CI run 46507744450 (SHA d727b7b). Per-stage digest compare: HiGHS bucket qty, window status/objective/gap/seq, CP-SAT-stage assignments, KPIs. Full digests (with lots) are in the CI artifacts base2x-*.

@@ -1,0 +1,32 @@
+{
+ "label": "tight-u100-s11-w14",
+ "code_a": "/tmp/base/packages/brain-core/brain_core",
+ "code_b": "/tmp/base/packages/brain-core/brain_core",
+ "stage1_highs_bucket_qty_identical": true,
+ "bucket_status_objective_gap_seqstatus_identical": true,
+ "windows_a": [
+  [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "148443450.49866664",
+   "0.0",
+   "ok"
+  ]
+ ],
+ "windows_b": [
+  [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "148443450.49866664",
+   "0.0",
+   "ok"
+  ]
+ ],
+ "stage2_assignments_identical": true,
+ "lots_a": 153,
+ "lots_b": 153,
+ "lots_differing_positionwise": 0,
+ "qty_per_day_sku_line_identical": true,
+ "differing_day_sku_line": [],
+ "kpis_identical_exact": true,
+ "assignments_sha256_a": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+ "assignments_sha256_b": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d"
+}
