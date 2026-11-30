@@ -39,6 +39,7 @@ jobs:
       - name: solver digest, this commit vs d06d0d5 (explain/test changes must not touch the solve)
         env:
           BRAIN_LINKING_M: v2
+          SYNTH_TRACE: "1"
         run: |
           git worktree add /tmp/base d06d0d5
           A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"

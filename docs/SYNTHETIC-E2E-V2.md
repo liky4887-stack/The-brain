@@ -135,3 +135,14 @@ Node cap: the harness has an existing opt-in `BUCKET_NODE_LIMIT` (default None; 
 - onhandprobe: one digest c8fc406dbf in 6 of 6; objective 540659.33, gap 0.00077007.
 - tight-u100-s11-w14: c28bd06984 in 5 of 6, d2c12a6a8f in 1 of 6 (job 1); node cap also changes the result from Optimal (148443450.49) to a limit stop (148443455.23), so it is not proven optimal within the cap.
 Reading: with cap 2000 the two HiGHS time-limited rows gave stable digests in 6 of 6 each, but the capped solution differs from the uncapped one (objective and gap differ; not comparable with uncapped rows), and tight still varied once, so the cap does not remove the day-stage variation. One cap value, 3 jobs; no more is claimed.
+
+## Solver and stage classification (measured, SYNTHETIC; CI run 46512851778, SHA d284756; supersedes the label-based gate rule above)
+
+Observation wrappers (`benchmarks/synth_v2_trace.py`, `SYNTH_TRACE=1`) record every solve call; they return the original result unchanged (w7 digest identical with and without tracing, local check). Per scenario, base d06d0d5 and head x4 each, same job:
+- Stage 1, bucket: HiGHS via scipy.optimize.milp (`solve_mip`), 1 call per window. tight: Optimal, gap 0.0. base-u80-s12-w14: Time limit (HiGHS status 13), gap 0.00060458, 9563 nodes. onhandprobe: Time limit, gap 0.00054384, 9300 nodes.
+- Stage 2, day models: CP-SAT (`solve_day_exact`), 14 solves per scenario, default workers (num_workers param 0). All 112 of 112 CP-SAT solves (8 runs x 14) per scenario were OPTIMAL. None was TIME_LIMIT.
+- HiGHS bucket output (qty) identical in all 24 runs. In every run pair, each CP-SAT solve had the same status and the same objective even where the assignment digest differed. So the measured assignment differences are CP-SAT ties (alternative optima), not HiGHS and not objective changes.
+- Assignment digests this job: tight base 6b3d190c37 x4; head 6b3d190c37 x3, 4bcfbf68a8 x1. s12 base d70b709c12 x3, 4ec4efd783 x1; head d70b709c12 x1, 4ec4efd783 x3. onhand c8fc406dbf x8.
+- HiGHS time-limit rows (s12, onhand) are HiGHS wall-limit stops: gap and (for s12) objective vary across jobs (s12 objective 484746.82 vs 484748.28; onhand gap 0.00058006, 0.00055996, 0.00054384). A HiGHS record difference is a failure under the HiGHS bit gate.
+
+Gate rule now (`benchmarks/synth_v2_gate.py`, `tests/test_synth_v2_gate.py`, 12 guard tests): HiGHS output (bucket qty, window status/objective/gap), KPIs: hard. Assignment digest difference: information only iff the solver trace shows the same CP-SAT call count, same status per solve, equal objective in every OPTIMAL solve (tied) or FEASIBLE (time limit), and HiGHS output identical; otherwise a FAILURE. No label allowlist; no trace means no exception. No solver, default, weight or tolerance changed. Nothing merges.
