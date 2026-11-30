@@ -49,7 +49,7 @@ def test_round_trip_one_json_object_per_line(tmp_path):
 def test_decision_latency_measured_from_event_time():
     event = datetime(2026, 1, 8, 10, 0, tzinfo=timezone.utc)
     ready = event + timedelta(seconds=47.2)
-    log = AuditLog(Path("/nonexistent/never-written.jsonl"))
+    AuditLog(Path("/nonexistent/never-written.jsonl"))
     from brain_core.audit.log import DecisionRecord
     rec = DecisionRecord(kind="local_resolve", trigger="line down",
                          event_at=event, decision_at=ready,

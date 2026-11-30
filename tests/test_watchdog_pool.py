@@ -6,7 +6,6 @@ import sys
 import time
 from pathlib import Path
 
-import pytest
 
 _ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_ROOT / "packages" / "brain-core"))
@@ -71,8 +70,7 @@ def test_pool_wall_budget_always_returns():
 # ---- runtime invariants on real plans ---------------------------------
 
 def _plan():
-    from test_decompose import H0, _solvable_two_cell_factory
-    from brain_core.rolling import solve_window
+    pass
 def test_decomposed_cell_failure_is_named_not_raised():
     from test_decompose import H0, _solvable_two_cell_factory
     from brain_core.decompose import solve_decomposed

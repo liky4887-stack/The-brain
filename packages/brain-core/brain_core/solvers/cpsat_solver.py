@@ -125,7 +125,7 @@ def explain_infeasible_cpsat(problem: SchedulingProblem, time_limit_s: float = 1
     def run(active):
         m = cp_model.CpModel()
         lit = {}
-        ivs, ends = [], {}
+        ivs, _ends = [], {}
         for o in problem.orders:
             st = m.new_int_var(0, horizon, f"s_{o.id}")
             en = m.new_int_var(0, horizon, f"e_{o.id}")

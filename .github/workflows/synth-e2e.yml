@@ -1,0 +1,74 @@
+name: synth-e2e
+# SYNTHETIC end-to-end pipeline test on an invented company (no real data). Measurement only.
+# Trigger: push to synth-e2e/run.
+on:
+  push:
+    branches: [synth-e2e/run]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scale: "1.0", win: "7", label: "as-written-w7"}
+          - {scale: "0.8", win: "7", label: "snack-0.8-w7"}
+          - {scale: "1.0", win: "14", label: "as-written-w14"}
+          - {scale: "0.8", win: "14", label: "snack-0.8-w14"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: pipeline
+        env:
+          PYTHONPATH: packages/brain-core
+          SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
+          BRAIN_LINKING_M: v2
+          CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner"
+        run: |
+          mkdir -p out
+          python benchmarks/synthetic_company_e2e.py out/e2e-${{ matrix.label }}.json out 2>&1 | tee out/log.txt
+      - name: solution digest, current explain/copilot code
+        env:
+          PYTHONPATH: packages/brain-core
+          SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
+          BRAIN_LINKING_M: v2
+        run: |
+          python benchmarks/synth_digest.py out/digest-current.json out/dg1
+          python benchmarks/synth_digest.py out/digest-current2.json out/dg3
+      - name: solution digest, explain/copilot code from before the fix (6c1a831)
+        env:
+          PYTHONPATH: packages/brain-core
+          SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
+          BRAIN_LINKING_M: v2
+        run: |
+          git checkout 6c1a831 -- packages/brain-core/brain_core/explain packages/brain-core/brain_core/copilot
+          python benchmarks/synth_digest.py out/digest-prefix.json out/dg2
+          python - <<'PY'
+          import json
+          a = json.load(open("out/digest-current.json")); b = json.load(open("out/digest-prefix.json"))
+          c = json.load(open("out/digest-current2.json"))
+          print("current", a["digest_sha256"]); print("current again", c["digest_sha256"]); print("pre-fix", b["digest_sha256"])
+          print("RUN-TO-RUN (same code twice):", "IDENTICAL" if a["digest_sha256"] == c["digest_sha256"] else "DIFFERENT")
+          if a["digest_sha256"] != b["digest_sha256"]:
+              diff = [(x, y) for x, y in zip(a["assignments"], b["assignments"]) if x != y]
+              print("differing lots:", len(diff), "of", len(a["assignments"]), "; kpis equal:", a["kpis"] == b["kpis"], "; windows equal:", a["windows"] == b["windows"])
+          print("IDENTICAL" if a["digest_sha256"] == b["digest_sha256"] else "DIFFERENT")
+          json.dump({"run_to_run_identical": a["digest_sha256"] == c["digest_sha256"], "identical": a["digest_sha256"] == b["digest_sha256"], "current": a["digest_sha256"], "prefix": b["digest_sha256"]}, open("out/digest-compare.json", "w"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.label }}
+          path: out
+          retention-days: 30

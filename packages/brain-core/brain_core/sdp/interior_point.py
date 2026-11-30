@@ -37,7 +37,7 @@ no infeasibility certificates. LP is the diagonal special case
 from __future__ import annotations
 
 import math
-from typing import List, Optional, Sequence
+from typing import Optional
 
 TAU = 0.9            # fraction-to-boundary margin (2.18)
 TOL = 1e-7           # relative duality-gap tolerance

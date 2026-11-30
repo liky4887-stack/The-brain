@@ -107,7 +107,7 @@ def solve_uls_backlog(d: Sequence[float], f: float, p: float = 0.0,
                 if best is None or val < best - 1e-12:
                     best = val
                     choice[e] = (s, t)
-        H[e] = best
+        H[e] = best  # type: ignore[assignment]
 
     # the book's model (LS.1-LS.6) charges terminal backlog only once:
     # demands of a final suffix may stay unproduced at h_minus per

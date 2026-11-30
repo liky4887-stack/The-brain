@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ..records.models import Factory
@@ -37,7 +36,7 @@ def plan_to_dict(factory: Factory, plan: WindowPlan,
     v_problems, kpis = validate_window_plan(factory, plan, cap_min)
     loads: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix)
+    res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     by_ld: dict[tuple[str, int], list[LotAssignment]] = defaultdict(list)
     for a in plan.assignments:
@@ -86,7 +85,6 @@ def late_order_report(factory: Factory, plan: WindowPlan,
     and that day's line loads as a fact (a loaded line-day is
     evidence, not a verdict).
     """
-    rates = {o.item: o for o in factory.operations if o.item}
     dem: dict[str, list[float]] = {}
     dem_orders: dict[str, list[dict]] = defaultdict(list)
     for d in factory.demands:
@@ -147,7 +145,7 @@ def render_gantt_html(factory: Factory, plan: WindowPlan,
     """Self-contained HTML page: one SVG row per (line, day), bars
     placed by computed start minute within the day."""
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix)
+    res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     by_ld: dict[tuple[str, int], list[LotAssignment]] = defaultdict(list)
     for a in plan.assignments:
@@ -158,7 +156,7 @@ def render_gantt_html(factory: Factory, plan: WindowPlan,
     color = {f: _PALETTE[i % len(_PALETTE)]
              for i, f in enumerate(fam_list)}
     scale = 900.0 / max(cap_min, 1.0)
-    rows = []
+    rows: list = []
     for (line, day) in sorted(by_ld, key=lambda k: (k[1], k[0])):
         lots = sorted(by_ld[(line, day)], key=lambda a: a.seq_pos)
         y = len(rows) * 22

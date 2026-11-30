@@ -80,7 +80,7 @@ def solve_uls(d: Sequence[float], p: Sequence[float],
             if best is None or val < best:
                 best = val
                 best_t = t
-        H[k] = best
+        H[k] = best  # type: ignore[assignment]
         last_prod[k] = best_t
 
     production = [0.0] * n

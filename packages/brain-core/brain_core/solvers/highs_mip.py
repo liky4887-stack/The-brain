@@ -17,7 +17,7 @@ ROWS (N/L/G/E), COLUMNS with INTORG/INTEND markers, RHS, BOUNDS
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Optional
 
 import numpy as np
 
@@ -97,7 +97,7 @@ def read_mps(path: str) -> MIP:
                 rhs[pairs[i]] = float(pairs[i + 1])
         elif section == "BOUNDS":
             btype, _set, cname = parts[0], parts[1], parts[2]
-            val = float(parts[3]) if len(parts) > 3 else None
+            val = float(parts[3]) if len(parts) > 3 else None  # type: ignore[assignment]
             if btype == "UP":
                 ub[cname] = val
             elif btype == "LO":
@@ -242,7 +242,7 @@ def explain_infeasible_mip(mip: MIP, time_limit_s: float = 30.0,
     res = milp(c, integrality=integ, bounds=Bounds(lb, ub),
                constraints=LinearConstraint(A, lo, hi),
                options={"time_limit": time_limit_s})
-    out = {"level": "family", "slack_by_family": {}, "slack_rows": [],
+    out: dict[str, Any] = {"level": "family", "slack_by_family": {}, "slack_rows": [],
            "minimal_families": None, "notes": []}
     if res.x is None:
         out["notes"].append(f"elastic model undecided: {res.message}")
@@ -257,7 +257,7 @@ def explain_infeasible_mip(mip: MIP, time_limit_s: float = 30.0,
                 out["slack_by_family"].get(str(fam[i]), 0.0) + float(sl[i])
         out["slack_weights"] = ("1/max(|rhs|,floor) (ratio)" if normalize else
                                 "1 per row unit (row's own units; not comparable across families)")
-        fr = {}
+        fr: dict = {}
         for r_ in out["slack_rows"]:
             fr[r_["family"]] = max(fr.get(r_["family"], 0.0), r_["ratio"])
         out["worst_ratio_by_family"] = fr

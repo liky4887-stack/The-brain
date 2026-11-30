@@ -118,8 +118,7 @@ def test_diving_returns_feasible_selection_with_valid_ub():
     plan: cost >= certified LB (valid UB) and pool usage within caps.
     """
     from brain_core.rolling.coupled_dw import (column_generation,
-                                               diving_select,
-                                               _solve_master)
+                                               diving_select)
     from brain_core.rolling.coupled import _plant_usage
     ps, hs, cap, days = _two_plants()
     solo, mat_tot = _uncoupled(ps, hs, cap, days)
@@ -151,8 +150,7 @@ def test_allocate_solve_zero_share_is_a_hard_zero():
     columns never use has share 0, NOT unlimited. Omitting the key let
     the union exceed the shared cap in every crossover replica."""
     from brain_core.rolling.coupled import _plant_usage
-    from brain_core.rolling.coupled_dw import (_column, allocate_solve,
-                                               _ub_plan_valid, DWResult)
+    from brain_core.rolling.coupled_dw import (_column, allocate_solve)
     from brain_core.rolling.two_level import DEFAULT_WEIGHTS
     ps, hs, cap, days = _two_plants()
     solo, _ = _uncoupled(ps, hs, cap, days)
@@ -170,7 +168,6 @@ def test_allocate_solve_zero_share_is_a_hard_zero():
 
 
 def test_ub_gate_rejects_pool_violating_plan():
-    from brain_core.rolling.coupled import _plant_usage
     from brain_core.rolling.coupled_dw import _ub_plan_valid, DWResult
     ps, hs, cap, days = _two_plants()
     solo, mat_tot = _uncoupled(ps, hs, cap, days)

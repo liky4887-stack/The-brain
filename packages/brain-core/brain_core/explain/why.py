@@ -29,7 +29,7 @@ def _line_day_usage(factory: Factory, plan: WindowPlan, day0: int = 0
     minutes and changeover count, from the returned sequence."""
     sku = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix)
+    res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     by_ld: dict[tuple[str, int], list] = {}
     for a in plan.assignments:

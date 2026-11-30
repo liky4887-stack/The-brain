@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                        / "benchmarks"))
 
 from failure_registry import (MAX_HEAL_ATTEMPTS, healing_decision,
-                              load, record, save, signature)
+                              load, record, signature)
 
 
 def test_signature_stable_across_volatile_details():

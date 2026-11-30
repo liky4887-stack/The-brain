@@ -83,16 +83,16 @@ def max_flow(n: int, arcs: List[Tuple[int, int, int]], s: int, t: int):
         delta = None
         j = t
         while j != s:
-            e = pred[j]
+            e = pred[j]  # type: ignore[assignment]
             delta = e.cap if delta is None else min(delta, e.cap)
             j = e.u
         j = t
         while j != s:
-            e = pred[j]
-            e.cap -= delta
-            e.rev.cap += delta
+            e = pred[j]  # type: ignore[assignment]
+            e.cap -= delta  # type: ignore[operator]
+            e.rev.cap += delta  # type: ignore[operator,union-attr]
             j = e.u
-        total += delta
+        total += delta  # type: ignore[operator]
     flows: Dict[Tuple[int, int], int] = {}
     for e in forward:
         f = e.orig_cap - e.cap

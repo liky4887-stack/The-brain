@@ -211,7 +211,7 @@ def forecast(history: list[float], season: int,
     if cand in ("sn", "sn_drift"):
         a = b = g = 0.0
     else:
-        _, a, b, g, _ = cand
+        _, a, b, g, _ = cand  # type: ignore[misc]
     return Forecast(mean=mean, sigma=sigma,
                     lower=max(0.0, mean - Z_95 * sigma),
                     upper=mean + Z_95 * sigma,

@@ -17,7 +17,7 @@ Two rules from the book are enforced here, not just documented:
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 # senses follow Williams' inequality forms
 LE, GE, EQ = "<=", ">=", "=="

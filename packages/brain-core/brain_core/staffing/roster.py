@@ -106,7 +106,7 @@ def solve_roster(employees: list[Employee], shifts: list[ShiftSpec],
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s
     st = solver.solve(m)
-    status = {cp_model.OPTIMAL: "OPTIMAL", cp_model.FEASIBLE: "FEASIBLE",
+    status = {cp_model.OPTIMAL: "OPTIMAL", cp_model.FEASIBLE: "FEASIBLE",  # type: ignore[call-overload]
               cp_model.INFEASIBLE: "INFEASIBLE"}.get(st, "ERROR")
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return RosterResult(status, [], None,
@@ -151,7 +151,7 @@ def validate_roster(employees: list[Employee], shifts: list[ShiftSpec],
             problems.append(f"{name} lacks skill {s.skill} for {s_name}")
         if s.night and not e.can_nights:
             problems.append(f"{name} cannot work nights ({s_name})")
-    by_ed = {}
+    by_ed: dict = {}
     for name, d, s_name in assignments:
         by_ed.setdefault((name, d), []).append(s_name)
     for (name, d), ss in by_ed.items():

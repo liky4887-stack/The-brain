@@ -27,7 +27,7 @@ def _solve(model: cp_model.CpModel, time_limit_s: float):
 
 
 def _edge_set(edges: Iterable[tuple[int, int]]) -> set[tuple[int, int]]:
-    return {tuple(sorted(e)) for e in edges}
+    return {tuple(sorted(e)) for e in edges}  # type: ignore[misc]
 
 
 def max_clique(n: int, edges: Iterable[tuple[int, int]],

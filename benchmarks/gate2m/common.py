@@ -16,7 +16,6 @@ validation outcomes. The only extrapolation anywhere is the single
 """
 from __future__ import annotations
 
-import json
 import os
 import sys
 import time

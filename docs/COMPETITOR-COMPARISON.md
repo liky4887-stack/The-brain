@@ -182,3 +182,33 @@ Evidence used (all measured, in this repo):
 | 6 | G10 stochastic planning | NOT SUPPORTED | Only forecast ranges exist; no measurement of a decision gap; high effort. |
 | 7 | G11 dense-day budget scaling | stays a documented limit | User decision: the default stays. |
 Labels: ranks are judgment ordered by E1 and E2; each "not supported" is about the evidence, not about whether the feature is useful.
+
+## 17. Open-source and APS competitors added, and non-engine gaps (2026-11-30, owner voice note 3:36 PM)
+Request: find competitors' strengths and our weaknesses (website, code quality, engine strength, anything else), turn weaknesses into strengths, start, return only when needed. Method as above: public pages read once on 2026-11-30, no sign-ups, no spend. Labels as in the Labels section. Stated limits: G7-G10 stay on hold (owner), default linking M stays v2, objective weights fixed, no engine change is made here.
+
+### 17.1 Added competitors (all attributed, none verified by us)
+| Competitor | Strengths as published | Label | Source |
+|---|---|---|---|
+| frePPLe (Community edition MIT; Enterprise, Cloud) | finished planning application with finite-capacity and finite-material plans; planner screens with drag-and-drop rescheduling on rush orders, breakdowns, staff absence; Odoo integration, REST API, CSV/Excel, database access; published PoC (2,000-5,000 EUR) and implementation (5,000-25,000 EUR) price ranges | third-party-opinion (productionschedulingreviews.com, verified by that site 2026-10-15) plus vendor-claim (frepple.com) | https://productionschedulingreviews.com/compare/frepple-vs-optaplanner-timefold/ , https://frepple.com/blog/community-edition-vs-enterprise-edition/ |
+| Timefold Solver (Apache-2.0) | embeddable constraint solver with stateless REST/JSON API; v2.0 released 2026-04-22 with a Neighborhoods API "to escape local optima" and faster solving; maintainers say they model "dozens, even hundreds of constraints" and "do not pay much attention to academic datasets" | vendor-claim | https://timefold.ai/blog/timefold-solver-2-0-release , https://github.com/TimefoldAI/timefold-solver/discussions/2527 |
+| Asprova (APS) | one scheduling system for orders across short, mid and long horizons with daily updates; alternative resources and materials; regular releases (Ver.18.1 dated 2026-05-29) | vendor-claim | https://www.asprova.eu/en/asprova-distinct-advantages/ , https://www.asprova.com/en/asprova/newfeature/ver1810.html |
+| Eyelit, Siemens Opcenter APS, PlanetTogether, Plex, Simio and others (compared by Eyelit) | comparison axes: constraint modelling depth, changeover optimisation, batch resources (ovens, autoclaves), replanning with memory (minimise disruption), ATP/CTP, execution (MES) integration, configuration approach | third-party-opinion; the publisher Eyelit is itself a competitor | https://www.eyelit.com/resource/10-best-advanced-planning-and-scheduling-software |
+
+Reading (inference): the open-source rivals win on a finished product surface (UI, connectors, a documented API, licence, price transparency), not on published optimality evidence. Neither publishes a gap or a bound in the pages read. That evidence is where this repo already differs (measured: status, nodes, gap, bound on every MIP row; independent validator on every plan).
+
+### 17.2 Our weaknesses, measured from this repo on 2026-11-30 (listing and grep, main at the SHA of this commit's parent)
+| # | Weakness | Measurement | Fix class |
+|---|---|---|---|
+| W1 | README out of date | last changed 2026-11-25; said "No API, no UI, no database yet" and omitted rolling, guards, serving, reschedule, explain, cockpit | docs, done in this commit |
+| W2 | No licence file | `git ls-files` finds no LICENSE, CONTRIBUTING, CHANGELOG or SECURITY file; GitHub API reports no licence | owner decision (choice of licence is legal); NOT done |
+| W3 | Lint covers only error-class rules | ci.yml runs `ruff check --select` on 20 rules (undefined names, broken formats); no type check, no coverage measurement | CI change; low risk but not done here |
+| W4 | No planner-facing UI or connectors | apps/web and apps/api hold one-line placeholder READMEs; serving/ has a queue, stdlib HTTP API and worker | scope decision (G9 on hold) |
+| W5 | No real-customer data run | only synthetic plants and one anonymised real-derived smoke run (REAL-DATA-DISCOVERY.md); nbsdc inquiry pending | external, pending |
+| W6 | Gap and dense-day limits on hard classes | CG path 17-19% LP-to-integer gap on coupled class; plant 2245 day 5 UNKNOWN at default budget (section 1) | engine; measured, mechanism not isolated, no guess |
+| W7 | Model scope narrower than vendors list | no shelf life, per-machine rates (one rate per SKU), multi-stage BOM in the day model; seen in the tablets and car-seat mapping attempts (REAL-DATA-DISCOVERY.md) | engine scope; G8 on hold |
+| W8 | No website | no site or Pages in repo; GitHub Pages terms prohibit customer-facing hosting (DECISIONS.md) | owner decision |
+
+### 17.3 What was started
+- W1: README rewritten from the repo state (listing of modules, serving, benchmarks, honesty rules, how to run tests, status of UI/API, licence status stated as "none yet"). Docs only.
+- Everything else is listed as not started with its reason: W2, W4, W8 need an owner decision; W3 is a CI change that does not alter results but is held until he agrees to stricter lint (a stricter rule set would fail the current code base, not measured); W5 waits on data; W6 and W7 are engine changes held by standing decisions and the G7-G10 hold.
+- Not supported: any claim that a competitor's engine is weaker or stronger. Nothing here compares solver quality across vendors.

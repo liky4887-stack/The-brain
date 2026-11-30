@@ -314,11 +314,11 @@ def _generate_once(params: FnbParams) -> SyntheticPlant:
                for s in skus]
     demands = []
     for s in active:
-        for j, (due_day, qty) in enumerate(order_lines[s["name"]]):
+        for j, (due_day, qty) in enumerate(order_lines[s["name"]]):  # type: ignore[assignment]
             demands.append(Demand(
                 name=f"ORD-{s['name']}-{j}", item=s["name"],
                 location=params.location,
-                due=params.horizon_start + timedelta(days=due_day + 1),
+                due=params.horizon_start + timedelta(days=due_day + 1),  # type: ignore[operator]
                 quantity=qty, priority=rng.randint(1, 3)))
     factory = Factory(locations=locations, items=items,
                       calendars=[calendar], setup_matrices=[matrix],
@@ -363,7 +363,7 @@ def verify_ground_truth(plant: SyntheticPlant) -> list[str]:
         mtx = matrices[res.setup_matrix]
         total, prev = 0.0, None
         for lot in line_lots:
-            op = sku_op.get(lot.sku)
+            op = sku_op.get(lot.sku)  # type: ignore[assignment]
             if op is None:
                 problems.append(f"lot {lot.sku}: no producing operation")
                 continue

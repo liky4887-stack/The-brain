@@ -1,7 +1,6 @@
 """cg_trace: the class label comes from the sealed manifest, and a declared
 class that differs from the observed one stops the run (the 0.75/0.8 vs
 0.9/0.9 mislabel)."""
-import os
 import sys
 from pathlib import Path
 import pytest

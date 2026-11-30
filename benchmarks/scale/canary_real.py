@@ -52,7 +52,7 @@ def main() -> None:
     print("canary shard written:", path, "plant", i)
     sys.stdout.flush()
     mdir = os.path.join(a.out, "merged")
-    r = subprocess.run(
+    subprocess.run(
         [sys.executable, os.path.join(HERE, "..", "gate2m",
                                       "merge_validate.py"),
          "--artifacts", a.out, "--shards", "1", "--plants", "1",

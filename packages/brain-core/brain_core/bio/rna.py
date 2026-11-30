@@ -10,7 +10,6 @@ weighted in the objective.
 
 from __future__ import annotations
 
-from typing import Optional
 
 from ortools.sat.python import cp_model
 

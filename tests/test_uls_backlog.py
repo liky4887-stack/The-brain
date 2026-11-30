@@ -7,7 +7,6 @@ enumeration over setup periods for small cases.
 """
 
 import sys
-from itertools import product
 from pathlib import Path
 
 import pytest
@@ -17,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain
 from ortools.sat.python import cp_model
 
 from brain_core.lotsizing.uls_backlog import (
-    ULSBPlan, plan_cost, solve_uls_backlog, solve_uls_backlog_cpsat)
+    plan_cost, solve_uls_backlog, solve_uls_backlog_cpsat)
 
 # Pyomo 3rd ed., sec. 8.6, Table 8.1
 BOOK = dict(d=[5.0, 7.0, 6.2, 3.1, 1.7], f=4.6, p=0.0,

@@ -12,7 +12,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
-from brain_core.routing import (CvrpInstance, dist_matrix, gap_to_bks,
+from brain_core.routing import (CvrpInstance, gap_to_bks,
                                 solve_cvrp)
 
 BKS_X_N101_K25 = 27591     # CVRPLIB page (optimal), fetched 2026-11-25

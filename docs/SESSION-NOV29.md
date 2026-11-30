@@ -280,3 +280,57 @@ Measured, separate processes:
 Result: no column of the check-on pool has reduced cost below -tolerance at v2's final duals. The test did not find a missed column. "v2 pricing missed a column" is NOT supported by this test (within the pool B generated). Limits of this test: it prices only the columns B generated, not the full column space, and the reduced costs of up to -1.8e-7 are within the tolerance, so a larger-scale miss would show only if B's pool contained it. The cause of v2's too-high bound on this instance therefore remains OPEN, with the master solve (HiGHS suboptimal "optimal", sections 12 to 15) as the measured candidate, not a proven cause.
 
 Status: check opt-in (BRAIN_CG_MASTER_CHECK, default off), default linking M v2, 600018 OPEN, seeds 800024 and 900027 not run.
+
+## 13. CG gap diagnosis, Hn: does the gap need 2 or more plants? (user go-ahead 2026-11-30 3:49 PM; measurement only, no solver change)
+Hypothesis Hn: the 17-19% gap needs at least 2 plants competing for the shared pools. Prediction that would support it: at one plant the monolith-vs-CG gap is near 0. Prediction that would refute it: the gap persists at one plant.
+Run 46432744985, SHA ddc9aa4 (workflow cg-n1, script benchmarks/cg_h2_material.py unchanged, CMP_SIZE=1). Class: n=1 (not the n=2 class of sections 8-9, no comparison across classes is made), 7 days, M v2, weights 50/1000/0.001 (guard accepted), all six supplier materials at 0.9; CORRECTION (4:25 PM): the class label I first wrote here said "labor 0.9", which was wrong. cg_h2_material.py relaxes every labor row to 1e6 x its cap unless CMP_LABOR_BIND=1, so this run was SUPPLIER ROWS ONLY (the JSON class field shows labor 0.9 only because it echoes the env factor). CG limit 900 s, monolith limit 600 s, gap target 0, 1 solver thread, one job per 4-vCPU runner.
+| seed | U | CG D (certified, iterations) | monolith LP relaxation | monolith M (status, gap) | (M-D)/M |
+|---|---|---|---|---|---|
+| 400012 | 847.51 | 883.10 (converged, true, 33) | 691.47 | 1027.05 (Optimal, 0) | 14.02% |
+| 500015 | 796.35 | 886.51 (converged, true, 54) | 718.34 | 1227.87 (Optimal, 0) | 27.80% |
+Result: Hn is REFUTED on these two seeds. With one plant the gap is not near 0: 14.0% and 27.8%, with D certified and M proven optimal. So cross-plant competition is not required. Ordering monolith LP < D < M holds in both rows, as in the n=2 data.
+Not shown: the cause. What remains consistent with the data is a hypothesis only, not tested here: the pool rows (shared across days within one plant) let the LP combine several plans fractionally, which one integer plan cannot. The n=1 case is the smallest instance where the gap is reproducible (about 33 to 54 CG iterations), which makes it the cheaper place for the next test. Next falsifiable test, not run: the same n=1 class with only the labor rows binding, and only the supplier rows binding, to see which family carries it (section 8 did this per material at n=2).
+Stopped at this evidence by the user's rule (one cycle). Two seeds, one class. No solver change; none is supported.
+
+## 14. CG gap at n=1: which row family carries it (user approval 2026-11-30 4:23 PM, one cycle, no solver change)
+Run 46438424728 (labor only), SHA 0f77ed0 (workflow cg-n1b). The script gained an opt-in switch, default off: CMP_LABOR_BIND=1 keeps the labor rows at 0.9 and all supplier rows are relaxed to 1e6 x (CMP_ONLY_MATERIAL=NONE). Without the switch the script behaves as before. Class: n=1, 7 days, M v2, weights 50/1000/0.001 (guard accepted), CG limit 900 s, monolith limit 600 s, gap target 0, 1 thread, one job per 4-vCPU runner. Supplier-only rows are run 46432744985 (section 13, SHA ddc9aa4, same class; not re-run, the code path is identical and the CG is deterministic here).
+| seed | binding rows | U | CG D (certified, it.) | monolith LP | monolith M (Optimal, gap 0) | (M-D)/M |
+|---|---|---|---|---|---|---|
+| 400012 | supplier only | 847.51 | 883.10 (true, 33) | 691.47 | 1027.05 | 14.02% |
+| 400012 | labor only | 847.51 | 976.50 (true, 21) | 864.03 | 1105.42 | 11.66% |
+| 500015 | supplier only | 796.35 | 886.51 (true, 54) | 718.34 | 1227.87 | 27.80% |
+| 500015 | labor only | 796.35 | 901.25 (true, 29) | 787.13 | 1003.15 | 10.16% |
+Measured: each family alone leaves a gap at one plant: labor only 11.7% and 10.2%, supplier only 14.0% and 27.8%. Every CG run is certified and every M is a proven optimum (gap 0). The gap is therefore not carried by one family. Supplier rows give the larger gap on both seeds, by 2.4 points (400012) and 17.6 points (500015). Labor-only runs have 6 pool rows with a positive dual at the end, the supplier-only run on 500015 has 15.
+Not measured: both families together at n=1 (never run), other seeds, factors, n > 1 for labor only. Not shown: why a single plant has a gap. The monolith LP relaxation is below D in all four rows, as at n=2. Hypothesis only, untested: the shared rows let the master mix plans in fractions that one integer plan cannot (convexification). Stopped here by the user's rule. No solver change is supported by this measurement.
+
+## 15. CG gap at n=1, round 2: is D the true Dantzig-Wolfe LP value? (measurement only, no solver change)
+Plan correction first (user, 4:37 PM Nov 30): round 1 asked whether the CG LP equals the monolith LP. It should not: CG is Dantzig-Wolfe over each plant's integer-feasible plans, so monolith LP <= CG LP <= integer optimum, and equality would need the plant subproblem to have the integrality property. A clear D minus LP difference (111 to 192 in the four rows of section 14) is expected and is no evidence of a pricing fault. Round 1 tested nothing useful.
+Question written before the run: if D is not the true LP value of the final master (HiGHS returns an optimal status for a non-optimal master, as seen on v3 in section 12), then re-solving the same columns by other methods moves D by more than 1e-6 relative, or a master column has a reduced cost below -1e-6. Otherwise the pricing/master-solve hypothesis is rejected.
+Run 46440863192, SHA e37bcad (benchmarks/cg_round2.py, workflow cg-r2). Class as section 14 (n=1, 7 days, M v2, weights 50/1000/0.001, guard accepted, CG limit 900 s, 1 thread, free runner). All four CG runs: converged, certified (exact pricing in the last round, as the repo reports it), no artificial column in the final master. The final master was re-solved on the same columns with HiGHS dual simplex (presolve on and off) and interior point, plus the default repo solve.
+| seed | rows | CG D | largest relative difference over the 4 re-solves | min reduced cost over master columns (worst of the 4) | columns | support (lambda > 1e-9) | largest lambda |
+|---|---|---|---|---|---|---|---|
+| 400012 | supplier | 883.103015 | 2.3e-12 | -1.2e-7 | 33 | 10 | 0.332 |
+| 400012 | labor | 976.504051 | 5.8e-16 | -1.1e-12 | 21 | 7 | 0.371 |
+| 500015 | supplier | 886.513790 | 1.5e-12 | -1.2e-7 | 54 | 15 | 0.718 |
+| 500015 | labor | 901.253621 | 2.5e-16 | -7.4e-13 | 29 | 7 | 0.344 |
+Result: the pricing / master-solve hypothesis is REJECTED on these four rows. D reproduces to 1e-11 relative or better by every method, and no master column has a reduced cost below -1.2e-7 (the tolerance was -1e-6). The default presolve fault of section 12 did not occur here.
+Measured on the structure: the optimal master is a mix of 7 to 15 different plans (no weight above 0.72). One integer plan can use only one of them, which is consistent with the integrality hypothesis: D is a fractional mix, M is the best single plan.
+Not done: a separate re-pricing of the plant MIPs at the final duals (I rely on the repo's certified final pricing round, not an independent one). Not shown: that integrality is the whole cause (it is the remaining hypothesis, untested), and anything beyond these two seeds and this class. Round 3 (cuts or longer solve) was NOT run: the user did not approve it.
+
+## 16. CG gap: closed as "open, cause not isolated" (user decision 2026-11-30 4:43 PM)
+The diagnosis rounds stop here. Round 3 (cuts or longer solve) was not approved and was not run. No solver change was made; the gates are unchanged.
+Status words: OPEN, CAUSE NOT ISOLATED. Not fixed, not explained.
+
+MEASURED (sections 8, 9, 13, 14, 15; classes as stated in each):
+1. The CG LP and the master solve are not at fault (n=1, 4 rows, section 15): D reproduces to 2.3e-12 relative under four re-solves, and no master column has a reduced cost below -1.2e-7.
+2. The gap persists at ONE plant (n=1, section 13-14): supplier rows only 14.0% (400012) and 27.8% (500015), labor rows only 11.7% and 10.2%; every CG certified, every M Optimal. It does not need two plants and is not carried by one row family.
+3. At n=2 (section 8-9) the gap rises as more materials bind together (1.4-8.1% for one, 10.3% and 14.1% for the heaviest pair, 14.8-18.0% for five, 17.5-18.3% for all six). The n=1 and n=2 values are different classes and are not compared.
+4. The optimal master is a mix of 7 to 15 plans at n=1 (largest weight 0.33-0.72), so no single integer plan matches it.
+5. Monolith LP < CG D < M in every row, as theory expects (CG is Dantzig-Wolfe over integer plans; section 15 explains why D equal to the monolith LP was never the expected result).
+
+PRIOR RESULT CHECKED AGAINST THE REPO (the user cited it on 11-30): the integer master over the CG-generated columns is Optimal with gap 0 and does not reproduce the reference. Found in docs/WEIGHTS-AUDIT.md, runs 46189485505 / 46191027864 (SHA 5d530b6), CLASS n=2 (not n=1), pools 0.9/0.9, 7 days, v2: on 400012 the integer master over the CG columns is 7.60753e+08 against the proven optimum 2436.63; on all six seeds it is 1.05e9 to 1.77e9. That means the generated column set contains no cheap feasible one-column-per-plant combination (an exact statement about that set). It is not a near-miss. Adding known plans (section "Integer master with extra columns", run 46191244291, labelled test, n=2) gives 2436.63 with the proven-optimal plan and 1.00136-1.045 times the reference with monolith incumbents. It was NOT measured at n=1 and the n=1 rows of sections 13-15 did not run an integer master over the CG columns.
+
+NOT MEASURED, with reasons: both row families together at n=1 (not run); other seeds, factors, sizes at n=1 (not run); an independent re-pricing of the plant MIPs at the final duals (the repo's certified final pricing round was relied on); the integer master over CG columns at n=1 (not run); cuts or a longer solve time (round 3, not approved).
+HYPOTHESIS, untested: the gap is the difference between a fractional mix of plans and the best single integer plan, together with a generated column set that does not cover the good integer plans. Whether more column coverage closes it is a setup-changing experiment, not a diagnosis. It is NOT run and needs the owner's later decision.
+
+SOURCE OF THE 400012 REFERENCE (checked in the repo 4:46 PM, not repeated from memory): 2436.63 is the monolith integer objective, status Optimal, gap 0.00%, 352,168 nodes, 1437.0 s, 3300 s limit. Recorded in docs/WEIGHTS-AUDIT.md, section "Monolith at 3300 s vs the 600 s incumbents", table row seed 400012 (run 46178759926, SHA 43ef3dd, class n=2, pools 0.9/0.9, 7 days, M v2, weights 50/1000/0.001); first committed as 3cfbdf7 (2026-11-28), same value repeated in the integer-master tables (e3c0fc0, 2026-11-28). It is a proven optimum only for the n=2 class; no n=1 reference is cited from it.

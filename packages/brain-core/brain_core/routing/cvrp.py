@@ -58,13 +58,13 @@ def read_vrplib(path: str) -> CvrpInstance:
     depot = coords[1]
     customers = [(coords[i][0], coords[i][1], demands[i])
                  for i in sorted(coords) if i != 1]
-    return CvrpInstance(name or path, cap, depot, customers)
+    return CvrpInstance(name or path, cap, depot, customers)  # type: ignore[arg-type]
 
 
 def dist_matrix(inst: CvrpInstance) -> list[list[int]]:
     """CVRPLIB EUC_2D convention: nint (rounded) Euclidean."""
     pts = inst.coords
-    n = len(pts)
+    len(pts)
     return [[int(math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
                  + 0.5)
              for b in pts] for a in pts]

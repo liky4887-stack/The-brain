@@ -10,7 +10,6 @@ independent implementations must agree on the optimal cost. Returned
 flows are checked for feasibility.
 """
 
-import itertools
 import random
 import sys
 from fractions import Fraction

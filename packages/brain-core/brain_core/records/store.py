@@ -79,11 +79,11 @@ def save(factory: Factory, db_path: str) -> None:
                         "INSERT OR REPLACE INTO setup_rule VALUES (?,?,?,?,?)",
                         (m.name, r.from_setup, r.to_setup, _secs(r.duration),
                          r.cost))
-            for r in factory.resources:
+            for r in factory.resources:  # type: ignore[assignment]
                 con.execute(
                     "INSERT OR REPLACE INTO resource VALUES (?,?,?,?,?,?)",
-                    (r.name, r.location, r.maximum, r.maximum_calendar,
-                     r.setup_matrix, r.efficiency))
+                    (r.name, r.location, r.maximum, r.maximum_calendar,  # type: ignore[attr-defined]
+                     r.setup_matrix, r.efficiency))  # type: ignore[attr-defined]
             for op in factory.operations:
                 con.execute(
                     "INSERT OR REPLACE INTO operation VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -91,10 +91,10 @@ def save(factory: Factory, db_path: str) -> None:
                      _secs(op.duration_per), op.size_minimum, op.size_multiple,
                      op.size_maximum, op.cost, _iso(op.effective_start),
                      _iso(op.effective_end)))
-                for m in op.materials:
+                for m in op.materials:  # type: ignore[assignment]
                     con.execute(
                         "INSERT OR REPLACE INTO operation_material VALUES (?,?,?)",
-                        (op.name, m.item, m.quantity))
+                        (op.name, m.item, m.quantity))  # type: ignore[attr-defined]
                 for ld in op.loads:
                     con.execute(
                         "INSERT OR REPLACE INTO operation_resource VALUES (?,?,?,?,?)",
@@ -117,7 +117,7 @@ def load(db_path: str) -> Factory:
     try:
         q = lambda sql, args=(): con.execute(sql, args).fetchall()
         calendars = [Calendar(name=n, default_value=v, buckets=[
-            (_dt(s), _dt(e), val) for s, e, val in
+            (_dt(s), _dt(e), val) for s, e, val in  # type: ignore[misc]
             q("SELECT starts, ends, value FROM calendar_bucket "
               "WHERE calendar = ?", (n,))])
             for n, v in q("SELECT name, default_value FROM calendar")]
@@ -166,7 +166,7 @@ def load(db_path: str) -> Factory:
                      for it, lo, oh, mn, mx in
                      q("SELECT item, location, onhand, minimum, maximum "
                        "FROM buffer")],
-            demands=[Demand(name=n, item=it, location=lo, due=_dt(due),
+            demands=[Demand(name=n, item=it, location=lo, due=_dt(due),  # type: ignore[arg-type]
                             quantity=qt, priority=pr, minshipment=ms,
                             maxlateness=_td(ml) if ml is not None else None)
                      for n, it, lo, due, qt, pr, ms, ml in

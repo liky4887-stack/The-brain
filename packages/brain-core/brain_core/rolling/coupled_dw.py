@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .coupled import _base_objective, _plant_usage
+from .coupled import _plant_usage
 from .two_level import solve_buckets, _recipe_data, _sku_data
 
 # Master costs are multiplied by MASTER_COST_SCALE inside _solve_master and the
@@ -267,7 +267,7 @@ def column_generation(factories: list, horizon_start, days: int,
     # mixed key types: (material, day) tuples and labor day
     # ints - order only needs determinism, not comparability
     pools = sorted(set(supplier_cap) | set(labor_cap), key=repr)
-    caps = [supplier_cap.get(k, labor_cap.get(k)) for k in pools]
+    caps = [supplier_cap.get(k, labor_cap.get(k)) for k in pools]  # type: ignore[arg-type]
     res = DWResult(lower_bound=None)
     # seed: warm-start columns if given (one feasible coupled plan),
     # else uncoupled optima (u = 0)
@@ -398,7 +398,7 @@ def column_generation(factories: list, horizon_start, days: int,
                     for s in skus[p_i]:
                         rate = skus[p_i][s][0]
                         if rate:
-                            per_day.setdefault(k, []).append(
+                            per_day.setdefault(k, []).append(  # type: ignore[arg-type]
                                 (s, -u_price[r_i] / rate))
             extra: dict[tuple[str, int], float] = {}
             for t, entries in per_day.items():
@@ -406,7 +406,7 @@ def column_generation(factories: list, horizon_start, days: int,
                     continue
                 acc: dict[str, float] = {}
                 for s, v in entries:
-                    acc[s] = acc.get(s, 0.0) + v
+                    acc[s] = acc.get(s, 0.0) + v  # type: ignore[call-overload,index]
                 for s, v in acc.items():
                     if v:
                         extra[(s, t)] = v
@@ -448,15 +448,15 @@ def column_generation(factories: list, horizon_start, days: int,
         # min reduced cost, which would overstate the bound; a
         # smoothed round's rc is not at u_master at all.
         res.lb_series.append(
-            farley if (round_exact and at_master) else None)
+            farley if (round_exact and at_master) else None)  # type: ignore[arg-type]
         res.iter_times.append(round(_time.monotonic() - _it_t0, 3))
         res.iterations = it + 1
         if im_every and (it + 1) % im_every == 0:
             # periodic restricted integer master (primal side): the
             # pool refs live on res for the integer master to read
-            res._colsets = colsets
-            res._pools, res._caps = pools, caps
-            res._cap_min = cap_min
+            res._colsets = colsets  # type: ignore[attr-defined]
+            res._pools, res._caps = pools, caps  # type: ignore[attr-defined]
+            res._cap_min = cap_min  # type: ignore[attr-defined]
             prev_ub = res.upper_bound
             integer_master(res, factories, horizon_start, days,
                            time_limit_s=time_limit_s)
@@ -512,9 +512,9 @@ def column_generation(factories: list, horizon_start, days: int,
                 f"NOT CONVERGED after {res.iterations} iterations and "
                 "no pricing round was exact - NO valid lower bound")
     res.columns_per_plant = [len(cs) for cs in colsets]
-    res._colsets = colsets          # internal: for the integer master
-    res._pools, res._caps = pools, caps
-    res._cap_min = cap_min
+    res._colsets = colsets  # type: ignore[attr-defined]  # internal: for the integer master
+    res._pools, res._caps = pools, caps  # type: ignore[attr-defined]
+    res._cap_min = cap_min  # type: ignore[attr-defined]
     from ..guards.invariants import dw_bound_findings, enforce
     res.problems.extend(x for x in enforce(dw_bound_findings(res),
                                            "column_generation")
@@ -645,8 +645,8 @@ def integer_master(dw: DWResult, factories: list, horizon_start,
     import numpy as np
     from scipy.sparse import lil_matrix
     from ..solvers.highs_mip import MIP, solve_mip
-    colsets = dw._colsets
-    pools, caps = dw._pools, dw._caps
+    colsets = dw._colsets  # type: ignore[attr-defined]
+    pools, caps = dw._pools, dw._caps  # type: ignore[attr-defined]
     n_pools, n_plants = len(pools), len(colsets)
     cols = []
     for p_i, cs in enumerate(colsets):
@@ -659,7 +659,7 @@ def integer_master(dw: DWResult, factories: list, horizon_start,
     for r in range(n_pools):
         e = np.zeros(n_pools)
         e[r] = -1.0     # artificial = cap borrowing: usage - art <= cap
-        cols.append((None, BIGM, e))
+        cols.append((None, BIGM, e))  # type: ignore[arg-type]
     n = len(cols)
     A = lil_matrix((n_pools + n_plants, n))
     for j, (p_i, _cc, u) in enumerate(cols):

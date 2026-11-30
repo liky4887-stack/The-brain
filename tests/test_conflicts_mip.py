@@ -54,7 +54,7 @@ def test_ratio_uses_rhs_and_floor_is_explicit():
     # capacity 10 vs demand 14 -> slack 4 total, ratios relative to each rhs
     m = _mip([[1], [1]], "LG", [10, 14], ["capacity", "demand"])
     r = explain_infeasible_mip(m)
-    rows = {x["family"]: x for x in r["slack_rows"]}
+    {x["family"]: x for x in r["slack_rows"]}
     tot = sum(x["amount"] for x in r["slack_rows"])
     assert abs(tot - 4.0) < 1e-6
     for x in r["slack_rows"]:

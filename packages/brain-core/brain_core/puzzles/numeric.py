@@ -8,7 +8,7 @@ cell/row/column/subblock).
 
 from __future__ import annotations
 
-from typing import Optional, Sequence
+from typing import Sequence
 
 from ortools.sat.python import cp_model
 

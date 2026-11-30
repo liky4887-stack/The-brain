@@ -18,6 +18,7 @@ never dressed as a bound.
 from __future__ import annotations
 
 import math
+from typing import Any
 from dataclasses import dataclass, field
 
 from .two_level import solve_buckets, _sku_data, _recipe_data
@@ -248,7 +249,7 @@ def primal_repair(factories: list, horizon_start, days: int,
     weights = weights or DEFAULT_WEIGHTS
     labor_cap = labor_cap or {}
     inv0s = inv0s or [None] * len(factories)
-    out = {"objective": None, "usage": {}, "qty_per_plant": None,
+    out: dict[str, Any] = {"objective": None, "usage": {}, "qty_per_plant": None,
            "problems": [], "cuts": 0}
     if qtys is None:
         out["problems"].append("no per-plant plans supplied")
@@ -377,7 +378,7 @@ def build_coupled_mip(factories: list, horizon_start, days: int,
         v_off += len(mip.c)
     recipes = [_recipe_data(f) for f in factories]
     skus = [_sku_data(f) for f in factories]
-    link_rows, link_cols, link_vals, link_sense, link_rhs = [], [], [], [], []
+    link_rows, link_cols, link_vals, link_sense, link_rhs = [], [], [], [], []  # type: ignore[var-annotated]
 
     def _link_row(entries, cap):
         r = len(link_rhs)  # local 0-based index within the link block
@@ -414,7 +415,7 @@ def build_coupled_mip(factories: list, horizon_start, days: int,
         A = vstack([A_blocks, A_link]).tocsr()
     else:
         A = A_blocks
-        link_sense, link_rhs = (), np.zeros(0)
+        link_sense, link_rhs = (), np.zeros(0)  # type: ignore[assignment]
     sense = tuple(s for mip in mips for s in mip.sense) + tuple(link_sense)
     rhs = np.concatenate([mip.rhs for mip in mips] +
                          [np.array(link_rhs, dtype=float)])
@@ -456,7 +457,7 @@ def solve_coupled_cluster(factories: list, horizon_start, days: int,
 
 def validate_coupled_plan(factories: list, qtys: list, horizon_start,
                           days: int, cap_min: float,
-                          chg_allowance: float = None,
+                          chg_allowance: float | None = None,
                           supplier_cap: dict | None = None,
                           labor_cap: dict | None = None,
                           weights=None) -> tuple[list[str], dict]:
@@ -607,8 +608,8 @@ def validate_coupled_plan(factories: list, qtys: list, horizon_start,
 
 
 def linking_m_problems(factory, horizon_start, days: int, cap_min: float,
-                       chg_allowance: float = None,
-                       version: str = None) -> list[str]:
+                       chg_allowance: float | None = None,
+                       version: str | None = None) -> list[str]:
     """Check the model's linking M against the physical maximum, from
     raw records: for every SKU, M must be >= min(sum over eligible lines
     of cap_eff * rate, total window demand). A smaller M silently cuts

@@ -1,7 +1,6 @@
 """G2 (docs/COMPETITOR-COMPARISON.md): soft safety-stock term in the bucket
 MILP. Opt-in; default weight 0 must leave the model bit-identical."""
 import sys
-from datetime import timedelta
 from pathlib import Path
 
 import numpy as np

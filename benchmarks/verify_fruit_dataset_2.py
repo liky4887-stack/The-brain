@@ -4,7 +4,7 @@ Mendeley 10.17632/j2x3gbskfw.1, CC BY 4.0) against the article text
 show, and whether the source explains a difference. No model is built.
 
 python benchmarks/verify_fruit_dataset_2.py DATA_DIR OUT.json"""
-import itertools, json, math, os, statistics, sys
+import itertools, json, math, os, sys
 import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.argv = [sys.argv[0]] + sys.argv[1:]
@@ -115,7 +115,7 @@ def main():
             if ok_all != tot_n: E.append(f"G1-{n}: c_ij matches 10*b/max(b) over all pairs in {ok_all}/{tot_n} (excluding item 1: {ok_ex}/{tot_n})")
         # Table 4 ranges
         for it in items:
-            rho, lb, ub = it[1], it[2], it[3] if False else it[3]
+            _rho, _lb, _ub = it[1], it[2], it[3] if False else it[3]
         # items layout: [name, rho, lb, ub, h+, h-]
         if n not in REAL:
             for it in items:

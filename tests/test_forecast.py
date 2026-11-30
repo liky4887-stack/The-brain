@@ -12,17 +12,14 @@ requirement is bounded regret, not a guaranteed win.
 """
 
 import sys
-from datetime import datetime, timedelta
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
 from brain_core.forecast import (apply_safety_stock, forecast,
                                  make_synthetic_history,
-                                 rolling_origin_mae,
-                                 seasonal_naive_forecast)
+                                 rolling_origin_mae)
 from brain_core.records.models import Buffer, Factory, Item, Location
 
 

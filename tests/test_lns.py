@@ -14,7 +14,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
 from brain_core.lns import lns_improve
-from brain_core.rolling import solve_buckets, solve_window, validate_window_plan
+from brain_core.rolling import solve_buckets, validate_window_plan
 from brain_core.synthetic import FnbParams, generate_fnb_factory
 
 H0 = datetime(2026, 11, 30)
