@@ -1,8 +1,6 @@
 """SYNTHETIC v2 company (invented). Generator determinism, clean ingest, audit/engine agreement, and
 the explain_late cumulative-lateness reproduction (compares with the stdlib-only audit)."""
-import datetime as dt
 import re
-from pathlib import Path
 
 import benchmarks.synth_v2_gen as G
 from benchmarks.synth_v2_audit import audit

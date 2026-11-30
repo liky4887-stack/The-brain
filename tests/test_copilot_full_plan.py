@@ -13,7 +13,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
-import pytest
 
 from brain_core.copilot import answer
 from brain_core.explain import explain_late

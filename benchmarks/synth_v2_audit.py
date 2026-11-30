@@ -3,7 +3,6 @@ Inputs: the company CSV directory and a plan (list of lots: line, day, sku, qty,
 capacity, eligibility, lateness, setups, the proxy objective, and checks the model gaps (calendar, BOM,
 on-hand) from the raw files. All data audited is invented."""
 import csv
-import math
 from datetime import datetime
 from pathlib import Path
 

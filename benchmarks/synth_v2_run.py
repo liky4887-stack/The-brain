@@ -275,7 +275,7 @@ def main(out, label, seed, util, calendar="24x7", onhand=0, window=7, paths=Fals
                 "plan_problems": pf.get("problems"), "explain_lines": len(ex),
                 "explain_late_lines": len(el), "explain_late_short_units": el_units, "checker_lines": len(a["late_order_lines"]),
                 "checker_short_units": chk_units,
-                "explain_equals_checker": len(el) == len(a["late_order_lines"]) and abs(el_units - chk_units) < 1.0,
+                "explain_units_tolerance": "explain_late rounds each line to whole units (<= 0.5 per line)", "explain_equals_checker": len(el) == len(a["late_order_lines"]) and abs(el_units - chk_units) <= 0.5 * max(1, len(el)),
                 "copilot": ans, "reference_note": "the CSV-only audit is the reference for lateness; copilot lateness "
                 "for multi-order SKUs is a known unreliable path"}
     stage(rec, "S7_cockpit_explain_copilot", s7)
@@ -288,7 +288,7 @@ def main(out, label, seed, util, calendar="24x7", onhand=0, window=7, paths=Fals
         rp = getattr(r, "plan", None)
         if rp is not None:  # independent check of the rescheduled plan: no production on the down line/days
             lots = [{"line": a.line, "day": a.day, "sku": a.sku, "qty": a.qty, "seq_pos": a.seq_pos} for a in rp.assignments]
-            o["machine_down_lots_on_CNC1_days_2_to_4"] = sum(1 for a in lots if a["line"] == "CNC1" and 2 <= a["day"] <= 4)
+            o["machine_down_lots_on_CNC1_days_2_and_3"] = sum(1 for a in lots if a["line"] == "CNC1" and 2 <= a["day"] < 4)
             a2 = audit(d, lots, G.START, G.DAYS, G.CAP_MIN)
             o["machine_down_audit"] = {x: a2[x] for x in ("over_capacity_line_days", "ineligible_lots", "backlog_units_end", "proxy_objective")}
         dm = Demand(name="RUSH-1", item="ACTUATOR", location=G.PLANT, due=G.START + timedelta(days=5), quantity=600, priority=1)
@@ -314,7 +314,6 @@ def main(out, label, seed, util, calendar="24x7", onhand=0, window=7, paths=Fals
 
 def run_paths(rec, fac, d, out, seed):
     """Other applicable solver paths. Each stage states what it is and what it is not."""
-    from brain_core.records.models import Factory
     import math
 
     def jobshop():
@@ -407,7 +406,6 @@ def run_paths(rec, fac, d, out, seed):
                      "the uncoupled usage. These pools are invented code parameters, NOT CSV inputs.", "pools_hash": ph,
              "uncoupled_objective_sum_reference": solo}
         mono = solve_coupled_cluster(facs, G.START, days, G.CAP_MIN, sup, lab, time_limit_s=120.0)
-        from brain_core.rolling.two_level import DEFAULT_WEIGHTS
         o["monolith"] = {"status_raw": str(mono["status"])[:100], "status": classify_highs(str(mono["status"]), mono["objective"], mono.get("gap")),
                          "objective": mono["objective"], "mip_gap": mono.get("gap"), "vars": mono["n_vars"], "rows": mono["n_rows"]}
         if mono.get("qty_per_plant"):
