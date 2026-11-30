@@ -37,6 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         inst: [MODEL001, MODEL002, MODEL003, MODEL004]
+        chg: ["0.15", "0.3"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,10 +50,11 @@ jobs:
       - name: full, 10 windows (50 periods), 60 s bucket / 10 s sequencing per window
         env:
           PYTHONPATH: packages/brain-core
+          TABLETS_CHG: ${{ matrix.chg }}
           CONCURRENCY_NOTE: "4 matrix jobs in parallel, one per Actions runner, 1 solver thread"
-        run: python benchmarks/tablets_run.py out/data.xlsx ${{ matrix.inst }} out/${{ matrix.inst }}.json 10 60 10
+        run: python benchmarks/tablets_run.py out/data.xlsx ${{ matrix.inst }} out/${{ matrix.inst }}-${{ matrix.chg }}.json 10 60 10
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tablets-${{ matrix.inst }}
-          path: out/${{ matrix.inst }}.json
+          name: tablets-${{ matrix.inst }}-${{ matrix.chg }}
+          path: out/${{ matrix.inst }}-${{ matrix.chg }}.json

@@ -18,6 +18,10 @@ import tablets_adapter as ta  # noqa: E402
 from brain_core.rolling.two_level import linking_m_version, solve_rolling, DEFAULT_WEIGHTS  # noqa: E402
 
 WINDOW, FREEZE = 10, 5
+# changeover allowance (share of a bucket reserved for changeovers). Env
+# TABLETS_CHG; 0.3 = run1 as run (copied from the synthetic bench, NOT
+# derived from this data); 0.15 = the Brain default (declared before run2).
+CHG = float(os.environ.get("TABLETS_CHG", "0.3"))
 
 
 def raw_check(tables, inst, assignments, periods):
@@ -104,7 +108,7 @@ def main(path, inst, out, nwin, bucket_s, seq_s):
     t0 = time.perf_counter()
     res = solve_rolling(fac, info["horizon_start"], window_days=WINDOW,
                         freeze_days=FREEZE, n_windows=nwin,
-                        cap_min=info["cap_min_per_period"], chg_allowance=0.3,
+                        cap_min=info["cap_min_per_period"], chg_allowance=CHG,
                         bucket_time_s=bucket_s, seq_time_s=seq_s)
     wall = time.perf_counter() - t0
     asg = [{"line": a.line, "day": a.day, "sku": a.sku, "qty": a.qty,
@@ -123,7 +127,7 @@ def main(path, inst, out, nwin, bucket_s, seq_s):
            "linking_m": linking_m_version(),
            "weights": {"setup": DEFAULT_WEIGHTS.setup, "late": DEFAULT_WEIGHTS.late, "early": DEFAULT_WEIGHTS.early},
            "class": {"window": WINDOW, "freeze": FREEZE, "windows": nwin, "periods_covered": covered,
-                     "chg_allowance": 0.3, "bucket_limit_s": bucket_s, "seq_limit_s": seq_s},
+                     "chg_allowance": CHG, "bucket_limit_s": bucket_s, "seq_limit_s": seq_s},
            "versions": {"python": platform.python_version()},
            "info": {k: (str(v) if k == "horizon_start" else v) for k, v in info.items()},
            "deviations": ta.DEVIATIONS, "wall_s": round(wall, 1),
