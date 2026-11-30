@@ -1,0 +1,52 @@
+name: synth-e2e-v2-highsvar
+# SYNTHETIC measurement only: variation of the HiGHS bucket stage (time-limited rows) across separate CI jobs. Head code, defaults.
+on:
+  push:
+    branches: ['synth-e2e-v2/highsvar*']
+permissions:
+  contents: read
+jobs:
+  highsvar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [base-u80-s12-w14, onhandprobe-u80-s11-w14]
+        rep: [1, 2, 3, 4, 5, 6, 7, 8]
+        include:
+          - {label: base-u80-s12-w14, seed: 12, util: 0.80, win: 14, cal: 24x7, onh: 0}
+          - {label: onhandprobe-u80-s11-w14, seed: 11, util: 0.80, win: 14, cal: 24x7, onh: 2000}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: head code twice in this job (traced)
+        env:
+          BRAIN_LINKING_M: v2
+          SYNTH_TRACE: "1"
+          PYTHONPATH: packages/brain-core
+        run: |
+          mkdir -p out
+          A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"
+          for i in 1 2; do python benchmarks/synth_v2_digest.py out/run-$i.json /tmp/r$i $A; done
+          python - <<'PY'
+          import json, platform
+          rows = []
+          for i in (1, 2):
+              d = json.load(open(f"out/run-{i}.json"))
+              h = [c for c in d["solver_trace"] if c["solver"].startswith("HiGHS")][0]
+              rows.append({"run": i, "assignments_sha": d["assignments_sha256"][:10], "bucket_qty_sha": d["bucket_qty_sha256_per_window"][0][:10],
+                           "status": h["status"], "message": h["message"], "objective": h["objective"], "mip_gap": h["mip_gap"],
+                           "dual_bound": h["dual_bound"], "nodes": h["mip_node_count"], "options": h["options"], "window_record": d["windows"][0]})
+          json.dump({"label": "${{ matrix.label }}", "rep": ${{ matrix.rep }}, "rows": rows, "cpu": platform.processor() or platform.machine()}, open("out/highs.json", "w"), indent=1)
+          print(json.dumps(rows))
+          PY
+          grep -m1 "model name" /proc/cpuinfo > out/cpu.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: highsvar-${{ matrix.label }}-rep${{ matrix.rep }}
+          path: out/highs.json
