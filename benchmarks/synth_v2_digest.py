@@ -10,20 +10,30 @@ import benchmarks.synth_v2_gen as G  # noqa: E402  (no brain_core import)
 from brain_core.ingest.csv_io import load_csvs  # noqa: E402
 from brain_core.rolling.two_level import solve_rolling  # noqa: E402
 import brain_core  # noqa: E402
+import brain_core.rolling.two_level as TL  # noqa: E402
+
+# MEASUREMENT ONLY, opt-in via env SYNTH_PIN=1 (default off; no default in brain_core is changed): uses the
+# existing opt-in knobs seq_num_workers=1 (CP-SAT single worker, library default seed) and
+# BUCKET_NODE_LIMIT=10000000 (set on the module by this script only; non-binding if the bucket is OPTIMAL).
+# HiGHS threads/seed are not exposed by scipy.optimize.milp and are NOT pinned.
+PIN = os.environ.get("SYNTH_PIN") == "1"
 
 
 def main(out, work, seed, util, window, calendar="24x7", onhand=0):
     G.write_company(work, seed, util, calendar, onhand)
     fac = load_csvs(work).factory
+    if PIN:
+        TL.BUCKET_NODE_LIMIT = 10_000_000
     res = solve_rolling(fac, G.START, window_days=window, freeze_days=window, n_windows=G.DAYS // window,
-                        cap_min=G.CAP_MIN, bucket_time_s=60.0, seq_time_s=10.0)
+                        cap_min=G.CAP_MIN, bucket_time_s=60.0, seq_time_s=10.0,
+                        seq_num_workers=1 if PIN else None)
     asg = sorted([a.line, a.day, a.sku, repr(a.qty), a.seq_pos, repr(a.chg_from_prev_min)] for a in res.assignments)
     ws = [[w.bucket.status, repr(w.bucket.objective), repr(w.bucket.mip_gap), w.seq_status] for w in res.windows]
     kp = {k: repr(v) for k, v in sorted(res.kpis.items()) if isinstance(v, (int, float))}
     body = json.dumps({"assignments": asg, "windows": ws, "kpis": kp, "problems": sorted(res.problems)}, sort_keys=True)
     asg_sha = hashlib.sha256(json.dumps(asg).encode()).hexdigest()
     rec = {"assignments_sha256": asg_sha, "digest_sha256": hashlib.sha256(body.encode()).hexdigest(), "lots": len(asg), "assignments": asg, "windows": ws, "kpis": kp,
-           "brain_core_path": os.path.dirname(brain_core.__file__)}
+           "pinned": PIN, "brain_core_path": os.path.dirname(brain_core.__file__)}
     json.dump(rec, open(out, "w"), indent=1)
     print(json.dumps({k: rec[k] for k in ("assignments_sha256", "digest_sha256", "lots", "brain_core_path")}))
 
