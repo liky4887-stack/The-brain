@@ -105,7 +105,7 @@ Sources: 3ds.com/products/delmia/quintiq/optimized-planning, events.3ds.com Quin
 Differences: strongest optimization culture on the list; large custom-solution model. Where better (judgment): metaheuristics and route/scheduling craft, per-customer tailored optimizers, decades of deployments. We have a routing module solved to a published instance (ROADMAP, X-n101-k25) but have not compared to their records. Not verified: record claims, the 5% guarantee terms.
 
 ## 13. Cross-cutting (judgment unless labelled)
-1. Nobody publishes a gap on a customer plan (not verified beyond the public pages read). The exception that matters is SAP's documented tolerance and technical gap, plus Quintiq's honest webinar slide. Our edge (measured): stated bounds and independent validation on every row. Our weakness (measured): synthetic data only and no customer deployment.
+1. In a bounded search (the public pages listed in sections 2-12 and 18.2, each read once on 2026-11-29 to 2026-12-01) no vendor page was found that publishes a gap on a customer plan. This is a bounded-search finding, not a general claim. The exception that matters is SAP's documented tolerance and technical gap, plus Quintiq's honest webinar slide. Our edge (measured): stated bounds and independent validation on every row. Our weakness (measured): synthetic data only and no customer deployment.
 2. Everyone sells breadth: demand, inventory, S&OP, execution integration, UI. We have plant-level planning engine only. That is a scope choice, not a defect.
 3. GPU solvers: two vendors (o9, Kinaxis) claim 10-23x on large LPs with NVIDIA cuOpt. Both say MIP on GPU is still developing. Our class is MIP with integers; the GPU claim does not apply to it yet. Free runners have no GPU (measured fact about the GitHub-hosted runners we use), so we cannot test it at no cost.
 4. Heuristic honesty: Oracle (soft capacity), Blue Yonder ("optimization and heuristic techniques"), Quintiq (webinar) are open that plans are not always optimal. Makkook is the most absolute ("provably best").
@@ -259,7 +259,7 @@ Ranking rule: (a) a measured weakness or measured data need on our side, (b) how
 Not ranked here (owner exclusions or earlier decisions): planner UI and ERP/MES connectors (G9, owner will handle the website), stochastic planning (G10, no measured need), GPU paths (no GPU on free runners).
 
 ### 18.5 We have, they do not evidence (measured on our side)
-- Status, nodes, gap and bound published on every MIP row, plus an independent validator and a second raw-data checker on plans. No competitor page read publishes a per-plan gap or bound (SAP documents a solver tolerance; Quintiq documents time-limit behaviour; the rest publish nothing).
+- Status, nodes, gap and bound published on every MIP row, plus an independent validator and a second raw-data checker on plans. In the bounded search above, no competitor page was found publishing a per-plan gap or bound (SAP documents a solver tolerance; Quintiq documents time-limit behaviour; the other pages read publish nothing on this). Bounded-search finding, not a general claim.
 - A public repo with reproducible runs, pinned versions and a merged verification gate for solve-path changes (docs/SYNTHETIC-GATE.md).
 - Published limits and failure modes (UNKNOWN states, time-limit rows, 82 typing suppressions counted).
 - This says nothing about their engines' strength (section 17.3 rule stands): absence of public evidence is not evidence of absence.
