@@ -1,0 +1,20 @@
+[
+ {
+  "label": "over-u115-s11-w14",
+  "ok": true,
+  "hard_failures": [],
+  "info": [
+   "assignment digest differs; HiGHS output identical; CP-SAT class tied; information only"
+  ],
+  "cpsat_class": "tied"
+ },
+ {
+  "label": "over-u115-s11-w14",
+  "ok": true,
+  "hard_failures": [],
+  "info": [
+   "assignment digest differs; HiGHS output identical; CP-SAT class tied; information only"
+  ],
+  "cpsat_class": "tied"
+ }
+]

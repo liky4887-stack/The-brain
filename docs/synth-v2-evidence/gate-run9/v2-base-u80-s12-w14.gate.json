@@ -1,0 +1,20 @@
+[
+ {
+  "label": "base-u80-s12-w14",
+  "ok": true,
+  "hard_failures": [],
+  "info": [],
+  "cpsat_class": null,
+  "gate": "time-limit-bounds"
+ },
+ {
+  "label": "base-u80-s12-w14",
+  "ok": true,
+  "hard_failures": [],
+  "info": [
+   "assignment digest differs; within provisional observed bounds; information only"
+  ],
+  "cpsat_class": null,
+  "gate": "time-limit-bounds"
+ }
+]
