@@ -14,8 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {scale: "1.0", label: "as-written"}
-          - {scale: "0.8", label: "snack-0.8"}
+          - {scale: "1.0", win: "7", label: "as-written-w7"}
+          - {scale: "0.8", win: "7", label: "snack-0.8-w7"}
+          - {scale: "1.0", win: "14", label: "as-written-w14"}
+          - {scale: "0.8", win: "14", label: "snack-0.8-w14"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +28,7 @@ jobs:
         env:
           PYTHONPATH: packages/brain-core
           SYN_SNACK_SCALE: ${{ matrix.scale }}
+          SYN_WINDOW: ${{ matrix.win }}
           BRAIN_LINKING_M: v2
           CONCURRENCY_NOTE: "one job per 4-vCPU Actions runner"
         run: |

@@ -40,6 +40,7 @@ STATES = sorted({s[2] for s in SKUS})
 CROSS_CLASS_MIN, CROSS_FAMILY_MIN, ALLERGEN_MIN = 20, 60, 120
 # scenario knob: share of the invented SNACK demand (1.0 = as first written, L4 near 99% before changeovers;
 # 0.8 = a balanced variant). Both are invented numbers.
+WINDOW = int(os.environ.get('SYN_WINDOW', '7'))   # window = freeze; 7 -> 2 windows, 14 -> 1 window (sees all demand)
 SNACK_SCALE = float(os.environ.get('SYN_SNACK_SCALE', '1.0'))
 
 
@@ -181,7 +182,7 @@ def main(out, work):
            "versions": observed_environment(), "linking_m": linking_m_version(),
            "weights": {"setup": DEFAULT_WEIGHTS.setup, "late": DEFAULT_WEIGHTS.late, "early": DEFAULT_WEIGHTS.early},
            "scenario": {"snack_scale": SNACK_SCALE},
-           "class": {"lines": len(LINES), "skus": len(SKUS), "days": DAYS, "window": 7, "freeze": 7, "windows": 2,
+           "class": {"lines": len(LINES), "skus": len(SKUS), "days": DAYS, "window": WINDOW, "freeze": WINDOW, "windows": DAYS // WINDOW,
                      "cap_min": CAP_MIN, "bucket_limit_s": 60, "seq_limit_s": 10}}
     ctx = {}
 
@@ -245,7 +246,7 @@ def main(out, work):
 
     def s5():
         t0 = time.perf_counter()
-        res = solve_rolling(fac, START, window_days=7, freeze_days=7, n_windows=2, cap_min=CAP_MIN,
+        res = solve_rolling(fac, START, window_days=WINDOW, freeze_days=WINDOW, n_windows=DAYS // WINDOW, cap_min=CAP_MIN,
                             bucket_time_s=60.0, seq_time_s=10.0)
         ctx["res"] = res
         ws = [{"bucket_status": w.bucket.status if w.bucket else None, "mip_gap": w.bucket.mip_gap if w.bucket else None,
