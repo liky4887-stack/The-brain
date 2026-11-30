@@ -1,0 +1,51 @@
+name: synth-gate-matrix
+# SYNTHETIC (invented company) solve-path digest gate. Measurement only. Trigger: push to synth-gate/run*.
+# Per scenario: solver digest of d06d0d5 vs this commit vs this commit again (traced), then benchmarks/synth_v2_gate.py.
+on:
+  push:
+    branches: ['synth-gate/run*']
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: "base-u80-s11-w7", seed: 11, util: "0.80", win: 7, cal: 24x7, onh: 0}
+          - {label: "base-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: 24x7, onh: 0}
+          - {label: "base-u80-s12-w14", seed: 12, util: "0.80", win: 14, cal: 24x7, onh: 0}
+          - {label: "tight-u100-s11-w14", seed: 11, util: "1.00", win: 14, cal: 24x7, onh: 0}
+          - {label: "over-u115-s11-w14", seed: 11, util: "1.15", win: 14, cal: 24x7, onh: 0}
+          - {label: "calprobe-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: weekday, onh: 0}
+          - {label: "onhandprobe-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: 24x7, onh: 2000}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: digests (traced)
+        env:
+          BRAIN_LINKING_M: v2
+          SYNTH_TRACE: "1"
+        run: |
+          mkdir -p out/${{ matrix.label }}
+          git worktree add /tmp/base d06d0d5
+          A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"
+          D=out/${{ matrix.label }}
+          PYTHONPATH=/tmp/base/packages/brain-core python benchmarks/synth_v2_digest.py $D/digest-base-d06d0d5.json /tmp/dgb $A
+          PYTHONPATH=packages/brain-core python benchmarks/synth_v2_digest.py $D/digest-head.json /tmp/dgh $A
+          PYTHONPATH=packages/brain-core python benchmarks/synth_v2_digest.py $D/digest-head-again.json /tmp/dgh2 $A
+      - name: verification gate
+        run: python benchmarks/synth_v2_gate.py ${{ matrix.label }} out/${{ matrix.label }}/digest-base-d06d0d5.json out/${{ matrix.label }}/digest-head.json out/${{ matrix.label }}/digest-head-again.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-${{ matrix.label }}
+          path: out
+          retention-days: 30
