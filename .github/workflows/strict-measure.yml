@@ -1,0 +1,36 @@
+name: strict-measure
+# Measurement only. Never blocks and is not a merge gate. Counts what stricter
+# checks would report on the current code (owner decision 11-30: measure first).
+on:
+  push:
+    branches: ["fix/ci-strict-measure"]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt ruff mypy pytest-cov
+      - name: ruff (explicit rule sets, isolated from any config)
+        continue-on-error: true
+        run: |
+          echo "SHA $GITHUB_SHA"; ruff --version
+          echo "== F (pyflakes, all)"; ruff check --isolated --select F benchmarks packages tests --statistics | tail -12
+          echo "== E,F,W,B,UP,I"; ruff check --isolated --select E,F,W,B,UP,I benchmarks packages tests --statistics | tail -30
+      - name: mypy
+        continue-on-error: true
+        run: |
+          mypy --version
+          echo "== packages"; mypy packages --ignore-missing-imports | tail -1
+          echo "== by code"; mypy packages --ignore-missing-imports | grep -o '\[[a-z-]*\]$' | sort | uniq -c | sort -rn
+      - name: coverage
+        continue-on-error: true
+        env:
+          PYTHONPATH: packages/brain-core
+        run: |
+          python -m pytest tests -q -m "not benchmark" -n auto --dist loadfile --timeout=600 -o timeout_method=thread --cov=packages --cov-report=term | tail -60
