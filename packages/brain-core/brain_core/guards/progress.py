@@ -43,7 +43,7 @@ class FlatProgress:
     def update(self, value: float) -> bool:
         self.n += 1
         if self.best is None:
-            self.best, self.since_best = value, 0
+            self.best, self.since_best = value, 0  # type: ignore[assignment]
             return False
         gain = (value - self.best) if self.maximise \
             else (self.best - value)

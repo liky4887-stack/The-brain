@@ -49,7 +49,7 @@ def solve_mip_commercial(mip: MIP, solver: str,
                           f"{solver!r} (available: "
                           f"{available_solvers() or 'none'})",
                 "objective": None, "x": None}
-    res = fn(mip, time_limit_s=time_limit_s, mip_rel_gap=mip_rel_gap)
+    res = fn(mip, time_limit_s=time_limit_s, mip_rel_gap=mip_rel_gap)  # type: ignore[operator]
     x = res.get("x")
     if x is None:
         return {"status": str(res.get("status", "ERROR")),

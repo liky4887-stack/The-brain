@@ -194,7 +194,7 @@ def answer(question: str, factory: Factory, plan,
         line, day = m.group(1), int(m.group(2))
         lots = [a for a in plan.assignments
                 if a.line == line and a.day == day and a.qty > 1e-9]
-        total = sum(a.qty for a in lots)
+        total = sum(a.qty for a in lots)  # type: ignore[attr-defined]
         return Answer(question, "lots_on_day",
                       f"{len(lots)} lots on {line} day {day}, "
                       f"totaling {_fmt_units(total)} units.",

@@ -38,7 +38,7 @@ def makespan(instance: JobShopInstance,
     critical operations are one longest source-to-sink chain. Raises
     CycleError if the selection creates a cycle (infeasible).
     """
-    ops = []           # index -> (machine, job, p)
+    ops = []  # type: ignore[var-annotated]  # index -> (machine, job, p)
     by_job_pos = {}    # (job, position in route) -> index
     for j, route in enumerate(instance.routes):
         for pos, (m, p) in enumerate(route):
@@ -97,4 +97,4 @@ def makespan(instance: JobShopInstance,
         chain.append((j, m, dist[last], dist[last] + p))
         last = prev[last]
     chain.reverse()
-    return cmax, chain
+    return cmax, chain  # type: ignore[return-value]

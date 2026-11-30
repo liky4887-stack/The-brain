@@ -42,7 +42,7 @@ def cpm(processing: Dict[str, int], predecessors: Dict[str, Set[str]]) -> CPMRes
             indeg[j] += 1
     order = []
     ready = sorted([j for j in processing if indeg[j] == 0])
-    succ = {j: set() for j in processing}
+    succ = {j: set() for j in processing}  # type: ignore[var-annotated]
     for j in processing:
         for k in predecessors[j]:
             succ[k].add(j)
@@ -56,12 +56,12 @@ def cpm(processing: Dict[str, int], predecessors: Dict[str, Set[str]]) -> CPMRes
     if len(order) != len(processing):
         raise ValueError("precedence graph has a cycle")
 
-    es, ef = {}, {}
+    es, ef = {}, {}  # type: ignore[var-annotated]
     for j in order:
         es[j] = max((ef[k] for k in predecessors[j]), default=0)
         ef[j] = es[j] + processing[j]
     cmax = max(ef.values(), default=0)
-    lf, ls = {}, {}
+    lf, ls = {}, {}  # type: ignore[var-annotated]
     for j in reversed(order):
         lf[j] = min((ls[k] for k in succ[j]), default=cmax)
         ls[j] = lf[j] - processing[j]

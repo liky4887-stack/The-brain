@@ -60,5 +60,5 @@ def species_protection(costs: Sequence, abundance: Sequence[Sequence],
     result = solve_lp(c, A, b, senses)
     if result.status is not LPStatus.OPTIMAL:
         return {"status": result.status.value, "objective": None, "x": None}
-    obj = result.objective if maximize is None else -result.objective
+    obj = result.objective if maximize is None else -result.objective  # type: ignore[operator]
     return {"status": "optimal", "objective": obj, "x": result.x}

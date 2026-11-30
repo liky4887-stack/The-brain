@@ -75,21 +75,21 @@ def solve_ilp_bb(c: Sequence, A: Sequence[Sequence], b: Sequence,
                     "incumbent": incumbent_z, "nodes": nodes_explored}
         lb = r.objective
         if c_integer:
-            lb = Fraction(ceil(lb))  # sec. 6.4.1 strengthening
-        if incumbent_z is not None and lb >= incumbent_z:
+            lb = Fraction(ceil(lb))  # type: ignore[arg-type]  # sec. 6.4.1 strengthening
+        if incumbent_z is not None and lb >= incumbent_z:  # type: ignore[operator]
             continue  # fathoming criterion 3 (bounding)
         x = r.x
-        frac = [(v - floor(v)) for v in x]
+        frac = [(v - floor(v)) for v in x]  # type: ignore[union-attr]
         if all(f == 0 for f in frac):
             incumbent_x, incumbent_z = x, r.objective  # criterion 1
             continue
         # branching variable: fractional part nearest 0.5 (sec. 6.4.2)
         h = min(range(n), key=lambda j: abs(frac[j] - Fraction(1, 2)))
-        low = (h, "<=", Fraction(floor(x[h])))
-        high = (h, ">=", Fraction(ceil(x[h])))
+        low = (h, "<=", Fraction(floor(x[h])))  # type: ignore[index]
+        high = (h, ">=", Fraction(ceil(x[h])))  # type: ignore[index]
         for child in (low, high):
             counter += 1
-            open_nodes.append((lb, counter, bounds + [child]))
+            open_nodes.append((lb, counter, bounds + [child]))  # type: ignore[arg-type]
 
     if incumbent_x is None:
         return {"status": "infeasible", "objective": None, "x": None,

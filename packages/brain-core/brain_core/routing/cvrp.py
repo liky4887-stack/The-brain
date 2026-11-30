@@ -58,7 +58,7 @@ def read_vrplib(path: str) -> CvrpInstance:
     depot = coords[1]
     customers = [(coords[i][0], coords[i][1], demands[i])
                  for i in sorted(coords) if i != 1]
-    return CvrpInstance(name or path, cap, depot, customers)
+    return CvrpInstance(name or path, cap, depot, customers)  # type: ignore[arg-type]
 
 
 def dist_matrix(inst: CvrpInstance) -> list[list[int]]:

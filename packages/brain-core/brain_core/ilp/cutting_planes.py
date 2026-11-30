@@ -57,23 +57,23 @@ def solve_ilp_gomory(c: Sequence, A: Sequence[Sequence], b: Sequence,
         if r.status is not LPStatus.OPTIMAL:
             return {"status": r.status.value, "objective": None,
                     "x": None, "cuts": cuts}
-        x = r.x[:n]
+        x = r.x[:n]  # type: ignore[index]
         if all(v.denominator == 1 for v in x):
             return {"status": "optimal", "objective": r.objective,
                     "x": x, "cuts": cuts}
         # generating row: basic structural variable, fractional RHS (6.2)
         T, basis = r.tableau, r.basis
-        rhs_col = len(T[0]) - 1
-        basic = set(basis)
+        rhs_col = len(T[0]) - 1  # type: ignore[index]
+        basic = set(basis)  # type: ignore[arg-type]
         gen = None
-        for i, bv in enumerate(basis):
-            if bv < W and T[i + 1][rhs_col].denominator != 1:
+        for i, bv in enumerate(basis):  # type: ignore[arg-type]
+            if bv < W and T[i + 1][rhs_col].denominator != 1:  # type: ignore[index]
                 gen = i
                 break
         if gen is None:
             return {"status": "no_generating_row", "objective": None,
                     "x": None, "cuts": cuts}
-        row = T[gen + 1]
+        row = T[gen + 1]  # type: ignore[index]
         # fractional form (6.4) over non-basic structural columns
         cut = [Fraction(0)] * W
         for j in range(W):

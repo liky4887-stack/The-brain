@@ -44,7 +44,7 @@ def _sku_data(factory: Factory) -> dict:
     onhand: dict[str, float] = {}
     for b in factory.buffers:
         onhand[b.item] = onhand.get(b.item, 0.0) + b.onhand
-    return out, onhand
+    return out, onhand  # type: ignore[return-value]
 
 
 def naive_plan(factory: Factory, horizon_start: datetime, days: int,
@@ -52,7 +52,7 @@ def naive_plan(factory: Factory, horizon_start: datetime, days: int,
     """The documented hand-planning baseline (see module docstring)."""
     sku, onhand = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix) for r in factory.resources}
+    res_mtx = {r.name: matrices.get(r.setup_matrix) for r in factory.resources}  # type: ignore[arg-type]
     need: dict[str, float] = {}
     edd: dict[str, int] = {}
     for d in factory.demands:

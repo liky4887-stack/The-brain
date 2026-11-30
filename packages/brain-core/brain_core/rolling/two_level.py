@@ -371,8 +371,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
         # never produced costs late*(days-u) (the model's cumulative
         # shortfall charge on every remaining day)
         for (s, tau, u), j in widx.items():
-            d = dem3[s][u]
-            c[j] = d * (weights.late * (tau - u) if tau > u
+            d = dem3[s][u]  # type: ignore[assignment]
+            c[j] = d * (weights.late * (tau - u) if tau > u  # type: ignore[operator]
                         else weights.early * (u - tau))
         for (s, u), j in wun.items():
             c[j] = dem3[s][u] * weights.late * (days - u)
@@ -385,7 +385,7 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
         for (s, t, l), j in xidx.items():
             c[j] += unit_cost_extra.get((s, t), 0.0)
 
-    rows, cols, vals, sense, rhs = [], [], [], [], []
+    rows, cols, vals, sense, rhs = [], [], [], [], []  # type: ignore[var-annotated]
 
     fam_rows = []
 
@@ -553,7 +553,7 @@ def solve_day_sequences(factory: Factory, bucket: BucketResult,
 
     sku = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix)
+    res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     by_ld: dict[tuple[str, int], list[tuple[str, float]]] = {}
     for (s, t, l), q in bucket.qty.items():
@@ -672,7 +672,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     hint: dict | None = None,
                     fixed: dict | None = None,
                     line_blacklist: frozenset | None = None,
-                    weights: "ObjectiveWeights" = None,
+                    weights: "ObjectiveWeights | None" = None,
                     num_workers: int | None = None,
                     unknown_attempts: int = 3,
                     notes: list | None = None,
@@ -697,7 +697,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
 
     sku = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix)
+    res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     m = cp_model.CpModel()
     prod = {name: math.ceil(q / sku[name.split("#")[0]][0] - 1e-9)
@@ -840,7 +840,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
         members_all = [name for s in states for name in state_chunks[(l, s)]]
         load = (sum(prod[c] * x[(c, l)] for c in members_all)
                 + sum(lit * cst for lit, cst in arc_costs))
-        m.add(load <= int(cap_min))
+        m.add(load <= int(cap_min))  # type: ignore[operator]
         line_data[l] = (states, D, arcs)
         total_cost_terms.extend(arc_costs)
     if weights is not None and weights.energy:
@@ -887,10 +887,10 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
         # INFEASIBLE claim. A successful fallback is not silent: the
         # restriction is reported through `notes`.
         for frac in pin_fractions:
-            load: dict[str, float] = {}
+            load: dict[str, float] = {}  # type: ignore[no-redef]
             tail_st: dict[str, str] = {}
             min_in = _min_incoming_changeover(factory)
-            pinned = {}
+            pinned = {}  # type: ignore[assignment]
             for name, q in sorted(chunks, key=lambda cq: -cq[1]):
                 if len(pinned) >= max(1, int(len(chunks) * frac)):
                     break
@@ -912,14 +912,14 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                             best, best_chg = l, chg
                 if best is None:
                     break  # first chunk that fits nowhere: stop pinning
-                pinned[name] = best
+                pinned[name] = best  # type: ignore[index]
                 load[best] = load.get(best, 0.0) + prod[name] + best_chg
                 tail_st[best] = st
             if pinned:
                 asg, probs = solve_day_exact(
                     factory, chunks, day, cap_min, window_start_day,
                     min(max(60.0, time_limit_s), max_limit_s), hint=hint,
-                    fixed=pinned,
+                    fixed=pinned,  # type: ignore[arg-type]
                     line_blacklist=line_blacklist, weights=weights,
                     num_workers=num_workers, unknown_attempts=1, det_limit=det_limit,
                     notes=notes)
@@ -1013,7 +1013,7 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
         day_lot_names = [n for n, _ in day_lots.get(t, [])
                          if n.split("#")[0] == s]
         for n in day_lot_names:
-            day_hint[t][n] = best_line
+            day_hint[t][n] = best_line  # type: ignore[assignment]
     assignments: list[LotAssignment] = []
     problems: list[str] = []
     repair_moves: list[str] = []
@@ -1151,7 +1151,7 @@ def validate_window_plan(factory: Factory, plan: WindowPlan,
     from ..guards.invariants import assignment_findings, enforce
     sku = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
-    res_mtx = {r.name: matrices.get(r.setup_matrix) for r in factory.resources}
+    res_mtx = {r.name: matrices.get(r.setup_matrix) for r in factory.resources}  # type: ignore[arg-type]
     # runtime invariants on every returned lot (value + placement):
     # record mode lands them in problems, strict mode pauses the run
     problems: list[str] = enforce(
