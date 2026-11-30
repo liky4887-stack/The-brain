@@ -212,3 +212,54 @@ Reading (inference): the open-source rivals win on a finished product surface (U
 - W1: README rewritten from the repo state (listing of modules, serving, benchmarks, honesty rules, how to run tests, status of UI/API, licence status stated as "none yet"). Docs only.
 - Everything else is listed as not started with its reason: W2, W4, W8 need an owner decision; W3 is a CI change that does not alter results but is held until he agrees to stricter lint (a stricter rule set would fail the current code base, not measured); W5 waits on data; W6 and W7 are engine changes held by standing decisions and the G7-G10 hold.
 - Not supported: any claim that a competitor's engine is weaker or stronger. Nothing here compares solver quality across vendors.
+
+## 18. Feature comparison for the website decision (2026-12-01)
+
+Owner request 2026-12-01 1:24 AM (relayed): for every competitor, what functions they have versus what The-brain has today, and what The-brain is missing to be better, before the website is built. Labels as in the Labels section. "we have" means measured in this repo (code plus a test or run); vendor functions are vendor-claim unless labelled otherwise. New pages were read once on 2026-12-01.
+
+### 18.1 The-brain function inventory (measured, main 9517f7d)
+- Engine: rolling two-level planner (HiGHS bucket MIP, CP-SAT day sequencing), linking M v2 default (v3 merged opt-in), plant decomposition, column-generation path (opt-in), commercial-solver pass-through.
+- Planning functions: sequence-dependent setups with a setup matrix, lot sizing, backlogging, freeze windows, machine-down and rush-order local reschedule, weight sliders with side-by-side scenarios, forecast zoo with ranges feeding safety stock, safety-stock soft term (opt-in, default off), demand priority weighting and max-lateness enforcement (opt-in, default off), why-late per-demand pegging (analysis only, unmerged branch feat/why-late), plain-words explanations, copilot Q&A over the full rolling result, cockpit payload, append-only audit log, simulation twin with robustness score, routing and staffing modules, CSV ingestion with data report and score, serving queue with stdlib HTTP API, multi-tenant on-prem design.
+- Evidence: status, nodes, gap and bound on every MIP row; independent validator and a second raw-data checker on plans; verification gate tooling on main (docs/SYNTHETIC-GATE.md).
+- Data origin: synthetic, plus one anonymised real-derived dataset (Mendeley wt4s58xwj3 v5, CC BY 4.0, MODEL001-004 single-level, run 2026-11-30, docs/REAL-DATA-DISCOVERY.md). No real customer plant.
+- Absent (measured by listing/grep): planner UI, ERP/MES connectors, website (apps/web and apps/api are placeholders); shelf-life constraints, multi-level BOM in the day model, ATP/CTP, campaign grouping, maintenance windows, per-machine rates (FREPLE-MAP.md, REAL-DATA-DISCOVERY.md).
+
+### 18.2 Functions by competitor (all vendor-claim unless labelled)
+| Competitor | Functions published (2026-12-01 pages) | Source |
+|---|---|---|
+| Makkook DIOS | 15 capabilities incl. lot sizing and BOM, shift-level sequencing, perishables and shelf life, campaigns, energy tariffs, multi-site, real-time re-optimization; on-prem; ERP/MES/SCADA integration; planner cockpit | makkook.ai pages read 2026-11-29 (section 2) |
+| o9 | EKG data model, monthly-to-daily horizons, ATP/CTP order promising, drag-and-drop scheduling, intra-day replanning, heuristics/LP/MIP/third-party solvers, AI agents | o9solutions.com pages read 2026-11-29 (section 3) |
+| Siemens Opcenter APS (Preactor) | BOM-level planning (explode planning BOM, plan lower levels the same way), order ranking/weighting, concurrent and interoperation constraint modelling, custom material-consumption rules, changeover minimization rules, interactive MPS editing on stock/capacity graphs, ERP/MES integration, free Express edition | siemens.com/en-us/technology/preactor-aps/ read 2026-12-01 |
+| DELMIA Ortems | shelf-life modelling inside optimization and pegging, lot expiration alerts and KPI, perishability-aware lot allocation, F&B focus | solfins.com blog describing the Ortems F&B solution (third-party description, 2025-03-26) read 2026-12-01; the 3ds.com product page itself could not be fetched (not verified directly) |
+| PlanetTogether (CAI) | finite-capacity scheduling, weighted rules engine, what-if scenarios, manual adjustments (machine offline, expedite), publish schedule back to ERP, Excel/ERP import, shop-floor execution feedback via Parsable | planettogether.com read 2026-12-01 |
+| CyberPlan (Cybertec/Zucchetti) | medium/long-term planning with factory constraints, resource saturation analysis, MRP/CRP missing-materials check per order, interactive and simulative detail scheduling, sequence optimization per resource, KPI dashboards | cyberplan.it read 2026-12-01 |
+| Asprova | one scheduling system across short/mid/long horizons, alternative resources and materials, daily updates | asprova.eu read 2026-11-30 (section 17.1) |
+| Infor APS (CloudSuite) | demand-vs-plan projection per order, planned-order firming, finite and infinite modes, ATP button (infinite) and CTP button (finite), "every lateness cause for every demand in the plan" | docs.infor.com APS overview (2026.10) read 2026-12-01 (vendor documentation) |
+| OMP (Unison Planning) | multi-KPI multi-constraint solvers, finite and infinite scheduling combined, planning-execution integration | omp.com/solution/technology/scheduling read 2026-12-01 |
+| Plex (Rockwell) | MRP recommendations, finite capacity trade-offs, level-loading across alternative work centers, customer delivery dates from actual availability (CTP), Kanban pull, MES-native | plex.rockwellautomation.com read 2026-12-01 |
+| Aptean (F&B) | finite load on work/machine centers, manual or attribute-based automatic scheduling, capacity-load visibility per resource per period; Business Central F&B add-on | appsource.microsoft.com Aptean Production Scheduling for F&B read 2026-12-01 |
+| frePPLe | finished planning app, drag-and-drop rescheduling, Odoo integration, REST API, published price ranges | section 17.1 (2026-11-30) |
+| Kinaxis, RELEX/Optimity, Blue Yonder, SAP IBP, Oracle, Anaplan, ToolsGroup, Slimstock, DELMIA Quintiq | see sections 4-12 (2026-11-29); SAP documents an optimality tolerance and technical gap; Quintiq documents time-limit behaviour | sections 4-12 |
+
+### 18.3 They have, we have (measured on our side)
+Finite-capacity planning and scheduling; sequence-dependent changeovers; lot sizing; backlogging; what-if scenarios (weight sliders); disruption reschedule (machine down, rush order); data import with a quality report; lateness analysis; audit trail. Vendor side is vendor-claim, ours is measured.
+
+### 18.4 They have, we lack (ranked gap list, judgment with reasons)
+Ranking rule: (a) a measured weakness or measured data need on our side, (b) how many vendors publish the function, (c) cost on free compute. G9-class items (UI, connectors) are excluded per the owner's 2026-12-01 1:25 AM instruction.
+
+| # | Missing function | Reason for rank | Vendors publishing it |
+|---|---|---|---|
+| F1 | Shelf-life / perishability constraints in planning and pegging | The one real-derived dataset we ran carries shelf-life fields, and FIFO stock age exceeded the shelf-life value in measured rows (REAL-DATA-DISCOVERY.md, MODEL003 224 days vs 50); Ortems, Makkook, Slimstock and Preactor all publish it; medium cost as an opt-in | Ortems, Makkook, Slimstock, Preactor |
+| F2 | ATP/CTP order promising from the committed plan | o9, Infor (ATP/CTP buttons), Plex and Kinaxis publish it; cheap read-only analysis on our rolling result; no measured weakness but high website value | o9, Infor, Plex, Kinaxis |
+| F3 | Multi-level BOM in the day model | Measured limit: SET1-5 of the real-derived dataset are unmappable (W7); Preactor publishes BOM-level planning; high cost, engine scope | Preactor, CyberPlan, Makkook |
+| F4 | Per-demand lateness cause ("why late") in the shipped plan | Infor publishes "every lateness cause for every demand"; our why-late exists as analysis only on an unmerged branch; low cost to finish | Infor, Makkook |
+| F5 | Campaign grouping and maintenance windows | Makkook publishes campaigns and maintenance; no measured need on our data; medium cost each | Makkook, Preactor |
+| F6 | Alternative resources / per-machine rates | Preactor, Asprova, Plex publish alternative resources; our model has one rate per SKU (measured, W7); medium cost | Preactor, Asprova, Plex |
+| F7 | MRP/CRP missing-materials explosion per order | CyberPlan and Plex publish it; we check demand vs capacity but not multi-level material shortage; medium cost | CyberPlan, Plex |
+Not ranked here (owner exclusions or earlier decisions): planner UI and ERP/MES connectors (G9, owner will handle the website), stochastic planning (G10, no measured need), GPU paths (no GPU on free runners).
+
+### 18.5 We have, they do not evidence (measured on our side)
+- Status, nodes, gap and bound published on every MIP row, plus an independent validator and a second raw-data checker on plans. No competitor page read publishes a per-plan gap or bound (SAP documents a solver tolerance; Quintiq documents time-limit behaviour; the rest publish nothing).
+- A public repo with reproducible runs, pinned versions and a merged verification gate for solve-path changes (docs/SYNTHETIC-GATE.md).
+- Published limits and failure modes (UNKNOWN states, time-limit rows, 82 typing suppressions counted).
+- This says nothing about their engines' strength (section 17.3 rule stands): absence of public evidence is not evidence of absence.
