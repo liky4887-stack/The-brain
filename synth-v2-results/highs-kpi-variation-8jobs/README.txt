@@ -1,0 +1,1 @@
+SYNTHETIC data. Measurement only. CI run 46519332142 (SHA e250f2e, branch synth-e2e-v2/highsvar2): head code, defaults (60 s HiGHS limit), 8 separate jobs x 2 runs per scenario; adds the full KPI dict per run to the earlier objective/gap/dual-bound record.
