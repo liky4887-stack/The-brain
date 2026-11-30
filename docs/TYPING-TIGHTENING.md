@@ -3,11 +3,21 @@
 Baseline on main 1446304 (local tools: ruff 0.17.6, mypy 2.4.1, pinned in CI): ruff F 107 findings, mypy 144 errors in 25 files
 (CI measured 145 with its environment before this work).
 
-## Result
-- ruff F (all pyflakes rules): 107 to 0. Unused imports and unused variables removed (side-effecting right-hand sides kept as bare statements),
-  `__all__` added to 8 re-export packages. No other code change.
-- mypy (`mypy packages --ignore-missing-imports`): 144 to 0 on the CI environment.
-- CI (`ci` workflow) now enforces both: `ruff check --isolated --select F benchmarks packages tests` and `mypy packages --ignore-missing-imports`.
+## Result (wording fixed 11-30 after the user's review)
+- ruff F (all pyflakes rules): 107 to 0. This IS a real fix: unused imports and unused variables removed (side-effecting right-hand sides kept as bare
+  statements), `__all__` added to 8 re-export packages. No other code change.
+- mypy (`mypy packages --ignore-missing-imports`): 144 errors REPORTED before, 0 REPORTED now, with 82 lines SUPPRESSED by `# type: ignore[code]`.
+  This is NOT "zero errors" and NOT "fixed": about 9 errors were repaired by annotation, the other ~80 are hidden, not repaired.
+- CI (`ci` workflow) runs ruff F (zero required), mypy (zero REPORTED required; suppressions are not counted as errors) and a rule on suppressions (below).
+
+## Rule: a new `type: ignore` needs a written reason
+`verify/check_type_ignore.py` runs in the `types` job. A `# type: ignore[...]` line passes only if it carries `# reason: <text>` after it, or if it is
+one of the 82 recorded lines in `verify/type_ignore_baseline.txt`. Any other new ignore fails CI. Editing a baseline line takes it out of the baseline:
+give it a reason or fix it. The baseline is a debt list, it is not meant to grow.
+
+## Known debt: the 82 suppressions
+They stay as known debt. They are to be resolved one by one, and only with a bit-identical check for each path touched (the None paths in ilp/,
+network/flows.py and solvers/highs_mip.py first). That work is NOT open now (user decision, 11-30).
 
 ## What the mypy work is, honestly
 It is NOT 144 individual type repairs. A few were fixed by annotation (`x: dict = {}`, `float | None = None` defaults, `dict[str, Any]` for two
@@ -58,6 +68,10 @@ Fixing a real None path changes behaviour and, in solve paths, needs the bit-ide
 - lotsizing/uls_backlog.py: 1
 - lotsizing/uls.py: 1
 
-## Solution unchanged (measured)
-Digest of the rolling solution (every lot with its order, KPIs, per-window MIP status, objective, gap) on the SYNTHETIC company, current vs main, 4 scenarios x 2 repeats each,
-run locally: all identical (see the report for run details). The existing test suite passes in CI on the same SHA.
+## Verification of "no behaviour change": what was and was not covered
+- AST check (benchmarks/ast_equiv.py): the 25 type-pass files are identical to the pre-pass versions apart from annotations and typing imports. Covers every file.
+- Test suite: passes in CI on the same SHA.
+- Solution digest (every lot with its order, KPIs, per-window MIP status, objective, gap) on the SYNTHETIC company, current vs main, 4 scenarios x 2 repeats,
+  run locally: all identical. This covers the rolling path on that one synthetic company ONLY.
+- NOT verified neutral by digest: the coupled, CG, ilp and flows paths (and every other solve path). They rest on the AST check and the tests only.
+  They are not to be called "neutral" as a proven fact until covered by their own bit-identical check.
