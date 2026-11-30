@@ -164,3 +164,14 @@ Second batch: head code, defaults, 8 jobs x 2 runs per scenario, all 32 runs at 
 - base-u80-s12-w14 (16 runs, both incumbents seen: objective 484746.8226 and 484748.2787): constant: assignments 139, setups 55, changeover_minutes 285, production_minutes and energy_proxy 80638.686. Varying: early_unit_days 853942.19 to 855398.23 (abs 1456.04, rel 1.7e-3), proxy_cost 484746.82 to 484748.28 (abs 1.456, rel 3.0e-6, tracks the incumbent objective), backlog_unit_days 481.14288044445 to 481.14288044536 (abs 9.1e-10, float noise), backlog_units_end 0.0 to 9.3e-11 (float noise).
 - onhandprobe-u80-s11-w14 (16 runs): in this batch only ONE incumbent appeared (objective 540659.3333), and every KPI was constant. Gap 5.387e-4 to 5.600e-4; dual bound 540356.59, 540365.30 or 540368.10. The three incumbents of the first batch (540654.36, 540654.60, 540659.33) did not all appear, so onhand KPIs under a differing incumbent are NOT measured.
 - Union of both batches (32 runs per scenario): s12 objective relative range 3.0e-6, gap 6.046e-4 to 6.076e-4; onhand objective relative range 9.2e-6, gap 5.295e-4 to 5.600e-4 (5.801e-4 in an earlier separate job).
+
+## Separate gate for the s12 HiGHS time-limit window (APPLIED on this branch, owner approval 2026-11-30 23:53; SYNTHETIC)
+
+Applies to label base-u80-s12-w14 only. The window result is "best incumbent observed within limits": never optimal, never proven. Rule (`benchmarks/synth_v2_gate.py`, `TIME_LIMIT_BOUNDS`; guard tests in `tests/test_synth_v2_gate.py`, one pair per bound):
+- HiGHS status must stay time limit; seq_status ok.
+- Objective within 2e-5 relative; gap <= 7e-4; dual bound within 5e-5 relative (closeness only, no optimality inference).
+- KPIs: exact equality for assignments, setups, changeover_minutes, production_minutes, energy_proxy; proxy_cost within 2e-5; early_unit_days within 3e-3; the existing 1e-9 rule for backlog_unit_days and backlog_units_end and any other key.
+- Bucket qty and assignment digests: information only in this class.
+Caveats (stated plainly): these are PROVISIONAL OBSERVED BOUNDS from a small sample: 16 runs per scenario in the KPI batch, 32 in the union of two batches. A value outside them fails and opens an investigation. Differing incumbents appear at a low rate (3 incumbents in one batch, 1 in the next for onhand). The bounds are NOT adjusted without a new measurement.
+KNOWN LIMIT: onhandprobe-u80-s11-w14 stays on the FULL existing gate with no KPI bounds. It may fail intermittently when a differing incumbent appears. It is not loosened until measured under a differing incumbent.
+Unchanged: tight and over stay recorded explain strict failures; explain_late unapproved; nothing merges; no solver, default, weight or tolerance change.
