@@ -1,0 +1,20 @@
+[
+ {
+  "label": "base-u80-s12-w14",
+  "ok": false,
+  "hard_failures": [
+   "assignment digest differs (bit-identical gate)"
+  ],
+  "info": [],
+  "tied_class": false
+ },
+ {
+  "label": "base-u80-s12-w14",
+  "ok": false,
+  "hard_failures": [
+   "assignment digest differs (bit-identical gate)"
+  ],
+  "info": [],
+  "tied_class": false
+ }
+]

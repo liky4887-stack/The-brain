@@ -103,3 +103,12 @@ Rule (`benchmarks/synth_v2_gate.py`, tests `tests/test_synth_v2_gate.py`), NARRO
 (An earlier, wider version of this rule treated any non-OPTIMAL bucket as information-only; it was withdrawn.)
 
 Gate measured on CI: matrix run 46503537161 (SHA dc0ba99): all 7 scenarios gate ok=true (base vs head and head vs head-again). Assignment digest differed (information only) in base-u80-s11-w7 (both comparisons) and base-u80-s11-w14 (one comparison); no hard failure. Files: docs/synth-v2-evidence/gate-run6/. The explain strict rule is separate: tight and over still FAIL it.
+
+### Matrix run 46505720502 (SHA 7806b9d), narrowed gate: 3 of 7 FAIL (measured, SYNTHETIC)
+
+ok=true: base-u80-s11-w14, base-u80-s11-w7 (assignment digest differs, information only: CP-SAT class, HiGHS bucket output identical), calprobe, over-u115.
+FAIL (hard gate): 
+- tight-u100-s11-w14: assignment digest differs, base d06d0d5 185ce95b73 vs head 6b3d190c37 (head = head-again). Window status/objective/gap and the HiGHS bucket output are identical.
+- base-u80-s12-w14: assignment digest differs, base d70b709c12 vs head 4ec4efd783 (head = head-again). Bucket stage hit the 60 s limit, same objective, same gap, same bucket output.
+- onhandprobe-u80-s11-w14: window record differs: reported MIP gap 0.00058006 (base) vs 0.00055996 (head, head-again); status (time limit), objective and bucket output identical; assignments identical.
+In all three, the HiGHS bucket output digest is identical across base and head, so the differing assignments are not explained by a differing HiGHS bucket output; the stage producing them (CP-SAT day stage) is a hypothesis from the digests, not isolated. Production code differs between base and head only in explain/why.py (import check). Cause not established. Recorded as failures per the rule; nothing was loosened. Files: docs/synth-v2-evidence/gate-run7/.

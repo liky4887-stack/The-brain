@@ -1,0 +1,20 @@
+[
+ {
+  "label": "base-u80-s11-w7",
+  "ok": true,
+  "hard_failures": [],
+  "info": [
+   "assignment digest differs; HiGHS bucket output identical; CP-SAT class; information only"
+  ],
+  "tied_class": true
+ },
+ {
+  "label": "base-u80-s11-w7",
+  "ok": true,
+  "hard_failures": [],
+  "info": [
+   "assignment digest differs; HiGHS bucket output identical; CP-SAT class; information only"
+  ],
+  "tied_class": true
+ }
+]

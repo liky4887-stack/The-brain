@@ -1,0 +1,26 @@
+{
+ "label": "onhandprobe-u80-s11-w14",
+ "assignments_base_d06d0d5": "c8fc406dbf05bbac3462ff1af7a0e7d4355f16d488acd88978e239f66e5f01da",
+ "assignments_head": "c8fc406dbf05bbac3462ff1af7a0e7d4355f16d488acd88978e239f66e5f01da",
+ "assignments_head_again": "c8fc406dbf05bbac3462ff1af7a0e7d4355f16d488acd88978e239f66e5f01da",
+ "assignments_head_equals_base": true,
+ "assignments_head_run_to_run_identical": true,
+ "windows_head_equals_base": false,
+ "windows_head_run_to_run_identical": false,
+ "kpis_exact_head_equals_base": true,
+ "kpis_exact_head_run_to_run": true,
+ "kpis_equal_to_1e-9_head_vs_base": true,
+ "full_digest_base": "4a3910e9c49efab648fd9c49794a043d26bbea7db1b2b06d65183182a62f2dc4",
+ "full_digest_head": "1d2ec854c3f448956a80b2db6b71214cd373a74602e3f2d022ab2dfffa7db9e4",
+ "full_digest_head_again": "d113b1e712761e7c7dda7561d7728b8b8c54638e00b5bc8fe8281e5f699b724d",
+ "windows_head": [
+  [
+   "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "540659.3333335747",
+   "0.000559960415235216",
+   "ok"
+  ]
+ ],
+ "base_core": "/tmp/base/packages/brain-core/brain_core",
+ "head_core": "/home/runner/work/The-brain/The-brain/packages/brain-core/brain_core"
+}
