@@ -99,3 +99,5 @@ Rule (`benchmarks/synth_v2_gate.py`, tests `tests/test_synth_v2_gate.py`):
 - Assignment digest: hard (bit-identical) everywhere EXCEPT tied/time-limit cases, where it is recorded as information. Tied/time-limit class = label base-u80-s11-w7, or any window whose bucket status is not OPTIMAL (e.g. the 60 s wall-limited w14 FEASIBLE rows; that clause is my reading of "time-limit-stopped").
 - Not changed: any solver, default, weight, tolerance. No pinning adopted. Any change touching solve behaviour still needs the bit-identical gate. Guard tests prove an objective, gap, status or KPI error still fails, and that a non-tied label with a differing assignment fails.
 - Nothing merges; explain_late stays on its branch, synth-e2e-v2 stays unmerged.
+
+Gate measured on CI: matrix run 46503537161 (SHA dc0ba99): all 7 scenarios gate ok=true (base vs head and head vs head-again). Assignment digest differed (information only) in base-u80-s11-w7 (both comparisons) and base-u80-s11-w14 (one comparison); no hard failure. Files: docs/synth-v2-evidence/gate-run6/. The explain strict rule is separate: tight and over still FAIL it.
