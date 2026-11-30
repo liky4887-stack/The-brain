@@ -17,7 +17,8 @@ from dataclasses import dataclass, field
 
 from ..explain import binding_line_days, explain_late
 from ..records.models import Factory
-from ..rolling.two_level import WindowPlan, validate_window_plan
+from ..rolling.two_level import (RollingResult, WindowPlan, due_day,
+                                 validate_window_plan)
 from ..simtwin import Disruption, execute
 
 
@@ -33,7 +34,37 @@ def _fmt_units(x: float) -> str:
     return f"{x:,.0f}".replace(",", " ")
 
 
-def answer(question: str, factory: Factory, plan: WindowPlan,
+def _full_plan(plan) -> WindowPlan:
+    """A rolling result is answered from its whole frozen plan (every
+    window), never from window 0 alone."""
+    if isinstance(plan, RollingResult):
+        return WindowPlan(plan.horizon_start, plan.days,
+                          list(plan.assignments), None, "frozen")
+    return plan
+
+
+def _uncovered_demands(factory: Factory, plan: WindowPlan) -> list:
+    """Demands due on or after the plan's last day: a lateness answer
+    read from this plan alone would not see their production."""
+    return [d for d in factory.demands
+            if due_day(d.due, plan.horizon_start) >= plan.days]
+
+
+def _scope_refusal(question, intent, factory, plan, extra) -> Answer | None:
+    out = _uncovered_demands(factory, plan)
+    if not out:
+        return None
+    return Answer(question, intent,
+                  f"I cannot answer lateness from this plan: it covers "
+                  f"days 0..{plan.days - 1} but {len(out)} demands are "
+                  f"due later. Give me the full rolling result so I "
+                  f"read every window before answering.",
+                  {"refused": True, "scope_refused": True,
+                   "plan_days": plan.days,
+                   "demands_beyond_plan": len(out), **extra})
+
+
+def answer(question: str, factory: Factory, plan,
            cap_min: float) -> Answer:
     """Answer one planner question from measured facts.
 
@@ -41,6 +72,7 @@ def answer(question: str, factory: Factory, plan: WindowPlan,
     how_late, proxy_cost, what_if_down, lots_on_day. Anything else:
     an honest refusal with the list of answerable intents.
     """
+    plan = _full_plan(plan)
     q = question.strip().lower()          # intent detection
     orig = question.strip()               # entity extraction (SKUs,
                                           # demands, lines are
@@ -49,6 +81,10 @@ def answer(question: str, factory: Factory, plan: WindowPlan,
     m = re.search(r"why is (\S+) late", orig, re.IGNORECASE)
     if m:
         sku = m.group(1).rstrip("?")
+        ref = _scope_refusal(question, "why_late", factory, plan,
+                             {"sku": sku})
+        if ref:
+            return ref
         lines = [s for s in explain_late(factory, plan, cap_min)
                  if s.startswith(sku + ":")]
         if not lines:
@@ -108,6 +144,10 @@ def answer(question: str, factory: Factory, plan: WindowPlan,
         or re.search(r"how late is (\S+)", orig, re.IGNORECASE)
     if m:
         sku = m.group(1).rstrip("?")
+        ref = _scope_refusal(question, "how_late", factory, plan,
+                             {"sku": sku})
+        if ref:
+            return ref
         lines = [s for s in explain_late(factory, plan, cap_min)
                  if s.startswith(sku + ":")]
         if not lines:
