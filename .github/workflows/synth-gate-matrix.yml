@@ -1,9 +1,9 @@
 name: synth-gate-matrix
-# SYNTHETIC (invented company) solve-path digest gate. Measurement only. Trigger: push to synth-gate/run*.
+# SYNTHETIC (invented company) solve-path digest gate. Measurement only. Manual trigger only:
+# it is a measurement tool, not a CI gate on push/PR (known intermittent full-gate limits, see docs/SYNTHETIC-GATE.md).
 # Per scenario: solver digest of d06d0d5 vs this commit vs this commit again (traced), then benchmarks/synth_v2_gate.py.
 on:
-  push:
-    branches: ['synth-gate/run*']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
