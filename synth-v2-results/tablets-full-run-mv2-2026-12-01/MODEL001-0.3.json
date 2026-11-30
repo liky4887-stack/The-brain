@@ -1,0 +1,179 @@
+{
+ "dataset": "mendeley wt4s58xwj3 v5 CC BY 4.0 (anonymised real-derived)",
+ "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+ "instance": "MODEL001",
+ "sha": "ee1ab1a88b781e504bead713597656b33166b813",
+ "utc": "2026-11-30T23:33:00.752973+00:00",
+ "machine": "runnervm3lb7s",
+ "cpus": 4,
+ "concurrency_note": "4 matrix jobs in parallel, one per Actions runner, 1 solver thread",
+ "linking_m": "v2",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001
+ },
+ "class": {
+  "window": 10,
+  "freeze": 5,
+  "windows": 10,
+  "periods_covered": 50,
+  "chg_allowance": 0.3,
+  "bucket_limit_s": 60.0,
+  "seq_limit_s": 10.0
+ },
+ "versions": {
+  "python": "3.11.18"
+ },
+ "info": {
+  "instance": "MODEL001",
+  "horizon_start": "2018-02-05 00:00:00",
+  "periods": 50,
+  "cap_min_per_period": 14400.0,
+  "materials": [
+   "P001",
+   "P005",
+   "P006"
+  ],
+  "demand_lines": 90,
+  "dropped": {
+   "zero": 60,
+   "outside": 294
+  },
+  "demand_units": 156800.0,
+  "machine": "OPER001"
+ },
+ "deviations": [
+  "same-product setup (dataset setuptime P->P > 0) is not representable: the Brain charges 0 for consecutive lots of one SKU",
+  "no setup before the first lot of a period (Brain charges changeovers between consecutive lots only)",
+  "shelf life (BOMHeader.shelflifetype/shelflifefix) is not modelled; stock age is reported afterwards, unit of shelflifefix unverified",
+  "dataset cost fields are not used by the fixed Brain objective (50/1000/0.001); they are recomputed independently for reporting only",
+  "zero-quantity demand rows dropped (no demand); demand outside periods 1..T dropped per the dataset's own loading rule; counts are reported",
+  "periods are weekly; 1 period maps to 1 Brain day bucket"
+ ],
+ "wall_s": 2.2,
+ "window_status": [
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 84100551.5,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 159900500.0,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 222000500.0,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 248300500.0,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 215900500.0,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 177900500.0000009,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 127500500.00000094,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 148700500.00000095,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 183200500.00000095,
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "mip_gap": 0.0,
+   "objective": 127300549.99954921,
+   "seq_status": "ok",
+   "problems": []
+  }
+ ],
+ "brain_validator_problems": [],
+ "brain_kpis": {
+  "changeover_minutes": 1800.0,
+  "setups": 52,
+  "assignments": 102,
+  "proxy_cost": 832702601.499632,
+  "production_minutes": 504000.0000004214,
+  "energy_proxy": 504000.0000004214,
+  "backlog_unit_days": 832699.999999632,
+  "early_unit_days": 1500.0000000000023,
+  "backlog_units_end": 16799.999999882933
+ },
+ "raw_check": {
+  "problems": [],
+  "prod_days": 350.0000000002927,
+  "setup_days": 1.25,
+  "dataset_cost_recomputed": {
+   "setup": 565.0,
+   "holding": 873.0343668767466,
+   "backorder": 670315.3775366872
+  },
+  "backlog_units_end": 16799.99999988293,
+  "fifo_max_age_days": {
+   "P001": 77,
+   "P005": 105,
+   "P006": 63
+  },
+  "shelflife_fields": {
+   "P001": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P005": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P006": [
+    "AFFINE_LINEAR",
+    50
+   ]
+  },
+  "demand_units": {
+   "P001": 10300.0,
+   "P005": 63700.0,
+   "P006": 82800.0
+  },
+  "produced_units": {
+   "P001": 8400.0,
+   "P005": 60900.00000010479,
+   "P006": 70700.00000001227
+  }
+ }
+}
