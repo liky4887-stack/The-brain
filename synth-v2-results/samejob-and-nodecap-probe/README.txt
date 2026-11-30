@@ -1,0 +1,2 @@
+SYNTHETIC data (Nordvik Metalworks, invented). Measurement only. CI run 46509731788, SHA cb4ea4a (branch synth-e2e-v2/samejob1).
+samejob-*: base d06d0d5 vs head, interleaved x4 each in ONE job per scenario. nodecap-*: harness-only SYNTH_NODE_CAP=2000 (existing opt-in BUCKET_NODE_LIMIT), 3 separate jobs per scenario, 2 runs per job. summary.json = per-run assignment digest, bucket-qty digests, window records.
