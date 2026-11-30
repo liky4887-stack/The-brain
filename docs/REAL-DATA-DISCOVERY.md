@@ -1,0 +1,21 @@
+# Real-data validation: discovery result (2026-11-30)
+
+Documentation only. No data downloaded, no solver run, no account, no terms accepted. Fruit-drink dataset excluded (17 unresolved discrepancies). Gates: verified licence, real industrial provenance, faithful mapping with no fabricated fields.
+
+## What The-brain needs (read from the repo at main 41c0bc8)
+`domain.FactoryInput`: one machine plus orders, each with processing_time (min), due_date, weight, optional deadline. The rolling and CG paths (`docs/SOLVER-PATHS.md`) need SKUs with rates, recipes (material use per unit), demand, supplier and labor caps, a horizon of days, and costs for setup, lateness, earliness and energy (weights 50/1000/0.001). A dataset passes mapping only if it gives these without invented values.
+
+## Candidates checked
+| Candidate | Provenance | Licence / access (as seen) | Fields | Verdict |
+|---|---|---|---|---|
+| Zenodo 4106746, Production line dataset for task scheduling and energy optimization (GECAD, Porto), https://zenodo.org/records/4106746 | Real data from a textile (hang tag) company, 3 machines, 6 days (page text) | MIT licence, access open (Zenodo API record metadata) | Tasks with modes, machine eligibility, per-mode power profiles, products as lists of tasks with run counts, energy price sources, availability. No order quantities, due dates, weights, materials, supplier or labor caps | FAILS gate 2: due dates and weights (required by FactoryInput) and recipes/caps (required by the CG path) are absent. Filling them would be invention. |
+| Zenodo 23130900, automotive component manufacturer, Thailand, https://zenodo.org/records/23130900 | Anonymized real production orders, 1,042 orders over 3 years (page text) | CC BY 4.0 (page text) | date, target_production, no_of_workers, product_ID, smv, available_min, PTA | FAILS gate 2: a single-site target-attainment table; no materials, due dates, costs, multi-day demand structure. |
+| Zenodo 16601168, parallel machine workshop (Zhang et al.), https://zenodo.org/records/16601168 | Described as anonymized real data (search excerpt) | Files RESTRICTED (login required); version superseded | not accessible | FAILS gate 1: access needs a login/approval; not attempted. Later versions (10.5281/zenodo.23905971, 20093334) not checked: out of the bounded pass, listed as a follow-up. |
+| nbsdc.cn, discrete manufacturing workshop scheduling dataset (CETC 38th Institute data, Nanjing Univ. of Posts and Telecommunications), https://nbsdc.cn/general/dataDetail?id=68c443d9195d2643d0293bd3&type=1 ; mirror https://www.selectdataset.com/dataset/2e6aa58abdc943e36196cdf7b5c1a56e/... | Stated as real workshop data: orders, processes, resources (mirror text) | Licence text NOT visible on the public pages; the official page returned empty metadata; download terms/account unknown | 29 MB, orders/process/resources | FAILS gate 1: licence and access terms unverified. Not downloaded. |
+| Data in Brief PMC8804161, steel coil sequencing, Mendeley Data | Real-world instances | CC BY-NC-ND 4.0 | cost matrices | FAILS gate 1 (non-commercial, no derivatives) and gate 2 (cost matrices only). |
+| Kaggle manufacturing sets (findi360, ziya07 and others) | Described as "real-world-style", sample, or synthetic/mock | not verified | | FAILS gate 1: provenance is synthetic or not shown real. |
+| SMT2020, DIPPS dataset, 2025 IEEE Access FJSP dataset | simulation testbed / benchmark / not retrieved | | | Not real-industrial or not retrievable; benchmark data does not count. |
+Not retrieved in full: IEEE Access 2025 paper (doi 10.1109/access.2025.3630184, publisher page returned no text).
+
+## Result
+No candidate passed all three gates in this bounded pass. Per the instructions the real-data run is NOT started: no smoke test, no solver run, no manifest. This is a limitation, not a failure of the solver. Open items that could change it: (a) a licence statement for the nbsdc dataset and its access terms; (b) the later Zenodo versions of the parallel-machine workshop dataset (open access check only); (c) a dataset with orders, due dates, BOM/materials and capacity together, which was not found. Any of these needs the user (terms, access) before use.
