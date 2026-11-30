@@ -1,0 +1,49 @@
+{
+ "label": "onhandprobe-u80-s11-w14",
+ "rep": 7,
+ "rows": [
+  {
+   "run": 1,
+   "assignments_sha": "c8fc406dbf",
+   "bucket_qty_sha": "2746e58d3d",
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": "540659.3333335748",
+   "mip_gap": "0.0005599604152317708",
+   "dual_bound": "540356.5855087824",
+   "nodes": "8725",
+   "options": {
+    "time_limit": "60.0",
+    "mip_rel_gap": "0.0"
+   },
+   "window_record": [
+    "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "540659.3333335747",
+    "0.0005599604152317708",
+    "ok"
+   ]
+  },
+  {
+   "run": 2,
+   "assignments_sha": "c8fc406dbf",
+   "bucket_qty_sha": "2746e58d3d",
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": "540659.3333335748",
+   "mip_gap": "0.0005599604152317708",
+   "dual_bound": "540356.5855087824",
+   "nodes": "8725",
+   "options": {
+    "time_limit": "60.0",
+    "mip_rel_gap": "0.0"
+   },
+   "window_record": [
+    "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "540659.3333335747",
+    "0.0005599604152317708",
+    "ok"
+   ]
+  }
+ ],
+ "cpu": "x86_64"
+}

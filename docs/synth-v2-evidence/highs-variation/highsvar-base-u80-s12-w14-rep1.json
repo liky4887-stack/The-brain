@@ -1,0 +1,49 @@
+{
+ "label": "base-u80-s12-w14",
+ "rep": 1,
+ "rows": [
+  {
+   "run": 1,
+   "assignments_sha": "34ae9676c7",
+   "bucket_qty_sha": "b85d712692",
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": "484748.27867527894",
+   "mip_gap": "0.0006075881682298437",
+   "dual_bound": "484453.75135658606",
+   "nodes": "8785",
+   "options": {
+    "time_limit": "60.0",
+    "mip_rel_gap": "0.0"
+   },
+   "window_record": [
+    "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "484748.27867527894",
+    "0.0006075881682298437",
+    "ok"
+   ]
+  },
+  {
+   "run": 2,
+   "assignments_sha": "34ae9676c7",
+   "bucket_qty_sha": "b85d712692",
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": "484748.27867527894",
+   "mip_gap": "0.0006075881682298437",
+   "dual_bound": "484453.75135658606",
+   "nodes": "8785",
+   "options": {
+    "time_limit": "60.0",
+    "mip_rel_gap": "0.0"
+   },
+   "window_record": [
+    "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "484748.27867527894",
+    "0.0006075881682298437",
+    "ok"
+   ]
+  }
+ ],
+ "cpu": "x86_64"
+}
