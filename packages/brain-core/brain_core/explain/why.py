@@ -90,23 +90,13 @@ def explain_late(factory: Factory, plan: WindowPlan,
                                        + a.qty)
     out = []
     demands = sorted(factory.demands, key=lambda d: (d.due, d.item))
-    cum_due: dict[tuple[str, int], float] = {}
-    run: dict[str, float] = {}
-    for d in demands:
-        run[d.item] = run.get(d.item, 0.0) + d.quantity
-        cum_due[(d.item, id(d))] = run[d.item]
     for d in demands:
         dd = due_day(d.due, plan.horizon_start)
         made = sum(q for (s, day), q in produced_by.items()
                    if s == d.item and day <= dd)
-        # FIFO across orders of the same SKU: production by this due
-        # day serves ALL demand of the SKU due on or before it, not
-        # just this order (a per-order test hides lateness when a
-        # SKU has several orders).
-        due_cum = cum_due.get((d.item, id(d)), d.quantity)
-        short = min(d.quantity, due_cum - made)
-        if short <= 1e-9:
+        if made >= d.quantity - 1e-9:
             continue
+        short = d.quantity - made
         lines = sku.get(d.item, (None, [], None))[1]
         eligible = [(line, day) for line in lines
                     for day in range(dd + 1)]
