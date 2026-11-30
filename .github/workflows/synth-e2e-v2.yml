@@ -50,8 +50,15 @@ jobs:
           import json
           d = "out/${{ matrix.label }}/"
           b, h, h2 = (json.load(open(d + f)) for f in ("digest-base-d06d0d5.json", "digest-head.json", "digest-head-again.json"))
-          r = {"label": "${{ matrix.label }}", "base_d06d0d5": b["digest_sha256"], "head": h["digest_sha256"], "head_again": h2["digest_sha256"],
-               "head_equals_base": b["digest_sha256"] == h["digest_sha256"], "head_run_to_run_identical": h["digest_sha256"] == h2["digest_sha256"],
+          def kp_close(x, y):
+              return x.keys() == y.keys() and all(abs(float(x[k]) - float(y[k])) <= 1e-9 * max(1.0, abs(float(x[k]))) for k in x)
+          r = {"label": "${{ matrix.label }}", "assignments_base_d06d0d5": b["assignments_sha256"], "assignments_head": h["assignments_sha256"],
+               "assignments_head_again": h2["assignments_sha256"], "assignments_head_equals_base": b["assignments_sha256"] == h["assignments_sha256"],
+               "assignments_head_run_to_run_identical": h["assignments_sha256"] == h2["assignments_sha256"],
+               "windows_head_equals_base": b["windows"] == h["windows"], "windows_head_run_to_run_identical": h["windows"] == h2["windows"],
+               "kpis_exact_head_equals_base": b["kpis"] == h["kpis"], "kpis_exact_head_run_to_run": h["kpis"] == h2["kpis"],
+               "kpis_equal_to_1e-9_head_vs_base": kp_close(b["kpis"], h["kpis"]),
+               "full_digest_base": b["digest_sha256"], "full_digest_head": h["digest_sha256"], "full_digest_head_again": h2["digest_sha256"],
                "windows_head": h["windows"], "base_core": b["brain_core_path"], "head_core": h["brain_core_path"]}
           json.dump(r, open(d + "digest-compare.json", "w"), indent=1); print(json.dumps(r))
           PY
