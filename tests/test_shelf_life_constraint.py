@@ -13,12 +13,30 @@ from brain_core.rolling import build_bucket_mip, solve_buckets
 from tests.test_priority_maxlateness import CAP, CHG, H0, dem, factory
 
 
+def _mip_digest(mip):
+    """Full structural digest of a MIP: matrix contents, senses, rhs,
+    bounds, integrality and objective. Two models with equal digests are
+    the same model."""
+    import hashlib
+    h = hashlib.sha256()
+    coo = mip.A.tocoo()
+    for arr in (coo.row, coo.col, coo.data, mip.c, mip.lb, mip.ub,
+                mip.integrality, mip.rhs):
+        h.update(np.ascontiguousarray(arr).tobytes())
+    h.update("".join(mip.sense).encode())
+    h.update("".join(mip.row_family or ()).encode())
+    return h.hexdigest()
+
+
 def test_default_is_bit_identical():
     f = factory([dem("D1", "A", 3, 80)], skus=("A",))
     base, _ = build_bucket_mip(f, H0, 3, CAP, CHG)
     z, _ = build_bucket_mip(f, H0, 3, CAP, CHG, shelf_days=None)
-    assert base.A.shape == z.A.shape and np.array_equal(base.c, z.c)
-    assert np.array_equal(base.ub, z.ub)
+    assert _mip_digest(base) == _mip_digest(z)
+    # and the solved plans are identical too
+    rb = solve_buckets(f, H0, 3, CAP, CHG)
+    rz = solve_buckets(f, H0, 3, CAP, CHG, shelf_days=None)
+    assert rb.qty == rz.qty and rb.objective == rz.objective
 
 
 def _two_day_demand():
