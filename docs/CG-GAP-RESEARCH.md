@@ -66,3 +66,33 @@ Independent validation done: the inequality against the feasible value, plus agr
 
 Verdict (status words as asked): improved on tested cases only (600018: valid but looser bound; three other seeds: unchanged within 7e-10 relative). Not verified fixed in general: one failing instance, four seeds total. Nothing is merged. Merge is not proposed here: a default change is not authorized, and these are opt-in switches awaiting the user's merge decision.
 Candidate C2 (re-solve with a different HiGHS algorithm when the dual sign check fails) is not started: it would attack the cause (the master solve), but the existing opt-in check (section 12 to 16) already does a presolve-off re-solve and the failing-before evidence for 600018 shows that path gives a different, also non-reproducible value. A second failing-before baseline for C2 was not established, so by the rules it is not implemented. Proposal only: measure the sign and objective of the final 600018 master under `highs-ds` and `highs-ipm` with crossover on the dumped pool (read-only), to see whether any solve gives non-positive duals and a dual objective equal to its primal.
+
+## 8. Read-only test: final 600018 masters re-solved with HiGHS algorithms (2026-11-30)
+User-approved, no solver code change, free CI. Script `benchmarks/cg_master_solvers.py` (branch `bench/master-solvers`, SHA 1acdf17409a1387130320c9bf6fb9494cf3e8cfd, trigger `cg-master-solvers/run1`, run 46401487463 success; bench branch, no ci run). Class: seed 600018, n=2, pools 0.9/0.9, 7 days, 1500 s, weights 50/1000/0.001, scipy 1.15.3, runner runnervm3lb7s, 1 thread. Pool A: v2, check off, 54 it, 102 real columns. Pool B: v3, check on, 62 it, 116 real columns; both reproduced in separate processes (CG lower bounds 2043.0566714892 and 2043.0532992371). The master is rebuilt as `_solve_master` builds it (cost scale 1.034e-9, artificial columns, tolerance 1e-10) and solved with 6 configurations. All checks in exact rational arithmetic. Values in original units; `max dual` must be <= 0 for the <= rows.
+
+Pool A (102 columns):
+| config | status | primal obj | primal minus dual | max dual (<=0 needed) | min reduced cost |
+|---|---|---|---|---|---|
+| highs presolve on | 0 | 2043.0566714892 | 1e-11 | +2.26e-6 | -2.26e-7 |
+| highs presolve off | 0 | 2043.0566714892 | 1e-11 | +2.26e-6 | -2.26e-7 |
+| highs-ds (on and off) | 0 | 2043.0566714892 | 1e-11 | +2.26e-6 | -2.26e-7 |
+| highs-ipm with crossover (presolve on and off) | 0 | 2043.4491496924 | 2e-12 | +1.5e-2 | -0.105 |
+
+Pool B (116 columns):
+| config | status | primal obj | primal minus dual | max dual | min reduced cost |
+|---|---|---|---|---|---|
+| highs presolve on | 0 | 2043.0532992371 | -2e-13 | 0 | -4.8e-7 |
+| highs-ds presolve on | 0 | 2043.0532992371 | -2e-13 | 0 | -4.8e-7 |
+| highs presolve off, highs-ds presolve off | 0 | 2043.0613898133 | -4e-12 | +1.15e-5 | -7.8e-7 |
+| highs-ipm presolve on | 0 | 2049.1189006 | 3e-13 | +2.2e-3 | -0.033 |
+| highs-ipm presolve off | 0 | 2049.2828041 | -4e-13 | +1.1e-3 | -0.180 |
+Primal feasibility residual <= 7.7e-10 in all rows (scaled units small); artificial usage not shown here, see the JSON in the run artifact `ms-600018`.
+
+MEASURED:
+1. Pool B: two configurations (default presolve on, highs-ds presolve on) give a dual-feasible solution (max dual 0), primal = dual, and the lowest primal value 2043.0532992371. The same master with presolve off is higher (2043.0613898) with a positive dual. ipm with crossover is higher still (2049.1 and 2049.3).
+2. Pool A: every simplex configuration gives the same value 2043.0566714892 with primal = dual to 1e-11 but a positive dual 2.26e-6 on a <= row. In scaled units that dual is 2.3e-15, far below the 1e-10 feasibility tolerance, so HiGHS regards it as zero. ipm with crossover returns a value 0.39 higher with a column at reduced cost -0.105 while reporting status 0 (optimal).
+3. Therefore HiGHS status 0 does not certify an optimal master here: ipm results are clearly non-optimal at the stated tolerance, and for pool B the presolve-off simplex is non-optimal.
+4. No configuration was found that is dual-feasible with primal = dual for pool A at a value other than 2043.0566714892. Whether 2043.0566714892 is the true optimum of master A is NOT established by this test: a positive dual means the dual objective is not a proof of a lower bound. Both the value agreement across 4 simplex configurations and the positive dual are measured.
+INTERP / HYP (untested): tolerances are applied to costs scaled by 1.03e-9, so a scaled infeasibility of 2e-15 maps to dual errors of 2e-6 in original units; multiplied by capacities of the pool this can move the objective by about the observed 3e-3. The test did not compute that product; it is a hypothesis. A scale-free formulation (for example, scaling costs to 1e-3 instead of 1/max cost, or tolerances relative to scale) would test it, but it is a solver-setting change and not started.
+UNMEASURED: the true optimum of master A; behaviour on other seeds; whether the C1b clipped bound is tight for pool A.
+Status: check opt-in, default v2, C1 and C1b not merged (they need more seeds first, per the user), 600018 OPEN, 800024 and 900027 not run.
