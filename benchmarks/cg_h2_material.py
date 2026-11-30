@@ -58,11 +58,15 @@ def main(seed, out, mr_dir):
     only = os.environ["CMP_ONLY_MATERIAL"]
     bind = set(only.split(","))   # comma list of materials that keep the 0.9 cap
     sup = {k: (v if k[0] in bind else v * 1e6 / 0.9) for k, v in sup.items()}
-    lab = {k: v * 1e6 / 0.9 for k, v in lab.items()}
+    # CMP_LABOR_BIND=1 (diagnostic, default off): labor rows keep their 0.9 cap
+    # instead of being relaxed. Without it every labor row is relaxed (as before).
+    if os.environ.get("CMP_LABOR_BIND") != "1":
+        lab = {k: v * 1e6 / 0.9 for k, v in lab.items()}
     h = pools_hash(sup, lab)
     facs = [p.factory for p in ps]
     res = {"seed": seed, "sha": cc._sha(), "machine": os.uname().nodename,
            "class": {"n": n, "seed_base": seed, "only_material": only,
+                     "labor_bind": os.environ.get("CMP_LABOR_BIND") == "1",
                      "supplier": cc.SUPPLIER_FACTOR, "labor": cc.LABOR_FACTOR,
                      "days": cc.DAYS},
            "weights": mine["weights"], "weights_verdict": wv,
