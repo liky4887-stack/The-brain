@@ -1,0 +1,44 @@
+name: synth-e2e-v2-classify
+# SYNTHETIC measurement only: which solver produced each stage, per-call status (observation wrappers, SYNTH_TRACE=1).
+on:
+  push:
+    branches: ['synth-e2e-v2/classify*']
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: tight-u100-s11-w14, seed: 11, util: 1.00, win: 14, cal: 24x7, onh: 0}
+          - {label: base-u80-s12-w14, seed: 12, util: 0.80, win: 14, cal: 24x7, onh: 0}
+          - {label: onhandprobe-u80-s11-w14, seed: 11, util: 0.80, win: 14, cal: 24x7, onh: 2000}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: traced base d06d0d5 and head, interleaved x4
+        env:
+          BRAIN_LINKING_M: v2
+          SYNTH_TRACE: "1"
+        run: |
+          mkdir -p out
+          git worktree add /tmp/base d06d0d5
+          A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"
+          for i in 1 2 3 4; do
+            PYTHONPATH=/tmp/base/packages/brain-core python benchmarks/synth_v2_digest.py out/base-$i.json /tmp/b$i $A
+            PYTHONPATH=packages/brain-core python benchmarks/synth_v2_digest.py out/head-$i.json /tmp/h$i $A
+          done
+          python benchmarks/synth_v2_classify.py ${{ matrix.label }} out/classify.json out/base-1.json out/base-2.json out/base-3.json out/base-4.json out/head-1.json out/head-2.json out/head-3.json out/head-4.json | head -c 3000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: classify-${{ matrix.label }}
+          path: out
