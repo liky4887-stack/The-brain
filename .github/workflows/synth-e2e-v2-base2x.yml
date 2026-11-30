@@ -1,0 +1,41 @@
+name: synth-e2e-v2-base2x
+# SYNTHETIC measurement: base d06d0d5 run twice (fresh processes) per scenario, per-stage digest comparison.
+on:
+  push:
+    branches: ['synth-e2e-v2/base2x*']
+permissions:
+  contents: read
+jobs:
+  base2x:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {label: tight-u100-s11-w14, seed: 11, util: 1.00, win: 14, cal: 24x7, onh: 0}
+          - {label: base-u80-s12-w14, seed: 12, util: 0.80, win: 14, cal: 24x7, onh: 0}
+          - {label: onhandprobe-u80-s11-w14, seed: 11, util: 0.80, win: 14, cal: 24x7, onh: 2000}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: base d06d0d5 twice, stage compare
+        env:
+          BRAIN_LINKING_M: v2
+        run: |
+          mkdir -p out
+          git worktree add /tmp/base d06d0d5
+          A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"
+          PYTHONPATH=/tmp/base/packages/brain-core python benchmarks/synth_v2_digest.py out/base-run1.json /tmp/b1 $A
+          PYTHONPATH=/tmp/base/packages/brain-core python benchmarks/synth_v2_digest.py out/base-run2.json /tmp/b2 $A
+          python benchmarks/synth_v2_stage_compare.py ${{ matrix.label }} out/base-run1.json out/base-run2.json out/stage-compare.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: base2x-${{ matrix.label }}
+          path: out
