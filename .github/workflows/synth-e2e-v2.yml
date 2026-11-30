@@ -13,13 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {label: "base-u80-s11-w7", seed: 11, util: "0.80", args: "--window 7"}
-          - {label: "base-u80-s11-w14", seed: 11, util: "0.80", args: "--window 14 --paths"}
-          - {label: "base-u80-s12-w14", seed: 12, util: "0.80", args: "--window 14"}
-          - {label: "tight-u100-s11-w14", seed: 11, util: "1.00", args: "--window 14"}
-          - {label: "over-u115-s11-w14", seed: 11, util: "1.15", args: "--window 14"}
-          - {label: "calprobe-u80-s11-w14", seed: 11, util: "0.80", args: "--window 14 --calendar weekday"}
-          - {label: "onhandprobe-u80-s11-w14", seed: 11, util: "0.80", args: "--window 14 --onhand 2000"}
+          - {label: "base-u80-s11-w7", seed: 11, util: "0.80", win: 7, cal: 24x7, onh: 0, args: "--window 7"}
+          - {label: "base-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: 24x7, onh: 0, args: "--window 14 --paths"}
+          - {label: "base-u80-s12-w14", seed: 12, util: "0.80", win: 14, cal: 24x7, onh: 0, args: "--window 14"}
+          - {label: "tight-u100-s11-w14", seed: 11, util: "1.00", win: 14, cal: 24x7, onh: 0, args: "--window 14"}
+          - {label: "over-u115-s11-w14", seed: 11, util: "1.15", win: 14, cal: 24x7, onh: 0, args: "--window 14"}
+          - {label: "calprobe-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: weekday, onh: 0, args: "--window 14 --calendar weekday"}
+          - {label: "onhandprobe-u80-s11-w14", seed: 11, util: "0.80", win: 14, cal: 24x7, onh: 2000, args: "--window 14 --onhand 2000"}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +36,25 @@ jobs:
         run: |
           mkdir -p out
           python benchmarks/synth_v2_run.py out ${{ matrix.label }} ${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.args }} 2>&1 | tee out/${{ matrix.label }}.log
+      - name: solver digest, this commit vs d06d0d5 (explain/test changes must not touch the solve)
+        env:
+          BRAIN_LINKING_M: v2
+        run: |
+          git worktree add /tmp/base d06d0d5
+          A="${{ matrix.seed }} ${{ matrix.util }} ${{ matrix.win }} ${{ matrix.cal }} ${{ matrix.onh }}"
+          PYTHONPATH=/tmp/base/packages/brain-core python benchmarks/synth_v2_digest.py out/${{ matrix.label }}/digest-base-d06d0d5.json /tmp/dgb $A
+          PYTHONPATH=packages/brain-core python benchmarks/synth_v2_digest.py out/${{ matrix.label }}/digest-head.json /tmp/dgh $A
+          PYTHONPATH=packages/brain-core python benchmarks/synth_v2_digest.py out/${{ matrix.label }}/digest-head-again.json /tmp/dgh2 $A
+          python benchmarks/synth_v2_imports.py | tee out/${{ matrix.label }}/imports.txt
+          python - <<'PY'
+          import json
+          d = "out/${{ matrix.label }}/"
+          b, h, h2 = (json.load(open(d + f)) for f in ("digest-base-d06d0d5.json", "digest-head.json", "digest-head-again.json"))
+          r = {"label": "${{ matrix.label }}", "base_d06d0d5": b["digest_sha256"], "head": h["digest_sha256"], "head_again": h2["digest_sha256"],
+               "head_equals_base": b["digest_sha256"] == h["digest_sha256"], "head_run_to_run_identical": h["digest_sha256"] == h2["digest_sha256"],
+               "windows_head": h["windows"], "base_core": b["brain_core_path"], "head_core": h["brain_core_path"]}
+          json.dump(r, open(d + "digest-compare.json", "w"), indent=1); print(json.dumps(r))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -267,6 +267,14 @@ def main(out, label, seed, util, calendar="24x7", onhand=0, window=7, paths=Fals
         import re
         el_units = sum(float(re.search(r"- (\d+) late", l).group(1)) for l in el)
         chk_units = sum(r["short_units"] for r in a["late_order_lines"])
+        ex_by = {re.search(r"\((ORD-[^)]+)\)", l).group(1): float(re.search(r"- (\d+) late", l).group(1)) for l in el}
+        au_by = {r["order"]: r["short_units"] for r in a["late_order_lines"]}
+        both = sorted(set(ex_by) & set(au_by))
+        per_line = {"lines_explain": len(ex_by), "lines_audit": len(au_by), "same_order_set": set(ex_by) == set(au_by),
+                    "only_in_explain": sorted(set(ex_by) - set(au_by)), "only_in_audit": sorted(set(au_by) - set(ex_by)),
+                    "lines_equal_after_whole_unit_rounding": sum(1 for k in both if ex_by[k] == round(au_by[k])),
+                    "max_abs_diff_unrounded": max([abs(ex_by[k] - au_by[k]) for k in both] or [0.0]),
+                    "total_diff_unrounded": el_units - chk_units}
         top = G.SKUS[0][0]
         qs = [f"why is {top} late?", "which lines are full?", "how many changeovers?", "what if CNC1 is down on day 2?", "what is the weather?"]
         ans = [{"q": q, "intent": (x := answer(q, fac, res, G.CAP_MIN)).intent, "text": x.text[:160]} for q in qs]
@@ -275,7 +283,8 @@ def main(out, label, seed, util, calendar="24x7", onhand=0, window=7, paths=Fals
                 "plan_problems": pf.get("problems"), "explain_lines": len(ex),
                 "explain_late_lines": len(el), "explain_late_short_units": el_units, "checker_lines": len(a["late_order_lines"]),
                 "checker_short_units": chk_units,
-                "explain_units_tolerance": "explain_late rounds each line to whole units (<= 0.5 per line)", "explain_equals_checker": len(el) == len(a["late_order_lines"]) and abs(el_units - chk_units) <= 0.5 * max(1, len(el)),
+                "explain_vs_audit_per_line": per_line, "explain_equals_checker": len(el) == len(a["late_order_lines"]) and abs(el_units - chk_units) < 1.0,
+                "strict_rule": "equal line count AND |total units explain - audit| < 1 (the original strict rule; explain prints whole units, the audit keeps fractions)",
                 "copilot": ans, "reference_note": "the CSV-only audit is the reference for lateness; copilot lateness "
                 "for multi-order SKUs is a known unreliable path"}
     stage(rec, "S7_cockpit_explain_copilot", s7)

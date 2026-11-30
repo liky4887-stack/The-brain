@@ -1,0 +1,32 @@
+"""SYNTHETIC v2: digest of the rolling solution (solve path only). Run with PYTHONPATH pointing at the
+brain_core under test (e.g. a checkout of an older commit) to compare solutions bit for bit.
+python benchmarks/synth_v2_digest.py OUT.json WORKDIR SEED UTIL WINDOW [calendar] [onhand]"""
+import hashlib
+import json
+import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import benchmarks.synth_v2_gen as G  # noqa: E402  (no brain_core import)
+from brain_core.ingest.csv_io import load_csvs  # noqa: E402
+from brain_core.rolling.two_level import solve_rolling  # noqa: E402
+import brain_core  # noqa: E402
+
+
+def main(out, work, seed, util, window, calendar="24x7", onhand=0):
+    G.write_company(work, seed, util, calendar, onhand)
+    fac = load_csvs(work).factory
+    res = solve_rolling(fac, G.START, window_days=window, freeze_days=window, n_windows=G.DAYS // window,
+                        cap_min=G.CAP_MIN, bucket_time_s=60.0, seq_time_s=10.0)
+    asg = sorted([a.line, a.day, a.sku, repr(a.qty), a.seq_pos, repr(a.chg_from_prev_min)] for a in res.assignments)
+    ws = [[w.bucket.status, repr(w.bucket.objective), repr(w.bucket.mip_gap), w.seq_status] for w in res.windows]
+    kp = {k: repr(v) for k, v in sorted(res.kpis.items()) if isinstance(v, (int, float))}
+    body = json.dumps({"assignments": asg, "windows": ws, "kpis": kp, "problems": sorted(res.problems)}, sort_keys=True)
+    rec = {"digest_sha256": hashlib.sha256(body.encode()).hexdigest(), "lots": len(asg), "windows": ws, "kpis": kp,
+           "brain_core_path": os.path.dirname(brain_core.__file__)}
+    json.dump(rec, open(out, "w"), indent=1)
+    print(json.dumps({k: rec[k] for k in ("digest_sha256", "lots", "brain_core_path")}))
+
+
+if __name__ == "__main__":
+    a = sys.argv
+    main(a[1], a[2], int(a[3]), float(a[4]), int(a[5]), a[6] if len(a) > 6 else "24x7", int(a[7]) if len(a) > 7 else 0)
