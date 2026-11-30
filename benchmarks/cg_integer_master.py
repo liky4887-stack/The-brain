@@ -20,7 +20,6 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coupled_comparison as cc  # noqa: E402
-import numpy as np  # noqa: E402
 from brain_core.guards.pool_identity import pools_hash  # noqa: E402
 from brain_core.guards.weights_guard import (ComparisonRefused,  # noqa: E402
                                              require_comparable)

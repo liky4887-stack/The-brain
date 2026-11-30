@@ -1,6 +1,5 @@
 """Completion-verification harness: real state beats claimed state."""
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path

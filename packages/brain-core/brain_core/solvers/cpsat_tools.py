@@ -16,7 +16,7 @@ Parameters (hints, assumptions, unsat cores) and Coding Patterns
 
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from typing import Sequence
 
 from ortools.sat.python import cp_model
 

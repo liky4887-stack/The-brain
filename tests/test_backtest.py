@@ -80,7 +80,6 @@ def test_optimizer_beats_naive_on_changeovers_small():
     groups them. Same validator on both plans."""
     p = generate_fnb_factory(FnbParams(
         **{**SMALL.__dict__, "utilization": 0.55}))
-    opt_problems = []
     res = run_backtest(weeks=2, cap_min=p.day_capacity_minutes,
                        params=SMALL, bucket_time_s=20, seq_time_s=5,
                        week0_seed=42)

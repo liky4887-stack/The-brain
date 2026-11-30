@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .coupled import _base_objective, _plant_usage
+from .coupled import _plant_usage
 from .two_level import solve_buckets, _recipe_data, _sku_data
 
 # Master costs are multiplied by MASTER_COST_SCALE inside _solve_master and the

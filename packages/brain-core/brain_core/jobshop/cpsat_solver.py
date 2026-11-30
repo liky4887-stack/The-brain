@@ -19,7 +19,7 @@ from typing import Dict, List, Optional, Tuple
 
 from ortools.sat.python import cp_model
 
-from .disjunctive import CycleError, JobShopInstance, makespan
+from .disjunctive import JobShopInstance, makespan
 
 
 @dataclass(frozen=True)

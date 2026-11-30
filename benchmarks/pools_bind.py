@@ -6,7 +6,7 @@ cannot change the plan). Also reports the max pool utilisation of the
 combined solo plan and the number of pool rows at >= 99.9%.
 Env: CMP_SUPPLIER_FACTOR, CMP_LABOR_FACTOR, CMP_SIZE, CMP_REPLICAS,
 PB_LIMIT, PB_REF (coupled_comparison json to read the monolith objective)."""
-import json, os, sys, time
+import json, os, time
 import coupled_comparison as cc
 from brain_core.rolling.coupled import (build_coupled_mip,
                                         validate_coupled_plan)

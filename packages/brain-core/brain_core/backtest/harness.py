@@ -23,7 +23,7 @@ Honesty rules honored:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from ..records.models import Factory
 from ..rolling.two_level import (LotAssignment, WindowPlan, due_day,

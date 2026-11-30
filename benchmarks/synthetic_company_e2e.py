@@ -7,7 +7,7 @@ no result says anything about real performance. It exercises the pipeline stages
 validators -> cockpit -> explain -> copilot -> reschedule -> serving queue) and records the
 status of each, failures included. The company is written as CSV by this script, NOT by the
 repo's generator, so ingestion is exercised on a file set the engine did not write."""
-import copy, csv, hashlib, json, os, platform, shutil, subprocess, sys, time, traceback
+import csv, hashlib, json, os, platform, shutil, subprocess, sys, time, traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -219,7 +219,6 @@ def main(out, work):
         csv.writer(open(bad / "demands.csv", "w", newline="")).writerows(rows)
         r2 = load_csvs(bad)
         dr = build_data_error_report(r2, bad)
-        names = [e.message for e in dr.entries]
         return {"planted_faults": 3, "findings": len(r2.findings), "score": r2.score,
                 "demand_rows_kept": len(r2.factory.demands) if r2.factory else None, "demand_rows_clean": n0,
                 "all_three_caught": len(r2.findings) >= 3 and (len(r2.factory.demands) == n0 if r2.factory else False),
@@ -245,7 +244,6 @@ def main(out, work):
     stage(rec, "S4_manifest", s4)
 
     def s5():
-        t0 = time.perf_counter()
         res = solve_rolling(fac, START, window_days=WINDOW, freeze_days=WINDOW, n_windows=DAYS // WINDOW, cap_min=CAP_MIN,
                             bucket_time_s=60.0, seq_time_s=10.0)
         ctx["res"] = res

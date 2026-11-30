@@ -4,7 +4,6 @@ combinations, LP over the rest) on a tiny instance whose answer is fully
 known, with the right y and integral y. Also: the brute-force optimum
 satisfies every cut (cuts remove no feasible solution)."""
 import itertools
-import os
 import sys
 from pathlib import Path
 

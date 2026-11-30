@@ -8,17 +8,13 @@ coerced silently), and the documented score arithmetic.
 import sys
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
 from brain_core.ingest import (ERROR_W, WARN_W, dump_csvs, load_csvs)
-from brain_core.records.models import (Demand, Factory, Item, Operation,
-                                       OperationResource, Resource,
-                                       SetupMatrix, SetupRule)
 from brain_core.synthetic import FnbParams, generate_fnb_factory
 
-from datetime import datetime, timedelta
+from datetime import datetime
 
 
 def _sorted(factory):

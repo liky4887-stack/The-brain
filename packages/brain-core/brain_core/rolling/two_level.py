@@ -1005,7 +1005,7 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     # bucket line that day
     day_hint: dict[int, dict[str, str]] = {}
     for (s, t, l), q in bucket.qty.items():
-        cur = day_hint.setdefault(t, {}).get(f"{s}")
+        day_hint.setdefault(t, {}).get(f"{s}")
         best_line, best_q = None, -1.0
         for (s2, t2, l2), q2 in bucket.qty.items():
             if s2 == s and t2 == t and q2 > best_q:

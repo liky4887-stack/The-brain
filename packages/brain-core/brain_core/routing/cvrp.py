@@ -64,7 +64,7 @@ def read_vrplib(path: str) -> CvrpInstance:
 def dist_matrix(inst: CvrpInstance) -> list[list[int]]:
     """CVRPLIB EUC_2D convention: nint (rounded) Euclidean."""
     pts = inst.coords
-    n = len(pts)
+    len(pts)
     return [[int(math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
                  + 0.5)
              for b in pts] for a in pts]

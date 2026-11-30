@@ -101,7 +101,7 @@ def test_streaming_merge_matches_expectations(tmp_path):
                    "records": recs},
                   open(art / f"shard-{k}.json", "w"))
     out = tmp_path / "out"
-    r = subprocess.run(
+    subprocess.run(
         [sys.executable,
          str(Path(__file__).resolve().parents[1] / "benchmarks" /
              "gate2m" / "merge_validate.py"),

@@ -18,7 +18,7 @@ Honesty rules honored:
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ..records.models import Factory
 from ..rolling.two_level import WindowPlan, _daily_walk

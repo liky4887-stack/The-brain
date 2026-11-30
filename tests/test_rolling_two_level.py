@@ -20,8 +20,8 @@ from brain_core.records.models import (Buffer, Calendar, Demand, Factory,
                                        Resource, SetupMatrix, SetupRule)
 from brain_core.rolling import (BucketResult, due_day, solve_buckets,
                                 solve_day_sequences, solve_rolling,
-                                solve_window, validate_window_plan, WindowPlan)
-from brain_core.rolling.two_level import EARLY_W, LATE_W, SETUP_W
+                                solve_window)
+from brain_core.rolling.two_level import LATE_W, SETUP_W
 from brain_core.synthetic import FnbParams, generate_fnb_factory
 
 H0 = datetime(2026, 11, 30)  # Monday
@@ -219,7 +219,6 @@ def test_day_exact_unknown_escalates_then_reports_undecided():
     """A day solve that cannot decide inside the limit must escalate
     (limit x4 per attempt) and, failing all attempts, report UNKNOWN
     honestly as 'undecided, not disproven' - never as infeasible."""
-    from datetime import datetime
     from brain_core.rolling.two_level import solve_day_exact
     from brain_core.synthetic import FnbParams, generate_fnb_factory
     p = generate_fnb_factory(FnbParams(seed=3, n_lines=3, n_skus=40,
@@ -248,7 +247,6 @@ def test_day_exact_unknown_fix_and_optimize_fallback():
     choice for the largest half of the chunks and re-solves the rest
     exactly. The assignment stays valid and the restriction is
     reported through notes (never silently).'''
-    from datetime import datetime
     from brain_core.rolling.two_level import solve_day_exact
     from brain_core.synthetic import FnbParams, generate_fnb_factory
     p = generate_fnb_factory(FnbParams(seed=3, n_lines=3, n_skus=40,

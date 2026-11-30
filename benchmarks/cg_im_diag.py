@@ -24,7 +24,6 @@ Nothing here names a cause beyond the rows it measures."""
 import json
 import os
 import sys
-import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coupled_comparison as cc  # noqa: E402

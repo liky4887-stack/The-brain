@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ..records.models import Factory
@@ -86,7 +85,6 @@ def late_order_report(factory: Factory, plan: WindowPlan,
     and that day's line loads as a fact (a loaded line-day is
     evidence, not a verdict).
     """
-    rates = {o.item: o for o in factory.operations if o.item}
     dem: dict[str, list[float]] = {}
     dem_orders: dict[str, list[dict]] = defaultdict(list)
     for d in factory.demands:

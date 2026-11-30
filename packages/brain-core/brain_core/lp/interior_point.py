@@ -20,7 +20,7 @@ for those). Cross-validated against the repo's exact simplex solver.
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import List
 
 from .simplex import LPStatus
 

@@ -16,7 +16,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
 from brain_core.csp import (
-    LinearConstraint, enumerate_solutions, propagate, solve_mac,
+    LinearConstraint, enumerate_solutions, propagate,
 )
 
 

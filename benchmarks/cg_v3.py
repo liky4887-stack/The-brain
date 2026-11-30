@@ -10,7 +10,6 @@ the same validator applies) and the integer objective recomputed from the
 returned plan. Numbers of different versions are compared here ONLY because
 v3 is an exact reformulation of v2 (same optimum by test); the check is that
 the proven optima agree."""
-import dataclasses
 import json
 import os
 import sys
@@ -24,7 +23,6 @@ from brain_core.guards.weights_guard import (ComparisonRefused,  # noqa: E402
                                              require_comparable)
 from brain_core.rolling.coupled_dw import column_generation  # noqa: E402
 from brain_core.rolling.two_level import linking_m_version  # noqa: E402
-from brain_core.solvers.highs_mip import solve_mip  # noqa: E402
 
 
 def main(seed, limit, out, mr_dir):

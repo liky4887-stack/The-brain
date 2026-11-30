@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                        / "packages" / "brain-core"))
 
-from brain_core.records.models import (Buffer, Calendar, Demand, Factory,
+from brain_core.records.models import (Buffer, Calendar, Factory,
                                        Item, Location, Operation,
                                        OperationMaterial, OperationResource,
                                        Resource, SetupMatrix, SetupRule)

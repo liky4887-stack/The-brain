@@ -8,7 +8,6 @@ plants, 0.75x binding supplier caps); measures per size:
 Also records the EXTRAPOLATED parallel wall (rounds x slowest plant
 solve, dispatch overhead NOT included) for the fabric mapping.
 """
-import json
 import sys
 import time
 from pathlib import Path

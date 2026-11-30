@@ -5,7 +5,6 @@ unit contract identical so a queue regression fails fast everywhere.
 """
 
 import json
-import os
 import sys
 import threading
 import urllib.request
@@ -17,7 +16,7 @@ sys.path.insert(0, str(_ROOT / "packages" / "brain-core"))  # pinned: bare sourc
 sys.path.insert(0, str(_ROOT / "serving"))
 
 from job_queue import JobQueue  # noqa: E402
-from worker import run_job, serve  # noqa: E402
+from worker import serve  # noqa: E402
 from api import serve_http  # noqa: E402
 
 

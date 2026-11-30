@@ -2,12 +2,11 @@
 import sys
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                        / "benchmarks" / "gate2m"))
 
-from common import plant_params, revalidate_plant, run_plant, shard_indices
+from common import revalidate_plant, run_plant, shard_indices
 from brain_core.synthetic import FnbParams
 
 
@@ -127,7 +126,7 @@ def test_merge_rejects_mixed_shas_and_bad_hashes(tmp_path):
     bad = shard(1, "bbb", [2, 3])
     bad["records"][0]["data_hash"] = "forged"
     (d / "shard-1.json").write_text(json.dumps(bad))
-    r = subprocess.run(
+    subprocess.run(
         [sys.executable,
          str(Path(__file__).resolve().parents[1] / "benchmarks"
              / "gate2m" / "merge_validate.py"),
