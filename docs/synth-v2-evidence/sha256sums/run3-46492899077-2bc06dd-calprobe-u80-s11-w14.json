@@ -1,0 +1,20 @@
+{
+ "sha": "2bc06dd042637449a8fa90a370b7501c7095dd95",
+ "files": {
+  "DATA-DICTIONARY.md": "6a047177c3942f399887b1e9cbb2a23367359e7535bba6bf2f10297de3f0f3b2",
+  "audit.json": "d55ff0718c2dd21732f0905f7b4b302c8c026909de9c331ad9c992833d38e192",
+  "input/buffers.csv": "883e2661dfb27191c7af904ca1dce2c910024ebf1a7ed4074e66049e2ee41e94",
+  "input/calendarbuckets.csv": "36bd2cf39e937ba431d2a556413080db4c608797fbb050e179bc69ee92c5a98f",
+  "input/calendars.csv": "f0d171565d98d49af35b365561b569534e61a564621d5fd0af76b2683c9db289",
+  "input/demands.csv": "2df316e46cfdbe4f21a1bf0c24cf93e3fab0f1698a099df4bf3749f3644ffb61",
+  "input/items.csv": "c7727c29c37aa887c946bb0815e5cb9ae0358ba51789ec20d65cf2bba1aed399",
+  "input/locations.csv": "1b719db2521433a2ea2c2c905ffe745519f57e6def79e50a7734215eaba8d3e9",
+  "input/operationloads.csv": "c53bd868f7a8d860bde8606200b3da929f4abaf665b1f3e05fed05214cad4ce8",
+  "input/operationmaterials.csv": "5cb62f75e4d6096255fe449375a7c9aca6f9dc9d8e7e83dbb6a4dc8ad5d9c7db",
+  "input/operations.csv": "c75e87401dfc33edb047d049b81e8f050b60e2050003e75cfbf1415d3ad2df04",
+  "input/resources.csv": "64248f69629aa08a475d88dade6d3d0d62dc22fca92f7577872d043a464ad548",
+  "input/setuprules.csv": "e549046b4fee9549c4ac4349976634e9dd687990ceef696b367bb1ad3e94a48c",
+  "plan.csv": "78fe026c57e44263769b676c7883e152e361c54b1dd2be21f5fa2ce153eba068",
+  "run.json": "829f3a2b45c8c761791cd648218001d924c1825e30a84dfc8b4ca5ff08ee2e77"
+ }
+}

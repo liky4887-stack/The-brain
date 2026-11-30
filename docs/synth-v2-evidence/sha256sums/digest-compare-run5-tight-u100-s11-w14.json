@@ -1,0 +1,26 @@
+{
+ "label": "tight-u100-s11-w14",
+ "assignments_base_d06d0d5": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+ "assignments_head": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+ "assignments_head_again": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+ "assignments_head_equals_base": true,
+ "assignments_head_run_to_run_identical": true,
+ "windows_head_equals_base": true,
+ "windows_head_run_to_run_identical": true,
+ "kpis_exact_head_equals_base": true,
+ "kpis_exact_head_run_to_run": true,
+ "kpis_equal_to_1e-9_head_vs_base": true,
+ "full_digest_base": "3947015d18114b5f6c0b88148fb02117fe68aa32496a75e18bf644b1d25d6e1b",
+ "full_digest_head": "3947015d18114b5f6c0b88148fb02117fe68aa32496a75e18bf644b1d25d6e1b",
+ "full_digest_head_again": "3947015d18114b5f6c0b88148fb02117fe68aa32496a75e18bf644b1d25d6e1b",
+ "windows_head": [
+  [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "148443450.4986666",
+   "0.0",
+   "ok"
+  ]
+ ],
+ "base_core": "/tmp/base/packages/brain-core/brain_core",
+ "head_core": "/home/runner/work/The-brain/The-brain/packages/brain-core/brain_core"
+}
