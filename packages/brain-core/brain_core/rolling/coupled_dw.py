@@ -528,17 +528,82 @@ def column_generation(factories: list, horizon_start, days: int,
                 res.status = "converged (certified: exact pricing)"
                 if DUAL_BOUND:
                     lag_f = getattr(res, "_lag_last", None)
+                    import numpy as np
+                    umax = float(np.max(u)) if len(u) else 0.0
+                    if lag_f is None and umax > DUAL_BOUND_SIGN_TOL:
+                        # candidate C1b: L(u) is a lower bound for ANY
+                        # u <= 0 (Luebbecke and Desrosiers 2005, eq. 16-18).
+                        # Clip the positive duals to 0 and price every
+                        # plant EXACTLY at the clipped duals; never reuse
+                        # the pricing done at the unclipped duals.
+                        u_c = np.minimum(np.asarray(u, dtype=float), 0.0)
+                        objs_c, exact_c = [], True
+                        for p_c, f_c in enumerate(factories):
+                            per_day_c: dict = {}
+                            for r_c, k_c in enumerate(pools):
+                                if k_c in supplier_cap:
+                                    mat_c, d_c = k_c
+                                    for s_c in skus[p_c]:
+                                        per_c = recipes[p_c].get(
+                                            s_c, {}).get(mat_c, 0.0)
+                                        if per_c:
+                                            per_day_c.setdefault(
+                                                d_c, []).append(
+                                                (s_c, -u_c[r_c] * per_c))
+                                else:
+                                    for s_c in skus[p_c]:
+                                        rate_c = skus[p_c][s_c][0]
+                                        if rate_c:
+                                            per_day_c.setdefault(
+                                                k_c, []).append(
+                                                (s_c, -u_c[r_c] / rate_c))
+                            extra_c: dict = {}
+                            for t_c, ent_c in per_day_c.items():
+                                if not (0 <= t_c < days):
+                                    continue
+                                acc_c: dict = {}
+                                for s_c, v_c in ent_c:
+                                    acc_c[s_c] = acc_c.get(s_c, 0.0) + v_c
+                                for s_c, v_c in acc_c.items():
+                                    if v_c:
+                                        extra_c[(s_c, t_c)] = v_c
+                            try:
+                                b_c = solve_buckets(
+                                    f_c, horizon_start, days, cap_min,
+                                    time_limit_s=time_limit_s,
+                                    inv0=inv0s[p_c],
+                                    unit_cost_extra=extra_c)
+                            except Exception:
+                                exact_c = False
+                                break
+                            if b_c.objective is None or \
+                                    not _proven_optimal(b_c):
+                                exact_c = False
+                                break
+                            objs_c.append(b_c.objective)
+                        if exact_c:
+                            lag_f = lagrangian_bound(u_c, caps, objs_c)
+                        res.dual_bound_note = (
+                            f"max master dual {umax:.6g} > 0 (sign-"
+                            f"infeasible); clipped to 0 and exactly "
+                            f"re-priced; "
+                            + ("pricing not proven exact"
+                               if not exact_c else
+                               f"L(u_clipped)={lag_f!r}")
+                            + f"; master primal value {obj!r}")
                     if lag_f is None:
                         res.bound_certified = False
                         res.lower_bound = None
                         res.status = ("converged but dual bound not "
-                                      "computable (u>0 or pricing "
-                                      "inexact): bound NOT certified")
+                                      "computable (u>0 and clipped "
+                                      "re-pricing not proven exact, or "
+                                      "inexact pricing): bound NOT "
+                                      "certified")
                     else:
-                        res.dual_bound_note = (
+                        res.dual_bound_note = (res.dual_bound_note or (
                             f"dual bound L(u)={lag_f!r}; master primal "
                             f"value {obj!r}; difference "
-                            f"{obj - lag_f:.6g}")
+                            f"{obj - lag_f:.6g}"))
                         res.lower_bound = lag_f
                         res.status = ("converged (certified: exact "
                                       "pricing, Lagrangian dual bound)")
