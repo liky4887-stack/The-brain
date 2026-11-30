@@ -62,6 +62,8 @@ jobs:
                "windows_head": h["windows"], "base_core": b["brain_core_path"], "head_core": h["brain_core_path"]}
           json.dump(r, open(d + "digest-compare.json", "w"), indent=1); print(json.dumps(r))
           PY
+      - name: verification gate (status/objective/gap/KPIs hard on every run; assignment digest informational on tied/time-limit cases only)
+        run: python benchmarks/synth_v2_gate.py ${{ matrix.label }} out/${{ matrix.label }}/digest-base-d06d0d5.json out/${{ matrix.label }}/digest-head.json out/${{ matrix.label }}/digest-head-again.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -89,3 +89,13 @@ CI run 46501138952 (SHA 1575e36), 20 fresh-process runs, library defaults, no so
 - Bucket stage (HiGHS, `bucket.qty`) per-window digests: identical in 20 of 20, both windows. Window status, objective and gap identical in 20 of 20.
 - The two assignment variants have the same 143 lots and the same bucket output. They differ in the day stage (CP-SAT, default workers): CLIP-HV on day 6 has bucket qty 53,100 on PRS2; variant A runs 36,000 on PRS1 + 17,100 on PRS2, variant B runs 53,100 on PRS1. 25 lots differ in total (line, sequence position).
 - Attribution: in this scenario, the measured divergence is in the CP-SAT day stage, not in HiGHS. HiGHS output did not vary in 20 runs. Cause inside CP-SAT (multi-worker scheduling vs time-limit stop) is not measured. Earlier pinned runs (seq_num_workers=1, 15 of 15 equal) are inconclusive because the unpinned control also matched. The earlier w14 FEASIBLE case (60 s HiGHS limit) is a separate HiGHS wall-limit matter, not measured here.
+
+## Verification gate for tied / time-limit cases (owner decision 2026-11-30 22:11, narrow; SYNTHETIC)
+
+Reason (measured): on base-u80-s11-w7 the day stage (CP-SAT, default multi-worker) produced a different assignment digest in 3 of 30 unpinned CI runs (runs 46497714885 and 46501138952), with identical HiGHS bucket output and identical window status, objective and gap. Bit-identical assignments are therefore not a valid gate on that class. Cause inside CP-SAT (workers vs time-limit stop) is not measured.
+
+Rule (`benchmarks/synth_v2_gate.py`, tests `tests/test_synth_v2_gate.py`):
+- Hard on every comparison: per-window bucket status, objective, gap, seq status, and KPIs (1e-9 relative).
+- Assignment digest: hard (bit-identical) everywhere EXCEPT tied/time-limit cases, where it is recorded as information. Tied/time-limit class = label base-u80-s11-w7, or any window whose bucket status is not OPTIMAL (e.g. the 60 s wall-limited w14 FEASIBLE rows; that clause is my reading of "time-limit-stopped").
+- Not changed: any solver, default, weight, tolerance. No pinning adopted. Any change touching solve behaviour still needs the bit-identical gate. Guard tests prove an objective, gap, status or KPI error still fails, and that a non-tied label with a differing assignment fails.
+- Nothing merges; explain_late stays on its branch, synth-e2e-v2 stays unmerged.
