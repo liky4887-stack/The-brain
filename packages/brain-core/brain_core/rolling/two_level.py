@@ -262,7 +262,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                      unit_cost_extra: dict | None = None,
                      mat_cap: dict | None = None,
-                     lab_cap: dict | None = None
+                     lab_cap: dict | None = None,
+                     shelf_days: dict | None = None
                      ) -> tuple[MIP, dict]:
     """Assemble the level-1 MIP over [horizon_start, +days).
 
@@ -294,10 +295,10 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     dem3: dict[str, list[float]] = {}
     if v3:
         if (weights.priority_weighting or weights.enforce_maxlateness
-                or weights.safety_weight > 0):
+                or weights.safety_weight > 0 or shelf_days):
             raise NotImplementedError(
                 "linking-M v3 does not combine with priority_weighting, "
-                "enforce_maxlateness or safety_weight")
+                "enforce_maxlateness, safety_weight or shelf_days")
         # opening stock serves the earliest demand first (FIFO, the order
         # the cumulative rows use); the demand left over is what
         # production must cover. Backlog (extra_due_day0) is already in
@@ -469,6 +470,24 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                 add_row(ent_s, "G", target + ss_min[s],
                         "safety-stock shortfall")
 
+    # shelf-life stock bound (opt-in; shelf_days None = bit-identical).
+    # Stock at the end of day t must be consumable within the shelf life:
+    # e[s,t] >= stock(s,t) (e is minimized, so equality at the optimum
+    # whenever the early weight is positive), so bounding e bounds stock.
+    # Forward demand within (t, t + shelf] is the bound; demand already
+    # late is served from new production (age 0), not from stock. Hard:
+    # a window that cannot meet it produces backlog, never old stock.
+    # inv0 is treated as age 0 (its true age is not in the records).
+    if shelf_days:
+        for s in active:
+            shelf = shelf_days.get(s)
+            if shelf is None:
+                continue
+            span = max(0, int(shelf))
+            for t in range(days):
+                fwd = sum(dem[s][u] for u in range(t + 1, min(days, t + 1 + span)))
+                add_row([(eidx[(s, t)], 1.0)], "L", fwd,
+                        "shelf-life stock bound")
     lb = np.zeros(n_vars)
     ub = np.full(n_vars, np.inf)
     integ = np.zeros(n_vars)
@@ -509,7 +528,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                   weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                   unit_cost_extra: dict | None = None,
                   mat_cap: dict | None = None,
-                  lab_cap: dict | None = None
+                  lab_cap: dict | None = None,
+                  shelf_days: dict | None = None
                   ) -> BucketResult:
     """Level 1 solve; objective recomputed from the assignment.
 
@@ -522,7 +542,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
     mip, maps = build_bucket_mip(factory, horizon_start, days, cap_min,
                                  chg_allowance, inv0, extra_due_day0,
                                  cap_override, weights, unit_cost_extra,
-                                 mat_cap=mat_cap, lab_cap=lab_cap)
+                                 mat_cap=mat_cap, lab_cap=lab_cap,
+                                 shelf_days=shelf_days)
     if not maps["active"]:
         return BucketResult("no-demand", 0.0, 0.0, {}, maps["skipped"], 0, 0)
     res = solve_mip(mip, time_limit_s=time_limit_s, mip_rel_gap=0.0,
