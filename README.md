@@ -7,44 +7,51 @@ brain. See docs/DECISIONS.md for the rules this build does not break.
 
 ## Status
 
-Stages 0-4 of the ground-zero blueprint (docs/notes-03): the engine core,
-plus modules distilled from the owner's reference books (see
-docs/BOOKS.md): each book is read twice, distilled into a skill in
-docs/skills/, and converted into tested code at the same craft standard.
-No API, no UI, no database yet. The owner's stage framing and the path
-forward (Stage 0 consolidation, then Stages 1-4) live in docs/ROADMAP.md.
+Stages 0-4 of the ground-zero blueprint (docs/notes-03) are built and
+tested: the engine core, a rolling two-level planner, validators and
+guards, plus modules distilled from the owner's reference books
+(docs/BOOKS.md). The owner's stage framing and path forward are in
+docs/ROADMAP.md. What is measured, and what is not, is in docs/RUNS.md,
+docs/HANDOFF.md and docs/COMPETITOR-COMPARISON.md section 17.
+
+Not built yet (stated plainly): a planner-facing web UI (`apps/web` is a
+placeholder), an ERP/MES connector layer (`apps/api` is a placeholder),
+a licence file, and any run on real customer data. One anonymised
+real-derived smoke run exists (docs/REAL-DATA-DISCOVERY.md, limited
+validation).
 
 ## Layout
 
-- `docs/` - specs, model spec, decisions, honesty note, the owner's plan
-  and research notes; `docs/skills/` holds the distilled book skills
-- `packages/brain-core/` - the engine core (Python package `brain_core`)
-  - `brain_core/domain.py` - validated input records (pydantic)
-  - `brain_core/problem.py` - solver-neutral problem representation
-  - `brain_core/solvers/` - two independent solver adapters (CP-SAT
-    interval model and the Li linear-ordering model) that cross-validate
-    each other
-  - `brain_core/validation/` - independent plan validator
-  - `brain_core/exhaustive.py` - brute-force baseline for optimality tests
-  - `brain_core/modeling/patterns.py` - Williams' LP/MIP modeling patterns
-  - `brain_core/scheduling/single_machine.py` - Bertsimas & Tsitsiklis:
-    WSPT ordering and supermodular separation
-  - `brain_core/lotsizing/uls.py` - Wolsey: Wagner-Whitin lot-sizing DP
-  - `brain_core/propagation/` - Handbook of CP: disjunctive, edge-finding,
-    not-first/not-last, timetable and energy overload checks
-  - `brain_core/jobshop/` - Pinedo: CPM forward/backward and the
-    disjunctive-graph job shop model
-- `data/examples/` - hand-computed example instances
-- `data/scenarios/` - locked golden scenarios (honesty: exhaustive-locked
-  vs solver-locked is explicit in the file)
-- `tests/` - the full suite: every module is checked against brute force
-- `apps/`, `deploy/` - placeholders for the Stage 5 product layer
+- `docs/` - specs, model spec, decisions, honesty note, measurements
+  and run records; `docs/skills/` holds the distilled book skills
+- `packages/brain-core/` - the engine (Python package `brain_core`)
+  - `records/` - canonical factory records (frePPLe-shaped, pydantic)
+  - `rolling/` - two-level rolling planner (bucket MIP, exact day
+    sequencing), coupled and Dantzig-Wolfe paths, `why_late`
+  - `reschedule/`, `explain/`, `cockpit/`, `copilot/` - local re-solve,
+    plain-words explanations, planner API functions, Q&A
+  - `guards/` - weights, pool identity, manifests, invariants,
+    independent data checks, watchdogs
+  - `ingest/` - CSV ingestion with a data report
+  - `solvers/`, `validation/`, `exhaustive.py` - solver adapters, the
+    independent validator and a brute-force baseline
+  - `scheduling/`, `lotsizing/`, `jobshop/`, `propagation/`,
+    `modeling/` - book-derived modules
+  - also `forecast/`, `staffing/`, `routing/`, `decompose/`, `lns/`,
+    `simtwin/`, `shadow/`, `audit/`, `tenancy/`, `synthetic/`
+- `serving/` - the brain behind a durable job queue (SQLite or
+  Postgres), stdlib HTTP API and worker; see serving/README.md
+- `benchmarks/` - labelled runs and verifiers; every result row records
+  SHA, seed, limit, machine, concurrency and class
+- `data/` - hand-computed examples and locked golden scenarios
+- `tests/` - the suite; `.github/workflows/` holds CI and bench runs
+- `apps/`, `deploy/` - placeholders and a compose file
 
 ## Run the tests
 
 ```bash
-pip install ortools pydantic pytest
-pytest tests/ -q
+pip install -r config/ci-requirements.txt
+PYTHONPATH=packages/brain-core pytest tests -q -m "not benchmark"
 ```
 
 ## Honesty
