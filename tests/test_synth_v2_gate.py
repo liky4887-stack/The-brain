@@ -10,8 +10,8 @@ OPT = "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
 FEAS = "Time limit reached. (HiGHS Status 13: Time limit reached)"
 
 
-def digest(status=OPT, obj="1530.6", gap="0.0", sha="aaa", kpi=None):
-    return {"windows": [[status, obj, gap, "ok"]], "kpis": kpi or {"backlog_units_end": "100.0", "setups": "7"},
+def digest(status=OPT, obj="1530.6", gap="0.0", sha="aaa", kpi=None, bq="b1", seq="ok"):
+    return {"bucket_qty_sha256_per_window": [bq], "windows": [[status, obj, gap, seq]], "kpis": kpi or {"backlog_units_end": "100.0", "setups": "7"},
             "assignments_sha256": sha}
 
 
@@ -45,9 +45,26 @@ def test_other_label_assignment_difference_fails():
     assert not r["ok"] and r["hard_failures"]
 
 
-def test_time_limit_stopped_case_assignment_info_only_but_objective_hard():
-    a, b = digest(status=FEAS, sha="a"), digest(status=FEAS, sha="b")
-    assert compare("base-u80-s12-w14", a, b)["ok"]
+def test_highs_time_limit_window_gets_no_exception():
+    """HiGHS FEASIBLE (time limit) is NOT in the information-only class: assignment change fails."""
+    r = compare("base-u80-s12-w14", digest(status=FEAS, sha="a"), digest(status=FEAS, sha="b"))
+    assert not r["ok"] and r["hard_failures"] and not r["tied_class"]
+
+
+def test_tied_label_with_changed_highs_output_fails():
+    r = compare("base-u80-s11-w7", digest(sha="a", bq="b1"), digest(sha="b", bq="b2"))
+    assert not r["ok"] and any("HiGHS" in h for h in r["hard_failures"])
+
+
+def test_tied_label_without_bucket_digest_is_not_excepted():
+    a, b = digest(sha="a"), digest(sha="b")
+    del a["bucket_qty_sha256_per_window"], b["bucket_qty_sha256_per_window"]
+    assert not compare("base-u80-s11-w7", a, b)["ok"]
+
+
+def test_cpsat_time_limit_window_assignment_info_only_but_objective_hard():
+    a, b = digest(sha="a", seq="sequencing problems"), digest(sha="b", seq="sequencing problems")
+    assert compare("other-label", a, b)["ok"]
     b2 = copy.deepcopy(b)
     b2["windows"][0][1] = "9999"
-    assert not compare("base-u80-s12-w14", a, b2)["ok"]
+    assert not compare("other-label", a, b2)["ok"]

@@ -5,7 +5,9 @@ Hard gates on EVERY comparison: per-window bucket status, objective and gap, seq
 cases, where it is recorded as information only. Tied/time-limit class =
   label in TIED_LABELS (CP-SAT multi-worker day stage; measured 3 of 30 unpinned CI runs diverged on
   base-u80-s11-w7 with identical HiGHS bucket output and identical status/objective/gap), or
-  any window whose bucket status is not OPTIMAL (stopped at a time limit).
+  any window whose CP-SAT sequencing status is not "ok" (day model undecided at its time limit).
+HiGHS windows (bucket stage) get NO exception: a changed HiGHS bucket output or an assignment change without
+an identical HiGHS output is a FAILURE.
 No solver, default, weight or tolerance is changed by this module; it only compares digest files.
 python benchmarks/synth_v2_gate.py LABEL A.json B.json [C.json ...]   (each later file is compared with the first)
 """
@@ -22,8 +24,10 @@ def kpis_close(x, y):
 
 
 def tied_class(label, a, b):
-    stopped = any("optimal" not in str(w[0]).lower() for d in (a, b) for w in d["windows"])
-    return (label in TIED_LABELS) or stopped
+    """CP-SAT (day stage) class only: label in TIED_LABELS, or any window whose sequencing (CP-SAT) status is
+    not "ok" (a day model stopped undecided at its time limit). A HiGHS bucket time-limit stop does NOT qualify."""
+    seq_bad = any(w[3] != "ok" for d in (a, b) for w in d["windows"])
+    return (label in TIED_LABELS) or seq_bad
 
 
 def compare(label, a, b):
@@ -32,10 +36,14 @@ def compare(label, a, b):
         hard.append("window status/objective/gap/seq_status differ")
     if not kpis_close(a["kpis"], b["kpis"]):
         hard.append("KPIs differ beyond 1e-9 relative")
+    ba, bb = a.get("bucket_qty_sha256_per_window"), b.get("bucket_qty_sha256_per_window")
+    highs_ok = ba is not None and ba == bb
+    if ba is not None and bb is not None and ba != bb:
+        hard.append("HiGHS bucket output (bucket.qty) differs: FAILURE, no info-only exception for HiGHS")
     if a["assignments_sha256"] != b["assignments_sha256"]:
-        if tied_class(label, a, b):
-            info.append("assignment digest differs (tied/time-limit class; information only)")
-        else:
+        if tied_class(label, a, b) and highs_ok:
+            info.append("assignment digest differs; HiGHS bucket output identical; CP-SAT class; information only")
+        elif not any("HiGHS bucket" in h for h in hard):
             hard.append("assignment digest differs (bit-identical gate)")
     return {"label": label, "ok": not hard, "hard_failures": hard, "info": info,
             "tied_class": tied_class(label, a, b)}

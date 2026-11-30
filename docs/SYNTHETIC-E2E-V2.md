@@ -94,10 +94,12 @@ CI run 46501138952 (SHA 1575e36), 20 fresh-process runs, library defaults, no so
 
 Reason (measured): on base-u80-s11-w7 the day stage (CP-SAT, default multi-worker) produced a different assignment digest in 3 of 30 unpinned CI runs (runs 46497714885 and 46501138952), with identical HiGHS bucket output and identical window status, objective and gap. Bit-identical assignments are therefore not a valid gate on that class. Cause inside CP-SAT (workers vs time-limit stop) is not measured.
 
-Rule (`benchmarks/synth_v2_gate.py`, tests `tests/test_synth_v2_gate.py`):
-- Hard on every comparison: per-window bucket status, objective, gap, seq status, and KPIs (1e-9 relative).
-- Assignment digest: hard (bit-identical) everywhere EXCEPT tied/time-limit cases, where it is recorded as information. Tied/time-limit class = label base-u80-s11-w7, or any window whose bucket status is not OPTIMAL (e.g. the 60 s wall-limited w14 FEASIBLE rows; that clause is my reading of "time-limit-stopped").
-- Not changed: any solver, default, weight, tolerance. No pinning adopted. Any change touching solve behaviour still needs the bit-identical gate. Guard tests prove an objective, gap, status or KPI error still fails, and that a non-tied label with a differing assignment fails.
-- Nothing merges; explain_late stays on its branch, synth-e2e-v2 stays unmerged.
+Rule (`benchmarks/synth_v2_gate.py`, tests `tests/test_synth_v2_gate.py`), NARROWED on 2026-11-30 22:23 by the owner:
+- Hard on every comparison: per-window bucket status, objective, gap, seq status, KPIs (1e-9 relative), and the HiGHS bucket output (`bucket.qty` digest per window).
+- Assignment digest: information only ONLY for the CP-SAT class (label base-u80-s11-w7, or a window whose CP-SAT sequencing status is not "ok") AND only if the HiGHS bucket output is identical. HiGHS windows (including the 60 s wall-limited w14 FEASIBLE rows) get no exception: an assignment change there is recorded as a FAILURE.
+- Not changed: any solver, default, weight, tolerance. No pinning adopted. Guard tests prove objective/gap/status/KPI errors fail, a changed HiGHS output fails even on the tied label, and a HiGHS time-limit window with a changed assignment fails.
+- Nothing merges; explain_late stays unapproved on its branch, synth-e2e-v2 stays unmerged. tight-u100 and over-u115 remain recorded explain strict failures.
+
+(An earlier, wider version of this rule treated any non-OPTIMAL bucket as information-only; it was withdrawn.)
 
 Gate measured on CI: matrix run 46503537161 (SHA dc0ba99): all 7 scenarios gate ok=true (base vs head and head vs head-again). Assignment digest differed (information only) in base-u80-s11-w7 (both comparisons) and base-u80-s11-w14 (one comparison); no hard failure. Files: docs/synth-v2-evidence/gate-run6/. The explain strict rule is separate: tight and over still FAIL it.
