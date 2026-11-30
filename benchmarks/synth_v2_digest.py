@@ -22,7 +22,7 @@ def main(out, work, seed, util, window, calendar="24x7", onhand=0):
     kp = {k: repr(v) for k, v in sorted(res.kpis.items()) if isinstance(v, (int, float))}
     body = json.dumps({"assignments": asg, "windows": ws, "kpis": kp, "problems": sorted(res.problems)}, sort_keys=True)
     asg_sha = hashlib.sha256(json.dumps(asg).encode()).hexdigest()
-    rec = {"assignments_sha256": asg_sha, "digest_sha256": hashlib.sha256(body.encode()).hexdigest(), "lots": len(asg), "windows": ws, "kpis": kp,
+    rec = {"assignments_sha256": asg_sha, "digest_sha256": hashlib.sha256(body.encode()).hexdigest(), "lots": len(asg), "assignments": asg, "windows": ws, "kpis": kp,
            "brain_core_path": os.path.dirname(brain_core.__file__)}
     json.dump(rec, open(out, "w"), indent=1)
     print(json.dumps({k: rec[k] for k in ("assignments_sha256", "digest_sha256", "lots", "brain_core_path")}))
