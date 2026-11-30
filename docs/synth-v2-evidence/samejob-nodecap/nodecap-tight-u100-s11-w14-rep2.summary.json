@@ -1,0 +1,78 @@
+{
+ "summary": {
+  "cap": {
+   "runs": 2,
+   "distinct_assignment_digests": [
+    "c28bd06984"
+   ],
+   "distinct_bucket_qty_digests": 1,
+   "distinct_window_records": 1,
+   "per_run": [
+    [
+     "cap-1.json",
+     "c28bd06984",
+     [
+      "148443455.2306"
+     ],
+     [
+      "8.73464033"
+     ],
+     [
+      "6: Solution limit reached)"
+     ]
+    ],
+    [
+     "cap-2.json",
+     "c28bd06984",
+     [
+      "148443455.2306"
+     ],
+     [
+      "8.73464033"
+     ],
+     [
+      "6: Solution limit reached)"
+     ]
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "file": "cap-1.json",
+   "assignments_sha256": "c28bd0698436ff8f988b7b8342168f8ed856f9ca277bfa46536e262dca9e1946",
+   "bucket_qty_sha256": [
+    "27d416dc7fb5be05e0c23bda7418c5eccbfb680c9a0bc5d0fdb64c5d39d957ca"
+   ],
+   "windows": [
+    [
+     "The HiGHS status code was not recognized. (HiGHS Status 16: Solution limit reached)",
+     "148443455.23066664",
+     "8.734640337469937e-07",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bb0e7e509116cffb5f9ac32e5c8df5d6f8acc01ed46c10151e67a3cfe1488d80",
+   "node_cap": 2000,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "cap-2.json",
+   "assignments_sha256": "c28bd0698436ff8f988b7b8342168f8ed856f9ca277bfa46536e262dca9e1946",
+   "bucket_qty_sha256": [
+    "27d416dc7fb5be05e0c23bda7418c5eccbfb680c9a0bc5d0fdb64c5d39d957ca"
+   ],
+   "windows": [
+    [
+     "The HiGHS status code was not recognized. (HiGHS Status 16: Solution limit reached)",
+     "148443455.23066664",
+     "8.734640337469937e-07",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "c8e898ac353255ae070954cd953fbab8c0a0355722128db2ec5136760d02ea2d",
+   "node_cap": 2000,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  }
+ ]
+}

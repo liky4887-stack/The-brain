@@ -1,0 +1,275 @@
+{
+ "summary": {
+  "base": {
+   "runs": 4,
+   "distinct_assignment_digests": [
+    "4ec4efd783",
+    "d70b709c12"
+   ],
+   "distinct_bucket_qty_digests": 1,
+   "distinct_window_records": 1,
+   "per_run": [
+    [
+     "base-1.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "base-2.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "base-3.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "base-4.json",
+     "4ec4efd783",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ]
+   ]
+  },
+  "head": {
+   "runs": 4,
+   "distinct_assignment_digests": [
+    "d70b709c12"
+   ],
+   "distinct_bucket_qty_digests": 1,
+   "distinct_window_records": 1,
+   "per_run": [
+    [
+     "head-1.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "head-2.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "head-3.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ],
+    [
+     "head-4.json",
+     "d70b709c12",
+     [
+      "484746.8226348"
+     ],
+     [
+      "0.00060458"
+     ],
+     [
+      "us 13: Time limit reached)"
+     ]
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "file": "base-1.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-2.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-3.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-4.json",
+   "assignments_sha256": "4ec4efd7835f6a29eb804cef7032f03fe5f3c9b240a6835b6e0d0f105e7497df",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "head-1.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-2.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-3.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-4.json",
+   "assignments_sha256": "d70b709c1232cd8f1b407d897a2df2bea2cc334068daf14f877931d1f9d874ed",
+   "bucket_qty_sha256": [
+    "76fefea3698d0bfc4b0e018e1a4520dfb7d6e8ec960c727e2af01194569f5beb"
+   ],
+   "windows": [
+    [
+     "Time limit reached. (HiGHS Status 13: Time limit reached)",
+     "484746.82263480226",
+     "0.0006045862799536827",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "bfd8e4abb3b019b535368a9bfc4d8f340048a812482e67af648b6b12b0bd4de5",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  }
+ ]
+}

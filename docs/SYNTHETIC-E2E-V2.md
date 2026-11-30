@@ -121,3 +121,17 @@ Across jobs, base values differ from the earlier matrix run 46505720502 (base co
 - onhandprobe: gap 0.00058006 there; 0.00055996 here (equal to that run's head).
 - s12-w14: base d70b709c12, objective 484746.82 there; 34ae9676c7, objective 484748.28 here (a third value, neither is that run's head 4ec4efd783).
 HiGHS bucket output digests were identical in the earlier run, so the earlier base/head difference is not isolated to a stage and is NOT attributed to the explain change: base differs from its own earlier-run values across jobs. Stability within a job does not show that the difference comes from changed code. No second round run without owner approval. Evidence: docs/synth-v2-evidence/base-twice/ and monolith-results synth-v2-results/base-twice-stage-compare/.
+
+### Same-job base vs head, and node-cap probe (measurement only, SYNTHETIC; CI run 46509731788, SHA cb4ea4a; no gate change adopted)
+
+Same job, base d06d0d5 and head interleaved x4 each (assignment digest prefixes; HiGHS bucket output identical in every run of every scenario):
+- tight-u100-s11-w14: base 6b3d190c37, ee3e0cac1a, ee3e0cac1a, 6b3d190c37; head 6b3d190c37, 4bcfbf68a8, 6b3d190c37, 6b3d190c37. Base differs from itself in the same job; head too.
+- base-u80-s12-w14: base d70b709c12 x3 and 4ec4efd783 x1; head d70b709c12 x4. Objective 484746.82, gap 0.00060458 identical in all 8.
+- onhandprobe-u80-s11-w14: all 8 runs c8fc406dbf; gap 0.00054384 in all 8 (this job). The gap differs across jobs (0.00058006, 0.00055996, 0.00054384), i.e. wall-limit gap varies by job; assignments did not vary in the 8 runs.
+Reading: the base/head assignment differences seen in matrix run 46505720502 are within the base's own same-job variation, so not attributed to the explain change. The varying stage is downstream of the identical HiGHS output (CP-SAT day stage is the hypothesis; not isolated).
+
+Node cap: the harness has an existing opt-in `BUCKET_NODE_LIMIT` (default None; node_limit option passed to HiGHS). Harness-only `SYNTH_NODE_CAP=2000`, head code, 3 separate jobs x 2 runs per scenario:
+- base-u80-s12-w14: one digest 9a18125e78 in 6 of 6 runs across 3 jobs; objective 484753.98, gap 0.00066188, HiGHS reports a solution/node limit stop.
+- onhandprobe: one digest c8fc406dbf in 6 of 6; objective 540659.33, gap 0.00077007.
+- tight-u100-s11-w14: c28bd06984 in 5 of 6, d2c12a6a8f in 1 of 6 (job 1); node cap also changes the result from Optimal (148443450.49) to a limit stop (148443455.23), so it is not proven optimal within the cap.
+Reading: with cap 2000 the two HiGHS time-limited rows gave stable digests in 6 of 6 each, but the capped solution differs from the uncapped one (objective and gap differ; not comparable with uncapped rows), and tight still varied once, so the cap does not remove the day-stage variation. One cap value, 3 jobs; no more is claimed.

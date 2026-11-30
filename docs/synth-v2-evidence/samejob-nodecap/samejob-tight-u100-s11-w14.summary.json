@@ -1,0 +1,276 @@
+{
+ "summary": {
+  "base": {
+   "runs": 4,
+   "distinct_assignment_digests": [
+    "6b3d190c37",
+    "ee3e0cac1a"
+   ],
+   "distinct_bucket_qty_digests": 1,
+   "distinct_window_records": 1,
+   "per_run": [
+    [
+     "base-1.json",
+     "6b3d190c37",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "base-2.json",
+     "ee3e0cac1a",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "base-3.json",
+     "ee3e0cac1a",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "base-4.json",
+     "6b3d190c37",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ]
+   ]
+  },
+  "head": {
+   "runs": 4,
+   "distinct_assignment_digests": [
+    "4bcfbf68a8",
+    "6b3d190c37"
+   ],
+   "distinct_bucket_qty_digests": 1,
+   "distinct_window_records": 1,
+   "per_run": [
+    [
+     "head-1.json",
+     "6b3d190c37",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "head-2.json",
+     "4bcfbf68a8",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "head-3.json",
+     "6b3d190c37",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ],
+    [
+     "head-4.json",
+     "6b3d190c37",
+     [
+      "148443450.4986"
+     ],
+     [
+      "0.0"
+     ],
+     [
+      " (HiGHS Status 7: Optimal)"
+     ]
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "file": "base-1.json",
+   "assignments_sha256": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "a53e5455f3074c3fe0188ea437ad1f37dadb05b2dd57f4db82cda6d87327cc3d",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-2.json",
+   "assignments_sha256": "ee3e0cac1a25ade6e8b566c4c6117f550d52234ed4866ab8c191fed3b200fddd",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "a53e5455f3074c3fe0188ea437ad1f37dadb05b2dd57f4db82cda6d87327cc3d",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-3.json",
+   "assignments_sha256": "ee3e0cac1a25ade6e8b566c4c6117f550d52234ed4866ab8c191fed3b200fddd",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "112c07acd80999ce8b18439bc3692e7dae327558b909b0fc375cc284a26e3a84",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "base-4.json",
+   "assignments_sha256": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "a53e5455f3074c3fe0188ea437ad1f37dadb05b2dd57f4db82cda6d87327cc3d",
+   "node_cap": null,
+   "code": "/tmp/base/packages/brain-core"
+  },
+  {
+   "file": "head-1.json",
+   "assignments_sha256": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "a53e5455f3074c3fe0188ea437ad1f37dadb05b2dd57f4db82cda6d87327cc3d",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-2.json",
+   "assignments_sha256": "4bcfbf68a8df7ab0e526387aa5f6f47330c5cd95c8d6d627d07911f324a9f5fc",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "a53e5455f3074c3fe0188ea437ad1f37dadb05b2dd57f4db82cda6d87327cc3d",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-3.json",
+   "assignments_sha256": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "112c07acd80999ce8b18439bc3692e7dae327558b909b0fc375cc284a26e3a84",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  },
+  {
+   "file": "head-4.json",
+   "assignments_sha256": "6b3d190c3734214f6b95623895354acc611db5dda287bed76007b9818198377d",
+   "bucket_qty_sha256": [
+    "ccc4d357a4c98b93294dc2c5716481ecbcb19ad2c6d02f1074f732dbe0f79dd0"
+   ],
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "148443450.49866664",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis_sha": "112c07acd80999ce8b18439bc3692e7dae327558b909b0fc375cc284a26e3a84",
+   "node_cap": null,
+   "code": "/home/runner/work/The-brain/The-brain/packages/brain-core"
+  }
+ ]
+}
