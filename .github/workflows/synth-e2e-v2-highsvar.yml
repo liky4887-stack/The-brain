@@ -1,5 +1,5 @@
 name: synth-e2e-v2-highsvar
-# SYNTHETIC measurement only: variation of the HiGHS bucket stage (time-limited rows) across separate CI jobs. Head code, defaults.
+# SYNTHETIC measurement only: variation of the HiGHS bucket stage and KPIs (time-limited rows) across separate CI jobs. Head code, defaults.
 on:
   push:
     branches: ['synth-e2e-v2/highsvar*']
@@ -40,7 +40,7 @@ jobs:
               h = [c for c in d["solver_trace"] if c["solver"].startswith("HiGHS")][0]
               rows.append({"run": i, "assignments_sha": d["assignments_sha256"][:10], "bucket_qty_sha": d["bucket_qty_sha256_per_window"][0][:10],
                            "status": h["status"], "message": h["message"], "objective": h["objective"], "mip_gap": h["mip_gap"],
-                           "dual_bound": h["dual_bound"], "nodes": h["mip_node_count"], "options": h["options"], "window_record": d["windows"][0]})
+                           "dual_bound": h["dual_bound"], "kpis": d["kpis"], "lots": d["lots"], "nodes": h["mip_node_count"], "options": h["options"], "window_record": d["windows"][0]})
           json.dump({"label": "${{ matrix.label }}", "rep": ${{ matrix.rep }}, "rows": rows, "cpu": platform.processor() or platform.machine()}, open("out/highs.json", "w"), indent=1)
           print(json.dumps(rows))
           PY
