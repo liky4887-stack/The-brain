@@ -1,0 +1,261 @@
+{
+ "n": 5,
+ "seed": 11,
+ "util": 0.8,
+ "window": 7,
+ "distinct_assignment_digests": 2,
+ "distinct_window_records(status,objective,gap,seq_status)": 1,
+ "distinct_kpi_sets": 2,
+ "distinct_full_digests": 3,
+ "runs": [
+  {
+   "run": 0,
+   "assignments_sha256": "e8e82c4d9d80f59fe3075737389d6a5e421b22b727740df568f9b04a5ef4fbac",
+   "full_digest_sha256": "e8a04425efba653f2e97668826f91c991fbad88f4778fc8f37f20b03d80e6844",
+   "lots": 143,
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "1530.6249999999993",
+     "0.0",
+     "ok"
+    ],
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "80899897.81410706",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis": {
+    "assignments": "143",
+    "backlog_unit_days": "80897.79055933328",
+    "backlog_units_end": "31331.330982222167",
+    "changeover_minutes": "435.0",
+    "early_unit_days": "387879.77379244403",
+    "energy_proxy": "75444.84999999999",
+    "production_minutes": "75444.84999999999",
+    "proxy_cost": "80901428.43910708",
+    "setups": "65"
+   },
+   "lots_differing_from_run0": 0,
+   "first_differences_vs_run0": [],
+   "kpi_keys_differing_from_run0": []
+  },
+  {
+   "run": 1,
+   "assignments_sha256": "e8e82c4d9d80f59fe3075737389d6a5e421b22b727740df568f9b04a5ef4fbac",
+   "full_digest_sha256": "ed57b8017129dab57c0f6cfffe1d26112aed77d23575c5cdef80a04111663275",
+   "lots": 143,
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "1530.6249999999993",
+     "0.0",
+     "ok"
+    ],
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "80899897.81410706",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis": {
+    "assignments": "143",
+    "backlog_unit_days": "80897.79055933328",
+    "backlog_units_end": "31331.330982222164",
+    "changeover_minutes": "435.0",
+    "early_unit_days": "387879.77379244403",
+    "energy_proxy": "75444.84999999999",
+    "production_minutes": "75444.84999999999",
+    "proxy_cost": "80901428.43910708",
+    "setups": "65"
+   },
+   "lots_differing_from_run0": 0,
+   "first_differences_vs_run0": [],
+   "kpi_keys_differing_from_run0": [
+    "backlog_units_end"
+   ]
+  },
+  {
+   "run": 2,
+   "assignments_sha256": "e8e82c4d9d80f59fe3075737389d6a5e421b22b727740df568f9b04a5ef4fbac",
+   "full_digest_sha256": "ed57b8017129dab57c0f6cfffe1d26112aed77d23575c5cdef80a04111663275",
+   "lots": 143,
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "1530.6249999999993",
+     "0.0",
+     "ok"
+    ],
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "80899897.81410706",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis": {
+    "assignments": "143",
+    "backlog_unit_days": "80897.79055933328",
+    "backlog_units_end": "31331.330982222164",
+    "changeover_minutes": "435.0",
+    "early_unit_days": "387879.77379244403",
+    "energy_proxy": "75444.84999999999",
+    "production_minutes": "75444.84999999999",
+    "proxy_cost": "80901428.43910708",
+    "setups": "65"
+   },
+   "lots_differing_from_run0": 0,
+   "first_differences_vs_run0": [],
+   "kpi_keys_differing_from_run0": [
+    "backlog_units_end"
+   ]
+  },
+  {
+   "run": 3,
+   "assignments_sha256": "7c3d404a55e130fa827c1a3af9e103ba00d1d411eea4d991be11b30df6977c19",
+   "full_digest_sha256": "eb97825e9f2903ca97c2a804ad701382cd0407967605429b1f3ee82d9448c08f",
+   "lots": 143,
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "1530.6249999999993",
+     "0.0",
+     "ok"
+    ],
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "80899897.81410706",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis": {
+    "assignments": "143",
+    "backlog_unit_days": "80897.79055933328",
+    "backlog_units_end": "31331.330982222167",
+    "changeover_minutes": "435.0",
+    "early_unit_days": "387879.77379244403",
+    "energy_proxy": "75444.84999999999",
+    "production_minutes": "75444.84999999999",
+    "proxy_cost": "80901428.43910708",
+    "setups": "65"
+   },
+   "lots_differing_from_run0": 25,
+   "first_differences_vs_run0": [
+    [
+     [
+      "PRS1",
+      6,
+      "CLIP-HV",
+      "36000",
+      0,
+      "0.0"
+     ],
+     [
+      "PRS1",
+      6,
+      "CLIP-HV",
+      "17099.999999999993",
+      1,
+      "0.0"
+     ]
+    ],
+    [
+     [
+      "PRS1",
+      7,
+      "PANEL-FORM",
+      "10800",
+      0,
+      "0.0"
+     ],
+     [
+      "PRS1",
+      6,
+      "CLIP-HV",
+      "36000",
+      0,
+      "0.0"
+     ]
+    ],
+    [
+     [
+      "PRS1",
+      7,
+      "PANEL-FORM",
+      "10800",
+      1,
+      "0.0"
+     ],
+     [
+      "PRS1",
+      7,
+      "PANEL-FORM",
+      "10800",
+      0,
+      "0.0"
+     ]
+    ],
+    [
+     [
+      "PRS1",
+      8,
+      "BRACKET-S",
+      "28800",
+      0,
+      "0.0"
+     ],
+     [
+      "PRS1",
+      7,
+      "PANEL-FORM",
+      "10800",
+      1,
+      "0.0"
+     ]
+    ]
+   ],
+   "kpi_keys_differing_from_run0": []
+  },
+  {
+   "run": 4,
+   "assignments_sha256": "e8e82c4d9d80f59fe3075737389d6a5e421b22b727740df568f9b04a5ef4fbac",
+   "full_digest_sha256": "ed57b8017129dab57c0f6cfffe1d26112aed77d23575c5cdef80a04111663275",
+   "lots": 143,
+   "windows": [
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "1530.6249999999993",
+     "0.0",
+     "ok"
+    ],
+    [
+     "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "80899897.81410706",
+     "0.0",
+     "ok"
+    ]
+   ],
+   "kpis": {
+    "assignments": "143",
+    "backlog_unit_days": "80897.79055933328",
+    "backlog_units_end": "31331.330982222164",
+    "changeover_minutes": "435.0",
+    "early_unit_days": "387879.77379244403",
+    "energy_proxy": "75444.84999999999",
+    "production_minutes": "75444.84999999999",
+    "proxy_cost": "80901428.43910708",
+    "setups": "65"
+   },
+   "lots_differing_from_run0": 0,
+   "first_differences_vs_run0": [],
+   "kpi_keys_differing_from_run0": [
+    "backlog_units_end"
+   ]
+  }
+ ]
+}

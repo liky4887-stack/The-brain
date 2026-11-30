@@ -61,3 +61,16 @@ Strict comparison against the CSV-only audit (rule: equal line count and |total 
 
 ## Reproduce
 `python benchmarks/synth_v2_run.py OUT LABEL SEED UTIL [--window 7|14] [--calendar weekday] [--onhand N] [--paths]`; matrix: `benchmarks/synth_v2_matrix.sh OUT`; CI: push to `synth-e2e-v2/run*`.
+
+## Strict explain rule: two scenarios still FAIL (measured, SYNTHETIC data)
+
+Rule: explain_late line count equals the audit AND |total lateness difference| < 1. The explain_late fix (330e247) is NOT approved and nothing is merged; the xfail is not restored.
+- PASS (5/7): base-u80-s11-w7 (+0.467), base-u80-s11-w14 (+0.133), base-u80-s12-w14 (-0.143), calprobe (+0.133), onhandprobe (+0.133).
+- FAIL (2/7): tight-u100-s11-w14 total diff +1.855 (20/20 lines); over-u115-s11-w14 total diff -1.896 (31/31 lines). Line sets are identical and each line is equal after whole-unit rounding; explain prints whole units (about 1.9 units total). Merge is allowed only after all 7 pass the strict rule.
+
+## Solve repeatability finding (measured, SYNTHETIC, base-u80-s11-w7)
+
+Same code, same inputs, fresh process per run; no solver, seed or thread change. Harness: `benchmarks/synth_v2_repeat.py`, workflow `synth-e2e-v2-repeat.yml`. Raw: `docs/synth-v2-evidence/repeat-w7-*`.
+- Local, 5 runs: 1 distinct assignments digest (e8e82c4d9d80...); window status/objective/gap identical; KPIs differ in `backlog_units_end` only (float string, runs 2-4).
+- CI (py 3.11.18, scipy 1.15.3, 4 vCPU), run 46497714885 at cda5452, two batches of 5: assignments digest differs in 1 of 5 in each batch (7c3d404a55e1..., 25 lots differ from the majority e8e82c4d9d80...). Window status, objective and gap identical in all 10 runs. Full digest has 2-3 distinct values.
+- Finding: assignments are NOT bit-reproducible run to run on identical code (2 of 10 CI runs, 0 of 5 local). Objective and statuses did not differ. Cause not confirmed. Whether to fix seed/threads or treat HiGHS as nondeterministic is the user's decision; nothing changed.
