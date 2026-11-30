@@ -81,3 +81,11 @@ Measurement only, opt-in via `SYNTH_PIN=1` in `benchmarks/synth_v2_digest.py`: `
 - Pinned, local 5 runs: assignments digest e8e82c4d9d80 in 5 of 5.
 - Pinned, CI run 46499368081 (SHA 1222029), 10 runs: e8e82c4d9d80 in 10 of 10. Window status, objective, gap identical. `backlog_units_end` string differs by float last digit in 3 of 10 (same as unpinned).
 - Unpinned control in the same CI job, 5 runs: e8e82c4d9d80 in 5 of 5. So this job did not reproduce the earlier unpinned deviation (2 of 10 in run 46497714885), and the measurement does not show that pinning caused the stability. Not proven either way. Raw: `docs/synth-v2-evidence/pinned/`; also on branch monolith-results under synth-v2-results/repeat-pinned-w7/.
+
+## Divergence rate and stage attribution (measured, SYNTHETIC, base-u80-s11-w7, unpinned)
+
+CI run 46501138952 (SHA 1575e36), 20 fresh-process runs, library defaults, no solver change.
+- Assignment digest: e8e82c4d9d80 in 19 of 20; 7c3d404a55e1 in 1 of 20 (run 18). Divergence 1/20 here; with the earlier run 46497714885 (2/10), 3 of 30 unpinned CI runs measured (this is a measured count, not a stable rate estimate).
+- Bucket stage (HiGHS, `bucket.qty`) per-window digests: identical in 20 of 20, both windows. Window status, objective and gap identical in 20 of 20.
+- The two assignment variants have the same 143 lots and the same bucket output. They differ in the day stage (CP-SAT, default workers): CLIP-HV on day 6 has bucket qty 53,100 on PRS2; variant A runs 36,000 on PRS1 + 17,100 on PRS2, variant B runs 53,100 on PRS1. 25 lots differ in total (line, sequence position).
+- Attribution: in this scenario, the measured divergence is in the CP-SAT day stage, not in HiGHS. HiGHS output did not vary in 20 runs. Cause inside CP-SAT (multi-worker scheduling vs time-limit stop) is not measured. Earlier pinned runs (seq_num_workers=1, 15 of 15 equal) are inconclusive because the unpinned control also matched. The earlier w14 FEASIBLE case (60 s HiGHS limit) is a separate HiGHS wall-limit matter, not measured here.
