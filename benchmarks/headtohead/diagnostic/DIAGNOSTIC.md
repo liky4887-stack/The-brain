@@ -29,3 +29,22 @@ Cases: lateness is of one lot by one or two days on one or two SKUs (backlog_uni
 - **H5 (103/104 at margin 0: late lots sit where sequencing reports problems): NOT CONFIRMED overall.** 103: seq_status "sequencing problems", 2 plan problems, and final total quantity 161,644 vs bucket 208,500 (46,856 units dropped), lateness on SKU-0002 days 3 to 5 and SKU-0010 day 5: consistent with H5 but per-day problem text not extracted (so only "consistent"). 104: seq_status ok, no plan problems, yet SKU-0000 was moved from day 1 to day 2 and is late: killed for 104. Criterion needed both: not met.
 
 Cause of the later-stage move is OPEN. Nothing here changes any default or main row.
+
+## Timing of the early launch (exact)
+First diagnostic run (v1, default): started about 22:22:00 and finished 22:22:09 EET (diag.json file time 22:22). The hold message was sent at 22:21:50 and reached the runner after launch. Pushed after the owner's confirmation at 22:22:36 and the analysis.
+
+## Default line check (as the owner asked)
+`packages/brain-core/brain_core/rolling/two_level.py` line 203: `v = os.environ.get("BRAIN_LINKING_M", "v1")`; docstring lines 183-184: "default v1". Env var unset in all main runs. PROTOCOL.md Amendment 7 records the correction.
+
+## H6 (DIAGNOSTIC arm, BRAIN_LINKING_M=v2, env var only, no code or default change; seeds 106/107/109 at margin 0.15, 103/104 at margin 0.0)
+Hypothesis (not measured before): linking M v1 caps a multi-line SKU at one line-day of output per day, causing the lateness. Criterion stated now, before reading these numbers into any conclusion: CONFIRMED only if backlog goes to about 0 on all 5 cases; KILLED as the cause if backlog is unchanged on at least 3 of 5.
+
+| case | backlog v1 (default) | backlog v2 | cells differing bucket vs final (v2) | seq status (v2) |
+|---|---|---|---|---|
+| 106 @0.15 | 13,529 | 13,529 | 2 (v1: 2) | ok |
+| 107 @0.15 | 9,030 | 0 | 0 (v1: 2) | ok |
+| 109 @0.15 | 9,193 | 9,193 | 4 (v1: 4) | ok |
+| 103 @0.0 | 83,078 | 36,222 | 2 (v1: 4) | ok |
+| 104 @0.0 | 15,610 | 15,610 | 2 (v1: 2) | ok |
+
+Result: v2 clears the lateness on 107 only (9,030 -> 0), reduces it on 103 (83,078 -> 36,222, still late), and leaves 106, 109 and 104 unchanged. Unchanged on 3 of 5, so H6 is KILLED as the cause of the lateness; it is a partial factor on 107 and 103 only. Bucket-stage lateness is 0 under v2 as well, and the judge on the bucket quantities is 0, so the lateness again arises after the bucket stage. Data: diag_h6_v2.json. Cause of the later-stage move remains OPEN.

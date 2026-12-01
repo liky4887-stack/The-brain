@@ -7,7 +7,11 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / "package
 import run_one, gen_instances
 from brain_core.rolling import two_level as T
 BUDGET = 30
+import os
+OUT = os.environ.get("DIAG_OUT", "diag.json")
 CASES = [(106, 0.15), (107, 0.15), (109, 0.15), (103, 0.0), (104, 0.0), (106, 0.0), (107, 0.0), (109, 0.0)]  # last 3 for H4 context only
+if os.environ.get("DIAG_H6"):
+    CASES = [(106, 0.15), (107, 0.15), (109, 0.15), (103, 0.0), (104, 0.0)]  # H6 arm: run with BRAIN_LINKING_M=v2
 
 def due_walk(p, lots):
     return T._daily_walk(p.factory, p.params.horizon_start, p.params.days, lots)
@@ -85,4 +89,4 @@ for seed, margin in CASES:
               bucket_obj_default=plan.bucket.objective, bucket_obj_10x=plan3.bucket.objective)
     out.append(dict(seed=seed, margin=margin, h1=h1, h2=h2, h3=h3, h4=h4, late_skus_final=late_final, late_skus_bucket=late_b))
     print(seed, margin, json.dumps(h1), flush=True)
-Path(__file__).with_name("diag.json").write_text(json.dumps(out, indent=1, default=str))
+Path(__file__).with_name(OUT).write_text(json.dumps(out, indent=1, default=str))
