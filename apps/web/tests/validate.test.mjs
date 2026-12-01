@@ -34,3 +34,15 @@ test("replan form: window must fit the planned horizon", () => {
   const ok = validateReplanForm({ as_of_day: "2", window_days: "4", cap_min: "600", actuals: "A,0,3" }, 6);
   assert.equal(ok.ok, true); assert.deepEqual(ok.value.actuals, [{ sku: "A", day: 0, qty: 3 }]);
 });
+
+test("weights: none filled sends no weights field (engine defaults)", () => {
+  const r = validatePlanForm({ days: "3", cap_min: "1440" });
+  assert.equal(r.ok, true); assert.equal("weights" in r.value, false);
+});
+test("weights: only filled fields are sent, bounds enforced, cash_cycle is not a weight", () => {
+  const r = validatePlanForm({ days: "3", cap_min: "1440", w_late: "5000", w_setup: "" });
+  assert.deepEqual(r.value.weights, { late: 5000 });
+  assert.equal(validatePlanForm({ days: "3", cap_min: "1440", w_late: "-1" }).errors.w_late.length > 0, true);
+  assert.equal(validatePlanForm({ days: "3", cap_min: "1440", w_early: "abc" }).errors.w_early.length > 0, true);
+  assert.equal("w_cash_cycle" in validatePlanForm({ days: "3", cap_min: "1440", w_cash_cycle: "1" }).value, false);
+});

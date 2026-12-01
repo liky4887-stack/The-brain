@@ -1,4 +1,6 @@
 // Client-side input checks, mirroring the server bounds (the server re-checks).
+export const WEIGHT_KEYS = ["setup", "late", "early", "energy"];
+export const MAX_WEIGHT = 1000000;
 export const BOUNDS = { days: [1, 31], cap_min: [1, 1440], limit_s: [1, 300], chg: [0, 0.9] };
 
 function num(raw) {
@@ -30,6 +32,15 @@ export function validatePlanForm(f) {
     if (Number.isNaN(Date.parse(f.horizon_start))) errors.horizon_start = "not a date (YYYY-MM-DD)";
     else out.horizon_start = f.horizon_start;
   }
+  // optional weights: only the fields the user filled are sent; none = engine defaults
+  const w = {};
+  for (const k of WEIGHT_KEYS) {
+    const raw = f[`w_${k}`];
+    if (raw === "" || raw === null || raw === undefined) continue;
+    const v = check(errors, `w_${k}`, raw, 0, MAX_WEIGHT, { required: false });
+    if (v !== undefined) w[k] = v;
+  }
+  if (Object.keys(w).length) out.weights = w;
   for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
   return { ok: Object.keys(errors).length === 0, errors, value: out };
 }

@@ -3,7 +3,7 @@ import { CONTROLS, controlState } from "../js/features.js";
 
 const caps = [
   { id: "data.demo", status: "available" }, { id: "data.csv", status: "available" }, { id: "data.json", status: "available" },
-  { id: "plan.solve", status: "available" }, { id: "replan.run", status: "available" }, { id: "export.csv", status: "available" },
+  { id: "plan.solve", status: "available" }, { id: "plan.weights", status: "available" }, { id: "replan.run", status: "available" }, { id: "export.csv", status: "available" },
   { id: "replan.downtime", status: "unavailable", note: "owner closed this" },
   { id: "connector.rest", status: "disabled", note: "mock only" }, { id: "connector.erp", status: "disabled", note: "" },
 ];

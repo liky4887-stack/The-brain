@@ -60,6 +60,33 @@ def _date(body: dict, key: str, errs: dict, required: bool) -> datetime | None:
         return None
 
 
+WEIGHT_KEYS = ("setup", "late", "early", "energy")
+MAX_WEIGHT = 1_000_000.0
+
+
+def _weights(raw: Any, errs: dict) -> dict | None:
+    """Optional objective weights. Only the existing ObjectiveWeights fields
+    setup/late/early/energy; no new objective terms. Unknown keys (e.g.
+    cash_cycle) are rejected: cash cycle is a reported metric, not a weight."""
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        errs["weights"] = "must be an object"
+        return None
+    out: dict = {}
+    for k, v in raw.items():
+        if k not in WEIGHT_KEYS:
+            errs[f"weights.{k}"] = (f"not a weight; allowed: {', '.join(WEIGHT_KEYS)}"
+                                    + ("; cash cycle is a reported metric only" if "cash" in k else ""))
+        elif isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            errs[f"weights.{k}"] = "must be a finite number"
+        elif not 0.0 <= v <= MAX_WEIGHT:
+            errs[f"weights.{k}"] = f"must be between 0 and {MAX_WEIGHT:g}"
+        else:
+            out[k] = float(v)
+    return out if out else None
+
+
 @dataclass
 class PlanRequest:
     days: int
@@ -68,6 +95,7 @@ class PlanRequest:
     seq_time_s: float
     chg_allowance: float
     horizon_start: datetime | None
+    weights: dict | None = None   # None = engine default weights, untouched
 
 
 def parse_plan(body: dict, need_horizon: bool) -> PlanRequest:
@@ -80,7 +108,10 @@ def parse_plan(body: dict, need_horizon: bool) -> PlanRequest:
     hs = _date(body, "horizon_start", errs, need_horizon)
     if errs:
         raise ValidationError(errs)
-    return PlanRequest(days, cap, bt, st, chg, hs)
+    weights = _weights(body.get("weights"), errs)
+    if errs:
+        raise ValidationError(errs)
+    return PlanRequest(days, cap, bt, st, chg, hs, weights)
 
 
 @dataclass

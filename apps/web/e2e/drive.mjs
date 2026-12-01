@@ -63,6 +63,8 @@ await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').l
 check("plan renders KPI cards", true);
 check("solver status block shows a raw string and the no-proof caution", await ev(`(()=>{const s=document.querySelector('.status');return s&&s.querySelector('code').textContent.length>0&&s.textContent.includes('does not add a proof')||s.textContent.includes('Not proven optimal')})()`));
 check("gap shown as computed/not computed and reported gap labelled unverified", await ev(`(()=>{const t=document.querySelector('.status').innerText;return t.includes('Gap computed from the returned plan')&&!t.includes('Reported MIP gap')&&(!t.includes('Solver-reported gap')||t.includes('unverified'))})()`));
+check("weights inputs present and optional (empty = defaults)", await ev(`!!document.querySelector('#f-w_late')&&document.querySelector('#f-w_late').value===''&&document.body.innerText.includes('Cash cycle is a reported metric')`));
+check("department metrics shown as report only with cash cycle not computed", await ev(`document.body.innerText.includes('report only')&&document.body.innerText.includes('Cash cycle: not computed')`));
 check("validator section present with result", await ev(`document.body.innerText.includes('Independent validator')`));
 check("material checks limitation stated", await ev(`document.body.innerText.includes('material feasibility is NOT checked')`));
 check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));

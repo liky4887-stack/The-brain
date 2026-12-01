@@ -10,7 +10,7 @@ import csv
 import io
 import tempfile
 import threading
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -21,7 +21,8 @@ from ..ingest import TABLES, IngestReport, load_csvs
 from ..records.models import Factory
 from ..replan import Actuals, evaluate_execution, replan
 from ..rolling import solve_window
-from ..rolling.two_level import WindowPlan
+from ..planlab.metrics import stock_and_purchasing_metrics
+from ..rolling.two_level import DEFAULT_WEIGHTS, WindowPlan
 from ..synthetic import FnbParams, generate_fnb_factory
 from .models import (PlanRequest, ReplanRequest, ValidationError,
                      parse_demo)
@@ -77,6 +78,12 @@ CAPABILITIES: list[dict] = [
     {"id": "plan.solve", "label": "Plan", "status": "available",
      "backend": "rolling.solve_window", "endpoint": "POST /api/plan",
      "note": "Solver status is shown exactly as returned."},
+    {"id": "plan.weights", "label": "Objective weights input (optional)", "status": "available",
+     "backend": "rolling.ObjectiveWeights (setup, late, early, energy)", "endpoint": "POST /api/plan (weights)",
+     "note": "Opt-in. Empty = engine defaults, unchanged. Cash cycle is a reported metric, not a weight."},
+    {"id": "plan.metrics", "label": "Department metrics (report only)", "status": "available",
+     "backend": "planlab.metrics.stock_and_purchasing_metrics", "endpoint": "GET /api/plan (reported_metrics)",
+     "note": "Warehouse units, stock value-days (if item costs exist), raw-material needs. Not constraints."},
     {"id": "plan.validate", "label": "Independent validation", "status": "available",
      "backend": "rolling.validate_window_plan", "endpoint": "GET /api/plan",
      "note": "Recomputed from records and returned assignments."},
@@ -256,9 +263,12 @@ def make_plan(s: Session, req: PlanRequest) -> dict:
     if hs is None:
         raise ValidationError({"horizon_start": "required (no demands to suggest one)"})
     with s.lock:
+        # No weights given: the SAME default object solve_window already uses
+        # (DEFAULT_WEIGHTS), so the default path is unchanged.
+        w = DEFAULT_WEIGHTS if req.weights is None else replace(DEFAULT_WEIGHTS, **req.weights)
         plan = solve_window(s.factory, hs, req.days, req.cap_min,
                             req.chg_allowance, req.bucket_time_s,
-                            req.seq_time_s)
+                            req.seq_time_s, weights=w)
         s.plan, s.plan_req = plan, req
         s.horizon_start = hs
         return plan_payload(s)
@@ -278,7 +288,13 @@ def plan_payload(s: Session) -> dict:
                         "bucket_time_s": s.plan_req.bucket_time_s,
                         "seq_time_s": s.plan_req.seq_time_s,
                         "chg_allowance": s.plan_req.chg_allowance,
-                        "horizon_start": _iso(s.horizon_start)},
+                        "horizon_start": _iso(s.horizon_start),
+                        "weights": s.plan_req.weights},
+            "weights_used": {f: getattr(DEFAULT_WEIGHTS if s.plan_req.weights is None
+                                        else replace(DEFAULT_WEIGHTS, **s.plan_req.weights), f)
+                             for f in ("setup", "late", "early", "energy")},
+            "weights_are_engine_defaults": s.plan_req.weights is None,
+            "reported_metrics": stock_and_purchasing_metrics(s.factory, s.plan),
             "unsupported": ["line downtime"]}
 
 

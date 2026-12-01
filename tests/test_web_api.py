@@ -199,3 +199,79 @@ def test_engine_error_is_surfaced_not_hidden():
     s = svc.Session()
     with pytest.raises(svc.NoData):
         svc.make_plan(s, parse_plan({"days": 3, "cap_min": 600}, False))
+
+
+# ---- objective weights as optional input (opt-in; default path unchanged) ----
+
+def test_weights_validation():
+    ok = parse_plan({"days": 3, "cap_min": 1440, "weights": {"late": 5000}}, False)
+    assert ok.weights == {"late": 5000.0}
+    assert parse_plan({"days": 3, "cap_min": 1440}, False).weights is None
+    assert parse_plan({"days": 3, "cap_min": 1440, "weights": {}}, False).weights is None
+    for bad, key in (({"cash_cycle": 1}, "weights.cash_cycle"), ({"late": -1}, "weights.late"),
+                     ({"setup": "x"}, "weights.setup"), ({"early": float("inf")}, "weights.early"),
+                     ({"late": 1e9}, "weights.late"), ({"bogus": 1}, "weights.bogus")):
+        with pytest.raises(ValidationError) as e:
+            parse_plan({"days": 3, "cap_min": 1440, "weights": bad}, False)
+        assert key in e.value.errors
+    with pytest.raises(ValidationError):
+        parse_plan({"days": 3, "cap_min": 1440, "weights": [1]}, False)
+    assert "reported metric" in _err({"cash_cycle": 1})["weights.cash_cycle"]
+
+
+def _err(w):
+    with pytest.raises(ValidationError) as e:
+        parse_plan({"days": 3, "cap_min": 1440, "weights": w}, False)
+    return e.value.errors
+
+
+def _session():
+    s = svc.Session()
+    svc.load_demo(s, {"seed": 5, "n_lines": 3, "n_skus": 20, "days": 4, "utilization": 0.8})
+    return s
+
+
+def test_default_weights_digest_is_bit_identical(monkeypatch):
+    """Default path: solve_window receives the engine's own DEFAULT_WEIGHTS object
+    and produces the same bucket digest as a direct call without any weights argument.
+    Full lot-order equality is not asserted: sequencing with the default worker
+    count is not run-to-run repeatable (docs/PLANLAB.md)."""
+    from brain_core.rolling import two_level as tl
+    from brain_core.planlab.repro import bucket_hash
+    seen = []
+    real = tl.solve_window
+
+    def spy(*a, **k):
+        seen.append(k.get("weights"))
+        return real(*a, **k)
+    monkeypatch.setattr(svc, "solve_window", spy)
+    s = _session()
+    req = parse_plan({"days": 4, "cap_min": 1440, "bucket_time_s": 20, "seq_time_s": 5}, False)
+    svc.make_plan(s, req)
+    assert seen[-1] is tl.DEFAULT_WEIGHTS
+    web_plan = s.plan
+    direct = real(s.factory, s.horizon_start, 4, 1440.0, 0.15, 20.0, 5.0)
+    assert bucket_hash(web_plan) == bucket_hash(direct)
+    assert web_plan.bucket.objective == direct.bucket.objective
+    # explicit weights equal to the defaults give the same bucket digest
+    svc.make_plan(s, parse_plan({"days": 4, "cap_min": 1440, "bucket_time_s": 20, "seq_time_s": 5,
+                                 "weights": {"setup": 50, "late": 1000, "early": 0.001}}, False))
+    assert bucket_hash(s.plan) == bucket_hash(direct)
+
+
+def test_weights_change_the_request_not_the_defaults_and_report_metrics():
+    s = _session()
+    p = svc.make_plan(s, parse_plan({"days": 4, "cap_min": 1440, "bucket_time_s": 20, "seq_time_s": 5,
+                                     "weights": {"early": 5.0}}, False))
+    assert p["weights_used"]["early"] == 5.0 and p["weights_used"]["late"] == 1000.0
+    assert p["weights_are_engine_defaults"] is False
+    m = p["reported_metrics"]
+    assert "report only" in m["label"]
+    assert m["cash_cycle"]["value"] is None and "not_computed" in m["cash_cycle"]
+    cash = m["cash"]  # measured when item cost records are non-zero, else "not measured" with a reason
+    assert (cash["stock_value_days"] is not None and "item cost" in cash["basis"]) or "not_measured" in cash
+    from brain_core.rolling.two_level import DEFAULT_WEIGHTS
+    assert (DEFAULT_WEIGHTS.setup, DEFAULT_WEIGHTS.late, DEFAULT_WEIGHTS.early) == (50.0, 1000.0, 0.001)
+    p2 = svc.make_plan(s, parse_plan({"days": 4, "cap_min": 1440, "bucket_time_s": 20, "seq_time_s": 5}, False))
+    assert p2["weights_are_engine_defaults"] is True
+    assert p2["weights_used"]["early"] == 0.001

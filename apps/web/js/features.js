@@ -6,6 +6,7 @@ export const CONTROLS = [
   { id: "import-csv", capability: "data.csv", label: "Import CSV files" },
   { id: "import-json", capability: "data.json", label: "Import JSON tables" },
   { id: "run-plan", capability: "plan.solve", label: "Make plan" },
+  { id: "weights-input", capability: "plan.weights", label: "Objective weights (optional)" },
   { id: "run-replan", capability: "replan.run", label: "Replan from actuals" },
   { id: "export-lines", capability: "export.csv", label: "Download plan lines (CSV)" },
   { id: "downtime", capability: "replan.downtime", label: "Line downtime" },

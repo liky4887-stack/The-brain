@@ -62,3 +62,17 @@ FEASIBLE or a time-limit stop show as "Not proven optimal"; an
   messages, demo, plan, replan, capabilities, 390 px layout, no console errors).
   Committed evidence: `docs/g9-web-evidence/` (screenshots, results JSON, log).
 Screenshots use SYNTHETIC data: they prove render and arithmetic only.
+
+## Objective weights input and department metrics (branch feat/weights-input)
+
+- `POST /api/plan` accepts an optional `weights` object with ONLY the four existing `ObjectiveWeights` fields
+  (`setup`, `late`, `early`, `energy`, each 0..1,000,000). Anything else (for example `cash_cycle`) is rejected with a field error.
+  No weights = the engine's own `DEFAULT_WEIGHTS` object is passed, so the default path is unchanged
+  (test: `test_default_weights_digest_is_bit_identical`: spy shows `weights is DEFAULT_WEIGHTS`; bucket digest and bucket objective equal a direct
+  `solve_window` call with no weights argument; explicit weights equal to the defaults give the same bucket digest).
+  Full lot-order equality is not asserted: sequencing with the default worker count is not run-to-run repeatable (docs/PLANLAB.md).
+- Replan does not take weights (not exposed, unchanged).
+- `GET /api/plan` returns `weights_used`, `weights_are_engine_defaults` and `reported_metrics` (warehouse units, stock value-days when item
+  costs are non-zero, raw-material units needed per day). Cash cycle: "not computed" (payment terms and receivable dates are not in the records).
+  All are REPORT ONLY, not constraints or objective terms.
+- Evidence: `docs/weights-input-evidence/` (screenshot, e2e results). Synthetic demo data.

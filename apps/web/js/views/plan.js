@@ -23,6 +23,30 @@ function gapLines(solver) {
     g.reportedText === null ? null : el("p", { class: "caution" }, `${g.reportedLabel}: `, el("code", {}, g.reportedText))];
 }
 
+function weightFields(state, last) {
+  if (!state.enabled) return el("p", { class: "caution" }, state.reason);
+  const lw = (last && last.weights) || {};
+  const v = (k) => (lw[k] !== undefined ? String(lw[k]) : "");
+  return el("fieldset", {}, el("legend", {}, "Objective weights (optional)"),
+    el("p", { class: "hint" }, "Leave empty to use the engine defaults (setup 50, late 1000, early 0.001, energy 0). Only these four existing weights exist. Cash cycle is a reported metric below, not a weight."),
+    field("Changeover / setup (default 50)", "w_setup", v("setup"), { inputmode: "decimal" }),
+    field("Delivery / lateness (default 1000)", "w_late", v("late"), { inputmode: "decimal" }),
+    field("Earliness / stock held (default 0.001)", "w_early", v("early"), { inputmode: "decimal" }),
+    field("Energy proxy (default 0)", "w_energy", v("energy"), { inputmode: "decimal" }));
+}
+
+export function metricsBlock(plan) {
+  const m = plan.reported_metrics; if (!m) return null;
+  const used = plan.weights_used || {};
+  return el("section", { class: "card", "aria-label": "Weights used and department metrics" },
+    el("h3", {}, "Weights used and department metrics (report only)"),
+    el("p", {}, plan.weights_are_engine_defaults ? "Weights: engine defaults " : "Weights: user-set ", el("code", {}, JSON.stringify(used))),
+    el("p", {}, `Warehouse: peak stock ${fmt(m.warehouse.peak_stock_units)} units, ${fmt(m.warehouse.stock_unit_days)} unit-days (${m.warehouse.basis}).`),
+    el("p", {}, m.cash.stock_value_days == null ? `Cash (stock value-days): not measured, ${m.cash.not_measured}.` : `Cash (stock value-days): ${fmt(m.cash.stock_value_days)}.`),
+    el("p", {}, `Cash cycle: not computed, ${m.cash_cycle.not_computed}.`),
+    el("p", { class: "hint" }, m.label));
+}
+
 export function loadBars(plan) {
   // measured line-day minutes (validator recomputed) against the capacity input
   const cap = plan.capacity_minutes_per_line_day;
@@ -63,6 +87,7 @@ export function renderPlan(root, ctx) {
     field("Bucket time limit, s (default 60)", "bucket_time_s", String(last ? last.bucket_time_s : 60), { inputmode: "decimal" }),
     field("Sequencing time limit, s (default 10)", "seq_time_s", String(last ? last.seq_time_s : 10), { inputmode: "decimal" }),
     field("Changeover allowance (default 0.15)", "chg_allowance", String(last ? last.chg_allowance : 0.15), { inputmode: "decimal" }),
+    weightFields(controlState(ctl("weights-input"), st.capabilities), last),
     runState.enabled ? el("button", { type: "submit" }, "Make plan") : disabledControl(ctl("run-plan"), runState));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -77,7 +102,7 @@ export function renderPlan(root, ctx) {
   root.append(form, msg);
   const p = st.plan;
   if (!p) { root.append(empty("No plan yet.")); return; }
-  root.append(solverBlock(p.solver));
+  root.append(solverBlock(p.solver), metricsBlock(p));
   const k = p.kpis || {};
   const cards = [["Setups", k.setups], ["Changeover min", k.changeover_minutes], ["Backlog units (end)", k.backlog_units_end],
     ["Backlog unit-days", k.backlog_unit_days], ["Late SKUs", p.late.total_late_skus], ["Validator findings", p.problems.length]];

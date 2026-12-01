@@ -1,0 +1,26 @@
+PASS four tabs render 
+PASS synthetic banner visible on load 
+PASS empty state before data 
+PASS keyboard ArrowRight selects next tab 
+PASS plan tab without data shows empty state 
+PASS REST/ERP connector buttons are disabled with the required wording 
+PASS invalid demo input shows a field error must be between 2 and 60
+PASS demo load moves to Plan tab 
+PASS client validation blocks days=0 with a message 
+PASS plan renders KPI cards 
+PASS solver status block shows a raw string and the no-proof caution 
+PASS gap shown as computed/not computed and reported gap labelled unverified 
+PASS weights inputs present and optional (empty = defaults) 
+PASS department metrics shown as report only with cash cycle not computed 
+PASS validator section present with result 
+PASS material checks limitation stated 
+PASS lots table present 
+PASS load bars svg has accessible label 
+PASS replan tab shows downtime-not-supported notice 
+PASS future-day actual rejected client side 
+PASS replan outcome table renders 
+PASS replan note states synthetic-only evidence 
+PASS capabilities lists downtime as unavailable 
+PASS no horizontal page overflow at 390px 390/390
+PASS no unexpected console/runtime errors 
+25/25 passed
