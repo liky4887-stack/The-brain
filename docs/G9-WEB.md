@@ -82,3 +82,7 @@ Own names and colours (teal, amber), no third-party assets, text or code. SYNTHE
 | Excel export | Plan tab, sheets Plan lines and Timeline, validator-gated like CSV | GET /api/plan.xlsx |
 | 2D line map | Plan tab: schematic boxes per line with load. Not a floor plan: the data has no coordinates | GET /api/plan |
 Not replayed in the Gantt: BOM/material, shifts, downtime. No solver, weight, limit, tolerance or default change.
+
+### Messy CSV measurements (tests/test_csv_messy.py, SYNTHETIC files)
+Measured importer wording: missing column "demands.csv lacks required column(s): quantity"; bad date "due 'not-a-date' is not an ISO date" (row named, good rows kept); duplicate "duplicate 'A'; later rows skipped"; bad number "column 'quantity': 'abc' is not a number"; unknown item "item 'ZZZ' not in items.csv"; empty file "items.csv has no header row"; unknown file name rejected with the allowed list.
+Gaps observed (not fixed in the importer): header-only file raises no finding; U+FFFD (invalid UTF-8) raises no finding; semicolon files read as "missing columns"; the kept-rows counter does not drop for a skipped duplicate; a BOM left in text hides the first header (browsers strip it). The UI stepper now warns locally about replacement characters, semicolons/tabs, empty and header-only files. It only warns, the server still checks every row.

@@ -41,3 +41,12 @@ test("model summary counts come from the factory payload", () => {
   const m = modelSummary(f, null);
   assert.equal(m.counts[3][1], 1); assert.equal(m.firstDue, "2026-01-01");
 });
+
+import { inspectCsvText } from "../js/derive.js";
+test("csv inspection warns on bad encoding, semicolons, empty and header-only files, and never rewrites", () => {
+  assert.match(inspectCsvText("items.csv", "name,cost\nCaf\ufffd,1\n")[0], /not valid UTF-8/);
+  assert.match(inspectCsvText("demands.csv", "name;item;due;quantity\nD1;A;2026-01-01;5\n")[0], /semicolons/);
+  assert.match(inspectCsvText("items.csv", "   \n")[0], /empty/);
+  assert.match(inspectCsvText("demands.csv", "name,item,due,quantity\n")[0], /header only/);
+  assert.deepEqual(inspectCsvText("items.csv", "\ufeffname,cost\nA,1\n"), []);
+});

@@ -54,7 +54,9 @@ export function ganttChart(tl) {
       if (w > 46) svg.append(svgEl("text", { x: x(b.runStart) + 3, y: y + 20, "font-size": 10, fill: "#fff" }, b.sku));
     }
   });
-  return el("div", {}, el("div", { class: "chart-wrap" }, svg),
+  return el("div", {}, el("div", { class: "banner", role: "note", "data-gantt-banner": "1" },
+      el("strong", {}, "Not a full plan. "), "This chart shows only the lots the solver returned, replayed in minutes. It has no BOM or material check, no shifts and no line downtime."),
+    el("div", { class: "chart-wrap" }, svg),
     el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#b45309" }), "changeover"), el("span", {}, el("i", { style: "background:#2f6f8f" }), "production run (colour = SKU)")),
     el("p", { class: "hint" }, `Minutes replayed from records and the returned assignments, one lane per line, each day ${fmt(g.cap)} min. Not replayed: ${tl.not_replayed.join(", ")}.`));
 }

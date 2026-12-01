@@ -85,3 +85,17 @@ export function ganttModel(tl) {
     end: b.day * cap + b.end_min, changeoverMin: b.changeover_min }));
   return { lines, days, cap, bars, total: days * cap };
 }
+
+// Client-side look at one CSV file's text BEFORE import. It only warns; the server
+// stays the judge. Nothing is rewritten.
+export function inspectCsvText(name, text) {
+  const w = [];
+  const body = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  if (!body.trim()) return [`${name}: the file is empty.`];
+  if (text.includes("\ufffd")) w.push(`${name}: contains replacement characters, so some bytes are not valid UTF-8 (save the file as UTF-8). Names with those characters would be imported as they are.`);
+  const lines = body.split(/\r?\n/).filter((l) => l.trim() !== "");
+  const head = lines[0];
+  if (!head.includes(",") && (head.includes(";") || head.includes("\t"))) w.push(`${name}: the header uses ${head.includes(";") ? "semicolons" : "tabs"}, but the importer reads commas. Re-save as comma-separated.`);
+  if (lines.length === 1) w.push(`${name}: header only, no data rows.`);
+  return w;
+}
