@@ -1,0 +1,97 @@
+{
+ "run": "L-302-A-r1",
+ "system": "A",
+ "cls": "L",
+ "seed": 302,
+ "rep": 1,
+ "budget_s": 300.0,
+ "instance_digest": "df8714eec6c044927732c2b06e490c1e4229a048e4d7344d0663123f4b471b74",
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "machine": "2 vCPU sandbox (env.json)",
+ "label": "SYNTHETIC",
+ "error": null,
+ "wall_s": 244.67717106999999,
+ "peak_rss_mb": 348.578125,
+ "over_budget": false,
+ "status": "bucket=Optimization terminated successfully. (HiGHS Status 7: Optimal); seq=ok",
+ "solver_gap": 0.0,
+ "threads": "product default (recorded as found)",
+ "solve_kwargs": {},
+ "time_split_s": [
+  240.0,
+  60.0
+ ],
+ "has_plan": true,
+ "valid": true,
+ "validator_problems": [],
+ "n_problems": 0,
+ "kpis": {
+  "proxy_cost": 4245.122989004223,
+  "setups": 68,
+  "changeover_minutes": 720.0,
+  "backlog_unit_days": 1.2369127944111824e-10,
+  "early_unit_days": 845122.9888805315,
+  "backlog_units_end": 6.730260793119669e-11
+ },
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 720.0,
+    "validator": 720.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 68,
+    "validator": 68,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 103,
+    "validator": 103,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 48384.958688666644,
+    "validator": 48384.95868866663,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 1.2369127944111824e-10,
+    "validator": 1.2369127944111824e-10,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 845122.9888805315,
+    "validator": 845122.9888805315,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 6.730260793119669e-11,
+    "validator": 6.730260793119669e-11,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ }
+}
