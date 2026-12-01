@@ -953,7 +953,7 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
         load = (sum(prod[c] * x[(c, l)] for c in members_all)
                 + sum(lit * cst for lit, cst in arc_costs))
         cap_l = int((cap_min_by_line or {}).get(l, cap_min))
-        m.add(load <= cap_l)  # type: ignore[operator]
+        m.add(load <= cap_l)  # type: ignore[operator]  # reason: ortools linear expr <= int is not typed
         line_data[l] = (states, D, arcs)
         total_cost_terms.extend(arc_costs)
     if weights is not None and weights.energy:
