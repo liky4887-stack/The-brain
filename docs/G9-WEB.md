@@ -65,3 +65,6 @@ Screenshots use SYNTHETIC data: they prove render and arithmetic only.
 
 ## Redesign (branch feat/g9-web-redesign, cut from feat/makkook-base = g9-web + g9-explain-scenarios; NOT merged)
 Layout only: top bar with session chips (data loaded, plan ready, SYNTHETIC), left sidebar navigation where each section shows the backend endpoints it is tied to, responsive stack under 800 px. Same four sections, same tab ids and keyboard behaviour (Arrow keys incl. Up/Down), same "not computed" gap, same disabled connectors. No backend, solver, default or behaviour change. Evidence: docs/g9-web-redesign-evidence/ (JS unit 32/32, headless-Chrome e2e 23/23, screenshots).
+
+## Design-reference notes (branch feat/g9-web-polish, from feat/g9-web-redesign; NOT merged)
+Own CSS only; no third-party code was copied. Ideas adapted from public guidance in emilkowalski/skills (MIT): strong ease-out curve, named transition properties, press scale on buttons, tabular numbers, 65ch line cap, reduced-motion respected, no animation on keyboard-driven actions (tab switching has none). Content entrance is 180 ms and only for first paint of a section. Not used: hyperframes (video tool), taste-skill (landing-page generator; photographs and marketing sections do not fit a local planning tool; its scripts and hooks were not run), awesome (a list).
