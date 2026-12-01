@@ -29,7 +29,7 @@ export function needsYouList(plan, session) {
     el("p", { class: "hint" }, "Built from validator findings, late SKUs, solver status and line load of this plan. It does not know about anything outside the data."));
 }
 
-const hue = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const hue = (s) => { let h = 0; for (const ch of s) h = (h * 131 + ch.charCodeAt(0) * 97) % 360; return h; };
 
 export function ganttChart(tl) {
   const g = ganttModel(tl);
@@ -39,46 +39,103 @@ export function ganttChart(tl) {
   const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${L + W + 10} ${H}`, role: "img",
     "aria-label": "Gantt chart: lots per line over the horizon, changeovers shown before each lot" });
   for (let d = 0; d <= g.days; d++) {
-    svg.append(svgEl("line", { x1: x(d * g.cap), x2: x(d * g.cap), y1: top - 4, y2: H - 4, stroke: "#c9d1dc", "stroke-width": 1 }));
-    if (d < g.days) svg.append(svgEl("text", { x: x(d * g.cap) + 3, y: 12, "font-size": 11, fill: "#5a6472" }, `day ${d}`));
+    svg.append(svgEl("line", { x1: x(d * g.cap), x2: x(d * g.cap), y1: top - 4, y2: H - 4, stroke: "rgba(236,226,204,.14)", "stroke-width": 1 }));
+    if (d < g.days) svg.append(svgEl("text", { class: "t-muted", x: x(d * g.cap) + 3, y: 12, "font-size": 11 }, `day ${d}`));
   }
   g.lines.forEach((line, i) => {
     const y = top + i * laneH;
-    svg.append(svgEl("text", { x: 0, y: y + 21, "font-size": 12 }, line));
+    svg.append(svgEl("rect", { x: L, y: y + 2, width: W, height: 28, rx: 6, fill: "rgba(255,255,255,.025)" }), svgEl("text", { x: 0, y: y + 21, "font-size": 12 }, line));
     for (const b of g.bars.filter((q) => q.line === line)) {
-      if (b.changeoverMin > 0) svg.append(svgEl("rect", { x: x(b.chgStart), y: y + 4, width: Math.max(1, x(b.runStart) - x(b.chgStart)), height: 24, fill: "#b45309" },
+      if (b.changeoverMin > 0) svg.append(svgEl("rect", { x: x(b.chgStart), y: y + 4, width: Math.max(1, x(b.runStart) - x(b.chgStart)), height: 24, rx: 3, fill: "#e6a85a" },
         svgEl("title", {}, `changeover ${fmt(b.changeoverMin, 1)} min before ${b.sku}`)));
       const w = Math.max(1, x(b.end) - x(b.runStart));
-      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 4, width: w, height: 24, fill: `hsl(${hue(b.sku)} 45% 42%)`, stroke: "#fff", "stroke-width": 0.5 },
+      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 4, width: w, height: 24, rx: 4, fill: `hsl(${hue(b.sku)} 46% 46%)`, stroke: "rgba(7,8,11,.8)", "stroke-width": 1 },
         svgEl("title", {}, `${b.sku}: ${fmt(b.qty, 0)} units, day ${b.day}, position ${b.pos}`)));
-      if (w > 46) svg.append(svgEl("text", { x: x(b.runStart) + 3, y: y + 20, "font-size": 10, fill: "#fff" }, b.sku));
+      if (w > 46) svg.append(svgEl("text", { class: "t-onbar", x: x(b.runStart) + 5, y: y + 20, "font-size": 10 }, b.sku));
     }
   });
   return el("div", {}, el("div", { class: "banner", role: "note", "data-gantt-banner": "1" },
       el("strong", {}, "Not a full plan. "), "This chart shows only the lots the solver returned, replayed in minutes. It has no BOM or material check, no shifts and no line downtime."),
     el("div", { class: "chart-wrap" }, svg),
-    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#b45309" }), "changeover"), el("span", {}, el("i", { style: "background:#2f6f8f" }), "production run (colour = SKU)")),
+    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#e6a85a" }), "changeover"), el("span", {}, el("i", { style: "background:linear-gradient(135deg,#5b8bb5,#9b6fb0)" }), "production run (colour = SKU)")),
     el("p", { class: "hint" }, `Minutes replayed from records and the returned assignments, one lane per line, each day ${fmt(g.cap)} min. Not replayed: ${tl.not_replayed.join(", ")}.`));
+}
+
+// ---- 3D line map ---------------------------------------------------------
+// One isometric slab per production line. Slab height and the glowing inlay
+// show the line's average load; a tick marks the peak day. It is a SCHEMATIC:
+// the data has no plant coordinates, so position means name order only.
+const TONES = {
+  ok:   { top: ["#2b5f50", "#163a30"], left: "#10281f", right: "#0b1c16", glow: "#5fc4a0" },
+  warn: { top: ["#7a5a2c", "#4a3417"], left: "#33240f", right: "#22170a", glow: "#e6a85a" },
+  bad:  { top: ["#8a3447", "#521f2b"], left: "#3a1620", right: "#260d14", glow: "#ef7f93" },
+};
+export const lineTone = (l) => (l.peakPct >= 95 ? "bad" : l.avgPct >= 70 ? "warn" : "ok");
+
+export function isoLayout(n) {
+  // footprint of one slab and the gap between slabs, in world units
+  const w = 250, d = 62, gap = 40, k = 0.866;
+  const P = (x, y, z = 0) => [(x - y) * k, (x + y) * 0.5 - z];
+  const pts = [];
+  for (let i = 0; i < n; i++) { const y = i * (d + gap); for (const [px, py] of [[0, y], [w, y], [0, y + d], [w, y + d]]) pts.push(P(px, py, 0), P(px, py, 90)); }
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  return { w, d, gap, P, minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
 }
 
 export function lineMap(plan) {
   const ls = lineLoads(plan);
   if (!ls.length) return empty("No production assigned.");
-  const cols = Math.min(3, ls.length), bw = 250, bh = 118, gap = 16;
-  const rows = Math.ceil(ls.length / cols);
-  const svg = svgEl("svg", { width: "100%", style: `max-width:${cols * 270}px`, viewBox: `0 0 ${cols * (bw + gap)} ${rows * (bh + gap)}`, role: "img",
+  const lay = isoLayout(ls.length), { w, d, gap, P } = lay;
+  const padX = 34, labelW = 320, padTop = 30, padBottom = 40;
+  const x0 = padX - lay.minX + 60;                      // keeps the left floor corner visible
+  const y0 = padTop - lay.minY;
+  const VW = Math.ceil(x0 + lay.maxX + labelW), VH = Math.ceil(y0 + lay.maxY + padBottom);
+  const pt = (x, y, z = 0) => { const [a, b] = P(x, y, z); return [(x0 + a).toFixed(1), (y0 + b).toFixed(1)]; };
+  const poly = (arr, attrs) => svgEl("polygon", { points: arr.map((q) => q.join(",")).join(" "), ...attrs });
+  const svg = svgEl("svg", { class: "iso", width: "100%", style: `max-width:${VW}px`, viewBox: `0 0 ${VW} ${VH}`, role: "img",
     "aria-label": "Schematic of production lines with their load" });
+  const defs = svgEl("defs", {});
+  for (const [name, t] of Object.entries(TONES)) {
+    const g = svgEl("linearGradient", { id: `iso-top-${name}`, x1: 0, y1: 0, x2: 1, y2: 1 },
+      svgEl("stop", { offset: "0", "stop-color": t.top[0] }), svgEl("stop", { offset: "1", "stop-color": t.top[1] }));
+    const glow = svgEl("linearGradient", { id: `iso-glow-${name}`, x1: 0, y1: 0, x2: 1, y2: 0 },
+      svgEl("stop", { offset: "0", "stop-color": t.glow, "stop-opacity": ".55" }), svgEl("stop", { offset: "1", "stop-color": t.glow }));
+    defs.append(g, glow);
+  }
+  defs.append(svgEl("filter", { id: "iso-blur", x: "-20%", y: "-60%", width: "140%", height: "220%" }, svgEl("feGaussianBlur", { stdDeviation: 4 })),
+    svgEl("radialGradient", { id: "iso-floor", cx: "50%", cy: "45%", r: "70%" },
+      svgEl("stop", { offset: "0", "stop-color": "#1b212d" }), svgEl("stop", { offset: "1", "stop-color": "#0d1017" })));
+  svg.append(defs);
+  // floor plate with a fine grid
+  const Y = ls.length * (d + gap) - gap, m = 26;
+  svg.append(poly([pt(-m, -m), pt(w + m, -m), pt(w + m, Y + m), pt(-m, Y + m)], { fill: "url(#iso-floor)", stroke: "rgba(217,185,122,.35)", "stroke-width": 1 }));
+  for (let gx = 0; gx <= w; gx += 38) svg.append(svgEl("line", { x1: pt(gx, -m)[0], y1: pt(gx, -m)[1], x2: pt(gx, Y + m)[0], y2: pt(gx, Y + m)[1], stroke: "rgba(236,226,204,.05)" }));
+  for (let gy = 0; gy <= Y; gy += 38) svg.append(svgEl("line", { x1: pt(-m, gy)[0], y1: pt(-m, gy)[1], x2: pt(w + m, gy)[0], y2: pt(w + m, gy)[1], stroke: "rgba(236,226,204,.05)" }));
   ls.forEach((l, i) => {
-    const gx = (i % cols) * (bw + gap), gy = Math.floor(i / cols) * (bh + gap);
-    const hot = l.peakPct >= 95, tone = hot ? "#a3243b" : l.avgPct >= 70 ? "#b45309" : "#0f766e";
-    svg.append(svgEl("rect", { x: gx, y: gy, width: bw, height: bh, rx: 8, fill: "#fff", stroke: tone, "stroke-width": 2 }),
-      svgEl("text", { x: gx + 12, y: gy + 24, "font-size": 15, "font-weight": 600 }, l.line),
-      svgEl("text", { x: gx + 12, y: gy + 44, "font-size": 12, fill: "#5a6472" }, `average load ${l.avgPct.toFixed(0)} %, peak ${l.peakPct.toFixed(0)} % (day ${l.peakDay})`),
-      svgEl("text", { x: gx + 12, y: gy + 62, "font-size": 12, fill: "#5a6472" }, `${l.lots} lots, ${fmt(l.changeoverMin, 0)} min changeover`),
-      svgEl("rect", { x: gx + 12, y: gy + 76, width: bw - 24, height: 14, fill: "#eef2f8" }),
-      svgEl("rect", { x: gx + 12, y: gy + 76, width: (bw - 24) * Math.min(1, l.avgPct / 100), height: 14, fill: tone }),
-      svgEl("text", { x: gx + 12, y: gy + 108, "font-size": 11, fill: "#5a6472" }, `${l.days} line-days with production`));
+    const tone = lineTone(l), t = TONES[tone], y = i * (d + gap);
+    const h = 14 + Math.min(100, l.avgPct) * 0.55;
+    const g = svgEl("g", { "data-tone": tone });
+    // soft shadow on the floor, then the three visible faces
+    g.append(poly([pt(6, y + 8), pt(w + 10, y + 8), pt(w + 10, y + d + 14), pt(6, y + d + 14)], { fill: "#000", opacity: ".38", filter: "url(#iso-blur)" }),
+      poly([pt(0, y + d, 0), pt(w, y + d, 0), pt(w, y + d, h), pt(0, y + d, h)], { fill: t.left }),
+      poly([pt(w, y, 0), pt(w, y + d, 0), pt(w, y + d, h), pt(w, y, h)], { fill: t.right }),
+      poly([pt(0, y, h), pt(w, y, h), pt(w, y + d, h), pt(0, y + d, h)], { fill: `url(#iso-top-${tone})`, stroke: "rgba(241,220,174,.35)", "stroke-width": 0.8 }));
+    // load inlay on the top face: a recessed track and a glowing fill
+    const ix = 14, iw = w - 28, iy = y + 20, idp = d - 40, frac = Math.min(1, Math.max(0, l.avgPct / 100));
+    g.append(poly([pt(ix, iy, h + 0.4), pt(ix + iw, iy, h + 0.4), pt(ix + iw, iy + idp, h + 0.4), pt(ix, iy + idp, h + 0.4)], { fill: "rgba(0,0,0,.45)" }),
+      poly([pt(ix, iy, h + 0.8), pt(ix + iw * frac, iy, h + 0.8), pt(ix + iw * frac, iy + idp, h + 0.8), pt(ix, iy + idp, h + 0.8)], { fill: `url(#iso-glow-${tone})`, class: tone === "bad" ? "iso-pulse" : "" }));
+    const pk = Math.min(1, Math.max(0, l.peakPct / 100));
+    g.append(svgEl("line", { x1: pt(ix + iw * pk, iy - 4, h + 1)[0], y1: pt(ix + iw * pk, iy - 4, h + 1)[1], x2: pt(ix + iw * pk, iy + idp + 4, h + 1)[0], y2: pt(ix + iw * pk, iy + idp + 4, h + 1)[1], stroke: "#f1dcae", "stroke-width": 1.6, "stroke-linecap": "round" },
+      svgEl("title", {}, `peak ${l.peakPct.toFixed(0)} % on day ${l.peakDay}`)));
+    // label to the right of the slab
+    const [lx, ly] = pt(w, y + d / 2, h / 2);
+    g.append(svgEl("line", { x1: Number(lx) + 4, y1: ly, x2: Number(lx) + 22, y2: ly, stroke: "rgba(217,185,122,.55)" }),
+      svgEl("text", { class: "iso-name", x: Number(lx) + 28, y: Number(ly) - 4 }, l.line),
+      svgEl("text", { class: "iso-meta", x: Number(lx) + 28, y: Number(ly) + 11 }, `avg ${l.avgPct.toFixed(0)} %  ·  peak ${l.peakPct.toFixed(0)} % (day ${l.peakDay})`),
+      svgEl("text", { class: "iso-meta", x: Number(lx) + 28, y: Number(ly) + 25 }, `${l.lots} lots  ·  ${fmt(l.changeoverMin, 0)} min changeover  ·  ${l.days} line-days`),
+      svgEl("title", {}, `${l.line}: average load ${l.avgPct.toFixed(0)} %, peak ${l.peakPct.toFixed(0)} % (day ${l.peakDay}), ${l.lots} lots, ${fmt(l.changeoverMin, 0)} min changeover, ${l.days} line-days with production`));
+    svg.append(g);
   });
   return el("div", {}, el("div", { class: "chart-wrap" }, svg),
-    el("p", { class: "hint" }, "Schematic: one box per line, in name order. The data has no plant coordinates, so this is not a floor plan. Box colour: teal under 70 % average load, amber from 70 %, red when a day reaches 95 % of the capacity input."));
+    el("p", { class: "hint" }, "Schematic: one slab per line, in name order. The data has no plant coordinates, so this is not a floor plan. Slab height and the glowing bar show average load, the light tick marks the peak day. Slab colour: green under 70 % average load, amber from 70 %, red when a day reaches 95 % of the capacity input."));
 }

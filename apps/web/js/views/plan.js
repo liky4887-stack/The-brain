@@ -36,14 +36,16 @@ export function loadBars(plan) {
   const W = 640, H = rows.length * 26 + 10;
   const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${W + 320} ${H}`, role: "img",
     "aria-label": "Minutes used per line and day against the capacity input" });
+  svg.append(svgEl("defs", {}, svgEl("linearGradient", { id: "load-grad", x1: 0, y1: 0, x2: 1, y2: 0 },
+    svgEl("stop", { offset: "0", "stop-color": "#9c7a3c" }), svgEl("stop", { offset: "1", "stop-color": "#f1dcae" }))));
   rows.forEach((r, i) => {
     const y = i * 26 + 4; const c = chg[`${r.line}|${r.day}`] || 0;
     svg.append(svgEl("text", { x: 0, y: y + 14, "font-size": 12 }, `day ${r.day} ${r.line}`),
-      svgEl("rect", { x: 130, y, width: W, height: 18, fill: "#eef" }),
-      svgEl("rect", { x: 130, y, width: Math.max(0, Math.min(r.load, cap) / cap * W), height: 18, fill: "#4e79a7" },
+      svgEl("rect", { x: 130, y, width: W, height: 18, rx: 5, fill: "rgba(255,255,255,.06)" }),
+      svgEl("rect", { x: 130, y, width: Math.max(0, Math.min(r.load, cap) / cap * W), height: 18, rx: 5, fill: "url(#load-grad)" },
         svgEl("title", {}, `${fmt(r.load, 1)} of ${fmt(cap)} min, changeover ${fmt(c, 1)} min`)),
-      svgEl("rect", { x: 130, y, width: Math.min(c, cap) / cap * W, height: 18, fill: "#333" }),
-      svgEl("text", { x: 130 + W + 6, y: y + 14, "font-size": 11 }, `${fmt(r.load, 0)} / ${fmt(cap)}`));
+      svgEl("rect", { x: 130, y, width: Math.min(c, cap) / cap * W, height: 18, rx: 5, fill: "#e6a85a" }),
+      svgEl("text", { class: "t-muted", x: 130 + W + 6, y: y + 14, "font-size": 11 }, `${fmt(r.load, 0)} / ${fmt(cap)}`));
   });
   return { svg, rows };
 }
@@ -90,8 +92,8 @@ export function renderPlan(root, ctx) {
       : el("p", { class: "ok" }, "No findings (capacity, changeover and sequencing recomputed from the returned assignments)."),
     el("p", { class: "hint" }, "Material/BOM checks run only if the engine's opt-in BOM linking is on; the UI does not turn it on, so material feasibility is NOT checked here."));
   const { svg, rows } = loadBars(p);
-  root.append(el("h3", {}, "Line load (measured minutes)"), rows.length ? svg : empty("No production assigned."),
-    el("p", { class: "hint" }, "Dark part = changeover minutes; bar = total minutes used against the capacity input."));
+  root.append(el("h3", {}, "Line load (measured minutes)"), rows.length ? el("div", { class: "chart-wrap" }, svg) : empty("No production assigned."),
+    el("p", { class: "hint" }, "Amber part = changeover minutes; gold bar = total minutes used against the capacity input."));
   root.append(el("h3", {}, "Line map"), lineMap(p));
   const tlState = controlState(ctl("timeline"), st.capabilities);
   const tlBox = el("div", { class: "messages", "aria-live": "polite" });
