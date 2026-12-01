@@ -353,3 +353,27 @@ select{font:inherit;color:var(--fg);padding:8px 10px;border:1px solid var(--line
 .pull-row .bar{grid-column:1/-1;height:3px;border-radius:3px;background:var(--line);display:block;overflow:hidden}
 .pull-row .bar u{display:block;height:100%;background:var(--teal);text-decoration:none}
 .live{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.live h3{margin-top:0}
+
+/* guided flow overlay (onboarding path, not a main page) */
+[hidden]{display:none!important}
+.flow-overlay{position:fixed;inset:0;z-index:50;background:rgba(15,58,107,.38);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto}
+.flow-card{background:var(--paper,#fbf7f2);width:min(1040px,100%);border-radius:var(--r-lg,22px);box-shadow:0 30px 80px rgba(15,58,107,.35);padding:22px 26px 28px;border:1px solid var(--line)}
+.flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.flow-head h2{margin:0}
+.flow-steps{margin:14px 0 18px}
+.flow-steps li button{all:unset;display:flex;align-items:center;gap:10px;cursor:pointer;color:inherit;font:inherit}
+.flow-steps li button:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:8px}
+.flow-open{width:100%;margin:0 0 12px;text-align:left;background:linear-gradient(135deg,var(--coral),#f08a73);color:#fff;border:0;border-radius:14px;padding:12px 14px;font-weight:700;display:flex;flex-direction:column;gap:2px;cursor:pointer;box-shadow:0 8px 20px rgba(232,101,79,.3)}
+.flow-open .nav-backend{color:rgba(255,255,255,.85)}
+.flow-body h2{display:none}
+@media (max-width:600px){.flow-overlay{padding:0}.flow-card{border-radius:0;min-height:100vh;padding:16px}}
+
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:12px 0 16px}
+.src-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-1);position:relative}
+.src-tile:hover{border-color:var(--teal)}
+.src-tile.sel{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,101,79,.18)}
+.src-tile:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.src-tile.off .src-name{color:var(--muted)}
+.src-name{font-weight:700;color:var(--navy)}.src-sub{font-size:12px;color:var(--muted)}
+.src-badge{font-style:normal;font-size:11px;margin-top:6px;align-self:flex-start;padding:2px 8px;border-radius:999px;background:rgba(19,168,154,.14);color:#0e8479}
+.src-tile.off .src-badge{background:rgba(15,58,107,.08);color:var(--muted)}

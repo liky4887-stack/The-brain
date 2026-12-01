@@ -68,7 +68,7 @@ function kpiCard(name, value, unit, series, foot, tone) {
 export function renderOverview(root, ctx) {
   const st = ctx.store.get(); const p = st.plan; clear(root);
   root.append(el("h2", {}, "Overview"));
-  if (!p) { root.append(empty("No plan yet. Load data (Data tab) and make a plan (Plan tab); every number here is recomputed from that plan.")); return; }
+  if (!p) { root.append(empty("No plan yet. Run the guided setup (load data, make a plan); every number here is recomputed from that plan."), el("button", { type: "button", id: "ov-start", onclick: () => ctx.go("connect") }, "Start guided setup")); return; }
   const s = daySeries(p), k = p.kpis || {}, ls = lineLoads(p), d = describeSolver(p.solver);
   const peak = ls.reduce((m, l) => (l.peakPct > m.peakPct ? l : m), { peakPct: 0, line: "–", peakDay: 0 });
   const avg = s.loadPct.length ? s.loadPct.reduce((a, b) => a + b, 0) / s.loadPct.length : 0;

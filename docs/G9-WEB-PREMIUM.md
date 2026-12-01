@@ -53,3 +53,12 @@ filters, export button and a blue "C" chip per changeover (clean/CIP cycles are 
 onboarding wizard on Data (Source, Ingest, Map and validate, Analyse, Live) with table bars from real row counts
 and a "plan is ready" card; CSV field-mapping view (header vs server schema, `mappingRows`, unit-tested);
 one small block per planned lot on the 3D map; nav icons and a validator-findings badge.
+
+## Update 3: structure rework (owner direction)
+Main app = ten sidebar pages (Home dashboard, Interventions, Strategy control, Audit trail, Lines and machines,
+Quality and food safety, Scheduling, Demand and output, Procurement, System limits). Load data, plan, certification
+and replan are no longer pages: they are a guided setup overlay (Connect, Ingest, Modeling and composition, Live,
+Replan), opened automatically when no data is loaded and from the sidebar button. Connect shows source tiles; only
+upload and the synthetic demo are available, the rest are shown "Needs setup", never "connected", no credential fields.
+Model assembly shows decision variables/constraints/rules as "not computed" (engine does not return them).
+Pages with no data (Audit trail, Quality, Procurement) show an honest "not computed" state. UI only.

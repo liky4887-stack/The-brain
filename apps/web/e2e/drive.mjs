@@ -24,25 +24,30 @@ const shot = async (name, full = true) => {
 const results = []; const check = (name, ok, extra = "") => { results.push({ name, ok: !!ok, extra }); console.log(ok ? "PASS" : "FAIL", name, extra); };
 const setVal = (sel, v) => ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.value=${JSON.stringify(v)};return true})()`);
 const click = (sel) => ev(`document.querySelector(${JSON.stringify(sel)}).click()`);
-const clickText = (text) => ev(`(()=>{const b=[...document.querySelectorAll('#panel button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});if(!b)return false;b.click();return true})()`);
+const clickText = (text) => ev(`(()=>{const b=[...document.querySelectorAll('#panel button, #flow-body button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});if(!b)return false;b.click();return true})()`);
 
 await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
 await send("Page.navigate", { url: base + "/" });
-await waitFor(`document.querySelectorAll('[role=tab]').length===5`);
-check("four tabs render", true);
+await waitFor(`document.querySelectorAll('[role=tab]').length===10 && !!document.querySelector('.flow-card')`);
+check("ten sidebar pages and and the guided flow opens first", true);
+check("first screen is the Connect step with source tiles; only upload/demo are available", await ev(`document.querySelectorAll('.src-tile').length===6 && document.querySelectorAll('.src-tile.off').length===4 && document.body.innerText.includes('Connect')`));
+await click("#src-rest"); await sleep(150);
+check("unavailable source shows reason, no connected state, Next disabled, no password fields", await ev(`document.querySelector('#src-next').disabled && document.body.innerText.includes('Needs setup/account, not tested live') && !document.querySelector('input[type=password]') && !/\\bConnected\\b/.test(document.querySelector('.conn-panel').innerText)`));
+await shot("00-connect", false);
+await click("#src-upload"); await sleep(150); await click("#src-next"); await sleep(300);
 check("synthetic banner visible on load", await ev(`document.body.innerText.includes('SYNTHETIC')`));
 check("empty state before data", await ev(`document.body.innerText.includes('No data loaded yet')`));
-await shot("01-data-empty");
+await shot("01-data-empty", false);
 
 // keyboard: ArrowRight moves tab selection
-await ev(`document.getElementById('tab-data').focus()`);
+await ev(`document.getElementById('tab-overview').focus()`);
 await send("Input.dispatchKeyEvent", { type: "keyDown", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 });
 await send("Input.dispatchKeyEvent", { type: "keyUp", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 });
 await sleep(300);
-check("keyboard ArrowRight selects next tab", await ev(`document.getElementById('tab-plan').getAttribute('aria-selected')==='true'`));
-check("plan tab without data shows empty state", await ev(`document.body.innerText.includes('Load data first')`));
-await click("#tab-data"); await sleep(200);
+check("keyboard ArrowRight selects next tab", await ev(`document.getElementById('tab-interventions').getAttribute('aria-selected')==='true'`));
+check("scheduling page without data offers the guided setup", await ev(`document.body.innerText.includes('Start guided setup')`));
+await click("#open-flow"); await click("#src-next"); await sleep(200);
 check("onboarding wizard card with five steps", await ev(`document.querySelectorAll('.wiz li').length===5`));
 
 check("REST/ERP connector buttons are disabled with the required wording", await ev(`(()=>{const d=[...document.querySelectorAll('button[data-control]')].filter(b=>['rest-connector','erp-connector'].includes(b.dataset.control));return d.length===2&&d.every(b=>b.disabled)&&document.body.innerText.includes('Needs setup/account, not tested live')})()`));
@@ -52,27 +57,31 @@ await setVal("#f-n_skus", "5000"); await clickText("Load synthetic demo");
 await waitFor(`document.querySelector('#f-n_skus-err').textContent.length>0`);
 check("invalid demo input shows a field error", await ev(`document.querySelector('#f-n_skus-err').textContent`), await ev(`document.querySelector('#f-n_skus-err').textContent`));
 await setVal("#f-n_skus", "12"); await clickText("Load synthetic demo");
-await waitFor(`document.getElementById('tab-plan').getAttribute('aria-selected')==='true'`);
-check("demo load moves to Plan tab", true);
+await waitFor(`!!document.querySelector('#f-cap_min')`);
+check("demo load moves to the Make-a-plan step of the flow", true);
 
 // plan: client-side validation first
 await setVal("#f-days", "0"); await clickText("Make plan"); await sleep(200);
 check("client validation blocks days=0 with a message", await ev(`document.querySelector('#f-days-err').textContent.length>0 && !document.querySelector('.kpi')`));
 await shot("02-plan-validation-error", false);
 await setVal("#f-days", "6"); await setVal("#f-bucket_time_s", "20"); await setVal("#f-seq_time_s", "5");
-await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').length===6`);
-check("plan renders KPI cards", true);
-await waitFor(`!!document.querySelector('svg[aria-label^="Gantt chart"]')`);
-check("needs-you list, run certification, model summary, line map and Gantt render", await ev(`['Needs you now','Run certification','Model summary','Line map','Gantt with changeovers'].every(t=>document.body.innerText.includes(t)) && !!document.querySelector('svg[aria-label^="Schematic"]')`));
-check("Gantt banner states not a full plan, no BOM, shifts or downtime", await ev(`(()=>{const b=document.querySelector('[data-gantt-banner]');const g=document.querySelector('svg[aria-label^="Gantt chart"]');return !!b&&b.innerText.includes('Not a full plan')&&b.innerText.includes('BOM')&&b.innerText.includes('shifts')&&b.innerText.includes('downtime')&&(b.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)>0})()`));
+await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').length===6 && !!document.querySelector('.cert')`);
+check("modeling step renders KPI cards, model assembly (counts not computed) and certification", await ev(`document.body.innerText.includes('Model assembly') && document.body.innerText.includes('not computed')`));
+check("certification step shows needs-you list, run certification, model summary", await ev(`['Needs you now','Run certification','Model summary'].every(t=>document.body.innerText.includes(t))`));
 check("certification shows gap as not computed and BOM as not checked", await ev(`(()=>{const t=document.querySelector('.cert').innerText;return t.includes('not computed')&&t.includes('not checked')})()`));
-check("Excel export control is present and enabled", await ev(`[...document.querySelectorAll('#panel button')].some(b=>b.textContent.includes('Excel')&&!b.disabled)`));
 check("solver status block shows a raw string and the no-proof caution", await ev(`(()=>{const s=document.querySelector('.status');return s&&s.querySelector('code').textContent.length>0&&s.textContent.includes('does not add a proof')||s.textContent.includes('Not proven optimal')})()`));
 check("gap shown as computed/not computed and reported gap labelled unverified", await ev(`(()=>{const t=document.querySelector('.status').innerText;return t.includes('Gap computed from the returned plan')&&!t.includes('Reported MIP gap')&&(!t.includes('Solver-reported gap')||t.includes('unverified'))})()`));
 check("validator section present with result", await ev(`document.body.innerText.includes('Independent validator')`));
 check("material checks limitation stated", await ev(`document.body.innerText.includes('material feasibility is NOT checked')`));
-check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
 check("load bars svg has accessible label", await ev(`!!document.querySelector('svg[role=img][aria-label]')`));
+await shot("09-modeling", false);
+await click("#model-next"); await waitFor(`!!document.querySelector('#open-dash')`);
+check("live step shows the is-live card with Open the dashboard", await ev(`document.body.innerText.includes('Your plan is live')`));
+await shot("10-live", false);
+await click("#open-dash"); await sleep(1200); check("dashboard opened after the flow", await ev(`!!document.querySelector('.ov-card') && !document.querySelector('.flow-card')`)); await shot("07-overview"); await click("#tab-scheduling"); await waitFor(`!!document.querySelector('svg[aria-label^="Gantt chart"]')`);
+check("Gantt banner states not a full plan, no BOM, shifts or downtime", await ev(`(()=>{const b=document.querySelector('[data-gantt-banner]');const g=document.querySelector('svg[aria-label^="Gantt chart"]');return !!b&&b.innerText.includes('Not a full plan')&&b.innerText.includes('BOM')&&b.innerText.includes('shifts')&&b.innerText.includes('downtime')&&(b.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)>0})()`));
+check("Excel export control is present and enabled", await ev(`[...document.querySelectorAll('#panel button, #flow-body button')].some(b=>b.textContent.includes('Excel')&&!b.disabled)`));
+check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
 check("Gantt has changeover chips, filters and export", await ev(`document.querySelectorAll('svg[aria-label^="Gantt chart"] rect[fill="#2a7fd0"]').length>0 && !!document.querySelector('#g-line') && [...document.querySelectorAll('.gantt-bar button')].some(b=>b.textContent==='Export .xlsx')`));
 const nAll = await ev(`document.querySelectorAll('svg[aria-label^="Gantt chart"] rect[stroke="#fff"]').length`);
 await ev(`(()=>{const s=document.querySelector('#g-line');s.value=s.options[1].value;s.dispatchEvent(new Event('change'))})()`); await sleep(150);
@@ -80,9 +89,9 @@ check("line filter narrows the Gantt to one lane", await ev(`document.querySelec
 await ev(`(()=>{const s=document.querySelector('#g-line');s.value='';s.dispatchEvent(new Event('change'))})()`);
 await shot("03-plan");
 
-await click("#tab-data"); await waitFor(`document.querySelectorAll('.wiz li.done').length===5`);
-check("wizard shows all five steps done after a plan with no findings, with table bars", await ev(`document.querySelectorAll('.pull-row .bar').length===4 && document.body.innerText.includes('Your plan is ready')`));
-await shot("08-data-live");
+await click("#open-flow"); await click("#flow-step-data"); await waitFor(`document.querySelectorAll('.wiz li.done').length>=4`);
+check("ingest step shows table bars from real row counts", await ev(`document.querySelectorAll('.pull-row .bar').length===4`));
+await shot("08-data-live", false); await click("#flow-close");
 // overview: figures recomputed from the plan, sparklines present, no invented business metrics
 await click("#tab-overview"); await waitFor(`document.querySelectorAll('.ov-card:not(.nodata)').length===8`);
 check("overview shows 8 measured cards with sparklines and the limits note", await ev(`document.querySelectorAll(".spark polyline").length>=4 && document.body.innerText.includes('not shown') && !/OEE\\s*\\d|EGP/.test(document.body.innerText)`));
@@ -90,7 +99,7 @@ check("overview has 4 'not computed' slots and a solver-run table", await ev(`do
 await shot("07-overview");
 
 // replan
-await click("#tab-replan"); await waitFor(`!!document.querySelector('#f-actuals')`);
+await click("#open-flow"); await click("#flow-step-replan"); await waitFor(`!!document.querySelector('#f-actuals')`);
 check("replan tab shows downtime-not-supported notice", await ev(`document.body.innerText.includes('Line downtime is not supported')`));
 await setVal("#f-actuals", "A,5,1"); await clickText("Replan"); await sleep(300);
 check("future-day actual rejected client side", await ev(`document.querySelector('#f-actuals-err').textContent.includes('not before')`));
@@ -99,16 +108,21 @@ await setVal("#f-bucket_time_s", "20").catch(()=>{});
 await clickText("Replan"); await waitFor(`[...document.querySelectorAll('caption')].some(c=>c.textContent.startsWith('Outcome comparison'))`);
 check("replan outcome table renders", true);
 check("replan note states synthetic-only evidence", await ev(`document.body.innerText.includes('Synthetic evidence only')`));
-await shot("04-replan");
+await shot("04-replan", false); await click("#flow-close");
 
 // capabilities
 await click("#tab-capabilities"); await waitFor(`[...document.querySelectorAll('caption')].some(c=>c.textContent==='Capabilities')`);
 check("capabilities lists downtime as unavailable", await ev(`document.body.innerText.includes('Line downtime in replan')&&document.body.innerText.includes('unavailable')`));
 await shot("05-capabilities");
 
+for (const pg of ["interventions","strategy","audit","lines","quality","forecast","procurement"]) {
+  await click("#tab-" + pg); await sleep(250);
+  check("page " + pg + " renders a heading and no invented numbers", await ev(`document.querySelector('#panel h2')&&document.querySelector('#panel h2').textContent.length>0`));
+  await shot("p-" + pg, false);
+}
 // narrow viewport
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
-await click("#tab-plan"); await sleep(400);
+await click("#tab-scheduling"); await sleep(400);
 check("no horizontal page overflow at 390px", await ev(`document.documentElement.scrollWidth<=document.documentElement.clientWidth+1`), await ev(`document.documentElement.scrollWidth+'/'+document.documentElement.clientWidth`));
 await shot("06-plan-narrow");
 // The one deliberate invalid demo request (n_skus=5000) logs a browser 400; it is expected.

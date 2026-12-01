@@ -1,6 +1,16 @@
 [
  {
-  "name": "four tabs render",
+  "name": "ten sidebar pages and and the guided flow opens first",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "first screen is the Connect step with source tiles; only upload/demo are available",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "unavailable source shows reason, no connected state, Next disabled, no password fields",
   "ok": true,
   "extra": ""
  },
@@ -20,7 +30,7 @@
   "extra": ""
  },
  {
-  "name": "plan tab without data shows empty state",
+  "name": "scheduling page without data offers the guided setup",
   "ok": true,
   "extra": ""
  },
@@ -40,7 +50,7 @@
   "extra": "must be between 2 and 60"
  },
  {
-  "name": "demo load moves to Plan tab",
+  "name": "demo load moves to the Make-a-plan step of the flow",
   "ok": true,
   "extra": ""
  },
@@ -50,27 +60,17 @@
   "extra": ""
  },
  {
-  "name": "plan renders KPI cards",
+  "name": "modeling step renders KPI cards, model assembly (counts not computed) and certification",
   "ok": true,
   "extra": ""
  },
  {
-  "name": "needs-you list, run certification, model summary, line map and Gantt render",
-  "ok": true,
-  "extra": ""
- },
- {
-  "name": "Gantt banner states not a full plan, no BOM, shifts or downtime",
+  "name": "certification step shows needs-you list, run certification, model summary",
   "ok": true,
   "extra": ""
  },
  {
   "name": "certification shows gap as not computed and BOM as not checked",
-  "ok": true,
-  "extra": ""
- },
- {
-  "name": "Excel export control is present and enabled",
   "ok": true,
   "extra": ""
  },
@@ -95,12 +95,32 @@
   "extra": ""
  },
  {
-  "name": "lots table present",
+  "name": "load bars svg has accessible label",
   "ok": true,
   "extra": ""
  },
  {
-  "name": "load bars svg has accessible label",
+  "name": "live step shows the is-live card with Open the dashboard",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "dashboard opened after the flow",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "Gantt banner states not a full plan, no BOM, shifts or downtime",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "Excel export control is present and enabled",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "lots table present",
   "ok": true,
   "extra": ""
  },
@@ -115,7 +135,7 @@
   "extra": ""
  },
  {
-  "name": "wizard shows all five steps done after a plan with no findings, with table bars",
+  "name": "ingest step shows table bars from real row counts",
   "ok": true,
   "extra": ""
  },
@@ -151,6 +171,41 @@
  },
  {
   "name": "capabilities lists downtime as unavailable",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page interventions renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page strategy renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page audit renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page lines renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page quality renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page forecast renders a heading and no invented numbers",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "page procurement renders a heading and no invented numbers",
   "ok": true,
   "extra": ""
  },

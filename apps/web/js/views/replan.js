@@ -9,7 +9,7 @@ const ctl = (id) => CONTROLS.find((c) => c.id === id);
 export function renderReplan(root, ctx) {
   const { api, store } = ctx; const st = store.get();
   clear(root); root.append(el("h2", {}, "Replan"), notice("replan", "warn"), notice("downtime", "warn"));
-  if (!st.plan) { root.append(empty("Make a plan first (Plan tab): replan continues from a planned horizon.")); return; }
+  if (!st.plan) { root.append(empty("Make a plan first (the Modeling step): replan continues from a planned horizon.")); return; }
   const req = st.plan.request; const state = controlState(ctl("run-replan"), st.capabilities);
   const msg = el("div", { class: "messages", "aria-live": "polite" });
   const form = el("form", { class: "card", novalidate: true },

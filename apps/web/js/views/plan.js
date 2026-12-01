@@ -50,10 +50,10 @@ export function loadBars(plan) {
   return { svg, rows };
 }
 
-export function renderPlan(root, ctx) {
+export function renderPlan(root, ctx, part = "make") {
   const { api, store } = ctx; const st = store.get();
-  clear(root); root.append(el("h2", {}, "Plan"), notice("status"));
-  if (!st.session || !st.session.loaded) { root.append(empty("Load data first (Data tab).")); return; }
+  clear(root); root.append(el("h2", {}, { make: "Make a plan", model: "Modeling and composition", cert: "Certification", schedule: "Scheduling" }[part]), part === "cert" || part === "model" ? notice("status") : null);
+  if (!st.session || !st.session.loaded) { root.append(empty("No data yet."), el("button", { type: "button", onclick: () => ctx.go("connect") }, "Start guided setup")); return; }
   const sess = st.session;
   const runState = controlState(ctl("run-plan"), st.capabilities);
   const msg = el("div", { class: "messages", "aria-live": "polite" });
@@ -75,17 +75,20 @@ export function renderPlan(root, ctx) {
     clear(msg).append(loading("Solving… this can take up to the time limits you set."));
     const r = await api.plan(v.value); btn.disabled = false; clear(msg);
     if (!r.ok) { showFieldErrors(form, r.error.fields); msg.append(errorBox(r.error)); return; }
-    store.set({ plan: r.data, replanResult: null }); renderPlan(root, ctx);
+    store.set({ plan: r.data, replanResult: null });
   });
-  root.append(form, msg);
+  if (part === "make" || part === "model") root.append(form, msg);
   const p = st.plan;
-  if (!p) { root.append(empty("No plan yet.")); return; }
-  root.append(needsYouList(p, sess), certTable(p), solverBlock(p.solver));
-  if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
+  if (!p) { root.append(empty("No plan yet."), part === "make" || part === "model" ? null : el("button", { type: "button", onclick: () => ctx.go("model") }, "Make a plan")); return; }
   const k = p.kpis || {};
   const cards = [["Setups", k.setups], ["Changeover min", k.changeover_minutes], ["Backlog units (end)", k.backlog_units_end],
     ["Backlog unit-days", k.backlog_unit_days], ["Late SKUs", p.late.total_late_skus], ["Validator findings", p.problems.length]];
   root.append(el("div", { class: "cards" }, cards.map(([n, v]) => el("div", { class: "kpi" }, el("b", {}, fmt(v)), el("span", {}, n)))));
+  if (part === "make") { root.append(el("p", { class: "ok" }, "Plan made."), el("button", { type: "button", onclick: () => ctx.go("cert") }, "Next: check the certification")); return; }
+  if (part === "cert" || part === "model") {
+  if (part === "model") root.append(el("section", { class: "card", "aria-label": "Model assembly" }, el("h3", {}, "Model assembly"), el("p", {}, "Decision variables, constraints and rules: not computed (the engine does not return these counts, so none are shown). The model summary below lists the tables and sizes that were read.")));
+  root.append(needsYouList(p, sess), certTable(p), solverBlock(p.solver));
+  if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
   // validator
   root.append(el("h3", {}, "Independent validator"),
     p.problems.length ? el("ul", { class: "findings" }, p.problems.map((x) => el("li", { class: "bad" }, x)))
@@ -94,6 +97,7 @@ export function renderPlan(root, ctx) {
   const { svg, rows } = loadBars(p);
   root.append(el("h3", {}, "Line load (measured minutes)"), rows.length ? el("div", { class: "chart-wrap" }, svg) : empty("No production assigned."),
     el("p", { class: "hint" }, "Amber part = changeover minutes; teal bar = total minutes used against the capacity input."));
+  root.append(part === "model" ? el("button", { type: "button", id: "model-next", onclick: () => ctx.go("live") }, "Next: go live") : el("button", { type: "button", onclick: () => ctx.go("replan") }, "Next: replan")); return; }
   root.append(el("h3", {}, "Line map"), lineMap(p));
   const xlsState = controlState(ctl("export-xlsx"), st.capabilities);
   const exportXlsx = xlsState.enabled ? async () => {

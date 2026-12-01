@@ -1,5 +1,6 @@
 import { el } from "../dom.js";
-import { fmt, table } from "./common.js";
+import { fmt, table, disabledControl } from "./common.js";
+import { controlState, CONTROLS } from "../features.js";
 import { modelSummary } from "../derive.js";
 
 // Header-by-header check of a chosen CSV against the server's schema. Pure: text in, rows out.
@@ -45,10 +46,53 @@ export function onboardingCard(ctx) {
         el("i", { class: "bar", role: "img", "aria-label": `${n}: ${fmt(v)} rows read` }, el("u", { style: `width:${Math.max(4, v / max * 100).toFixed(0)}%` }))))),
       el("p", { class: "hint" }, `Bars are relative to the largest table; every table shown is fully read. ${sess.findings.length} import finding(s).`));
   }
-  const live = plan ? (() => { const m = modelSummary(f, sess); return el("div", { class: "live" },
-      el("h3", {}, plan.problems.length === 0 ? "Your plan is ready and passed the independent validator" : "Your plan is ready; the validator has findings"),
-      el("div", { class: "summary-grid" }, [["rows in tables", m ? m.counts.reduce((a, [, v]) => a + v, 0) : 0], ["tables loaded", 4], ["lots planned", plan.assignments.length], ["validator findings", plan.problems.length]]
-        .map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))),
-      el("button", { type: "button", onclick: () => ctx.go("overview") }, "Open the overview")); })() : null;
-  return el("section", { class: "card wizard", "aria-label": "Onboarding" }, el("h3", {}, "Onboarding your data"), head, body, live);
+  return el("section", { class: "card wizard", "aria-label": "Onboarding" }, el("h3", {}, "Onboarding your data"), head, body);
+}
+
+// First screen of the guided setup: choose a source. Only the sources the server reports as available
+// can proceed; the rest are shown, selectable for their note, and never show a "connected" state.
+const SOURCES = [
+  { id: "upload", name: "Upload files", sub: "CSV tables", cap: "import-csv", glyph: "M12 16V4m0 0-4 4m4-4 4 4M5 20h14" },
+  { id: "demo", name: "Synthetic demo", sub: "generated plant", cap: "load-demo", glyph: "M4 17l5-5 4 4 7-8M4 20h16" },
+  { id: "rest", name: "REST API", sub: "pull from a URL", cap: "rest-connector", glyph: "M8 8l-4 4 4 4m8-8l4 4-4 4M14 5l-4 14" },
+  { id: "erp", name: "Odoo / SAP / MES", sub: "plant systems", cap: "erp-connector", glyph: "M4 5h16v5H4zM4 14h16v5H4z" },
+  { id: "db", name: "Database", sub: "SQL read access", cap: null, glyph: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 6c0 1.7 3.6 3 8 3s8-1.3 8-3" },
+  { id: "line", name: "Line signals", sub: "OPC UA / MQTT", cap: null, glyph: "M3 12h4l3-8 4 16 3-8h4" },
+];
+let pickedSource = "upload";
+export function connectView(root, ctx) {
+  const st = ctx.store.get(); const draw = () => { root.replaceChildren(); connectView(root, ctx); };
+  const cur = SOURCES.find((x) => x.id === pickedSource);
+  const ctl = cur.cap ? CONTROLS.find((c) => c.id === cur.cap) : null;
+  const state = ctl ? controlState(ctl, st.capabilities) : { enabled: false, reason: "Not built: no connector of this kind exists in this tool." };
+  const tiles = el("div", { class: "src-grid", role: "group", "aria-label": "Sources" }, SOURCES.map((x) => {
+    const ok = x.cap ? controlState(CONTROLS.find((c) => c.id === x.cap), st.capabilities).enabled : false;
+    return el("button", { type: "button", id: `src-${x.id}`, class: "src-tile" + (x.id === pickedSource ? " sel" : "") + (ok ? "" : " off"), "aria-pressed": String(x.id === pickedSource),
+      onclick: () => { pickedSource = x.id; draw(); } },
+      el("span", { class: "src-name" }, x.name), el("span", { class: "src-sub" }, x.sub), el("em", { class: "src-badge" }, ok ? "Available" : "Needs setup"));
+  }));
+  const panel = el("section", { class: "card conn-panel", "aria-label": "Connection" },
+    el("h3", {}, "Connection: " + cur.name),
+    state.enabled
+      ? [el("p", {}, cur.id === "upload" ? "You choose the table files on the next step. Nothing is uploaded to another service; they are read by the local engine only." : "Generates a labelled SYNTHETIC plant on this machine."),
+        el("p", { class: "hint" }, "No credentials are asked or stored. Status: nothing connected, nothing sent anywhere."),
+        el("button", { type: "button", id: "src-next", onclick: () => ctx.go("data") }, "Next: ingest and map")]
+      : [ctl ? disabledControl(ctl, state) : el("p", { class: "why" }, state.reason),
+        el("p", { class: "hint" }, "This source is not connected and not tested live. No credential fields are offered."),
+        el("button", { type: "button", id: "src-next", disabled: true, "aria-disabled": "true" }, "Next: ingest and map")]);
+  root.append(el("p", { class: "hint" }, "Step 1. Choose where the factory data comes from."), tiles, panel);
+}
+
+// Last guided step: the "is live" card. Counts come only from what the server returned.
+export function liveView(root, ctx) {
+  const st = ctx.store.get(), sess = st.session || {}, f = ctx.factory, plan = st.plan;
+  if (!plan) { root.append(el("p", { class: "hint" }, "Not live yet: make a plan in the Modeling step first.")); return; }
+  const m = modelSummary(f, sess);
+  root.append(el("section", { class: "card wizard live-card", "aria-label": "Live" },
+    el("h3", {}, plan.problems.length === 0 ? "Your plan is live and passed the independent validator" : "Your plan is live; the validator has findings"),
+    el("div", { class: "summary-grid" }, [["rows in tables", m ? m.counts.reduce((a, [, v]) => a + v, 0) : 0], ["tables loaded", 4], ["lots planned", plan.assignments.length], ["validator findings", plan.problems.length]]
+      .map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))),
+    el("p", { class: "hint" }, "Live here means a plan exists in this session and was checked. No connector is streaming data."),
+    el("button", { type: "button", id: "open-dash", onclick: () => ctx.go("overview") }, "Open the dashboard"),
+    el("button", { type: "button", class: "secondary", onclick: () => ctx.go("scheduling") }, "Open the scheduling view")));
 }
