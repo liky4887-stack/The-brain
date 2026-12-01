@@ -1,0 +1,61 @@
+{
+ "binding_line_days": [],
+ "near_binding_line_days_95pct": [
+  {
+   "line": "LINE-01",
+   "day": 0,
+   "used_min": 1390.48,
+   "capacity_min": 1440.0,
+   "slack_min": 49.52,
+   "production_min": 1150.48,
+   "changeover_min": 240.0,
+   "lots": 3
+  },
+  {
+   "line": "LINE-01",
+   "day": 1,
+   "used_min": 1381.76,
+   "capacity_min": 1440.0,
+   "slack_min": 58.24,
+   "production_min": 1261.76,
+   "changeover_min": 120.0,
+   "lots": 3
+  },
+  {
+   "line": "LINE-01",
+   "day": 2,
+   "used_min": 1409.64,
+   "capacity_min": 1440.0,
+   "slack_min": 30.36,
+   "production_min": 1409.64,
+   "changeover_min": 0.0,
+   "lots": 3
+  },
+  {
+   "line": "LINE-01",
+   "day": 4,
+   "used_min": 1376.43,
+   "capacity_min": 1440.0,
+   "slack_min": 63.57,
+   "production_min": 1346.43,
+   "changeover_min": 30.0,
+   "lots": 3
+  }
+ ],
+ "changeover_share_of_used_minutes": 0.0985876148373791,
+ "late_orders": [],
+ "findings": [],
+ "statements": [
+  "No line-day is full: capacity is not what limits this plan.",
+  "4 more line-day(s) are above 95% of capacity.",
+  "Changeovers use 9.9% of the minutes used.",
+  "Every order in the window is covered by its due day (replayed)."
+ ],
+ "basis": "replayed from records and returned assignments; measured, not solver output",
+ "not_covered": [
+  "BOM/material availability",
+  "calendars",
+  "line downtime",
+  "minute-level BOM precedence"
+ ]
+}

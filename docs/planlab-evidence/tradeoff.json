@@ -1,0 +1,515 @@
+{
+ "class": {
+  "data": "SYNTHETIC",
+  "seed": 5,
+  "days": 5,
+  "base_cap_min": 1440.0,
+  "bucket_time_limit_s": 20.0,
+  "sequencing_time_limit_s": 5.0,
+  "seq_num_workers": 1,
+  "code_sha": "299ac8296b9706b89dc1ac7ddee6094302d540f7",
+  "machine": "Linux x86_64",
+  "python": "3.10.12",
+  "cpu_count": 2,
+  "concurrency": 1,
+  "kpi_scale": "validator proxy at DEFAULT weights (common scale)"
+ },
+ "scenarios": [
+  {
+   "name": "base (default weights)",
+   "note": "engine defaults",
+   "input": {
+    "weights": {
+     "setup": 50.0,
+     "late": 1000.0,
+     "early": 0.001,
+     "energy": 0.0,
+     "safety_weight": 0.0
+    },
+    "cap_min": 1440.0,
+    "chg_allowance": 0.15,
+    "like_for_like_with_base": true
+   },
+   "solver": {
+    "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status_consistency": "consistent",
+    "sequencing_status": "ok",
+    "gap_from_returned_plan": "not computed",
+    "solver_reported_gap_unverified": 0.0
+   },
+   "kpis": {
+    "changeover_minutes": 1890.0,
+    "setups": 37,
+    "backlog_units_end": 8.185452315956354e-12,
+    "backlog_unit_days": 1.6370904631912708e-11,
+    "early_unit_days": 306840.00000000006,
+    "production_minutes": 17280.765041,
+    "energy_proxy": 17280.765041,
+    "proxy_cost": 2156.840000016371
+   },
+   "validator_problems": [],
+   "replay": {
+    "findings": [],
+    "late_orders": 0,
+    "crosscheck": {
+     "kpi_rows": [
+      {
+       "kpi": "changeover_minutes",
+       "replay": 1890.0,
+       "validator": 1890.0,
+       "match": true
+      },
+      {
+       "kpi": "setups",
+       "replay": 37,
+       "validator": 37,
+       "match": true
+      },
+      {
+       "kpi": "assignments",
+       "replay": 46,
+       "validator": 46,
+       "match": true
+      },
+      {
+       "kpi": "production_minutes",
+       "replay": 17280.765041000002,
+       "validator": 17280.765041,
+       "match": true
+      },
+      {
+       "kpi": "backlog_unit_days",
+       "replay": 1.6370904631912708e-11,
+       "validator": 1.6370904631912708e-11,
+       "match": true
+      },
+      {
+       "kpi": "early_unit_days",
+       "replay": 306840.00000000006,
+       "validator": 306840.00000000006,
+       "match": true
+      },
+      {
+       "kpi": "backlog_units_end",
+       "replay": 8.185452315956354e-12,
+       "validator": 8.185452315956354e-12,
+       "match": true
+      }
+     ],
+     "kpis_all_match": true,
+     "problem_verdict_agrees": true,
+     "replay_findings": 0,
+     "validator_problems": 0
+    }
+   },
+   "plan_hash": "d7a50eb77848ac09baed7e5019bab7c7db97683c7f0cd0c2ee41f7a90de685bc",
+   "wall_seconds": 2.38,
+   "delta_vs_base": {
+    "changeover_minutes": 0.0,
+    "setups": 0,
+    "backlog_units_end": 0.0,
+    "backlog_unit_days": 0.0,
+    "early_unit_days": 0.0,
+    "proxy_cost": 0.0
+   }
+  },
+  {
+   "name": "Sales first",
+   "note": "lateness 5x, changeover 0.4x",
+   "input": {
+    "weights": {
+     "setup": 20.0,
+     "late": 5000.0,
+     "early": 0.001,
+     "energy": 0.0,
+     "safety_weight": 0.0
+    },
+    "cap_min": 1440.0,
+    "chg_allowance": 0.15,
+    "like_for_like_with_base": true
+   },
+   "solver": {
+    "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status_consistency": "consistent",
+    "sequencing_status": "ok",
+    "gap_from_returned_plan": "not computed",
+    "solver_reported_gap_unverified": 0.0
+   },
+   "kpis": {
+    "changeover_minutes": 1650.0,
+    "setups": 38,
+    "backlog_units_end": 4.274625098332763e-11,
+    "backlog_unit_days": 6.093614501878619e-11,
+    "early_unit_days": 269455.83639029774,
+    "production_minutes": 17280.765041000002,
+    "energy_proxy": 17280.765041000002,
+    "proxy_cost": 2169.455836451234
+   },
+   "validator_problems": [],
+   "replay": {
+    "findings": [],
+    "late_orders": 0,
+    "crosscheck": {
+     "kpi_rows": [
+      {
+       "kpi": "changeover_minutes",
+       "replay": 1650.0,
+       "validator": 1650.0,
+       "match": true
+      },
+      {
+       "kpi": "setups",
+       "replay": 38,
+       "validator": 38,
+       "match": true
+      },
+      {
+       "kpi": "assignments",
+       "replay": 46,
+       "validator": 46,
+       "match": true
+      },
+      {
+       "kpi": "production_minutes",
+       "replay": 17280.765041000002,
+       "validator": 17280.765041000002,
+       "match": true
+      },
+      {
+       "kpi": "backlog_unit_days",
+       "replay": 6.093614501878619e-11,
+       "validator": 6.093614501878619e-11,
+       "match": true
+      },
+      {
+       "kpi": "early_unit_days",
+       "replay": 269455.83639029774,
+       "validator": 269455.83639029774,
+       "match": true
+      },
+      {
+       "kpi": "backlog_units_end",
+       "replay": 4.274625098332763e-11,
+       "validator": 4.274625098332763e-11,
+       "match": true
+      }
+     ],
+     "kpis_all_match": true,
+     "problem_verdict_agrees": true,
+     "replay_findings": 0,
+     "validator_problems": 0
+    }
+   },
+   "plan_hash": "62e9cb979a5db2279886203166657c5834f237bbfabc5b29dfb92e76d22f6b88",
+   "wall_seconds": 8.0,
+   "delta_vs_base": {
+    "changeover_minutes": -240.0,
+    "setups": 1,
+    "backlog_units_end": 3.456079866737127e-11,
+    "backlog_unit_days": 4.4565240386873484e-11,
+    "early_unit_days": -37384.163609702315,
+    "proxy_cost": 12.615836434863013
+   }
+  },
+  {
+   "name": "Production first",
+   "note": "changeover weight 8x",
+   "input": {
+    "weights": {
+     "setup": 400.0,
+     "late": 1000.0,
+     "early": 0.001,
+     "energy": 0.0,
+     "safety_weight": 0.0
+    },
+    "cap_min": 1440.0,
+    "chg_allowance": 0.15,
+    "like_for_like_with_base": true
+   },
+   "solver": {
+    "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status_consistency": "consistent",
+    "sequencing_status": "ok",
+    "gap_from_returned_plan": "not computed",
+    "solver_reported_gap_unverified": 0.0
+   },
+   "kpis": {
+    "changeover_minutes": 1890.0,
+    "setups": 37,
+    "backlog_units_end": 1.6370904631912708e-11,
+    "backlog_unit_days": 1.6370904631912708e-11,
+    "early_unit_days": 306840.0000000001,
+    "production_minutes": 17280.765041000002,
+    "energy_proxy": 17280.765041000002,
+    "proxy_cost": 2156.840000016371
+   },
+   "validator_problems": [],
+   "replay": {
+    "findings": [],
+    "late_orders": 0,
+    "crosscheck": {
+     "kpi_rows": [
+      {
+       "kpi": "changeover_minutes",
+       "replay": 1890.0,
+       "validator": 1890.0,
+       "match": true
+      },
+      {
+       "kpi": "setups",
+       "replay": 37,
+       "validator": 37,
+       "match": true
+      },
+      {
+       "kpi": "assignments",
+       "replay": 46,
+       "validator": 46,
+       "match": true
+      },
+      {
+       "kpi": "production_minutes",
+       "replay": 17280.765041000002,
+       "validator": 17280.765041000002,
+       "match": true
+      },
+      {
+       "kpi": "backlog_unit_days",
+       "replay": 1.6370904631912708e-11,
+       "validator": 1.6370904631912708e-11,
+       "match": true
+      },
+      {
+       "kpi": "early_unit_days",
+       "replay": 306840.0000000001,
+       "validator": 306840.0000000001,
+       "match": true
+      },
+      {
+       "kpi": "backlog_units_end",
+       "replay": 1.6370904631912708e-11,
+       "validator": 1.6370904631912708e-11,
+       "match": true
+      }
+     ],
+     "kpis_all_match": true,
+     "problem_verdict_agrees": true,
+     "replay_findings": 0,
+     "validator_problems": 0
+    }
+   },
+   "plan_hash": "687f18a805883d377ed9b8b5b082c9e187377d9402b6cb60a3b65d1c8d5b4011",
+   "wall_seconds": 2.2,
+   "delta_vs_base": {
+    "changeover_minutes": 0.0,
+    "setups": 0,
+    "backlog_units_end": 8.185452315956354e-12,
+    "backlog_unit_days": 0.0,
+    "early_unit_days": 5.820766091346741e-11,
+    "proxy_cost": 0.0
+   }
+  },
+  {
+   "name": "Warehouse first (low stock)",
+   "note": "earliness weight 5000x; stock held is a proxy only",
+   "input": {
+    "weights": {
+     "setup": 50.0,
+     "late": 1000.0,
+     "early": 5.0,
+     "energy": 0.0,
+     "safety_weight": 0.0
+    },
+    "cap_min": 1440.0,
+    "chg_allowance": 0.15,
+    "like_for_like_with_base": true
+   },
+   "solver": {
+    "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "status_consistency": "consistent",
+    "sequencing_status": "ok",
+    "gap_from_returned_plan": "not computed",
+    "solver_reported_gap_unverified": 0.0
+   },
+   "kpis": {
+    "changeover_minutes": 1230.0,
+    "setups": 55,
+    "backlog_units_end": 1.8690116121433675e-10,
+    "backlog_unit_days": 2.6147972675971687e-10,
+    "early_unit_days": 202567.43078804342,
+    "production_minutes": 17280.765040999995,
+    "energy_proxy": 17280.765040999995,
+    "proxy_cost": 2952.5674310495233
+   },
+   "validator_problems": [],
+   "replay": {
+    "findings": [],
+    "late_orders": 0,
+    "crosscheck": {
+     "kpi_rows": [
+      {
+       "kpi": "changeover_minutes",
+       "replay": 1230.0,
+       "validator": 1230.0,
+       "match": true
+      },
+      {
+       "kpi": "setups",
+       "replay": 55,
+       "validator": 55,
+       "match": true
+      },
+      {
+       "kpi": "assignments",
+       "replay": 60,
+       "validator": 60,
+       "match": true
+      },
+      {
+       "kpi": "production_minutes",
+       "replay": 17280.765041,
+       "validator": 17280.765040999995,
+       "match": true
+      },
+      {
+       "kpi": "backlog_unit_days",
+       "replay": 2.6147972675971687e-10,
+       "validator": 2.6147972675971687e-10,
+       "match": true
+      },
+      {
+       "kpi": "early_unit_days",
+       "replay": 202567.43078804342,
+       "validator": 202567.43078804342,
+       "match": true
+      },
+      {
+       "kpi": "backlog_units_end",
+       "replay": 1.8690116121433675e-10,
+       "validator": 1.8690116121433675e-10,
+       "match": true
+      }
+     ],
+     "kpis_all_match": true,
+     "problem_verdict_agrees": true,
+     "replay_findings": 0,
+     "validator_problems": 0
+    }
+   },
+   "plan_hash": "cbcc95f8eef5c6204da55ba2b0b221496f99d8b4715725ebbb2bca47cbe0323d",
+   "wall_seconds": 2.21,
+   "delta_vs_base": {
+    "changeover_minutes": -660.0,
+    "setups": 18,
+    "backlog_units_end": 1.787157088983804e-10,
+    "backlog_unit_days": 2.4510882212780416e-10,
+    "early_unit_days": -104272.56921195664,
+    "proxy_cost": 795.7274310331522
+   }
+  },
+  {
+   "name": "what-if: capacity -10%",
+   "note": "different input (capacity), not like-for-like",
+   "input": {
+    "weights": {
+     "setup": 50.0,
+     "late": 1000.0,
+     "early": 0.001,
+     "energy": 0.0,
+     "safety_weight": 0.0
+    },
+    "cap_min": 1296.0,
+    "chg_allowance": 0.15,
+    "like_for_like_with_base": false
+   },
+   "solver": {
+    "bucket_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "status_consistency": "not-checked",
+    "sequencing_status": "sequencing problems",
+    "gap_from_returned_plan": "not computed",
+    "solver_reported_gap_unverified": 1.1200353874889449e-05
+   },
+   "kpis": {
+    "changeover_minutes": 1410.0,
+    "setups": 37,
+    "backlog_units_end": 33223.90591898031,
+    "backlog_unit_days": 56043.90591898031,
+    "early_unit_days": 265149.82737739035,
+    "production_minutes": 15903.485493333328,
+    "energy_proxy": 15903.485493333328,
+    "proxy_cost": 56046021.068807684
+   },
+   "validator_problems": [],
+   "replay": {
+    "findings": [],
+    "late_orders": 5,
+    "crosscheck": {
+     "kpi_rows": [
+      {
+       "kpi": "changeover_minutes",
+       "replay": 1410.0,
+       "validator": 1410.0,
+       "match": true
+      },
+      {
+       "kpi": "setups",
+       "replay": 37,
+       "validator": 37,
+       "match": true
+      },
+      {
+       "kpi": "assignments",
+       "replay": 45,
+       "validator": 45,
+       "match": true
+      },
+      {
+       "kpi": "production_minutes",
+       "replay": 15903.48549333333,
+       "validator": 15903.485493333328,
+       "match": true
+      },
+      {
+       "kpi": "backlog_unit_days",
+       "replay": 56043.90591898031,
+       "validator": 56043.90591898031,
+       "match": true
+      },
+      {
+       "kpi": "early_unit_days",
+       "replay": 265149.82737739035,
+       "validator": 265149.82737739035,
+       "match": true
+      },
+      {
+       "kpi": "backlog_units_end",
+       "replay": 33223.90591898031,
+       "validator": 33223.90591898031,
+       "match": true
+      }
+     ],
+     "kpis_all_match": true,
+     "problem_verdict_agrees": true,
+     "replay_findings": 0,
+     "validator_problems": 0
+    }
+   },
+   "plan_hash": "084c065b88f604d5e2bc4a73963fa517a07778965a85d0d07b878e1d373c9378",
+   "wall_seconds": 20.49,
+   "delta_vs_base": {
+    "changeover_minutes": -480.0,
+    "setups": 0,
+    "backlog_units_end": 33223.9059189803,
+    "backlog_unit_days": 56043.905918980294,
+    "early_unit_days": -41690.17262260971,
+    "proxy_cost": 56043864.228807665
+   }
+  }
+ ],
+ "content_hash": "d9a7530f3cac754491e381b81c281ffcfa718ed6d81022853a789dea5254d0ad",
+ "not_modeled": [
+  "Finance / cash cycle: not modeled in the engine.",
+  "Warehouse capacity: not modeled; early unit-days is only a proxy for stock held.",
+  "Materials: BOM availability is not part of this comparison."
+ ]
+}

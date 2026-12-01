@@ -1,0 +1,56 @@
+{
+ "class": {
+  "data": "SYNTHETIC",
+  "seed": 5,
+  "days": 5,
+  "base_cap_min": 1440.0,
+  "bucket_time_limit_s": 20.0,
+  "sequencing_time_limit_s": 5.0,
+  "seq_num_workers": 1,
+  "code_sha": "299ac8296b9706b89dc1ac7ddee6094302d540f7",
+  "machine": "Linux x86_64",
+  "python": "3.10.12",
+  "cpu_count": 2,
+  "concurrency": 1,
+  "kpi_scale": "validator proxy at DEFAULT weights (common scale)"
+ },
+ "runs": {
+  "seq_num_workers_1": {
+   "runs": [
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "d7a50eb77848"
+    },
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "d7a50eb77848"
+    },
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "d7a50eb77848"
+    }
+   ],
+   "bucket_equal": true,
+   "plan_equal": true
+  },
+  "engine_default_workers": {
+   "runs": [
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "f3aebb098358"
+    },
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "34aa4f370544"
+    },
+    {
+     "bucket_hash": "4399d43cbba2",
+     "plan_hash": "34aa4f370544"
+    }
+   ],
+   "bucket_equal": true,
+   "plan_equal": false
+  }
+ },
+ "note": "3 solves each of the same input on this machine. Measured, not a guarantee; limit exits are not guaranteed repeatable."
+}

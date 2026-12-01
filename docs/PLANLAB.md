@@ -32,3 +32,11 @@ demo and the reproducibility tests use 1. Limit exits stay not guaranteed repeat
 Statuses are shown as the solver returned them. The gap from the returned plan is "not computed" (the
 window result does not carry the dual bound); the solver-reported gap is stored only as
 `solver_reported_gap_unverified` and is not used.
+
+## Evidence
+
+`docs/planlab-evidence/` was produced by `python -m brain_core.planlab --out docs/planlab-evidence --sha 299ac8296b9706b89dc1ac7ddee6094302d540f7`
+(the code commit; the evidence/docs commit that follows changes no code). Files: `tradeoff.{json,md}`, `explanation.json`,
+`runner_ups.{json,md}`, `replay.json`, `repro.json`, `exchange/` (fake samples in, plan export, work orders, import summary).
+Class: SYNTHETIC, generator seed 5 (3 lines, 40 SKUs, 5 days, utilization 0.8), 1440 min per line-day, bucket limit 20 s,
+sequencing limit 5 s, `seq_num_workers=1`, concurrency 1, machine Linux x86_64 / 2 CPUs, Python 3.10.12.

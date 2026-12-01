@@ -1,0 +1,16 @@
+{
+ "files": [
+  "README.txt",
+  "erp_materials.csv",
+  "erp_sales_orders.csv",
+  "erp_stock.csv",
+  "mes_changeovers.csv",
+  "mes_routings.csv",
+  "mes_work_centers.csv"
+ ],
+ "score": 100.0,
+ "findings": [],
+ "items": 40,
+ "demands": 70,
+ "export_schema_problems": []
+}

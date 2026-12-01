@@ -1,0 +1,78 @@
+{
+ "class": {
+  "data": "SYNTHETIC",
+  "seed": 5,
+  "days": 5,
+  "base_cap_min": 1440.0,
+  "bucket_time_limit_s": 20.0,
+  "sequencing_time_limit_s": 5.0,
+  "seq_num_workers": 1,
+  "code_sha": "299ac8296b9706b89dc1ac7ddee6094302d540f7",
+  "machine": "Linux x86_64",
+  "python": "3.10.12",
+  "cpu_count": 2,
+  "concurrency": 1,
+  "kpi_scale": "validator proxy at DEFAULT weights (common scale)"
+ },
+ "replay_kpis": {
+  "changeover_minutes": 1890.0,
+  "setups": 37,
+  "assignments": 46,
+  "production_minutes": 17280.765041000002,
+  "backlog_unit_days": 1.6370904631912708e-11,
+  "early_unit_days": 306840.00000000006,
+  "backlog_units_end": 8.185452315956354e-12
+ },
+ "findings": [],
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 1890.0,
+    "validator": 1890.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 37,
+    "validator": 37,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 46,
+    "validator": 46,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 17280.765041000002,
+    "validator": 17280.765041,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 1.6370904631912708e-11,
+    "validator": 1.6370904631912708e-11,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 306840.00000000006,
+    "validator": 306840.00000000006,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 8.185452315956354e-12,
+    "validator": 8.185452315956354e-12,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ },
+ "plan_hash": "d7a50eb77848ac09baed7e5019bab7c7db97683c7f0cd0c2ee41f7a90de685bc"
+}

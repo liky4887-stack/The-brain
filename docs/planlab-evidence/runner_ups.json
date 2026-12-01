@@ -1,0 +1,423 @@
+{
+ "report": {
+  "class": {
+   "data": "SYNTHETIC",
+   "seed": 5,
+   "days": 5,
+   "base_cap_min": 1440.0,
+   "bucket_time_limit_s": 20.0,
+   "sequencing_time_limit_s": 5.0,
+   "seq_num_workers": 1,
+   "code_sha": "299ac8296b9706b89dc1ac7ddee6094302d540f7",
+   "machine": "Linux x86_64",
+   "python": "3.10.12",
+   "cpu_count": 2,
+   "concurrency": 1,
+   "kpi_scale": "validator proxy at DEFAULT weights (common scale)"
+  },
+  "scenarios": [
+   {
+    "name": "base (default weights)",
+    "note": "",
+    "input": {
+     "weights": {
+      "setup": 50.0,
+      "late": 1000.0,
+      "early": 0.001,
+      "energy": 0.0,
+      "safety_weight": 0.0
+     },
+     "cap_min": 1440.0,
+     "chg_allowance": 0.15,
+     "like_for_like_with_base": true
+    },
+    "solver": {
+     "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "status_consistency": "consistent",
+     "sequencing_status": "ok",
+     "gap_from_returned_plan": "not computed",
+     "solver_reported_gap_unverified": 0.0
+    },
+    "kpis": {
+     "changeover_minutes": 1890.0,
+     "setups": 37,
+     "backlog_units_end": 8.185452315956354e-12,
+     "backlog_unit_days": 1.6370904631912708e-11,
+     "early_unit_days": 306840.00000000006,
+     "production_minutes": 17280.765041,
+     "energy_proxy": 17280.765041,
+     "proxy_cost": 2156.840000016371
+    },
+    "validator_problems": [],
+    "replay": {
+     "findings": [],
+     "late_orders": 0,
+     "crosscheck": {
+      "kpi_rows": [
+       {
+        "kpi": "changeover_minutes",
+        "replay": 1890.0,
+        "validator": 1890.0,
+        "match": true
+       },
+       {
+        "kpi": "setups",
+        "replay": 37,
+        "validator": 37,
+        "match": true
+       },
+       {
+        "kpi": "assignments",
+        "replay": 46,
+        "validator": 46,
+        "match": true
+       },
+       {
+        "kpi": "production_minutes",
+        "replay": 17280.765041000002,
+        "validator": 17280.765041,
+        "match": true
+       },
+       {
+        "kpi": "backlog_unit_days",
+        "replay": 1.6370904631912708e-11,
+        "validator": 1.6370904631912708e-11,
+        "match": true
+       },
+       {
+        "kpi": "early_unit_days",
+        "replay": 306840.00000000006,
+        "validator": 306840.00000000006,
+        "match": true
+       },
+       {
+        "kpi": "backlog_units_end",
+        "replay": 8.185452315956354e-12,
+        "validator": 8.185452315956354e-12,
+        "match": true
+       }
+      ],
+      "kpis_all_match": true,
+      "problem_verdict_agrees": true,
+      "replay_findings": 0,
+      "validator_problems": 0
+     }
+    },
+    "plan_hash": "d7a50eb77848ac09baed7e5019bab7c7db97683c7f0cd0c2ee41f7a90de685bc",
+    "wall_seconds": 2.17,
+    "delta_vs_base": {
+     "changeover_minutes": 0.0,
+     "setups": 0,
+     "backlog_units_end": 0.0,
+     "backlog_unit_days": 0.0,
+     "early_unit_days": 0.0,
+     "proxy_cost": 0.0
+    }
+   },
+   {
+    "name": "changeovers x4",
+    "note": "setup weight 4x default",
+    "input": {
+     "weights": {
+      "setup": 200.0,
+      "late": 1000.0,
+      "early": 0.001,
+      "energy": 0.0,
+      "safety_weight": 0.0
+     },
+     "cap_min": 1440.0,
+     "chg_allowance": 0.15,
+     "like_for_like_with_base": true
+    },
+    "solver": {
+     "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "status_consistency": "consistent",
+     "sequencing_status": "ok",
+     "gap_from_returned_plan": "not computed",
+     "solver_reported_gap_unverified": 0.0
+    },
+    "kpis": {
+     "changeover_minutes": 1890.0,
+     "setups": 37,
+     "backlog_units_end": 0.0,
+     "backlog_unit_days": 0.0,
+     "early_unit_days": 306840.0000000001,
+     "production_minutes": 17280.765041000002,
+     "energy_proxy": 17280.765041000002,
+     "proxy_cost": 2156.84
+    },
+    "validator_problems": [],
+    "replay": {
+     "findings": [],
+     "late_orders": 0,
+     "crosscheck": {
+      "kpi_rows": [
+       {
+        "kpi": "changeover_minutes",
+        "replay": 1890.0,
+        "validator": 1890.0,
+        "match": true
+       },
+       {
+        "kpi": "setups",
+        "replay": 37,
+        "validator": 37,
+        "match": true
+       },
+       {
+        "kpi": "assignments",
+        "replay": 46,
+        "validator": 46,
+        "match": true
+       },
+       {
+        "kpi": "production_minutes",
+        "replay": 17280.765041,
+        "validator": 17280.765041000002,
+        "match": true
+       },
+       {
+        "kpi": "backlog_unit_days",
+        "replay": 0.0,
+        "validator": 0.0,
+        "match": true
+       },
+       {
+        "kpi": "early_unit_days",
+        "replay": 306840.0000000001,
+        "validator": 306840.0000000001,
+        "match": true
+       },
+       {
+        "kpi": "backlog_units_end",
+        "replay": 0.0,
+        "validator": 0.0,
+        "match": true
+       }
+      ],
+      "kpis_all_match": true,
+      "problem_verdict_agrees": true,
+      "replay_findings": 0,
+      "validator_problems": 0
+     }
+    },
+    "plan_hash": "50e1836ce4fab2a5fc542af489929cf0a2977839aa67ba922b9a2068ff4d51c6",
+    "wall_seconds": 1.95,
+    "delta_vs_base": {
+     "changeover_minutes": 0.0,
+     "setups": 0,
+     "backlog_units_end": -8.185452315956354e-12,
+     "backlog_unit_days": -1.6370904631912708e-11,
+     "early_unit_days": 5.820766091346741e-11,
+     "proxy_cost": -1.6370904631912708e-08
+    }
+   },
+   {
+    "name": "lateness x0.2",
+    "note": "lateness weight 0.2x default",
+    "input": {
+     "weights": {
+      "setup": 50.0,
+      "late": 200.0,
+      "early": 0.001,
+      "energy": 0.0,
+      "safety_weight": 0.0
+     },
+     "cap_min": 1440.0,
+     "chg_allowance": 0.15,
+     "like_for_like_with_base": true
+    },
+    "solver": {
+     "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "status_consistency": "consistent",
+     "sequencing_status": "ok",
+     "gap_from_returned_plan": "not computed",
+     "solver_reported_gap_unverified": 0.0
+    },
+    "kpis": {
+     "changeover_minutes": 1890.0,
+     "setups": 37,
+     "backlog_units_end": 1.2732925824820995e-11,
+     "backlog_unit_days": 1.2732925824820995e-11,
+     "early_unit_days": 306840.0,
+     "production_minutes": 17280.765041,
+     "energy_proxy": 17280.765041,
+     "proxy_cost": 2156.840000012733
+    },
+    "validator_problems": [],
+    "replay": {
+     "findings": [],
+     "late_orders": 0,
+     "crosscheck": {
+      "kpi_rows": [
+       {
+        "kpi": "changeover_minutes",
+        "replay": 1890.0,
+        "validator": 1890.0,
+        "match": true
+       },
+       {
+        "kpi": "setups",
+        "replay": 37,
+        "validator": 37,
+        "match": true
+       },
+       {
+        "kpi": "assignments",
+        "replay": 46,
+        "validator": 46,
+        "match": true
+       },
+       {
+        "kpi": "production_minutes",
+        "replay": 17280.765041,
+        "validator": 17280.765041,
+        "match": true
+       },
+       {
+        "kpi": "backlog_unit_days",
+        "replay": 1.2732925824820995e-11,
+        "validator": 1.2732925824820995e-11,
+        "match": true
+       },
+       {
+        "kpi": "early_unit_days",
+        "replay": 306840.0,
+        "validator": 306840.0,
+        "match": true
+       },
+       {
+        "kpi": "backlog_units_end",
+        "replay": 1.2732925824820995e-11,
+        "validator": 1.2732925824820995e-11,
+        "match": true
+       }
+      ],
+      "kpis_all_match": true,
+      "problem_verdict_agrees": true,
+      "replay_findings": 0,
+      "validator_problems": 0
+     }
+    },
+    "plan_hash": "9487283058a66900c6d469d7c26850f8308bde48b7a36d83132ecf97087cd505",
+    "wall_seconds": 3.54,
+    "delta_vs_base": {
+     "changeover_minutes": 0.0,
+     "setups": 0,
+     "backlog_units_end": 4.547473508864641e-12,
+     "backlog_unit_days": -3.637978807091713e-12,
+     "early_unit_days": -5.820766091346741e-11,
+     "proxy_cost": -3.637978807091713e-09
+    }
+   },
+   {
+    "name": "capacity +10%",
+    "note": "capacity raised 10% (different input, what-if)",
+    "input": {
+     "weights": {
+      "setup": 50.0,
+      "late": 1000.0,
+      "early": 0.001,
+      "energy": 0.0,
+      "safety_weight": 0.0
+     },
+     "cap_min": 1584.0000000000002,
+     "chg_allowance": 0.15,
+     "like_for_like_with_base": false
+    },
+    "solver": {
+     "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+     "status_consistency": "consistent",
+     "sequencing_status": "ok",
+     "gap_from_returned_plan": "not computed",
+     "solver_reported_gap_unverified": 0.0
+    },
+    "kpis": {
+     "changeover_minutes": 1230.0,
+     "setups": 37,
+     "backlog_units_end": 5.4569682106375694e-12,
+     "backlog_unit_days": 5.4569682106375694e-12,
+     "early_unit_days": 284130.0,
+     "production_minutes": 17280.765040999995,
+     "energy_proxy": 17280.765040999995,
+     "proxy_cost": 2134.130000005457
+    },
+    "validator_problems": [],
+    "replay": {
+     "findings": [],
+     "late_orders": 0,
+     "crosscheck": {
+      "kpi_rows": [
+       {
+        "kpi": "changeover_minutes",
+        "replay": 1230.0,
+        "validator": 1230.0,
+        "match": true
+       },
+       {
+        "kpi": "setups",
+        "replay": 37,
+        "validator": 37,
+        "match": true
+       },
+       {
+        "kpi": "assignments",
+        "replay": 42,
+        "validator": 42,
+        "match": true
+       },
+       {
+        "kpi": "production_minutes",
+        "replay": 17280.765040999995,
+        "validator": 17280.765040999995,
+        "match": true
+       },
+       {
+        "kpi": "backlog_unit_days",
+        "replay": 5.4569682106375694e-12,
+        "validator": 5.4569682106375694e-12,
+        "match": true
+       },
+       {
+        "kpi": "early_unit_days",
+        "replay": 284130.0,
+        "validator": 284130.0,
+        "match": true
+       },
+       {
+        "kpi": "backlog_units_end",
+        "replay": 5.4569682106375694e-12,
+        "validator": 5.4569682106375694e-12,
+        "match": true
+       }
+      ],
+      "kpis_all_match": true,
+      "problem_verdict_agrees": true,
+      "replay_findings": 0,
+      "validator_problems": 0
+     }
+    },
+    "plan_hash": "ead865ec2097d69944c190eb11d1e8037aee1c97a166736d9faa550ee68a0a8f",
+    "wall_seconds": 2.15,
+    "delta_vs_base": {
+     "changeover_minutes": -660.0,
+     "setups": 0,
+     "backlog_units_end": -2.7284841053187847e-12,
+     "backlog_unit_days": -1.0913936421275139e-11,
+     "early_unit_days": -22710.00000000006,
+     "proxy_cost": -22.710000010913973
+    }
+   }
+  ],
+  "content_hash": "5c28ad4e3ff5f424ba12ec2b8fda05aa4e9e8270222389709d93e5d5b251512c"
+ },
+ "ranking_like_for_like": [
+  "changeovers x4",
+  "lateness x0.2",
+  "base (default weights)"
+ ],
+ "what_if_different_input": [
+  "capacity +10%"
+ ],
+ "note": "Ranking is by validator proxy cost at default weights, among scenarios with the same capacity. 'Runner-up' = best measured alternative within the time limits, not a proven second best."
+}
