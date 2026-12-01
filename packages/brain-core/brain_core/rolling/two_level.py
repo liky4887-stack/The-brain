@@ -268,7 +268,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      mat_cap: dict | None = None,
                      lab_cap: dict | None = None,
                      shelf_days: dict | None = None,
-                     link_bom: bool = False
+                     link_bom: bool = False,
+                     bom_lead_days: int = 0
                      ) -> tuple[MIP, dict]:
     """Assemble the level-1 MIP over [horizon_start, +days).
 
@@ -310,6 +311,10 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     # production to the consumption of every modelled parent. Default
     # off: with link_bom False, inter is empty and planned == active,
     # leaving the model bit-identical.
+    if bom_lead_days < 0:
+        raise ValueError("bom_lead_days must be >= 0")
+    if bom_lead_days and not link_bom:
+        raise ValueError("bom_lead_days requires link_bom")
     inter: list[str] = []
     req_bom: dict[str, float] = {}
     parents: dict = {}
@@ -557,20 +562,25 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                         "shelf-life stock bound")
     # F3 stage 2: per-intermediate material balance, cumulative per day:
     # production of I up to t + opening stock >= consumption of I by
-    # every modelled parent up to t. Same-day consumption is allowed
-    # (no cross-day lead time in the records). Parents without
-    # variables (no demand chain reaching them) are not modelled and
-    # consume nothing here.
+    # every modelled parent up to t + bom_lead_days. Stage 3c (opt-in,
+    # default 0 = bit-identical): a positive lead makes the bucket plan
+    # intermediates at least that many days before their consumption,
+    # so the sequencing level can serve parents from stock instead of
+    # physically impossible same-day produce+consume mixes (measured
+    # need: SET1 2026-12-01, 6000 units honestly unproducible without
+    # it). Parents without variables (no demand chain reaching them)
+    # are not modelled and consume nothing here.
     if link_bom:
         for i in inter:
             for t in range(days):
                 ent = [(xidx[(i, tau, l)], 1.0)
                        for tau in range(t + 1) for l in sku[i][1]]
+                thr = min(days, t + 1 + bom_lead_days)
                 for p, ratio in parents.get(i, []):
                     if p not in active_set and p not in inter:
                         continue
                     ent += [(xidx[(p, tau, l)], -ratio)
-                            for tau in range(t + 1) for l in sku[p][1]
+                            for tau in range(thr) for l in sku[p][1]
                             if (p, tau, l) in xidx]
                 add_row(ent, "G", -inv0.get(i, 0.0), "bom balance")
     lb = np.zeros(n_vars)
@@ -615,7 +625,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                   mat_cap: dict | None = None,
                   lab_cap: dict | None = None,
                   shelf_days: dict | None = None,
-                  link_bom: bool = False
+                  link_bom: bool = False,
+                  bom_lead_days: int = 0
                   ) -> BucketResult:
     """Level 1 solve; objective recomputed from the assignment.
 
@@ -629,7 +640,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                                  chg_allowance, inv0, extra_due_day0,
                                  cap_override, weights, unit_cost_extra,
                                  mat_cap=mat_cap, lab_cap=lab_cap,
-                                 shelf_days=shelf_days, link_bom=link_bom)
+                                 shelf_days=shelf_days, link_bom=link_bom,
+                                 bom_lead_days=bom_lead_days)
     if not maps["active"]:
         return BucketResult("no-demand", 0.0, 0.0, {}, maps["skipped"], 0, 0)
     res = solve_mip(mip, time_limit_s=time_limit_s, mip_rel_gap=0.0,
@@ -1250,7 +1262,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                  cap_override: dict | None = None,
                  weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                  seq_num_workers: int | None = None,
-                 link_bom: bool = False
+                 link_bom: bool = False,
+                 bom_lead_days: int = 0
                  ) -> WindowPlan:
     """One window: buckets -> sequencing -> independent validation.
 
@@ -1259,12 +1272,14 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     enforces intermediate-before-parent order at the minute level
     (stage 3b, see _build_day_model), and the validator measures the
     resulting start times (stage 3a findings become measured checks
-    when lots carry start_min).
+    when lots carry start_min). bom_lead_days (stage 3c, opt-in,
+    default 0 = unchanged) makes the bucket plan intermediates ahead
+    of consumption; requires link_bom.
     """
     bucket = solve_buckets(factory, horizon_start, days, cap_min,
                            chg_allowance, bucket_time_s, inv0,
                            extra_due_day0, cap_override, weights,
-                           link_bom=link_bom)
+                           link_bom=link_bom, bom_lead_days=bom_lead_days)
     if bucket.objective is None:
         return WindowPlan(horizon_start, days, [], bucket,
                           f"bucket-level failed: {bucket.status}",

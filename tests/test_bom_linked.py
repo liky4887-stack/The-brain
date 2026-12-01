@@ -118,3 +118,52 @@ def test_cyclic_bom_raises():
                                                        quantity=-1))
     with pytest.raises(ValueError):
         build_bucket_mip(f, H0, 3, CAP, CHG, link_bom=True)
+
+
+def test_lead_zero_is_bit_identical():
+    # stage 3c: explicit bom_lead_days=0 under link_bom must not
+    # change the model
+    f = two_level_factory([dem("D1", "A", 1, 80)])
+    z0, _ = build_bucket_mip(f, H0, 3, CAP, CHG, link_bom=True)
+    z1, _ = build_bucket_mip(f, H0, 3, CAP, CHG, link_bom=True,
+                             bom_lead_days=0)
+    assert _mip_digest(z0) == _mip_digest(z1)
+
+
+def test_lead_requires_link_bom():
+    f = two_level_factory([dem("D1", "A", 1, 80)])
+    with pytest.raises(ValueError, match="requires link_bom"):
+        build_bucket_mip(f, H0, 3, CAP, CHG, bom_lead_days=1)
+
+
+def test_lead_one_plans_intermediate_a_day_early():
+    # A due day 1 needs 160 of I; with lead 1 the I must exist a day
+    # before its consumption. Measured on this fixture (CAP 100):
+    # lead 0 produces A on day 1 with its I the same day; lead 1
+    # produces NO A on day 1 (day-0 capacity is exhausted, so the
+    # model pays one day of lateness instead) and no I on day 2.
+    # Day-0 consumption is covered by day-0 production in both cases:
+    # nothing exists before the horizon, the standard boundary.
+    f = two_level_factory([dem("D1", "A", 1, 80)])
+    r0 = solve_buckets(f, H0, 3, CAP, CHG, link_bom=True)
+    a0 = {t: q for (s, t, l), q in r0.qty.items() if s == "A"}
+    i0 = {t: q for (s, t, l), q in r0.qty.items() if s == "I"}
+    assert a0.get(1, 0.0) > 0 and i0.get(1, 0.0) > 0
+    r1 = solve_buckets(f, H0, 3, CAP, CHG, link_bom=True,
+                       bom_lead_days=1)
+    assert r1.status.startswith("Optimization terminated")
+    i1 = {t: q for (s, t, l), q in r1.qty.items() if s == "I"}
+    a1 = {t: q for (s, t, l), q in r1.qty.items() if s == "A"}
+    assert a1.get(1, 0.0) == 0.0 and 2 not in i1
+    for day in range(3):
+        ci = sum(q for t, q in i1.items() if t <= day)
+        ca = sum(q for t, q in a1.items() if t <= day + 1)
+        assert ci >= 2.0 * ca - 1e-6
+
+
+def test_lead_one_with_stock_needs_no_production():
+    f = two_level_factory([dem("D1", "A", 1, 80)])
+    r = solve_buckets(f, H0, 3, CAP, CHG, inv0={"I": 160},
+                      link_bom=True, bom_lead_days=1)
+    assert r.status.startswith("Optimization terminated")
+    assert all(s != "I" for (s, t, l) in r.qty)
