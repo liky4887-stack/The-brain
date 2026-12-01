@@ -1,0 +1,99 @@
+// End-to-end check of the real UI in headless Chrome against the real server.
+// No dependencies (Node 22 global WebSocket + Chrome DevTools Protocol).
+// Usage: node e2e/drive.mjs <base-url> <chrome-debug-port> <out-dir>
+import { writeFileSync, mkdirSync } from "node:fs";
+const [base, port, out] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let target;
+for (let i = 0; i < 50 && !target; i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch { await sleep(200); } }
+const ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
+let id = 0; const pending = new Map(); const errors = [];
+ws.onmessage = (m) => { const d = JSON.parse(m.data);
+  if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); }
+  if (d.method === "Runtime.exceptionThrown") errors.push(JSON.stringify(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text));
+  if (d.method === "Log.entryAdded" && d.params.entry.level === "error") errors.push(d.params.entry.text + " " + (d.params.entry.url || "")); };
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (expr) => { const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result.result.value; };
+const waitFor = async (expr, ms = 120000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await ev(expr)) return true; await sleep(150); } throw new Error("timeout waiting for: " + expr); };
+const shot = async (name, full = true) => {
+  let params = { format: "png" };
+  if (full) { const m = await send("Page.getLayoutMetrics"); const h = Math.ceil(m.result.cssContentSize.height); const w = Math.ceil(m.result.cssContentSize.width);
+    params = { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(h, 4000), scale: 1 } }; }
+  const r = await send("Page.captureScreenshot", params); writeFileSync(`${out}/${name}.png`, Buffer.from(r.result.data, "base64")); };
+const results = []; const check = (name, ok, extra = "") => { results.push({ name, ok: !!ok, extra }); console.log(ok ? "PASS" : "FAIL", name, extra); };
+const setVal = (sel, v) => ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});e.value=${JSON.stringify(v)};return true})()`);
+const click = (sel) => ev(`document.querySelector(${JSON.stringify(sel)}).click()`);
+const clickText = (text) => ev(`(()=>{const b=[...document.querySelectorAll('#panel button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});if(!b)return false;b.click();return true})()`);
+
+await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
+await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
+await send("Page.navigate", { url: base + "/" });
+await waitFor(`document.querySelectorAll('[role=tab]').length===4`);
+check("four tabs render", true);
+check("synthetic banner visible on load", await ev(`document.body.innerText.includes('SYNTHETIC')`));
+check("empty state before data", await ev(`document.body.innerText.includes('No data loaded yet')`));
+await shot("01-data-empty");
+
+// keyboard: ArrowRight moves tab selection
+await ev(`document.getElementById('tab-data').focus()`);
+await send("Input.dispatchKeyEvent", { type: "keyDown", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 });
+await send("Input.dispatchKeyEvent", { type: "keyUp", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 });
+await sleep(300);
+check("keyboard ArrowRight selects next tab", await ev(`document.getElementById('tab-plan').getAttribute('aria-selected')==='true'`));
+check("plan tab without data shows empty state", await ev(`document.body.innerText.includes('Load data first')`));
+await click("#tab-data"); await sleep(200);
+
+check("REST/ERP connector buttons are disabled with the required wording", await ev(`(()=>{const d=[...document.querySelectorAll('button[data-control]')].filter(b=>['rest-connector','erp-connector'].includes(b.dataset.control));return d.length===2&&d.every(b=>b.disabled)&&document.body.innerText.includes('Needs setup/account, not tested live')})()`));
+
+// invalid demo input -> server error shown next to field
+await setVal("#f-n_skus", "5000"); await clickText("Load synthetic demo");
+await waitFor(`document.querySelector('#f-n_skus-err').textContent.length>0`);
+check("invalid demo input shows a field error", await ev(`document.querySelector('#f-n_skus-err').textContent`), await ev(`document.querySelector('#f-n_skus-err').textContent`));
+await setVal("#f-n_skus", "12"); await clickText("Load synthetic demo");
+await waitFor(`document.getElementById('tab-plan').getAttribute('aria-selected')==='true'`);
+check("demo load moves to Plan tab", true);
+
+// plan: client-side validation first
+await setVal("#f-days", "0"); await clickText("Make plan"); await sleep(200);
+check("client validation blocks days=0 with a message", await ev(`document.querySelector('#f-days-err').textContent.length>0 && !document.querySelector('.kpi')`));
+await shot("02-plan-validation-error", false);
+await setVal("#f-days", "6"); await setVal("#f-bucket_time_s", "20"); await setVal("#f-seq_time_s", "5");
+await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').length===6`);
+check("plan renders KPI cards", true);
+check("solver status block shows a raw string and the no-proof caution", await ev(`(()=>{const s=document.querySelector('.status');return s&&s.querySelector('code').textContent.length>0&&s.textContent.includes('does not add a proof')||s.textContent.includes('Not proven optimal')})()`));
+check("gap shown as computed/not computed and reported gap labelled unverified", await ev(`(()=>{const t=document.querySelector('.status').innerText;return t.includes('Gap computed from the returned plan')&&!t.includes('Reported MIP gap')&&(!t.includes('Solver-reported gap')||t.includes('unverified'))})()`));
+check("validator section present with result", await ev(`document.body.innerText.includes('Independent validator')`));
+check("material checks limitation stated", await ev(`document.body.innerText.includes('material feasibility is NOT checked')`));
+check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
+check("load bars svg has accessible label", await ev(`!!document.querySelector('svg[role=img][aria-label]')`));
+await shot("03-plan");
+
+// replan
+await click("#tab-replan"); await waitFor(`!!document.querySelector('#f-actuals')`);
+check("replan tab shows downtime-not-supported notice", await ev(`document.body.innerText.includes('Line downtime is not supported')`));
+await setVal("#f-actuals", "A,5,1"); await clickText("Replan"); await sleep(300);
+check("future-day actual rejected client side", await ev(`document.querySelector('#f-actuals-err').textContent.includes('not before')`));
+await setVal("#f-actuals", ""); await clickText("Fill with 50% of the planned quantities (test scenario)");
+await setVal("#f-bucket_time_s", "20").catch(()=>{});
+await clickText("Replan"); await waitFor(`[...document.querySelectorAll('caption')].some(c=>c.textContent.startsWith('Outcome comparison'))`);
+check("replan outcome table renders", true);
+check("replan note states synthetic-only evidence", await ev(`document.body.innerText.includes('Synthetic evidence only')`));
+await shot("04-replan");
+
+// capabilities
+await click("#tab-capabilities"); await waitFor(`[...document.querySelectorAll('caption')].some(c=>c.textContent==='Capabilities')`);
+check("capabilities lists downtime as unavailable", await ev(`document.body.innerText.includes('Line downtime in replan')&&document.body.innerText.includes('unavailable')`));
+await shot("05-capabilities");
+
+// narrow viewport
+await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
+await click("#tab-plan"); await sleep(400);
+check("no horizontal page overflow at 390px", await ev(`document.documentElement.scrollWidth<=document.documentElement.clientWidth+1`), await ev(`document.documentElement.scrollWidth+'/'+document.documentElement.clientWidth`));
+await shot("06-plan-narrow");
+// The one deliberate invalid demo request (n_skus=5000) logs a browser 400; it is expected.
+const unexpected = errors.filter((e) => !(e.includes("status of 400") && e.includes("/api/data/demo")));
+check("no unexpected console/runtime errors", unexpected.length === 0, unexpected.join(" | "));
+writeFileSync(`${out}/e2e-results.json`, JSON.stringify(results, null, 1));
+const bad = results.filter((r) => !r.ok); console.log(`${results.length - bad.length}/${results.length} passed`);
+ws.close(); process.exit(bad.length ? 1 : 0);
