@@ -1,0 +1,98 @@
+{
+ "run": "M-204-B1s-r1",
+ "system": "B1s",
+ "cls": "M",
+ "seed": 204,
+ "rep": 1,
+ "budget_s": 120.0,
+ "instance_digest": "c7b6e818981be3f2b4f94e17747308c136563f26fe17b21ef02cc875cb979cde",
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "machine": "2 vCPU sandbox (env.json)",
+ "label": "SYNTHETIC",
+ "error": null,
+ "wall_s": 120.13990250600011,
+ "peak_rss_mb": 698.18359375,
+ "over_budget": false,
+ "build_s": 0.13931617399998686,
+ "n_vars": 24003,
+ "n_rows": 23870,
+ "status": "scipy status=1: Time limit reached. (HiGHS Status 13: Time limit reached)",
+ "threads": "not settable through scipy.optimize.milp (HiGHS default)",
+ "random_seed": "not settable through scipy.optimize.milp",
+ "time_limit_s": 119.86068382600001,
+ "solver_gap": 0.9999963481106674,
+ "objective": 174844146.92011356,
+ "has_plan": true,
+ "valid": true,
+ "validator_problems": [],
+ "n_problems": 0,
+ "kpis": {
+  "proxy_cost": 174843996.9201135,
+  "setups": 37,
+  "changeover_minutes": 630.0,
+  "backlog_unit_days": 174841.53947167774,
+  "early_unit_days": 607448.4357545886,
+  "backlog_units_end": 45679.73769747865
+ },
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 630.0,
+    "validator": 630.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 37,
+    "validator": 37,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 45,
+    "validator": 45,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 23968.512417699996,
+    "validator": 23968.512417699996,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 174841.53947167774,
+    "validator": 174841.53947167774,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 607448.4357545886,
+    "validator": 607448.4357545886,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 45679.73769747865,
+    "validator": 45679.73769747865,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ }
+}
