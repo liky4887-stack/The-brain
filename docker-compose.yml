@@ -1,0 +1,10 @@
+# Local only. No secrets, no external services, no env files.
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"   # published to the host's loopback only
+  tests:
+    build: .
+    profiles: ["test"]          # docker compose --profile test run --rm tests
+    command: ["python", "-m", "pytest", "tests/test_web_api.py", "tests/test_web_frontend.py", "tests/test_planlab.py", "-q"]
