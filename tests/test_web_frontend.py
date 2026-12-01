@@ -52,3 +52,10 @@ def test_js_unit_tests_pass():
     r = subprocess.run(["node", "--test", *files], capture_output=True,
                        text=True, timeout=120)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+
+
+def test_ui_never_labels_reported_gap_as_proof():
+    import pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1] / "apps/web/js/views/plan.js").read_text()
+    assert "Reported MIP gap" not in src
+    assert "mip_gap" not in src  # only via describeGap, which labels it unverified

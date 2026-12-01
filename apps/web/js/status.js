@@ -25,3 +25,17 @@ export function describeSolver(solver) {
   if (seq && seq !== "ok") { out.tone = "bad"; out.cautions.push(`Sequencing level reported: ${seq}.`); }
   return out;
 }
+
+// Gap display. The solver-reported gap is NEVER proof (scipy can report 0 while
+// the returned plan is worse than its own bound). Only a gap computed from the
+// returned plan may be shown as computed; when absent, say "not computed".
+export function describeGap(solver) {
+  const computed = solver && typeof solver.computed_gap === "number" ? solver.computed_gap : null;
+  const reported = solver && typeof solver.mip_gap === "number" ? solver.mip_gap : null;
+  return {
+    computedText: computed === null ? "not computed" : String(computed),
+    computedLabel: "Gap computed from the returned plan",
+    reportedText: reported === null ? null : String(reported),
+    reportedLabel: "Solver-reported gap (unverified, not proof)",
+  };
+}

@@ -236,6 +236,12 @@ def _solver_block(plan: WindowPlan) -> dict:
         "bucket_status": b.status if b else None,
         "status_consistency": b.status_consistency if b else None,
         "mip_gap": b.mip_gap if b else None,
+        # Display-only honesty: the window result (BucketResult) does not carry
+        # the dual bound, so gap_from_solution cannot be computed here without
+        # touching the solver path. It is reported as not computed.
+        "computed_gap": None,
+        "computed_gap_note": ("not computed: the window result does not carry "
+                              "the dual bound needed for gap_from_solution"),
         "bucket_objective": b.objective if b else None,
         "sequencing_status": plan.seq_status,
         "note": ("Statuses are the solver's own strings, shown verbatim. The "

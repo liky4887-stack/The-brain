@@ -9,6 +9,7 @@ PASS demo load moves to Plan tab
 PASS client validation blocks days=0 with a message 
 PASS plan renders KPI cards 
 PASS solver status block shows a raw string and the no-proof caution 
+PASS gap shown as computed/not computed and reported gap labelled unverified 
 PASS validator section present with result 
 PASS material checks limitation stated 
 PASS lots table present 
@@ -20,4 +21,4 @@ PASS replan note states synthetic-only evidence
 PASS capabilities lists downtime as unavailable 
 PASS no horizontal page overflow at 390px 390/390
 PASS no unexpected console/runtime errors 
-22/22 passed
+23/23 passed

@@ -62,6 +62,7 @@ await setVal("#f-days", "6"); await setVal("#f-bucket_time_s", "20"); await setV
 await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').length===6`);
 check("plan renders KPI cards", true);
 check("solver status block shows a raw string and the no-proof caution", await ev(`(()=>{const s=document.querySelector('.status');return s&&s.querySelector('code').textContent.length>0&&s.textContent.includes('does not add a proof')||s.textContent.includes('Not proven optimal')})()`));
+check("gap shown as computed/not computed and reported gap labelled unverified", await ev(`(()=>{const t=document.querySelector('.status').innerText;return t.includes('Gap computed from the returned plan')&&!t.includes('Reported MIP gap')&&(!t.includes('Solver-reported gap')||t.includes('unverified'))})()`));
 check("validator section present with result", await ev(`document.body.innerText.includes('Independent validator')`));
 check("material checks limitation stated", await ev(`document.body.innerText.includes('material feasibility is NOT checked')`));
 check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));

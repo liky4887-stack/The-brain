@@ -55,6 +55,11 @@
   "extra": ""
  },
  {
+  "name": "gap shown as computed/not computed and reported gap labelled unverified",
+  "ok": true,
+  "extra": ""
+ },
+ {
   "name": "validator section present with result",
   "ok": true,
   "extra": ""

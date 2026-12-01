@@ -33,3 +33,16 @@ test("sequencing problems make the tone bad; missing status is a warning", () =>
   assert.equal(describeSolver({ bucket_status: "Optimal", sequencing_status: "sequencing problems" }).tone, "bad");
   assert.equal(describeSolver({}).tone, "warn");
 });
+
+import { describeGap } from "../js/status.js";
+test("reported gap 0 is never presented as proof or as the computed gap", () => {
+  const g = describeGap({ bucket_status: "Optimal", mip_gap: 0, computed_gap: null });
+  assert.equal(g.computedText, "not computed");
+  assert.match(g.reportedLabel, /unverified/);
+  assert.match(g.reportedLabel, /not proof/);
+  assert.doesNotMatch(g.computedLabel, /reported/i);
+});
+test("computed gap shown only when the server supplies a number", () => {
+  assert.equal(describeGap({ computed_gap: 0.002 }).computedText, "0.002");
+  assert.equal(describeGap({ mip_gap: 0 }).computedText, "not computed");
+});

@@ -133,6 +133,9 @@ def test_demo_plan_replan_export_flow(base):
     # solver strings pass through verbatim, with no invented "optimal" key
     assert p["solver"]["bucket_status"] and "optimal" not in {
         k.lower() for k in p["solver"]}
+    # reported gap is never offered as the computed one
+    assert p["solver"]["computed_gap"] is None
+    assert "not computed" in p["solver"]["computed_gap_note"]
     assert p["unsupported"] == ["line downtime"]
     assert p["problems"] == [] and p["assignments"]
     st, again = _call(base, "GET", "/api/plan")

@@ -38,3 +38,5 @@ th,td{border-bottom:1px solid #e3e8ef;padding:4px 8px;text-align:left;white-spac
 code{background:#f1f3f6;padding:1px 5px;border-radius:4px}
 @media (max-width:600px){#app{padding:10px}.grid{grid-template-columns:1fr}[role=tab]{flex:1 1 45%}}
 .banner [lang=ar]{display:block;margin-top:2px}
+td.wrap{white-space:normal;min-width:260px;max-width:480px}
+.table-wrap.full{max-height:none}

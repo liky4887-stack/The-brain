@@ -1,6 +1,6 @@
 import { el, svgEl, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
-import { describeSolver } from "../status.js";
+import { describeSolver, describeGap } from "../status.js";
 import { validatePlanForm } from "../validate.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
@@ -13,8 +13,14 @@ export function solverBlock(solver, title = "Solver status") {
     el("p", {}, "Bucket level: ", el("code", {}, d.raw === null ? "(none)" : d.raw)),
     el("p", {}, "Sequencing level: ", el("code", {}, d.sequencing ?? "(none)")),
     el("p", {}, "Consistency check: ", el("code", {}, d.consistency ?? "not reported")),
-    solver && solver.mip_gap != null ? el("p", {}, `Reported MIP gap: ${fmt(solver.mip_gap, 6)}`) : null,
+    gapLines(solver),
     d.cautions.map((c) => el("p", { class: "caution" }, c)));
+}
+
+function gapLines(solver) {
+  const g = describeGap(solver);
+  return [el("p", {}, `${g.computedLabel}: `, el("code", {}, g.computedText)),
+    g.reportedText === null ? null : el("p", { class: "caution" }, `${g.reportedLabel}: `, el("code", {}, g.reportedText))];
 }
 
 export function loadBars(plan) {
@@ -27,7 +33,7 @@ export function loadBars(plan) {
   const chg = {};
   for (const a of plan.assignments) chg[`${a.line}|${a.day}`] = (chg[`${a.line}|${a.day}`] || 0) + (a.changeover_from_prev_min || 0);
   const W = 640, H = rows.length * 26 + 10;
-  const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${W + 200} ${H}`, role: "img",
+  const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${W + 320} ${H}`, role: "img",
     "aria-label": "Minutes used per line and day against the capacity input" });
   rows.forEach((r, i) => {
     const y = i * 26 + 4; const c = chg[`${r.line}|${r.day}`] || 0;

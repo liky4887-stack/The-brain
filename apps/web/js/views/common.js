@@ -44,11 +44,11 @@ export function showFieldErrors(form, errors) {
   }
   if (first) first.focus();
 }
-export function table(headers, rows, caption) {
-  return el("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": caption },
+export function table(headers, rows, caption, wrapLast = false) {
+  return el("div", { class: wrapLast ? "table-wrap full" : "table-wrap", tabindex: "0", role: "region", "aria-label": caption },
     el("table", {}, el("caption", {}, caption),
       el("thead", {}, el("tr", {}, headers.map((h) => el("th", { scope: "col" }, h)))),
-      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", {}, c)))))));
+      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", wrapLast && i === r.length - 1 ? { class: "wrap" } : {}, c)))))));
 }
 export function disabledControl(control, state) {
   return el("div", { class: "disabled-control" },
