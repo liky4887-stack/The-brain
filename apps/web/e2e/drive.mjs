@@ -43,6 +43,7 @@ await sleep(300);
 check("keyboard ArrowRight selects next tab", await ev(`document.getElementById('tab-plan').getAttribute('aria-selected')==='true'`));
 check("plan tab without data shows empty state", await ev(`document.body.innerText.includes('Load data first')`));
 await click("#tab-data"); await sleep(200);
+check("onboarding wizard card with five steps", await ev(`document.querySelectorAll('.wiz li').length===5`));
 
 check("REST/ERP connector buttons are disabled with the required wording", await ev(`(()=>{const d=[...document.querySelectorAll('button[data-control]')].filter(b=>['rest-connector','erp-connector'].includes(b.dataset.control));return d.length===2&&d.every(b=>b.disabled)&&document.body.innerText.includes('Needs setup/account, not tested live')})()`));
 
@@ -72,11 +73,20 @@ check("validator section present with result", await ev(`document.body.innerText
 check("material checks limitation stated", await ev(`document.body.innerText.includes('material feasibility is NOT checked')`));
 check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
 check("load bars svg has accessible label", await ev(`!!document.querySelector('svg[role=img][aria-label]')`));
+check("Gantt has changeover chips, filters and export", await ev(`document.querySelectorAll('svg[aria-label^="Gantt chart"] rect[fill="#2a7fd0"]').length>0 && !!document.querySelector('#g-line') && [...document.querySelectorAll('.gantt-bar button')].some(b=>b.textContent==='Export .xlsx')`));
+const nAll = await ev(`document.querySelectorAll('svg[aria-label^="Gantt chart"] rect[stroke="#fff"]').length`);
+await ev(`(()=>{const s=document.querySelector('#g-line');s.value=s.options[1].value;s.dispatchEvent(new Event('change'))})()`); await sleep(150);
+check("line filter narrows the Gantt to one lane", await ev(`document.querySelector('.flt-count').textContent.includes('1 line(s)')`));
+await ev(`(()=>{const s=document.querySelector('#g-line');s.value='';s.dispatchEvent(new Event('change'))})()`);
 await shot("03-plan");
 
+await click("#tab-data"); await waitFor(`document.querySelectorAll('.wiz li.done').length===5`);
+check("wizard shows all five steps done after a plan with no findings, with table bars", await ev(`document.querySelectorAll('.pull-row .bar').length===4 && document.body.innerText.includes('Your plan is ready')`));
+await shot("08-data-live");
 // overview: figures recomputed from the plan, sparklines present, no invented business metrics
-await click("#tab-overview"); await waitFor(`document.querySelectorAll('.ov-card').length===8`);
-check("overview shows 8 measured cards with sparklines and the limits note", await ev(`document.querySelectorAll('.spark polyline').length>=4 && document.body.innerText.includes('not shown') && !/OEE\\s*\\d|EGP/.test(document.body.innerText)`));
+await click("#tab-overview"); await waitFor(`document.querySelectorAll('.ov-card:not(.nodata)').length===8`);
+check("overview shows 8 measured cards with sparklines and the limits note", await ev(`document.querySelectorAll(".spark polyline").length>=4 && document.body.innerText.includes('not shown') && !/OEE\\s*\\d|EGP/.test(document.body.innerText)`));
+check("overview has 4 'not computed' slots and a solver-run table", await ev(`document.querySelectorAll('.ov-card.nodata').length===4 && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Solver runs') && document.body.innerText.includes('No costs, prices or baseline plan')`));
 await shot("07-overview");
 
 // replan

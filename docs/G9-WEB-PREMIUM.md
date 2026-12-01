@@ -44,3 +44,12 @@ capital: no such data in The-brain, would be invented. Live connectors (SAP/Odoo
 login: not supported, stay disabled and labelled "not tested live". Interventions with Approve and
 Audit trail, Procurement, Food safety, Strategy control, Lines and machines telemetry: no backend.
 Demo-tour control bar: not a product feature. Gantt filters by factory/SKU/horizon: not yet.
+
+## Update 2: closer to the reference
+Added: Overview slots for money saving, OEE, on-time-in-full, forecast accuracy and working-capital days
+shown as "not computed" with the reason (no values invented); solver-run table (status, time limits as set,
+objective, consistency; runtimes are not returned by the engine so none are shown); Gantt with line/SKU/day
+filters, export button and a blue "C" chip per changeover (clean/CIP cycles are not in the data and not drawn);
+onboarding wizard on Data (Source, Ingest, Map and validate, Analyse, Live) with table bars from real row counts
+and a "plan is ready" card; CSV field-mapping view (header vs server schema, `mappingRows`, unit-tested);
+one small block per planned lot on the 3D map; nav icons and a validator-findings badge.

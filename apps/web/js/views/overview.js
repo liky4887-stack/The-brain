@@ -1,7 +1,7 @@
 import { el, svgEl, clear } from "../dom.js";
 import { describeSolver } from "../status.js";
 import { modelSummary, lineLoads } from "../derive.js";
-import { empty, fmt } from "./common.js";
+import { empty, fmt, table } from "./common.js";
 import { needsYouList, lineMap } from "./parts.js";
 
 // Per-day series recomputed from the returned plan only (never invented).
@@ -37,6 +37,27 @@ export function sparkline(values, label) {
   return svg;
 }
 
+// Reference-layout slots for measures The-brain cannot compute. They say so; no value is invented.
+export const NO_DATA_SLOTS = [
+  ["Fleet OEE", "needs machine run-time and good-output data"],
+  ["On-time-in-full", "needs shipment records, not only orders and a plan"],
+  ["Forecast accuracy", "needs a demand history and a forecast"],
+  ["Working-capital days", "needs inventory value and payables data"],
+];
+export function noDataCard(name, why) {
+  return el("div", { class: "ov-card nodata" }, el("span", { class: "ov-label" }, name),
+    el("b", { class: "ov-value" }, "not computed"), el("div", { class: "spark-gap dashed", "aria-hidden": "true" }),
+    el("span", { class: "ov-foot" }, `No data: ${why}.`));
+}
+
+export function solverRuns(plan) {
+  const r = plan.request || {}, sv = plan.solver || {};
+  return table(["Run", "Status as returned", "Time limit (s)", "Objective", "Check"],
+    [["Bucket level (which SKUs on which line and day)", sv.bucket_status ?? "(none)", r.bucket_time_s ?? "–", sv.bucket_objective ?? "–", sv.status_consistency ?? "not reported"],
+     ["Sequencing level (order inside each day)", sv.sequencing_status ?? "(none)", r.seq_time_s ?? "–", "–", "recomputed by the validator"]],
+    "Solver runs", true);
+}
+
 function kpiCard(name, value, unit, series, foot, tone) {
   return el("div", { class: `ov-card ${tone || ""}` }, el("span", { class: "ov-label" }, name),
     el("b", { class: "ov-value" }, value, unit ? el("small", {}, ` ${unit}`) : null),
@@ -68,6 +89,10 @@ export function renderOverview(root, ctx) {
     kpiCard("Units planned", fmt(s.qty.reduce((a, b) => a + b, 0), 0), "", s.qty, "per day"),
     kpiCard("Late SKUs", fmt(p.late.total_late_skus), "", null, "recomputed from assignments", p.late.total_late_skus ? "bad" : ""),
     kpiCard("Backlog unit-days", fmt(k.backlog_unit_days), "", null, `end backlog ${fmt(k.backlog_units_end)} units`, k.backlog_unit_days ? "warn" : ""));
-  root.append(hero, grid, needsYouList(p, st.session), el("h3", {}, "Line map"), lineMap(p),
+  const slots = el("div", { class: "ov-grid slots", "aria-label": "Measures not computed" }, NO_DATA_SLOTS.map(([n, w]) => noDataCard(n, w)));
+  const saving = el("div", { class: "ov-saving", role: "note" }, el("span", { class: "ov-eyebrow" }, "Value of this plan in money"), el("b", {}, "not computed"),
+    el("span", { class: "hint" }, "No costs, prices or baseline plan are loaded, so no saving is claimed."));
+  root.append(saving, hero, el("h3", {}, "Key figures from the plan"), grid, el("h3", {}, "Not computed (no data)"), slots,
+    el("h3", {}, "Validation and solver certification"), solverRuns(p), el("h3", {}, "Decisions"), needsYouList(p, st.session), el("h3", {}, "Line map"), lineMap(p),
     el("p", { class: "hint" }, "Every figure on this page is recomputed from the plan returned by the server. Measures the data cannot support (OEE, on-time-in-full against real shipments, savings in money, forecast accuracy) are not shown."));
 }

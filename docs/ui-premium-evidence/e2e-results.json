@@ -25,6 +25,11 @@
   "extra": ""
  },
  {
+  "name": "onboarding wizard card with five steps",
+  "ok": true,
+  "extra": ""
+ },
+ {
   "name": "REST/ERP connector buttons are disabled with the required wording",
   "ok": true,
   "extra": ""
@@ -100,7 +105,27 @@
   "extra": ""
  },
  {
+  "name": "Gantt has changeover chips, filters and export",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "line filter narrows the Gantt to one lane",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "wizard shows all five steps done after a plan with no findings, with table bars",
+  "ok": true,
+  "extra": ""
+ },
+ {
   "name": "overview shows 8 measured cards with sparklines and the limits note",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "overview has 4 'not computed' slots and a solver-run table",
   "ok": true,
   "extra": ""
  },

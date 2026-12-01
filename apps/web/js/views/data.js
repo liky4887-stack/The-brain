@@ -2,6 +2,7 @@ import { el, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
 import { inspectCsvText, modelSummary } from "../derive.js";
 import { summaryCard } from "./parts.js";
+import { onboardingCard, mappingView } from "./onboarding.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
 const ctl = (id) => CONTROLS.find((c) => c.id === id);
@@ -59,8 +60,9 @@ export function renderData(root, ctx) {
           const bad = names.filter((n) => !known.has(n));
           checkBox.append(el("p", { class: bad.length ? "bad" : "ok" }, bad.length ? `Not a known file name: ${bad.join(", ")}. The server will reject the import.` : `All ${names.length} file name(s) match the schema.`),
             el("ul", {}, names.filter((n) => known.has(n)).map((n) => el("li", {}, `${n}: required columns ${known.get(n).required.join(", ")}`))));
-          const warns = [];
-          for (const f of e.target.files) if (known.has(f.name)) warns.push(...inspectCsvText(f.name, await f.text()));
+          const warns = []; const mapItems = [];
+          for (const f of e.target.files) if (known.has(f.name)) { const txt = await f.text(); warns.push(...inspectCsvText(f.name, txt)); mapItems.push({ name: f.name, text: txt, spec: known.get(f.name) }); }
+          const mv = mappingView(mapItems); if (mv) checkBox.append(mv);
           if (warns.length) checkBox.append(el("ul", { class: "findings" }, warns.map((x) => el("li", { class: "caution" }, x))), el("p", { class: "hint" }, "These are warnings from a local look at the files. The server still checks every row on import."));
           drawSteps(bad.length ? 1 : 2);
         } })),
@@ -97,7 +99,7 @@ export function renderData(root, ctx) {
   const conn = el("div", { class: "card" }, el("h3", {}, "Connectors that need an account"),
     notice("needsAccount", "warn"), disabledControl(ctl("rest-connector"), restState), disabledControl(ctl("erp-connector"), erpState));
 
-  root.append(el("div", { class: "grid" }, demoForm, csvForm, conn), el("details", { class: "adv" }, el("summary", {}, "Advanced: JSON import (not the main path)"), jsonForm), msg);
+  root.append(onboardingCard(ctx), el("div", { class: "grid" }, demoForm, csvForm, conn), el("details", { class: "adv" }, el("summary", {}, "Advanced: JSON import (not the main path)"), jsonForm), msg);
   const sess = st.session;
   if (sess && sess.loaded) {
     if (ctx.factory) { const ms = modelSummary(ctx.factory, sess);

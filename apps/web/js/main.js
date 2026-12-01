@@ -11,6 +11,8 @@ import { NOTICES } from "./notices.js";
 
 // Each section names the backend capability it is tied to (shown under its label).
 const BACKEND = { overview: "read-only view of GET /api/plan", data: "POST /api/data/* , GET /api/factory", plan: "POST /api/plan , GET /api/plan", replan: "POST /api/replan", capabilities: "GET /api/capabilities" };
+const ICONS = { overview: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", data: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 4c0 1.7 3.6 3 8 3s8-1.3 8-3m-16 4c0 1.7 3.6 3 8 3s8-1.3 8-3", plan: "M4 6h10M4 12h16M4 18h12", replan: "M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5", capabilities: "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" };
+const icon = (id) => svgEl("svg", { class: "nav-ico", viewBox: "0 0 24 24", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, svgEl("path", { d: ICONS[id] }));
 const TABS = [["overview", "Overview", renderOverview], ["data", "Data", renderData], ["plan", "Plan", renderPlan], ["replan", "Replan", renderReplan], ["capabilities", "Capabilities", renderCapabilities]];
 
 // Faceted hexagon with a small node graph: the product mark (own drawing).
@@ -56,7 +58,7 @@ export async function start(rootEl) {
     const GROUPS = { overview: "Home", data: "Inputs", plan: "Planning", capabilities: "System" };
     TABS.forEach(([id, label], i) => { if (GROUPS[id]) tablist.append(el("p", { class: "nav-group", role: "presentation" }, GROUPS[id])); tablist.append(el("button", { role: "tab", id: `tab-${id}`, "aria-selected": String(id === tab), "aria-controls": "panel", tabindex: id === tab ? "0" : "-1", type: "button",
       onclick: () => ctx.go(id),
-      onkeydown: (e) => { const d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0; if (!d) return; e.preventDefault(); const n = TABS[(i + d + TABS.length) % TABS.length][0]; ctx.go(n); document.getElementById(`tab-${n}`).focus(); } }, el("span", { class: "nav-label" }, label), el("span", { class: "nav-backend" }, BACKEND[id]))); });
+      onkeydown: (e) => { const d = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0; if (!d) return; e.preventDefault(); const n = TABS[(i + d + TABS.length) % TABS.length][0]; ctx.go(n); document.getElementById(`tab-${n}`).focus(); } }, icon(id), el("span", { class: "nav-label" }, label, id === "overview" && store.get().plan && store.get().plan.problems.length ? el("em", { class: "nav-badge" }, String(store.get().plan.problems.length)) : null), el("span", { class: "nav-backend" }, BACKEND[id]))); });
     panel.setAttribute("aria-labelledby", `tab-${tab}`);
     (TABS.find((t) => t[0] === tab)[2])(panel, ctx);
   }

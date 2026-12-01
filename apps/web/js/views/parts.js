@@ -1,4 +1,4 @@
-import { el, svgEl } from "../dom.js";
+import { el, svgEl, clear } from "../dom.js";
 import { table, empty, fmt } from "./common.js";
 import { certification, needsYou, ganttModel, lineLoads, modelSummary } from "../derive.js";
 
@@ -31,10 +31,36 @@ export function needsYouList(plan, session) {
 
 const hue = (s) => { let h = 0; for (const ch of s) h = (h * 131 + ch.charCodeAt(0) * 97) % 360; return h; };
 
-export function ganttChart(tl) {
-  const g = ganttModel(tl);
-  if (!g.bars.length) return empty("No production assigned.");
-  const L = 90, W = 900, laneH = 34, top = 22, H = top + g.lines.length * laneH + 6;
+export function ganttChart(tl, opts = {}) {
+  const all = ganttModel(tl);
+  if (!all.bars.length) return empty("No production assigned.");
+  const skus = [...new Set(all.bars.map((b) => b.sku))].sort();
+  const holder = el("div", { class: "gantt-body" });
+  const sel = (id, label, options) => el("label", { class: "flt", for: id }, label,
+    el("select", { id, onchange: () => draw() }, el("option", { value: "" }, "All"), options.map((o) => el("option", { value: String(o) }, String(o)))));
+  const fLine = sel("g-line", "Line", all.lines), fSku = sel("g-sku", "SKU", skus), fDay = sel("g-day", "Day", Array.from({ length: all.days }, (_, i) => i));
+  const count = el("span", { class: "flt-count", role: "status", "aria-live": "polite" });
+  const bar = el("div", { class: "gantt-bar" }, fLine, fSku, fDay,
+    el("button", { type: "button", class: "secondary", onclick: () => { for (const f of [fLine, fSku, fDay]) f.querySelector("select").value = ""; draw(); } }, "Clear"), count,
+    opts.onExport ? el("button", { type: "button", onclick: opts.onExport }, "Export .xlsx") : null);
+  function draw() {
+    const l = fLine.querySelector("select").value, k = fSku.querySelector("select").value, d = fDay.querySelector("select").value;
+    const bars = all.bars.filter((b) => (!l || b.line === l) && (!k || b.sku === k) && (d === "" || b.day === Number(d)));
+    count.textContent = `${bars.length} of ${all.bars.length} lots, ${new Set(bars.map((b) => b.line)).size} line(s)`;
+    clear(holder).append(ganttSvg(all, bars, l));
+  }
+  const wrap = el("div", {}, el("div", { class: "banner", role: "note", "data-gantt-banner": "1" },
+      el("strong", {}, "Not a full plan. "), "This chart shows only the lots the solver returned, replayed in minutes. It has no BOM or material check, no shifts and no line downtime."),
+    bar, el("div", { class: "chart-wrap" }, holder),
+    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#e8654f" }), "production run"), el("span", {}, el("i", { class: "chip-c" }, "C"), "changeover (blue chip, one per lot that needs one)"), el("span", {}, "Clean/CIP cycles: not in the data, not drawn")),
+    el("p", { class: "hint" }, `Minutes replayed from records and the returned assignments, one lane per line, each day ${fmt(all.cap)} min. Not replayed: ${tl.not_replayed.join(", ")}.`));
+  draw();
+  return wrap;
+}
+
+function ganttSvg(g, bars, lineFilter) {
+  const lines = lineFilter ? g.lines.filter((x) => x === lineFilter) : g.lines;
+  const L = 90, W = 900, laneH = 40, top = 22, H = top + lines.length * laneH + 6;
   const x = (m) => L + m / g.total * W;
   const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${L + W + 10} ${H}`, role: "img",
     "aria-label": "Gantt chart: lots per line over the horizon, changeovers shown before each lot" });
@@ -42,23 +68,23 @@ export function ganttChart(tl) {
     svg.append(svgEl("line", { x1: x(d * g.cap), x2: x(d * g.cap), y1: top - 4, y2: H - 4, stroke: "rgba(15,58,107,.14)", "stroke-width": 1 }));
     if (d < g.days) svg.append(svgEl("text", { class: "t-muted", x: x(d * g.cap) + 3, y: 12, "font-size": 11 }, `day ${d}`));
   }
-  g.lines.forEach((line, i) => {
+  lines.forEach((line, i) => {
     const y = top + i * laneH;
-    svg.append(svgEl("rect", { x: L, y: y + 2, width: W, height: 28, rx: 6, fill: "rgba(15,58,107,.04)" }), svgEl("text", { x: 0, y: y + 21, "font-size": 12 }, line));
-    for (const b of g.bars.filter((q) => q.line === line)) {
-      if (b.changeoverMin > 0) svg.append(svgEl("rect", { x: x(b.chgStart), y: y + 4, width: Math.max(1, x(b.runStart) - x(b.chgStart)), height: 24, rx: 3, fill: "#2a7fd0" },
-        svgEl("title", {}, `changeover ${fmt(b.changeoverMin, 1)} min before ${b.sku}`)));
+    svg.append(svgEl("rect", { x: L, y: y + 2, width: W, height: 34, rx: 8, fill: "rgba(15,58,107,.04)" }), svgEl("text", { x: 0, y: y + 24, "font-size": 12, "font-weight": 600 }, line));
+    for (const b of bars.filter((q) => q.line === line)) {
       const w = Math.max(1, x(b.end) - x(b.runStart));
-      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 4, width: w, height: 24, rx: 4, fill: `hsl(${6 + hue(b.sku) % 14} ${62 + hue(b.sku) % 14}% ${56 + hue(b.sku) % 10}%)`, stroke: "#fff", "stroke-width": 1 },
+      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 6, width: w, height: 26, rx: 6, fill: `hsl(${6 + hue(b.sku) % 14} ${62 + hue(b.sku) % 14}% ${56 + hue(b.sku) % 10}%)`, stroke: "#fff", "stroke-width": 1 },
         svgEl("title", {}, `${b.sku}: ${fmt(b.qty, 0)} units, day ${b.day}, position ${b.pos}`)));
-      if (w > 46) svg.append(svgEl("text", { class: "t-onbar", x: x(b.runStart) + 5, y: y + 20, "font-size": 10 }, b.sku));
+      if (w > 46) svg.append(svgEl("text", { class: "t-onbar", x: x(b.runStart) + 14, y: y + 23, "font-size": 10 }, b.sku));
+      if (b.changeoverMin > 0) {
+        const cw = Math.max(14, x(b.runStart) - x(b.chgStart));
+        svg.append(svgEl("rect", { x: x(b.runStart) - cw / 2, y: y + 9, width: cw, height: 20, rx: 10, fill: "#2a7fd0", stroke: "#fff", "stroke-width": 1.5 },
+            svgEl("title", {}, `changeover ${fmt(b.changeoverMin, 1)} min before ${b.sku}`)),
+          svgEl("text", { class: "t-onbar", x: x(b.runStart) - 3.5, y: y + 23, "font-size": 10, "font-weight": 700 }, "C"));
+      }
     }
   });
-  return el("div", {}, el("div", { class: "banner", role: "note", "data-gantt-banner": "1" },
-      el("strong", {}, "Not a full plan. "), "This chart shows only the lots the solver returned, replayed in minutes. It has no BOM or material check, no shifts and no line downtime."),
-    el("div", { class: "chart-wrap" }, svg),
-    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#2a7fd0" }), "changeover"), el("span", {}, el("i", { style: "background:linear-gradient(135deg,#e8654f,#f08a73)" }), "production run (colour = SKU)")),
-    el("p", { class: "hint" }, `Minutes replayed from records and the returned assignments, one lane per line, each day ${fmt(g.cap)} min. Not replayed: ${tl.not_replayed.join(", ")}.`));
+  return svg;
 }
 
 // ---- 3D line map ---------------------------------------------------------
@@ -124,6 +150,14 @@ export function lineMap(plan) {
     const ix = 14, iw = w - 28, iy = y + 20, idp = d - 40, frac = Math.min(1, Math.max(0, l.avgPct / 100));
     g.append(poly([pt(ix, iy, h + 0.4), pt(ix + iw, iy, h + 0.4), pt(ix + iw, iy + idp, h + 0.4), pt(ix, iy + idp, h + 0.4)], { fill: "rgba(15,58,107,.28)" }),
       poly([pt(ix, iy, h + 0.8), pt(ix + iw * frac, iy, h + 0.8), pt(ix + iw * frac, iy + idp, h + 0.8), pt(ix, iy + idp, h + 0.8)], { fill: `url(#iso-glow-${tone})`, class: tone === "bad" ? "iso-pulse" : "" }));
+    // one small cube per planned lot (real count, capped at 24 for legibility), set along the slab
+    const nCubes = Math.min(24, l.lots), cw = (w - 28) / Math.max(1, nCubes);
+    for (let c = 0; c < nCubes; c++) {
+      const cx = 14 + c * cw + cw * 0.15, cwid = cw * 0.7, cy = y + 8, cd = 9, ch = 7;
+      g.append(poly([pt(cx, cy + cd, h), pt(cx + cwid, cy + cd, h), pt(cx + cwid, cy + cd, h + ch), pt(cx, cy + cd, h + ch)], { fill: "#c94b37" }),
+        poly([pt(cx + cwid, cy, h), pt(cx + cwid, cy + cd, h), pt(cx + cwid, cy + cd, h + ch), pt(cx + cwid, cy, h + ch)], { fill: "#a63a2a" }),
+        poly([pt(cx, cy, h + ch), pt(cx + cwid, cy, h + ch), pt(cx + cwid, cy + cd, h + ch), pt(cx, cy + cd, h + ch)], { fill: "#f4a08f" }));
+    }
     const pk = Math.min(1, Math.max(0, l.peakPct / 100));
     g.append(svgEl("line", { x1: pt(ix + iw * pk, iy - 4, h + 1)[0], y1: pt(ix + iw * pk, iy - 4, h + 1)[1], x2: pt(ix + iw * pk, iy + idp + 4, h + 1)[0], y2: pt(ix + iw * pk, iy + idp + 4, h + 1)[1], stroke: "#0f3a6b", "stroke-width": 1.8, "stroke-linecap": "round" },
       svgEl("title", {}, `peak ${l.peakPct.toFixed(0)} % on day ${l.peakDay}`)));
@@ -137,5 +171,5 @@ export function lineMap(plan) {
     svg.append(g);
   });
   return el("div", {}, el("div", { class: "chart-wrap" }, svg),
-    el("p", { class: "hint" }, "Schematic: one slab per line, in name order. The data has no plant coordinates, so this is not a floor plan. Slab height and the glowing bar show average load, the light tick marks the peak day. Slab colour: green under 70 % average load, amber from 70 %, red when a day reaches 95 % of the capacity input."));
+    el("p", { class: "hint" }, "Schematic: one slab per line, in name order. The data has no plant coordinates, so this is not a floor plan. Slab height and the glowing bar show average load, one small block per planned lot (up to 24), the light tick marks the peak day. Slab colour: green under 70 % average load, amber from 70 %, red when a day reaches 95 % of the capacity input."));
 }

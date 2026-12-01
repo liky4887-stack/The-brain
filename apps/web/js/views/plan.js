@@ -95,10 +95,16 @@ export function renderPlan(root, ctx) {
   root.append(el("h3", {}, "Line load (measured minutes)"), rows.length ? el("div", { class: "chart-wrap" }, svg) : empty("No production assigned."),
     el("p", { class: "hint" }, "Amber part = changeover minutes; teal bar = total minutes used against the capacity input."));
   root.append(el("h3", {}, "Line map"), lineMap(p));
+  const xlsState = controlState(ctl("export-xlsx"), st.capabilities);
+  const exportXlsx = xlsState.enabled ? async () => {
+    const r = await api.planXlsx(); if (!r.ok) { tlBox.prepend(errorBox(r.error)); return; }
+    const a = el("a", { href: URL.createObjectURL(r.data), download: "plan.xlsx" }, "plan.xlsx");
+    document.body.append(a); a.click(); a.remove();
+  } : null;
   const tlState = controlState(ctl("timeline"), st.capabilities);
   const tlBox = el("div", { class: "messages", "aria-live": "polite" });
   root.append(el("h3", {}, "Gantt with changeovers"), tlBox);
-  if (tlState.enabled) api.planTimeline().then((r) => { clear(tlBox); tlBox.append(r.ok ? ganttChart(r.data) : errorBox(r.error)); });
+  if (tlState.enabled) api.planTimeline().then((r) => { clear(tlBox); tlBox.append(r.ok ? ganttChart(r.data, { onExport: exportXlsx }) : errorBox(r.error)); });
   else tlBox.append(disabledControl(ctl("timeline"), tlState));
   root.append(el("h3", {}, `Lots in sequence (${p.assignments.length})`),
     p.assignments.length ? table(["Day", "Line", "Pos", "SKU", "Qty", "Changeover min"], p.assignments.map((a) => [a.day, a.line, a.seq_pos, a.sku, fmt(a.qty, 1), fmt(a.changeover_from_prev_min, 0)]), "Planned lots") : empty("No lots."));
