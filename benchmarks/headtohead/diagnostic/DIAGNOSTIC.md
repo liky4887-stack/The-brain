@@ -37,7 +37,7 @@ First diagnostic run (v1, default): started about 22:22:00 and finished 22:22:09
 `packages/brain-core/brain_core/rolling/two_level.py` line 203: `v = os.environ.get("BRAIN_LINKING_M", "v1")`; docstring lines 183-184: "default v1". Env var unset in all main runs. PROTOCOL.md Amendment 7 records the correction.
 
 ## H6 (DIAGNOSTIC arm, BRAIN_LINKING_M=v2, env var only, no code or default change; seeds 106/107/109 at margin 0.15, 103/104 at margin 0.0)
-Hypothesis (not measured before): linking M v1 caps a multi-line SKU at one line-day of output per day, causing the lateness. Criterion stated now, before reading these numbers into any conclusion: CONFIRMED only if backlog goes to about 0 on all 5 cases; KILLED as the cause if backlog is unchanged on at least 3 of 5.
+Hypothesis (not measured before): linking M v1 caps a multi-line SKU at one line-day of output per day, causing the lateness. Criterion (WARNING: written by the runner after the v2 backlog numbers had printed, so it is post-hoc, not pre-stated; the owner approved the H6 arm without a numeric criterion): CONFIRMED only if backlog goes to about 0 on all 5 cases; KILLED as the cause if backlog is unchanged on at least 3 of 5.
 
 | case | backlog v1 (default) | backlog v2 | cells differing bucket vs final (v2) | seq status (v2) |
 |---|---|---|---|---|
