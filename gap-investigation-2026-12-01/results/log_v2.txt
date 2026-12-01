@@ -1,0 +1,61 @@
+{
+ "arm": "v2",
+ "cell": "MODEL001 chg0.15 rolling window index 3",
+ "stack": "scipy 1.15.3 / HiGHS 1.8.0",
+ "kw_product": {
+  "time_limit_s": 60.0,
+  "mip_rel_gap": 0.0,
+  "node_limit": null
+ },
+ "product_return": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective_c@x": 129700500.00000006,
+  "dual_bound": 125300549.99996813,
+  "gap_field": 0.0,
+  "nodes": 1839
+ },
+ "milp_direct_gap0": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "fun": 129700500.00000006,
+  "c@x": 129700500.00000006,
+  "dual_bound": 125300549.99996813,
+  "mip_gap_field": 0.0,
+  "nodes": 1839
+ },
+ "milp_default_gap": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "fun": 125300550.0000002,
+  "c@x": 125300550.0000002,
+  "dual_bound": 125300500.0000002,
+  "mip_gap_field": 3.990405469090114e-07,
+  "nodes": 1
+ },
+ "milp_presolve_off_gap0": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "fun": 125300549.99844179,
+  "c@x": 125300549.99844179,
+  "dual_bound": 125300549.99844179,
+  "mip_gap_field": 0.0,
+  "nodes": 2531
+ },
+ "milp_gap1e-9": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "fun": 125800500.00000013,
+  "c@x": 125800500.00000015,
+  "dual_bound": 125300549.99996324,
+  "mip_gap_field": 1.2296674415588041e-13,
+  "nodes": 2671
+ },
+ "fixed_int_LP_of_product_x": {
+  "status": 0,
+  "fun": 129700500.00000007
+ },
+ "highspy_1.9.0_gap0": {
+  "version": "1.9.0",
+  "status": "Optimal",
+  "obj_info": 129700500.00000006,
+  "c@x": 129700500.00000006,
+  "dual_bound": 125300549.99996813,
+  "mip_gap_info": 0.0
+ }
+}
