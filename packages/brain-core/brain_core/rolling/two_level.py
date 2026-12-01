@@ -806,11 +806,14 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
     production_i + changeover_ij on active arcs, 0 on the start arc),
     a start-time variable per chunk (state-group time plus the
     within-group sorted offset), and FIFO-matched precedence rows:
-    each consuming lot starts no earlier than the end of the producer
-    lot that covers its cumulative same-day need. FIFO matching is a
-    restriction (another feasible flow might order differently), but
-    never an unsound one: producing intermediates before consuming
-    them is always physically valid. Stock already covering
+    each consuming lot starts no earlier than the point in the
+    matched producer lot's run where its cumulative same-day need has
+    been produced (partial flow - units become available during the
+    run, not only at its end; an earlier whole-lot version forced
+    waits for the full producer run and made SET1 days with large
+    intermediate lots infeasible - measured, set1-map 2026-12-01).
+    FIFO matching is a restriction (another feasible flow might order
+    differently), but never an unsound one. Stock already covering
     consumption is offset first (covered quantity needs no same-day
     order). With link_bom False or no same-day need, no variable or
     constraint is added and the model is bit-identical to the
@@ -1000,8 +1003,14 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
                     pi += 1
                 if pi >= len(prods):
                     break  # production short: validator reports balance
-                m.add(start_vars[cname]
-                      >= start_vars[prods[pi][0]] + prod[prods[pi][0]])
+                pname, pqty = prods[pi]
+                # Partial flow: units become available DURING the
+                # producer's run, so the consumer waits only for the
+                # fraction of the run covering its cumulative
+                # same-day need, not for the whole producer lot.
+                frac = min(1.0, (target - cum_p) / pqty)
+                wait = math.ceil(prod[pname] * frac - 1e-9)
+                m.add(start_vars[cname] >= start_vars[pname] + wait)
     m.minimize(sum(lit * cst for lit, cst in total_cost_terms))
     return ({"m": m, "x": x, "state_chunks": state_chunks,
              "line_data": line_data, "res_mtx": res_mtx,
@@ -1498,35 +1507,37 @@ def _bom_timing_findings(factory: Factory, plan: WindowPlan,
                     # producers covering its cumulative same-day need
                     # (net of the stock that covered earlier
                     # consumption) have finished.
-                    prods_t = sorted(
-                        (a.start_min
-                         + math.ceil(a.qty / sku[item][0] - 1e-9),
+                    prods_t = [
+                        (a.start_min,
+                         math.ceil(a.qty / sku[item][0] - 1e-9),
                          a.qty)
-                        for a in lots_t if a.sku == item)
+                        for a in lots_t if a.sku == item]
                     cons_t = sorted(
                         (a.start_min, a.qty * recipes[a.sku][item],
                          a.sku, a.line)
                         for a in lots_t
                         if item in recipes.get(a.sku, {}))
-                    cum_p = 0.0
-                    pi = 0
                     cum_c = 0.0
                     for st, cq, csku, cline in cons_t:
                         cum_c += cq
                         target = cum_c - stock
                         if target <= 1e-9:
                             continue
-                        while (pi < len(prods_t)
-                               and prods_t[pi][0] <= st + 1e-9):
-                            cum_p += prods_t[pi][1]
-                            pi += 1
-                        if cum_p < target - 1e-6:
+                        # measured availability at the consumer's
+                        # start: day-start stock plus each producer
+                        # lot's units completed by then (partial
+                        # flow: a lot's units accrue linearly over
+                        # its run)
+                        avail = stock + sum(
+                            q * min(1.0, max(0.0, (st - sp) / mp))
+                            for sp, mp, q in prods_t if mp > 0)
+                        if avail < cum_c - 1e-6:
                             findings.append(
                                 f"bom timing: {item} day {t}: measured "
                                 f"violation: {csku} lot on {cline} "
-                                f"starts at {st:.0f} min but only "
-                                f"{cum_p:.4g} of {target:.4g} same-day "
-                                "units were finished")
+                                f"starts at {st:.0f} min with "
+                                f"{avail:.4g} of {cum_c:.4g} units "
+                                "available")
                             break
                     stock += p - c
                     if stock < -1e-6:

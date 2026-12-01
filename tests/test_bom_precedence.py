@@ -90,8 +90,10 @@ def test_window_enforces_cross_line_order():
     i_lots = [a for a in day0 if a.sku == "I"]
     a_lots = [a for a in day0 if a.sku == "A"]
     assert i_lots and a_lots
-    i_end = max(a.start_min + math.ceil(a.qty - 1e-9) for a in i_lots)
-    assert all(a.start_min >= i_end - 1e-9 for a in a_lots)
+    # partial flow: A needs 80 units of I (40 x 2); at 1 min/unit the
+    # 80th unit of the I lot exists at minute 80, so A may start at 80
+    # even though the (overproduced) I lot ends later
+    assert all(a.start_min >= 80 - 1e-9 for a in a_lots)
     assert not any("bom" in p for p in plan.problems)
 
 
