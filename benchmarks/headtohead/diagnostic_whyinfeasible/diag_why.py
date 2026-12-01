@@ -81,7 +81,6 @@ def run_case(seed, margin):
                            true_changeover_final_plan_by_line=tc, true_changeover_total=sum(tc.values()),
                            lines_empty_in_final_plan=[l for l in elig if l not in tc],
                            overflow=prod_min + sum(tc.values()) - capm * len(elig))
-        mi = T._min_incoming_changeover(f)
         # bucket line sets vs day-stage eligible
         bl = {}
         for (s, tt, l), q in plan.bucket.qty.items():

@@ -1,0 +1,301 @@
+{
+ "env": {
+  "python": "3.10.12",
+  "machine": "Linux-6.1.189+-x86_64-with-glibc2.35",
+  "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+  "linking_m": "v1",
+  "budget_s": 30
+ },
+ "cases": [
+  {
+   "seed": 106,
+   "margin": 0.15,
+   "grid_bit_identical_between_two_captures": true,
+   "repair_moves": [
+    "day 3: SKU-0011#0 (13529 units) moved to day 4 after infeasible day mix"
+   ],
+   "n_first_infeasible_days": 1,
+   "days": [
+    {
+     "day": 3,
+     "n_chunks": 6,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2375,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 432.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 30.0,
+       "LINE-02": 0.0
+      },
+      "true_changeover_total": 30.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": -475.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "INFEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1470.0
+      ],
+      "LINE-02": [
+       1440,
+       1440.0
+      ]
+     },
+     "R4": "FEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 30
+    }
+   ],
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  {
+   "seed": 107,
+   "margin": 0.15,
+   "grid_bit_identical_between_two_captures": true,
+   "repair_moves": [
+    "day 2: SKU-0004#0 (8390 units) moved to day 3 after infeasible day mix",
+    "day 3: SKU-0004#0 (8390 units) moved to day 4 after infeasible day mix"
+   ],
+   "n_first_infeasible_days": 2,
+   "days": [
+    {
+     "day": 2,
+     "n_chunks": 5,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2426,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 432.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 0.0,
+       "LINE-02": 0.0
+      },
+      "true_changeover_total": 0.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": -454.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "FEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1440.0
+      ],
+      "LINE-02": [
+       1440,
+       1440.0
+      ]
+     },
+     "R4": "INFEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 30
+    },
+    {
+     "day": 3,
+     "n_chunks": 6,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2730,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 432.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 60.0,
+       "LINE-02": 120.0
+      },
+      "true_changeover_total": 180.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": 30.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "FEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1500.0
+      ],
+      "LINE-02": [
+       1440,
+       1560.0
+      ]
+     },
+     "R4": "INFEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 150
+    }
+   ],
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  {
+   "seed": 109,
+   "margin": 0.15,
+   "grid_bit_identical_between_two_captures": true,
+   "repair_moves": [
+    "day 2: SKU-0001#0 (14672 units) moved to day 3 after infeasible day mix",
+    "day 3: SKU-0004#0 (26783 units) moved to day 4 after infeasible day mix"
+   ],
+   "n_first_infeasible_days": 2,
+   "days": [
+    {
+     "day": 2,
+     "n_chunks": 5,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2225,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 432.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 30.0,
+       "LINE-02": 0.0
+      },
+      "true_changeover_total": 30.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": -625.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "FEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1470.0
+      ],
+      "LINE-02": [
+       1440,
+       1440.0
+      ]
+     },
+     "R4": "FEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 30
+    },
+    {
+     "day": 3,
+     "n_chunks": 6,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2974,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 432.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 120.0,
+       "LINE-02": 0.0
+      },
+      "true_changeover_total": 120.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": 214.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "INFEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1560.0
+      ],
+      "LINE-02": [
+       1440,
+       1440.0
+      ]
+     },
+     "R4": "INFEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 300
+    }
+   ],
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  {
+   "seed": 104,
+   "margin": 0.0,
+   "grid_bit_identical_between_two_captures": true,
+   "repair_moves": [
+    "day 1: SKU-0000#0 (24400 units) moved to day 2 after infeasible day mix"
+   ],
+   "n_first_infeasible_days": 1,
+   "days": [
+    {
+     "day": 1,
+     "n_chunks": 5,
+     "logged": "INFEASIBLE",
+     "link_bom_active": false,
+     "R0": "INFEASIBLE",
+     "decomp": {
+      "prod_minutes_first_attempt": 2732,
+      "eligible_lines": [
+       "LINE-01",
+       "LINE-02"
+      ],
+      "capacity_minutes_per_line": 1440,
+      "capacity_total": 2880,
+      "flat_allowance_reserved_by_bucket": 0.0,
+      "true_changeover_final_plan_by_line": {
+       "LINE-01": 0.0,
+       "LINE-02": 120.0
+      },
+      "true_changeover_total": 120.0,
+      "lines_empty_in_final_plan": [],
+      "overflow": -28.0
+     },
+     "line_mismatch_skus": [],
+     "R1": "n/a (BOM timing not active)",
+     "R2": "INFEASIBLE",
+     "R3": "FEASIBLE",
+     "R4_capacity_before_after": {
+      "LINE-01": [
+       1440,
+       1440.0
+      ],
+      "LINE-02": [
+       1440,
+       1560.0
+      ]
+     },
+     "R4": "INFEASIBLE",
+     "POSTHOC_R5_min_uniform_extra_minutes_per_line_to_flip": 180
+    }
+   ],
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  }
+ ]
+}
