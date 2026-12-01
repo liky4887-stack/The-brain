@@ -1087,12 +1087,21 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                  window_start_day: int = 0,
                  cap_override: dict | None = None,
                  weights: ObjectiveWeights = DEFAULT_WEIGHTS,
-                 seq_num_workers: int | None = None
+                 seq_num_workers: int | None = None,
+                 link_bom: bool = False
                  ) -> WindowPlan:
-    """One window: buckets -> sequencing -> independent validation."""
+    """One window: buckets -> sequencing -> independent validation.
+
+    link_bom (F3 stage 3, opt-in, default False = unchanged): the
+    bucket level plans intermediates (stage 2) and the validator adds
+    BOM timing findings (stage 3a). The sequencing level does NOT
+    enforce intermediate-before-parent order yet (stage 3b); the
+    validator measures and reports violations instead.
+    """
     bucket = solve_buckets(factory, horizon_start, days, cap_min,
                            chg_allowance, bucket_time_s, inv0,
-                           extra_due_day0, cap_override, weights)
+                           extra_due_day0, cap_override, weights,
+                           link_bom=link_bom)
     if bucket.objective is None:
         return WindowPlan(horizon_start, days, [], bucket,
                           f"bucket-level failed: {bucket.status}",
@@ -1193,7 +1202,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                       problems=list(problems))
     v_problems, kpis = validate_window_plan(factory, plan, cap_min,
                                             inv0=inv0,
-                                            day0=window_start_day)
+                                            day0=window_start_day,
+                                            link_bom=link_bom)
     plan.problems.extend(v_problems)
     kpis["repair_moves"] = repair_moves
     if day_notes:
@@ -1242,9 +1252,99 @@ def _daily_walk(factory: Factory, horizon_start: datetime, days: int,
             "backlog_units_end": end_backlog}
 
 
+
+def _bom_timing_findings(factory: Factory, plan: WindowPlan,
+                         inv0: dict | None, day0: int) -> list[str]:
+    """F3 stage 3a: measured BOM timing findings for a linked plan.
+
+    For each intermediate (produced here and consumed by another
+    operation): walk its stock day by day (inv0 + production -
+    consumption by parent lots). Consumption beyond opening stock
+    needs same-day production, and the sequencing level does not
+    enforce intermediate-before-parent order (stage 3b), so report:
+      same-line inversion  - a parent lot sequenced before an
+          intermediate lot on the same line-day while same-day
+          production is needed;
+      cross-line same-day  - same-day production needed on a line
+          other than the consuming parent's line (order between
+          lines is never enforced);
+      balance violation    - end-of-day stock below zero (must not
+          happen in a linked plan; indicates a bug upstream).
+    """
+    sku = _sku_data(factory)
+    recipes: dict = {}
+    parents: dict = {}
+    for op in factory.operations:
+        produced = [m.item for m in op.materials if m.quantity > 0]
+        consumed = {m.item: -m.quantity for m in op.materials
+                    if m.quantity < 0}
+        if produced and consumed:
+            recipes[produced[0]] = consumed
+            for item, ratio in consumed.items():
+                parents.setdefault(item, []).append((produced[0], ratio))
+    inv0 = inv0 or {}
+    prod: dict = {}
+    consum: dict = {}
+    for a in plan.assignments:
+        t = a.day - day0
+        if not 0 <= t < plan.days:
+            continue
+        prod[(a.sku, t)] = prod.get((a.sku, t), 0.0) + a.qty
+        for item, ratio in recipes.get(a.sku, {}).items():
+            consum[(item, t)] = consum.get((item, t), 0.0) + a.qty * ratio
+    by_ld: dict = {}
+    for a in plan.assignments:
+        by_ld.setdefault((a.line, a.day - day0), []).append(a)
+    findings: list[str] = []
+    for item in sorted(parents):
+        if item not in sku:
+            continue  # raw material: external supply, nothing to time
+        stock = inv0.get(item, 0.0)
+        for t in range(plan.days):
+            c = consum.get((item, t), 0.0)
+            p = prod.get((item, t), 0.0)
+            need_same_day = max(0.0, c - stock)
+            if need_same_day > 1e-9:
+                int_lines = {l for (l, lt), lots in by_ld.items()
+                             if lt == t
+                             and any(a.sku == item for a in lots)}
+                for (l, lt), lots in sorted(by_ld.items()):
+                    if lt != t:
+                        continue
+                    lots.sort(key=lambda a: a.seq_pos)
+                    positions = [a.seq_pos for a in lots
+                                 if a.sku == item]
+                    for a in lots:
+                        if item not in recipes.get(a.sku, {}):
+                            continue
+                        if any(pos > a.seq_pos for pos in positions):
+                            findings.append(
+                                f"bom timing: {item} day {t}: {a.sku} "
+                                f"lot on {l} sequenced before its "
+                                "intermediate lot; same-day production "
+                                "is needed and order is not enforced")
+                            break
+                    if any(a.sku != item
+                           and item in recipes.get(a.sku, {})
+                           for a in lots) and int_lines - {l}:
+                        findings.append(
+                            f"bom timing: {item} day {t}: cross-line "
+                            "same-day consumption; order between lines "
+                            "is not enforced")
+                        break
+            stock += p - c
+            if stock < -1e-6:
+                findings.append(
+                    f"bom balance violated: {item} end of day {t}: "
+                    f"{stock:.4g} units")
+    return findings
+
+
 def validate_window_plan(factory: Factory, plan: WindowPlan,
                          cap_min: float, inv0: dict | None = None,
-                         day0: int = 0) -> tuple[list[str], dict]:
+                         day0: int = 0,
+                         link_bom: bool = False
+                         ) -> tuple[list[str], dict]:
     """Independent check from records + returned assignments only.
 
     Capacity per line-day with exact matrix changeovers in the returned
@@ -1300,6 +1400,8 @@ def validate_window_plan(factory: Factory, plan: WindowPlan,
             prev = state
         if not (total <= cap_min + 0.05):   # NaN-safe: NaN fails too
             problems.append(f"{l} day {t}: {total:.1f} min > {cap_min}")
+    if link_bom:
+        problems.extend(_bom_timing_findings(factory, plan, inv0, day0))
     walk = _daily_walk(factory, plan.horizon_start, plan.days,
                        plan.assignments, inv0, day0)
     setups = len({(a.sku, a.day) for a in plan.assignments})
