@@ -1,7 +1,7 @@
 """ABLATION, not product default. Calls the unchanged harness run_one.main, but the product call
 solve_window gets chg_allowance=MARGIN (an existing argument; no product code is changed).
 Usage: run_ablation_one.py CLASS SEED SYSTEM REP OUTDIR   with SYSTEM in {A-m0, A-m05}."""
-import sys, functools, json
+import sys, functools
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / "packages" / "brain-core"))
