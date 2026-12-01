@@ -263,13 +263,25 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      unit_cost_extra: dict | None = None,
                      mat_cap: dict | None = None,
                      lab_cap: dict | None = None,
-                     shelf_days: dict | None = None
+                     shelf_days: dict | None = None,
+                     link_bom: bool = False
                      ) -> tuple[MIP, dict]:
     """Assemble the level-1 MIP over [horizon_start, +days).
 
     Demands due outside the window are skipped and counted (rolling
     windows re-encounter them later; pre-window dues must already be
     folded into inv0 / extra_due_day0 by the rolling driver).
+
+    link_bom (F3 stage 2, opt-in, default False = bit-identical):
+    intermediates (produced here and consumed by another operation,
+    found transitively from demanded SKUs) get production/setup
+    variables and cumulative per-day balance rows: production of the
+    intermediate plus its inv0 must cover the consumption of every
+    modelled parent, same-day (the records carry no cross-day lead
+    time). Cyclic BOMs raise ValueError; linking-M v3 rejects the
+    combination. The rolling driver does not pass link_bom yet - the
+    day-sequencing level and window rolling are stage 3; the stage-2
+    surface is build_bucket_mip / solve_buckets directly.
     """
     sku = _sku_data(factory)
     inv0 = inv0 or {}
@@ -288,17 +300,63 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
         dem.setdefault(s, [0.0] * days)[0] += q
     active = sorted(s for s, ds in dem.items()
                     if s in sku and sum(ds) > inv0.get(s, 0.0) - 1e-9)
-    lines = sorted({l for s in active for l in sku[s][1]})
+    # F3 stage 2 (opt-in link_bom): intermediates - items an operation
+    # produces here and another operation consumes - get production and
+    # setup variables and per-day material-balance rows linking their
+    # production to the consumption of every modelled parent. Default
+    # off: with link_bom False, inter is empty and planned == active,
+    # leaving the model bit-identical.
+    inter: list[str] = []
+    req: dict[str, float] = {}
+    parents: dict = {}
+    if link_bom:
+        recipes: dict = {}
+        for op in factory.operations:
+            produced = [m.item for m in op.materials if m.quantity > 0]
+            consumed = {m.item: -m.quantity for m in op.materials
+                        if m.quantity < 0}
+            if not produced:
+                continue
+            recipes.setdefault(produced[0], {}).update(consumed)
+            for item, ratio in consumed.items():
+                parents.setdefault(item, []).append((produced[0], ratio))
+        seen: set = set()
+        stack = list(active)
+        while stack:
+            cur = stack.pop()
+            for item in recipes.get(cur, {}):
+                if item in sku and item not in seen:
+                    seen.add(item)
+                    inter.append(item)
+                    stack.append(item)
+        inter.sort()
+        from .bom_explosion import bom_structure as _bom_structure
+        _bom = _bom_structure(factory)
+        if _bom.cycles:
+            raise ValueError(
+                f"link_bom: cyclic BOM through {sorted(_bom.cycles)}; "
+                "linked planning of cyclic structures is not supported")
+        req = {s: sum(dem[s]) for s in active}
+        for lvl in range(1, max((_bom.levels.get(i, 0) for i in inter),
+                                default=0) + 1):
+            for i in inter:
+                if _bom.levels.get(i) != lvl:
+                    continue
+                req[i] = sum(ratio * req.get(p, 0.0)
+                             for p, ratio in parents.get(i, []))
+    planned = active + inter
+    lines = sorted({l for s in planned for l in sku[s][1]})
     cap_eff = cap_min * (1.0 - chg_allowance)
 
     v3 = linking_m_version() == "v3"
     dem3: dict[str, list[float]] = {}
     if v3:
         if (weights.priority_weighting or weights.enforce_maxlateness
-                or weights.safety_weight > 0 or shelf_days):
+                or weights.safety_weight > 0 or shelf_days or link_bom):
             raise NotImplementedError(
                 "linking-M v3 does not combine with priority_weighting, "
-                "enforce_maxlateness, safety_weight or shelf_days")
+                "enforce_maxlateness, safety_weight, shelf_days or "
+                "link_bom")
         # opening stock serves the earliest demand first (FIFO, the order
         # the cumulative rows use); the demand left over is what
         # production must cover. Backlog (extra_due_day0) is already in
@@ -314,16 +372,18 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                 left -= use
             dem3[s] = red
     xidx, yidx, loidx, eidx = {}, {}, {}, {}
+    active_set = set(active)
     n = 0
-    for s in active:
+    for s in planned:
         for t in range(days):
             for l in sku[s][1]:
                 xidx[(s, t, l)] = n; n += 1
-    for s in active:
+    for s in planned:
         for t in range(days):
             yidx[(s, t)] = n; n += 1
-            loidx[(s, t)] = n; n += 1
-            eidx[(s, t)] = n; n += 1
+            if s in active_set:   # lateness/earliness need a demand
+                loidx[(s, t)] = n; n += 1
+                eidx[(s, t)] = n; n += 1
     sidx = {}
     ss_min: dict[str, float] = {}
     if weights.safety_weight > 0:
@@ -403,12 +463,14 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     for l in lines:
         for t in range(days):
             ent = [(xidx[(s, t, l)], 1.0 / sku[s][0])
-                   for s in active if (s, t, l) in xidx]
+                   for s in planned if (s, t, l) in xidx]
             if ent:
                 add_row(ent, "L", cap_override.get((l, t), cap_eff), "line-day capacity")
-    # linking: sum_l x_itl <= M_it * y_it, tight M
-    for s in active:
-        M = linking_m(sku[s], cap_eff, sum(dem[s]))
+    # linking: sum_l x_itl <= M_it * y_it, tight M (intermediates: the
+    # requirement proxy from the BOM explosion stands in for demand)
+    for s in planned:
+        M = linking_m(sku[s], cap_eff,
+                      sum(dem[s]) if s in active_set else req.get(s, 0.0))
         for t in range(days):
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
@@ -438,14 +500,14 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
         recipes = _recipe_data(factory)
         for (r, t), capv in (mat_cap or {}).items():
             ent = [(xidx[(s, t, l)], recipes.get(s, {}).get(r, 0.0))
-                   for s in active for l in sku[s][1]
+                   for s in planned for l in sku[s][1]
                    if (s, t, l) in xidx
                    and recipes.get(s, {}).get(r, 0.0)]
             if ent:
                 add_row(ent, "L", capv, "shared material cap")
         for t, capv in (lab_cap or {}).items():
             ent = [(xidx[(s, t, l)], 1.0 / sku[s][0])
-                   for s in active for l in sku[s][1]
+                   for s in planned for l in sku[s][1]
                    if (s, t, l) in xidx]
             if ent:
                 add_row(ent, "L", capv, "shared labour cap")
@@ -488,6 +550,24 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                 fwd = sum(dem[s][u] for u in range(t + 1, min(days, t + 1 + span)))
                 add_row([(eidx[(s, t)], 1.0)], "L", fwd,
                         "shelf-life stock bound")
+    # F3 stage 2: per-intermediate material balance, cumulative per day:
+    # production of I up to t + opening stock >= consumption of I by
+    # every modelled parent up to t. Same-day consumption is allowed
+    # (no cross-day lead time in the records). Parents without
+    # variables (no demand chain reaching them) are not modelled and
+    # consume nothing here.
+    if link_bom:
+        for i in inter:
+            for t in range(days):
+                ent = [(xidx[(i, tau, l)], 1.0)
+                       for tau in range(t + 1) for l in sku[i][1]]
+                for p, ratio in parents.get(i, []):
+                    if p not in active_set and p not in inter:
+                        continue
+                    ent += [(xidx[(p, tau, l)], -ratio)
+                            for tau in range(t + 1) for l in sku[p][1]
+                            if (p, tau, l) in xidx]
+                add_row(ent, "G", -inv0.get(i, 0.0), "bom balance")
     lb = np.zeros(n_vars)
     ub = np.full(n_vars, np.inf)
     integ = np.zeros(n_vars)
@@ -517,7 +597,7 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     mip = MIP("buckets", c, A, tuple(sense), np.array(rhs, dtype=float),
               lb, ub, integ, tuple(fam_rows))
     return mip, {"x": xidx, "y": yidx, "active": active, "sku": sku,
-                 "skipped": skipped}
+                 "skipped": skipped, "inter": inter}
 
 
 def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
@@ -529,7 +609,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                   unit_cost_extra: dict | None = None,
                   mat_cap: dict | None = None,
                   lab_cap: dict | None = None,
-                  shelf_days: dict | None = None
+                  shelf_days: dict | None = None,
+                  link_bom: bool = False
                   ) -> BucketResult:
     """Level 1 solve; objective recomputed from the assignment.
 
@@ -543,7 +624,7 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                                  chg_allowance, inv0, extra_due_day0,
                                  cap_override, weights, unit_cost_extra,
                                  mat_cap=mat_cap, lab_cap=lab_cap,
-                                 shelf_days=shelf_days)
+                                 shelf_days=shelf_days, link_bom=link_bom)
     if not maps["active"]:
         return BucketResult("no-demand", 0.0, 0.0, {}, maps["skipped"], 0, 0)
     res = solve_mip(mip, time_limit_s=time_limit_s, mip_rel_gap=0.0,
