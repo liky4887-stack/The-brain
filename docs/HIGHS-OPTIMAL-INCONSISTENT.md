@@ -48,3 +48,9 @@ Inside HiGHS: an incumbent or primal bound produced by a heuristic/sub-MIP path 
 
 ## Not built
 A `presolve=False` retry on inconsistent answers (it would change the solve path; needs its own measurement and digest route).
+
+## Precondition for reopening column generation (decision 2026-12-01, 10:46)
+CG is closed, so `gap_from_solution` is deliberately NOT wired into `rolling/coupled_dw.py` or `guards/anomaly.py`. If CG is ever reopened:
+1. `coupled_dw._proven_optimal` must stop treating a bucket with `status_consistency == "optimal-inconsistent"` as certified pricing. This must be fixed BEFORE relying on any pricing result, certified-convergence claim or bound from that path.
+2. The `status_incoherent` guard (`guards/anomaly.py`) reads the solver's own gap (0.0 here), so it does not catch this case. It must be fed `gap_from_solution` before its pass is read as evidence of coherence.
+Any change to either is a solve-path or guard-path change and needs its own measurement and bit-identity route.
