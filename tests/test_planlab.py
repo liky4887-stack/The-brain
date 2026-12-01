@@ -145,3 +145,22 @@ def test_markdown_never_claims_proof_and_shows_limit_status_verbatim(report):
     md2 = render_markdown(fake)
     assert "Time limit reached" in md2 and "proven optimal" not in md2.lower()
     assert "not proven within the limit" in md2
+
+
+def test_each_row_is_a_self_contained_record_and_files_are_written(report, tmp_path):
+    import json
+
+    from brain_core.planlab import write_report
+    r, _ = report
+    for s in r["scenarios"]:
+        q = s["record"]
+        for k in ("seed", "code_sha", "machine", "concurrency", "bucket_time_limit_s",
+                  "sequencing_time_limit_s", "bucket_status_as_returned",
+                  "sequencing_status_as_returned"):
+            assert k in q
+        assert q["seed"] == 3 and q["code_sha"] == "testsha"
+        assert q["bucket_status_as_returned"] == s["solver"]["bucket_status"]
+    paths = write_report(r, str(tmp_path))
+    assert json.load(open(paths["json"]))["content_hash"] == r["content_hash"]
+    md = open(paths["markdown"]).read()
+    assert "Per-row record" in md and "testsha" in md

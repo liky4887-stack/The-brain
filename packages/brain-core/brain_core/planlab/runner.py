@@ -109,6 +109,16 @@ def run_scenarios(factory, horizon_start: datetime, days: int, base_cap_min: flo
                        "crosscheck": xc},
             "plan_hash": plan_hash(plan),
             "wall_seconds": round(wall, 2),
+            # Self-contained record: one row can be read alone (item 5).
+            "record": {"scenario": sp.name, "data": label, "seed": seed, "days": days,
+                       "bucket_time_limit_s": bucket_time_s,
+                       "sequencing_time_limit_s": seq_time_s,
+                       "seq_num_workers": ("engine default" if seq_num_workers is None
+                                           else seq_num_workers),
+                       "code_sha": code_sha or "not given", **machine_class(),
+                       "bucket_status_as_returned": plan.bucket.status if plan.bucket else None,
+                       "sequencing_status_as_returned": plan.seq_status,
+                       "metrics": "see kpis"},
         })
     base = rows[0]
     for r in rows:
@@ -128,7 +138,7 @@ def run_scenarios(factory, horizon_start: datetime, days: int, base_cap_min: flo
 
 def _stable(report: dict) -> dict:
     """Report without wall time, for reproducibility hashing."""
-    return {"scenarios": [{k: v for k, v in r.items() if k != "wall_seconds"}
+    return {"scenarios": [{k: v for k, v in r.items() if k not in ("wall_seconds", "record")}
                           for r in report["scenarios"]]}
 
 
@@ -153,6 +163,15 @@ def render_markdown(report: dict) -> str:
         d = r["delta_vs_base"]
         out.append(f"| {r['name']} | {d['setups']:+.0f} | {d['changeover_minutes']:+.0f} | "
                    f"{d['backlog_units_end']:+.0f} | {d['backlog_unit_days']:+.0f} | {d['proxy_cost']:+.0f} |")
+    out += ["", "Per-row record (seed, limits, machine, SHA, statuses as returned):", "",
+            "| Scenario | seed | bucket limit s | seq limit s | workers | SHA | machine | bucket status | sequencing status |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for r in report["scenarios"]:
+        q = r.get("record")
+        if q:
+            out.append(f"| {q['scenario']} | {q['seed']} | {q['bucket_time_limit_s']} | "
+                       f"{q['sequencing_time_limit_s']} | {q['seq_num_workers']} | {q['code_sha']} | "
+                       f"{q['machine']} | {q['bucket_status_as_returned']} | {q['sequencing_status_as_returned']} |")
     out += ["", "Inputs per scenario:", ""]
     for r in report["scenarios"]:
         i = r["input"]
@@ -166,3 +185,15 @@ def render_markdown(report: dict) -> str:
             "- A limit exit means not proven within the limit. Nothing here claims optimality unless stated by the solver and the consistency check.",
             "- Timing and plan hashes are from this machine and run only."]
     return "\n".join(out) + "\n"
+
+
+def write_report(report: dict, out_dir: str, stem: str = "scenarios") -> dict:
+    """Write <stem>.json and <stem>.md. Returns the two paths."""
+    import json
+    os.makedirs(out_dir, exist_ok=True)
+    jp, mp = os.path.join(out_dir, stem + ".json"), os.path.join(out_dir, stem + ".md")
+    with open(jp, "w") as f:
+        json.dump(report, f, indent=2, sort_keys=True, default=str)
+    with open(mp, "w") as f:
+        f.write(render_markdown(report))
+    return {"json": jp, "markdown": mp}
