@@ -1,0 +1,581 @@
+[
+ {
+  "seed": 106,
+  "margin": 0.15,
+  "valid_instrumentation": {
+   "final_equals_pushed_row_lots": true,
+   "equals_uninstrumented_rerun": true,
+   "equals_instrumented_repeat": true
+  },
+  "ledger": {
+   "bucket": 208590.0,
+   "chunked": 208590.0,
+   "day_model_inputs": 208590.0,
+   "final": 208590.0
+  },
+  "units_leaving_cell_by_stage": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 13529.0,
+   "S3_sequencing": 0.0
+  },
+  "shares": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 1.0,
+   "S3_sequencing": 0.0
+  },
+  "repair_moves": [
+   "day 3: SKU-0011#0 (13529 units) moved to day 4 after infeasible day mix"
+  ],
+  "seq_status": "ok",
+  "plan_problems": [],
+  "first_attempt_problems_by_day": {
+   "3": [
+    "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ]
+  },
+  "calls": [
+   {
+    "day": 1,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 2,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 3,
+    "n_chunks": 6,
+    "problems": [
+     "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 3,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 4,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 5,
+    "n_chunks": 1,
+    "problems": []
+   }
+  ],
+  "grids": {
+   "B": {
+    "SKU-0000@3": 21130.0,
+    "SKU-0001@5": 10430.0,
+    "SKU-0002@4": 9990.0,
+    "SKU-0003@1": 12420.0,
+    "SKU-0004@1": 14030.0,
+    "SKU-0005@2": 17050.0,
+    "SKU-0006@2": 39550.000000000015,
+    "SKU-0007@1": 12799.999999999984,
+    "SKU-0008@1": 9550.0,
+    "SKU-0009@3": 14980.000000000005,
+    "SKU-0010@2": 9580.000000000002,
+    "SKU-0011@3": 14360.0,
+    "SKU-0011@4": 22720.0
+   },
+   "F": {
+    "SKU-0003@1": 12420.0,
+    "SKU-0007@1": 12799.999999999984,
+    "SKU-0004@1": 14030.0,
+    "SKU-0008@1": 9550.0,
+    "SKU-0010@2": 9580.000000000002,
+    "SKU-0006@2": 39550.000000000015,
+    "SKU-0005@2": 17050.0,
+    "SKU-0011@3": 831.0,
+    "SKU-0009@3": 14980.000000000005,
+    "SKU-0000@3": 21130.0,
+    "SKU-0011@4": 36249.0,
+    "SKU-0002@4": 9990.0,
+    "SKU-0001@5": 10430.0
+   }
+  }
+ },
+ {
+  "seed": 107,
+  "margin": 0.15,
+  "valid_instrumentation": {
+   "final_equals_pushed_row_lots": true,
+   "equals_uninstrumented_rerun": true,
+   "equals_instrumented_repeat": true
+  },
+  "ledger": {
+   "bucket": 198539.99999999523,
+   "chunked": 198539.9999999952,
+   "day_model_inputs": 198539.99999999517,
+   "final": 198539.99999999517
+  },
+  "units_leaving_cell_by_stage": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 8390.0,
+   "S3_sequencing": 0.0
+  },
+  "shares": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 1.0,
+   "S3_sequencing": 0.0
+  },
+  "repair_moves": [
+   "day 2: SKU-0004#0 (8390 units) moved to day 3 after infeasible day mix",
+   "day 3: SKU-0004#0 (8390 units) moved to day 4 after infeasible day mix"
+  ],
+  "seq_status": "ok",
+  "plan_problems": [],
+  "first_attempt_problems_by_day": {
+   "2": [
+    "day 2: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ],
+   "3": [
+    "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ]
+  },
+  "calls": [
+   {
+    "day": 1,
+    "n_chunks": 1,
+    "problems": []
+   },
+   {
+    "day": 2,
+    "n_chunks": 5,
+    "problems": [
+     "day 2: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 2,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 3,
+    "n_chunks": 6,
+    "problems": [
+     "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 3,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 4,
+    "n_chunks": 3,
+    "problems": []
+   },
+   {
+    "day": 5,
+    "n_chunks": 5,
+    "problems": []
+   }
+  ],
+  "grids": {
+   "B": {
+    "SKU-0000@3": 15259.999999995018,
+    "SKU-0001@2": 24140.000000000025,
+    "SKU-0001@4": 9079.999999999975,
+    "SKU-0002@5": 33320.0,
+    "SKU-0003@1": 8928.877503894175,
+    "SKU-0003@3": 22991.122496106116,
+    "SKU-0004@2": 8390.0,
+    "SKU-0005@3": 10039.999999999944,
+    "SKU-0006@5": 6240.0,
+    "SKU-0007@4": 12322.090031047805,
+    "SKU-0007@5": 21417.909968952197,
+    "SKU-0009@2": 16679.999999999945,
+    "SKU-0011@3": 9730.0
+   },
+   "F": {
+    "SKU-0003@1": 8928.877503894175,
+    "SKU-0001@2": 24140.000000000025,
+    "SKU-0009@2": 16679.999999999945,
+    "SKU-0005@3": 10039.999999999944,
+    "SKU-0011@3": 9730.0,
+    "SKU-0003@3": 22991.122496106116,
+    "SKU-0000@3": 15259.999999995018,
+    "SKU-0001@4": 9079.999999999975,
+    "SKU-0007@4": 12322.090031047805,
+    "SKU-0004@4": 8390.0,
+    "SKU-0007@5": 21417.909968952197,
+    "SKU-0002@5": 33320.0,
+    "SKU-0006@5": 6240.0
+   }
+  }
+ },
+ {
+  "seed": 109,
+  "margin": 0.15,
+  "valid_instrumentation": {
+   "final_equals_pushed_row_lots": true,
+   "equals_uninstrumented_rerun": true,
+   "equals_instrumented_repeat": true
+  },
+  "ledger": {
+   "bucket": 221579.99999999997,
+   "chunked": 221579.99999999997,
+   "day_model_inputs": 221579.99999999997,
+   "final": 221579.99999999997
+  },
+  "units_leaving_cell_by_stage": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 41455.0,
+   "S3_sequencing": 0.0
+  },
+  "shares": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 1.0,
+   "S3_sequencing": 0.0
+  },
+  "repair_moves": [
+   "day 2: SKU-0001#0 (14672 units) moved to day 3 after infeasible day mix",
+   "day 3: SKU-0004#0 (26783 units) moved to day 4 after infeasible day mix"
+  ],
+  "seq_status": "ok",
+  "plan_problems": [],
+  "first_attempt_problems_by_day": {
+   "2": [
+    "day 2: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ],
+   "3": [
+    "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ]
+  },
+  "calls": [
+   {
+    "day": 0,
+    "n_chunks": 1,
+    "problems": []
+   },
+   {
+    "day": 1,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 2,
+    "n_chunks": 5,
+    "problems": [
+     "day 2: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 2,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 3,
+    "n_chunks": 6,
+    "problems": [
+     "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 3,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 4,
+    "n_chunks": 3,
+    "problems": []
+   },
+   {
+    "day": 5,
+    "n_chunks": 2,
+    "problems": []
+   }
+  ],
+  "grids": {
+   "B": {
+    "SKU-0000@3": 13870.0,
+    "SKU-0001@2": 16500.0,
+    "SKU-0002@3": 30350.0,
+    "SKU-0004@3": 28430.0,
+    "SKU-0005@4": 22210.0,
+    "SKU-0006@2": 24820.0,
+    "SKU-0007@2": 17670.0,
+    "SKU-0008@0": 10500.0,
+    "SKU-0008@5": 10570.0,
+    "SKU-0009@1": 17380.0,
+    "SKU-0009@5": 7769.999999999967,
+    "SKU-0011@1": 21510.0
+   },
+   "F": {
+    "SKU-0008@0": 10500.0,
+    "SKU-0009@1": 17380.0,
+    "SKU-0011@1": 21510.0,
+    "SKU-0001@2": 1828.0,
+    "SKU-0007@2": 17670.0,
+    "SKU-0006@2": 24820.0,
+    "SKU-0000@3": 13870.0,
+    "SKU-0001@3": 14672.0,
+    "SKU-0002@3": 30350.0,
+    "SKU-0004@3": 1647.0,
+    "SKU-0005@4": 22210.0,
+    "SKU-0004@4": 26783.0,
+    "SKU-0009@5": 7769.999999999967,
+    "SKU-0008@5": 10570.0
+   }
+  }
+ },
+ {
+  "seed": 103,
+  "margin": 0.0,
+  "valid_instrumentation": {
+   "final_equals_pushed_row_lots": false,
+   "equals_uninstrumented_rerun": false,
+   "equals_instrumented_repeat": false
+  },
+  "ledger": {
+   "bucket": 208500.0,
+   "chunked": 208500.0,
+   "day_model_inputs": 161644.0,
+   "final": 161644.0
+  },
+  "units_leaving_cell_by_stage": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 63334.0,
+   "S3_sequencing": 0.0
+  },
+  "shares": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 1.0,
+   "S3_sequencing": 0.0
+  },
+  "repair_moves": [
+   "day 3: SKU-0002#0 (25481 units) moved to day 4 after infeasible day mix",
+   "day 4: SKU-0002#0 (25481 units) moved to day 5 after infeasible day mix",
+   "day 4: SKU-0009#0 (16478 units) moved to day 5 after infeasible day mix",
+   "day 5: SKU-0002#0 (25481 units) moved to day 6 after infeasible day mix",
+   "day 5: SKU-0010#0 (21375 units) moved to day 6 after infeasible day mix"
+  ],
+  "seq_status": "sequencing problems",
+  "plan_problems": [
+   "day 5: SKU-0002#0 (25481 units) could not be produced inside the horizon (repair moved it past the last day)",
+   "day 5: SKU-0010#0 (21375 units) could not be produced inside the horizon (repair moved it past the last day)"
+  ],
+  "first_attempt_problems_by_day": {
+   "3": [
+    "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ],
+   "4": [
+    "day 4: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ],
+   "5": [
+    "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ]
+  },
+  "calls": [
+   {
+    "day": 1,
+    "n_chunks": 1,
+    "problems": []
+   },
+   {
+    "day": 2,
+    "n_chunks": 1,
+    "problems": []
+   },
+   {
+    "day": 3,
+    "n_chunks": 6,
+    "problems": [
+     "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 3,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 4,
+    "n_chunks": 7,
+    "problems": [
+     "day 4: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 4,
+    "n_chunks": 6,
+    "problems": [
+     "day 4: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 4,
+    "n_chunks": 5,
+    "problems": []
+   },
+   {
+    "day": 5,
+    "n_chunks": 7,
+    "problems": [
+     "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 5,
+    "n_chunks": 6,
+    "problems": [
+     "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 5,
+    "n_chunks": 5,
+    "problems": []
+   }
+  ],
+  "grids": {
+   "B": {
+    "SKU-0000@4": 18050.0,
+    "SKU-0001@2": 4340.0,
+    "SKU-0002@3": 26840.0,
+    "SKU-0003@4": 6890.0,
+    "SKU-0004@1": 17740.0,
+    "SKU-0005@4": 11969.999999999995,
+    "SKU-0005@5": 17340.000000000007,
+    "SKU-0007@3": 16840.0,
+    "SKU-0008@5": 13060.0,
+    "SKU-0009@4": 27060.0,
+    "SKU-0010@5": 21870.0,
+    "SKU-0011@3": 22076.64974167483,
+    "SKU-0011@4": 4423.350258325168
+   },
+   "F": {
+    "SKU-0004@1": 17740.0,
+    "SKU-0001@2": 4340.0,
+    "SKU-0011@3": 22076.64974167483,
+    "SKU-0002@3": 1359.0,
+    "SKU-0007@3": 16840.0,
+    "SKU-0003@4": 6890.0,
+    "SKU-0009@4": 10582.0,
+    "SKU-0000@4": 18050.0,
+    "SKU-0005@4": 11969.999999999995,
+    "SKU-0011@4": 4423.350258325168,
+    "SKU-0010@5": 495.0,
+    "SKU-0008@5": 13060.0,
+    "SKU-0009@5": 16478.0,
+    "SKU-0005@5": 17340.000000000007
+   }
+  }
+ },
+ {
+  "seed": 104,
+  "margin": 0.0,
+  "valid_instrumentation": {
+   "final_equals_pushed_row_lots": true,
+   "equals_uninstrumented_rerun": true,
+   "equals_instrumented_repeat": true
+  },
+  "ledger": {
+   "bucket": 207510.0,
+   "chunked": 207510.0,
+   "day_model_inputs": 207510.0,
+   "final": 207510.0
+  },
+  "units_leaving_cell_by_stage": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 24400.0,
+   "S3_sequencing": 0.0
+  },
+  "shares": {
+   "S2_chunk_lots": 0.0,
+   "S1_repair": 1.0,
+   "S3_sequencing": 0.0
+  },
+  "repair_moves": [
+   "day 1: SKU-0000#0 (24400 units) moved to day 2 after infeasible day mix"
+  ],
+  "seq_status": "ok",
+  "plan_problems": [],
+  "first_attempt_problems_by_day": {
+   "1": [
+    "day 1: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+   ]
+  },
+  "calls": [
+   {
+    "day": 0,
+    "n_chunks": 2,
+    "problems": []
+   },
+   {
+    "day": 1,
+    "n_chunks": 5,
+    "problems": [
+     "day 1: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+    ]
+   },
+   {
+    "day": 1,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 2,
+    "n_chunks": 2,
+    "problems": []
+   },
+   {
+    "day": 3,
+    "n_chunks": 4,
+    "problems": []
+   },
+   {
+    "day": 4,
+    "n_chunks": 3,
+    "problems": []
+   },
+   {
+    "day": 5,
+    "n_chunks": 3,
+    "problems": []
+   }
+  ],
+  "grids": {
+   "B": {
+    "SKU-0000@1": 24400.0,
+    "SKU-0001@0": 21689.999999999993,
+    "SKU-0003@1": 11019.999999999998,
+    "SKU-0003@3": 19700.0,
+    "SKU-0004@3": 6840.0,
+    "SKU-0005@4": 3770.502398040375,
+    "SKU-0005@5": 23919.497601959625,
+    "SKU-0006@2": 19010.0,
+    "SKU-0007@1": 29919.999999999993,
+    "SKU-0008@4": 19550.0,
+    "SKU-0009@3": 8080.0,
+    "SKU-0010@1": 10980.0,
+    "SKU-0011@4": 8630.0
+   },
+   "F": {
+    "SKU-0001@0": 21689.999999999993,
+    "SKU-0003@1": 11019.999999999998,
+    "SKU-0007@1": 29919.999999999993,
+    "SKU-0010@1": 10980.0,
+    "SKU-0000@2": 24400.0,
+    "SKU-0006@2": 19010.0,
+    "SKU-0009@3": 8080.0,
+    "SKU-0003@3": 19700.0,
+    "SKU-0004@3": 6840.0,
+    "SKU-0005@4": 3770.502398040375,
+    "SKU-0011@4": 8630.0,
+    "SKU-0008@4": 19550.0,
+    "SKU-0005@5": 23919.497601959625
+   }
+  }
+ }
+]
