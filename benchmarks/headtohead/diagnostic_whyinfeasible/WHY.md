@@ -34,7 +34,7 @@ R3 = changeover durations replaced by the per-state minimum incoming duration. R
 - C6: not triggered as a label, but the cause is NOT established: no hypothesis is cleanly confirmed.
 
 ## Descriptive facts (not hypothesis verdicts)
-- On all 6 days production minutes alone fit the capacity on 4 of 6 (prod/cap ratios in the table), yet the day is INFEASIBLE at 5-6 chunks of up to half a line-day each. Overflow = prod + true changeover - capacity is > 0 on only 2 of 6.
+- Production minutes alone fit the capacity on 5 of 6 days (109 d3 does not; prod/cap in the table), yet the day is INFEASIBLE at 5-6 chunks of up to half a line-day each. Overflow = prod + true changeover - capacity is > 0 on only 2 of 6.
 - POST-HOC R5: the missing capacity is small: 30 min per line on 3 of 6 days, 150, 180 and 300 on the others (a 1440-minute line). So the infeasible day mixes miss by a few percent of a line-day, mostly, which is consistent with a packing-plus-changeover edge case at the bucket's 15% flat reserve, but that is an observation, not a tested cause.
 - All the evidence is from 4 synthetic S cases from one generator. Nothing here explains the S-class losses beyond these cases.
 
