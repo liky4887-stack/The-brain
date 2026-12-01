@@ -1,0 +1,32 @@
+{
+ "git_sha_first_results_commit": "d275e57aa1ee8bb8440258935091cc552918fa2a",
+ "branch": "bench/public-benchmarks-2026-12-01",
+ "protocol_sha": "55294bef45f040c786f34134b2cb97f2e05d254d",
+ "product_code": "The-brain main f596a24 (brain_core build+solve); bench branch adds bench/ files only",
+ "harness": {
+  "MODEL adapter": "ee1ab1a feat/tablets-real-data (UNMERGED) sha256 bbcc6406",
+  "SET adapter": "monolith-results 5c28af7 sha256 01304638",
+  "SET F6 fallback adapter": "monolith-results 5314b8f bench/set-mapping-f6 (UNMERGED) sha256 54a105e3"
+ },
+ "python": "3.10.12",
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "ortools": "9.12.4544",
+  "highspy": "1.9.0",
+  "pydantic": "2.11.7",
+  "openpyxl": "3.1.5 (adapter-env choice, unpinned by The-brain)"
+ },
+ "machine": {
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "nproc": 2,
+  "mem": "MemTotal:        2030416 kB"
+ },
+ "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+ "notes": [
+  "solver: product solve_mip (scipy.optimize.milp, HiGHS bundled in scipy 1.15.3), time_limit 60s, mip_rel_gap 0.0, BRAIN_LINKING_M=v2, single sample per instance",
+  "MODEL004: TIME LIMIT exit - best incumbent observed within limits, never optimal (dual bound 1302.62 vs incumbent 1976.2)",
+  "SET4: NOT BUILDABLE through either harness adapter (orphan material P060) - finding row, not a hidden gap",
+  "cross-checks: SET1/SET2/SET5 objectives match the cited prior runs exactly (same config classes)"
+ ]
+}
