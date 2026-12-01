@@ -159,6 +159,10 @@ class BucketResult:
     n_binaries: int
     n_vars: int
     n_rows: int = 0  # model-size provenance for scale evidence
+    # report-only (solve_mip check): "consistent" | "optimal-inconsistent" |
+    # "not-checked" | None (not from solve_mip). Not part of equality/repr.
+    status_consistency: str | None = field(default=None, compare=False,
+                                           repr=False)
 
 
 @dataclass
@@ -671,7 +675,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
     qty = {k: float(x[j]) for k, j in maps["x"].items() if x[j] > 1e-6}
     return BucketResult(str(res["status"]), res["objective"],
                         res.get("gap"), qty, maps["skipped"], n_bin,
-                        len(mip.c), n_rows)
+                        len(mip.c), n_rows,
+                        status_consistency=res.get("status_consistency"))
 
 
 def solve_day_sequences(factory: Factory, bucket: BucketResult,

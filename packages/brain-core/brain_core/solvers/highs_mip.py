@@ -135,12 +135,46 @@ def read_mps(path: str) -> MIP:
     return MIP(name, c, A, tuple(senses), r, lower, upper, integ)
 
 
+# Report-only consistency check on an "Optimal" MIP answer (2026-12-01).
+# Measured: HiGHS (scipy 1.15.3 bundled 1.8.0, and highspy 1.9.0) can return
+# status Optimal with mip_gap 0 while the RETURNED solution is worse than the
+# dual bound it reports (MODEL001 window 3: 129,700,500 returned vs bound
+# 125,300,550; a feasible 125,300,550 solution exists). The solver's own gap
+# is computed from an internal primal bound, not from the returned x. This
+# tolerance only decides a LABEL; it never enters the solver options, so the
+# solve path and the returned x / objective are unchanged.
+# Rationale: genuine proven-optimal answers measured so far have
+# |gap_from_solution| <= 2.3e-12 (140 of 142 Optimal bucket calls, tablets
+# MODEL001-004), the two inconsistent ones 4.0e-3 and 3.4e-2. 1e-6 sits
+# between, and equals the feasibility/integrality tolerance used elsewhere.
+OPTIMAL_CONSISTENCY_TOL = 1e-6
+
+
+def optimal_consistency(status_code: int, objective: float | None,
+                        dual_bound: float | None
+                        ) -> tuple[float | None, str]:
+    """(gap_from_solution, label). gap_from_solution =
+    (objective - dual_bound) / max(1, |objective|), from the RECOMPUTED
+    objective. label: "not-checked" (solver did not say Optimal, no
+    incumbent, or no dual bound), "consistent", or "optimal-inconsistent"
+    (solver says Optimal but |gap_from_solution| > OPTIMAL_CONSISTENCY_TOL:
+    the returned solution is NOT proven optimal)."""
+    if status_code != 0 or objective is None or dual_bound is None:
+        return None, "not-checked"
+    gap = (objective - dual_bound) / max(1.0, abs(objective))
+    if abs(gap) > OPTIMAL_CONSISTENCY_TOL:
+        return gap, "optimal-inconsistent"
+    return gap, "consistent"
+
+
 def solve_mip(mip: MIP, time_limit_s: float = 60.0,
               mip_rel_gap: float = 0.0, disp: bool = False,
               node_limit: int | None = None) -> dict:
     """Solve with HiGHS via scipy.optimize.milp. Honest statuses:
     objective is recomputed from the returned x, never trusted from
-    the solver's fun field alone."""
+    the solver's fun field alone. "gap" is scipy's mip_gap (the solver's
+    own); "gap_from_solution" / "status_consistency" are the report-only
+    check against the recomputed objective (see OPTIMAL_CONSISTENCY_TOL)."""
     from scipy.optimize import Bounds, LinearConstraint, milp
     lo = np.where(np.array(mip.sense) == "G", mip.rhs, -np.inf)
     hi = np.where(np.array(mip.sense) == "L", mip.rhs, np.inf)
@@ -157,10 +191,18 @@ def solve_mip(mip: MIP, time_limit_s: float = 60.0,
         return {"status": res.message, "objective": None, "x": None,
                 "dual_bound": getattr(res, "mip_dual_bound", None)}
     objective = float(mip.c @ res.x)  # recomputed from the assignment
+    dual_bound = getattr(res, "mip_dual_bound", None)
+    gap_sol, consistency = optimal_consistency(
+        int(res.status), objective, dual_bound)
+    # "status" stays the unmodified solver message on purpose: consumers
+    # match it by prefix/substring/tail, so the check is reported in NEW
+    # keys only (gap_from_solution, status_consistency).
     return {"status": res.message, "objective": objective, "x": res.x,
             "node_count": getattr(res, "mip_node_count", None),
             "gap": getattr(res, "mip_gap", None),
-            "dual_bound": getattr(res, "mip_dual_bound", None)}
+            "dual_bound": dual_bound,
+            "gap_from_solution": gap_sol,
+            "status_consistency": consistency}
 
 
 def _milp_feasible(mip: MIP, keep: np.ndarray, time_limit_s: float):

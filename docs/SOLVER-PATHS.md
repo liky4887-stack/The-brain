@@ -14,6 +14,12 @@ the code; it makes no "one solver per problem type" claim.
    `solve_day_exact` use CP-SAT (`ortools.sat`) for sequencing and
    changeovers inside a day. Also direct, not routed.
 
+Note (2026-12-01): "Optimal" from the bucket-level HiGHS call means "HiGHS
+says optimal". It can return a solution worse than its own dual bound with
+`mip_gap` 0; `solve_mip` now reports `gap_from_solution` and
+`status_consistency` for that case (report-only). Evidence and the consumer
+audit: `docs/HIGHS-OPTIMAL-INCONSISTENT.md`.
+
 The coupled column-generation path (`rolling/coupled_dw.py`) uses SciPy's
 HiGHS LP for the master and the level 1 MIP for the pricing problems.
 
