@@ -7,21 +7,19 @@ import json, os
 
 PINNED = ["ft06", "ft10", "la01", "la02", "la16", "orb01"]
 
-def parse_block(path, name):
-    txt = open(path).read()
-    for b in txt.split("+++"):
-        lines = [l.strip() for l in b.splitlines() if l.strip()]
-        for i, l in enumerate(lines):
-            if l == f"instance {name}":
-                for j in range(i + 1, len(lines)):
-                    p = lines[j].split()
-                    if len(p) == 2 and all(x.isdigit() for x in p):
-                        n, m = int(p[0]), int(p[1])
-                        rows = []
-                        for k in range(j + 1, j + 1 + n):
-                            v = [int(x) for x in lines[k].split()]
-                            rows.append([(v[t], v[t + 1]) for t in range(0, 2 * m, 2)])
-                        return n, m, rows
+def parse_block(path, name):  # independent re-parse; name line precedes the +++ separator
+    lines = [l.strip() for l in open(path).read().splitlines()]
+    for i, l in enumerate(lines):
+        if l == f"instance {name}":
+            for j in range(i + 1, len(lines)):
+                p = lines[j].split()
+                if len(p) == 2 and all(x.isdigit() for x in p):
+                    n, m = int(p[0]), int(p[1])
+                    rows = []
+                    for k in range(j + 1, j + 1 + n):
+                        v = [int(x) for x in lines[k].split()]
+                        rows.append([(v[t], v[t + 1]) for t in range(0, 2 * m, 2)])
+                    return n, m, rows
     raise KeyError(name)
 
 def check(path, name, sol):

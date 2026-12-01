@@ -9,26 +9,24 @@ SEED = 42
 PINNED = ["ft06", "ft10", "la01", "la02", "la16", "orb01"]
 
 def parse_jobshop1(path, names):
-    txt = open(path).read()
-    blocks = txt.split("+++")
+    # layout: ' instance NAME' line, then +++ separator, description, 'n m', n rows
+    lines = [l.strip() for l in open(path).read().splitlines()]
     out = {}
-    for b in blocks:
-        lines = [l.strip() for l in b.splitlines() if l.strip()]
-        name = None
-        for i, l in enumerate(lines):
-            if l.startswith("instance "):
-                name = l.split()[1]
-                for j in range(i + 1, len(lines)):
-                    p = lines[j].split()
-                    if len(p) == 2 and all(x.isdigit() for x in p):
-                        n, m = int(p[0]), int(p[1])
-                        rows = []
-                        for k in range(j + 1, j + 1 + n):
-                            v = [int(x) for x in lines[k].split()]
-                            rows.append([(v[t], v[t + 1]) for t in range(0, 2 * m, 2)])
-                        out[name] = (n, m, rows)
-                        break
-                break
+    for i, l in enumerate(lines):
+        if l.startswith("instance "):
+            name = l.split()[1]
+            if name not in names:
+                continue
+            for j in range(i + 1, len(lines)):
+                p = lines[j].split()
+                if len(p) == 2 and all(x.isdigit() for x in p):
+                    n, m = int(p[0]), int(p[1])
+                    rows = []
+                    for k in range(j + 1, j + 1 + n):
+                        v = [int(x) for x in lines[k].split()]
+                        rows.append([(v[t], v[t + 1]) for t in range(0, 2 * m, 2)])
+                    out[name] = (n, m, rows)
+                    break
     return {k: out[k] for k in names if k in out}
 
 def solve(name, n, m, rows):
