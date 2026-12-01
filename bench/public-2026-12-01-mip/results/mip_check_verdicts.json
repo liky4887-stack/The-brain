@@ -1,0 +1,74 @@
+{
+ "mknap1-1": {
+  "verdict": "PASS",
+  "recomputed_objective": 3800.0,
+  "errors": [],
+  "instance": "mknap1-1"
+ },
+ "mknap1-2": {
+  "verdict": "PASS",
+  "recomputed_objective": 8706.1,
+  "errors": [],
+  "instance": "mknap1-2"
+ },
+ "mknap1-3": {
+  "verdict": "PASS",
+  "recomputed_objective": 4015.0,
+  "errors": [],
+  "instance": "mknap1-3"
+ },
+ "mknap1-4": {
+  "verdict": "PASS",
+  "recomputed_objective": 6120.0,
+  "errors": [],
+  "instance": "mknap1-4"
+ },
+ "mknap1-5": {
+  "verdict": "PASS",
+  "recomputed_objective": 12400.0,
+  "errors": [],
+  "instance": "mknap1-5"
+ },
+ "mknap1-6": {
+  "verdict": "PASS",
+  "recomputed_objective": 10618.0,
+  "errors": [],
+  "instance": "mknap1-6"
+ },
+ "mknap1-7": {
+  "verdict": "PASS",
+  "recomputed_objective": 16537.0,
+  "errors": [],
+  "instance": "mknap1-7"
+ },
+ "5.100-00": {
+  "verdict": "PASS",
+  "recomputed_objective": 24381.0,
+  "errors": [],
+  "instance": "5.100-00"
+ },
+ "5.100-01": {
+  "verdict": "PASS",
+  "recomputed_objective": 24274.0,
+  "errors": [],
+  "instance": "5.100-01"
+ },
+ "5.100-02": {
+  "verdict": "PASS",
+  "recomputed_objective": 23551.0,
+  "errors": [],
+  "instance": "5.100-02"
+ },
+ "5.100-03": {
+  "verdict": "PASS",
+  "recomputed_objective": 23534.0,
+  "errors": [],
+  "instance": "5.100-03"
+ },
+ "5.100-04": {
+  "verdict": "PASS",
+  "recomputed_objective": 23991.0,
+  "errors": [],
+  "instance": "5.100-04"
+ }
+}

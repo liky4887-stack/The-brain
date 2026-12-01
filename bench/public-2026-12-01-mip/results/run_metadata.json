@@ -1,0 +1,27 @@
+{
+ "git_sha": "d21cdc36953cb0f23ebbeb6fc06a8f6003bfcf04",
+ "branch": "bench/public-benchmarks-2026-12-01",
+ "protocol_sha": "a34886178aa2dd4c90cc6486a179aed4bce44143",
+ "python": "3.10.12",
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "ortools": "9.12.4544",
+  "highspy": "1.9.0 (installed, not exercised via scipy path)"
+ },
+ "machine": {
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "nproc": 2,
+  "mem": "MemTotal:        2030416 kB"
+ },
+ "data_sha256": {
+  "mknap1.txt": "727c5f90b6acafa0896ce4b5b5559e2995303b735ee083a07e9b724738fac283",
+  "mknapcb1.txt": "53011406c49617c8fe0bd783cf4bd3f0552657a70d56529c926304f750d995c3",
+  "mkcbres.txt": "b7965362550910ce93220f0522a0f5dbd7e6e3ea30640576ba1359a4ddfe9607"
+ },
+ "notes": [
+  "status_code 0 = scipy milp success; objective==dual_bound on every row = optimality proven by HiGHS in THIS run",
+  "family B reference values are heuristic best-feasibles from mkcbres.txt; this run PROVES them optimal (bound met), which is a measured statement about this run",
+  "single sample per instance; no seed exposed through scipy path; threads = HiGHS library default"
+ ]
+}
