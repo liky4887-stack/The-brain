@@ -43,8 +43,9 @@ that term: confirmed as a divergence where holding dominates.
 - MODEL001 chg 0.3 (clean): W2/W3 -3,982 (-0.6%), W4 -24,866 (-3.7%), W1 +3,420. Backorder
   dominates; small movement.
 - Plan quality trade (measured): raising the early weight cuts early unit-days a lot (MODEL003
-  chg 0.15 431,060 -> 108,363 at W2) and raises setups (60 -> 125). Backlog is unchanged at
-  W1-W3 on MODEL003 chg 0.15 and MODEL001/002, and gets worse at W4 (dataset-median weights).
+  chg 0.15 431,060 -> 108,363 at W2) and raises setups (60 -> 125). End backlog is unchanged at
+  W1-W3 on MODEL003 chg 0.15, MODEL001 chg 0.3 and MODEL002 chg 0.15, and +0.8% on MODEL002
+  chg 0.3 (341,033 -> 343,733); it gets worse at W4 (dataset-median weights).
 
 ## Not measurable / limits
 MODEL004 W1/W3 not run (time-driven scope cut); MODEL004 W0 not repeated; MODEL001 chg 0.15 W0
