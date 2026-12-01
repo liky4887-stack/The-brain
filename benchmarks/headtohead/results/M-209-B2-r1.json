@@ -1,0 +1,97 @@
+{
+ "run": "M-209-B2-r1",
+ "system": "B2",
+ "cls": "M",
+ "seed": 209,
+ "rep": 1,
+ "budget_s": 120.0,
+ "instance_digest": "f3be6107df495653c1d5fc904915de414b725c1f63fd3c61597418ea26ab3ffd",
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "machine": "2 vCPU sandbox (env.json)",
+ "label": "SYNTHETIC",
+ "error": null,
+ "wall_s": 120.02932129500005,
+ "peak_rss_mb": 430.05078125,
+ "over_budget": false,
+ "build_s": 0.22208063500056596,
+ "status": "FEASIBLE",
+ "threads": 2,
+ "random_seed": 1,
+ "time_limit_s": 119.77791936499943,
+ "time_to_first_solution_s": 2.519252193000284,
+ "objective": 1947935.0,
+ "solver_gap": "see log (unverified)",
+ "has_plan": true,
+ "valid": true,
+ "validator_problems": [],
+ "n_problems": 0,
+ "kpis": {
+  "proxy_cost": 1947.935,
+  "setups": 34,
+  "changeover_minutes": 4920.0,
+  "backlog_unit_days": 0.0,
+  "early_unit_days": 247935.0,
+  "backlog_units_end": 0.0
+ },
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 4920.0,
+    "validator": 4920.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 34,
+    "validator": 34,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 77,
+    "validator": 77,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 26207.98507966666,
+    "validator": 26207.98507966666,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 0.0,
+    "validator": 0.0,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 247935.0,
+    "validator": 247935.0,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 0.0,
+    "validator": 0.0,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ }
+}
