@@ -100,6 +100,11 @@
   "extra": ""
  },
  {
+  "name": "overview shows 8 measured cards with sparklines and the limits note",
+  "ok": true,
+  "extra": ""
+ },
+ {
   "name": "replan tab shows downtime-not-supported notice",
   "ok": true,
   "extra": ""

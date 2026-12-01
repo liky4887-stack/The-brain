@@ -1,6 +1,6 @@
 import { el, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
-import { inspectCsvText } from "../derive.js";
+import { inspectCsvText, modelSummary } from "../derive.js";
 import { summaryCard } from "./parts.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
@@ -100,6 +100,11 @@ export function renderData(root, ctx) {
   root.append(el("div", { class: "grid" }, demoForm, csvForm, conn), el("details", { class: "adv" }, el("summary", {}, "Advanced: JSON import (not the main path)"), jsonForm), msg);
   const sess = st.session;
   if (sess && sess.loaded) {
+    if (ctx.factory) { const ms = modelSummary(ctx.factory, sess);
+      root.append(el("section", { class: "card ready", "aria-label": "Data ready" }, el("h3", {}, "Data is ready"),
+        el("div", { class: "summary-grid" }, ms.counts.map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))),
+        el("p", { class: "hint" }, `Source: ${sess.source}. ${ms.importFindings} import finding(s).`),
+        el("button", { type: "button", onclick: () => ctx.go("plan") }, "Open the plan"))); }
     root.append(el("h3", {}, "Current data"),
       el("p", {}, `Source: ${sess.source}`),
       sess.synthetic ? el("p", { class: "badge synthetic" }, "SYNTHETIC") : null,

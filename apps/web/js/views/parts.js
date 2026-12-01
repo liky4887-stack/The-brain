@@ -39,17 +39,17 @@ export function ganttChart(tl) {
   const svg = svgEl("svg", { width: "100%", viewBox: `0 0 ${L + W + 10} ${H}`, role: "img",
     "aria-label": "Gantt chart: lots per line over the horizon, changeovers shown before each lot" });
   for (let d = 0; d <= g.days; d++) {
-    svg.append(svgEl("line", { x1: x(d * g.cap), x2: x(d * g.cap), y1: top - 4, y2: H - 4, stroke: "rgba(236,226,204,.14)", "stroke-width": 1 }));
+    svg.append(svgEl("line", { x1: x(d * g.cap), x2: x(d * g.cap), y1: top - 4, y2: H - 4, stroke: "rgba(15,58,107,.14)", "stroke-width": 1 }));
     if (d < g.days) svg.append(svgEl("text", { class: "t-muted", x: x(d * g.cap) + 3, y: 12, "font-size": 11 }, `day ${d}`));
   }
   g.lines.forEach((line, i) => {
     const y = top + i * laneH;
-    svg.append(svgEl("rect", { x: L, y: y + 2, width: W, height: 28, rx: 6, fill: "rgba(255,255,255,.025)" }), svgEl("text", { x: 0, y: y + 21, "font-size": 12 }, line));
+    svg.append(svgEl("rect", { x: L, y: y + 2, width: W, height: 28, rx: 6, fill: "rgba(15,58,107,.04)" }), svgEl("text", { x: 0, y: y + 21, "font-size": 12 }, line));
     for (const b of g.bars.filter((q) => q.line === line)) {
-      if (b.changeoverMin > 0) svg.append(svgEl("rect", { x: x(b.chgStart), y: y + 4, width: Math.max(1, x(b.runStart) - x(b.chgStart)), height: 24, rx: 3, fill: "#e6a85a" },
+      if (b.changeoverMin > 0) svg.append(svgEl("rect", { x: x(b.chgStart), y: y + 4, width: Math.max(1, x(b.runStart) - x(b.chgStart)), height: 24, rx: 3, fill: "#2a7fd0" },
         svgEl("title", {}, `changeover ${fmt(b.changeoverMin, 1)} min before ${b.sku}`)));
       const w = Math.max(1, x(b.end) - x(b.runStart));
-      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 4, width: w, height: 24, rx: 4, fill: `hsl(${hue(b.sku)} 46% 46%)`, stroke: "rgba(7,8,11,.8)", "stroke-width": 1 },
+      svg.append(svgEl("rect", { x: x(b.runStart), y: y + 4, width: w, height: 24, rx: 4, fill: `hsl(${6 + hue(b.sku) % 14} ${62 + hue(b.sku) % 14}% ${56 + hue(b.sku) % 10}%)`, stroke: "#fff", "stroke-width": 1 },
         svgEl("title", {}, `${b.sku}: ${fmt(b.qty, 0)} units, day ${b.day}, position ${b.pos}`)));
       if (w > 46) svg.append(svgEl("text", { class: "t-onbar", x: x(b.runStart) + 5, y: y + 20, "font-size": 10 }, b.sku));
     }
@@ -57,7 +57,7 @@ export function ganttChart(tl) {
   return el("div", {}, el("div", { class: "banner", role: "note", "data-gantt-banner": "1" },
       el("strong", {}, "Not a full plan. "), "This chart shows only the lots the solver returned, replayed in minutes. It has no BOM or material check, no shifts and no line downtime."),
     el("div", { class: "chart-wrap" }, svg),
-    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#e6a85a" }), "changeover"), el("span", {}, el("i", { style: "background:linear-gradient(135deg,#5b8bb5,#9b6fb0)" }), "production run (colour = SKU)")),
+    el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#2a7fd0" }), "changeover"), el("span", {}, el("i", { style: "background:linear-gradient(135deg,#e8654f,#f08a73)" }), "production run (colour = SKU)")),
     el("p", { class: "hint" }, `Minutes replayed from records and the returned assignments, one lane per line, each day ${fmt(g.cap)} min. Not replayed: ${tl.not_replayed.join(", ")}.`));
 }
 
@@ -66,9 +66,9 @@ export function ganttChart(tl) {
 // show the line's average load; a tick marks the peak day. It is a SCHEMATIC:
 // the data has no plant coordinates, so position means name order only.
 const TONES = {
-  ok:   { top: ["#2b5f50", "#163a30"], left: "#10281f", right: "#0b1c16", glow: "#5fc4a0" },
-  warn: { top: ["#7a5a2c", "#4a3417"], left: "#33240f", right: "#22170a", glow: "#e6a85a" },
-  bad:  { top: ["#8a3447", "#521f2b"], left: "#3a1620", right: "#260d14", glow: "#ef7f93" },
+  ok:   { top: ["#7fdccf", "#3fbfb0"], left: "#2a9d90", right: "#1f7d73", glow: "#0e8479" },
+  warn: { top: ["#f6c27a", "#e8a24a"], left: "#c98430", right: "#a56a22", glow: "#b86a12" },
+  bad:  { top: ["#f4a08f", "#e8654f"], left: "#c94b37", right: "#a63a2a", glow: "#8f2c1e" },
 };
 export const lineTone = (l) => (l.peakPct >= 95 ? "bad" : l.avgPct >= 70 ? "warn" : "ok");
 
@@ -104,32 +104,32 @@ export function lineMap(plan) {
   }
   defs.append(svgEl("filter", { id: "iso-blur", x: "-20%", y: "-60%", width: "140%", height: "220%" }, svgEl("feGaussianBlur", { stdDeviation: 4 })),
     svgEl("radialGradient", { id: "iso-floor", cx: "50%", cy: "45%", r: "70%" },
-      svgEl("stop", { offset: "0", "stop-color": "#1b212d" }), svgEl("stop", { offset: "1", "stop-color": "#0d1017" })));
+      svgEl("stop", { offset: "0", "stop-color": "#ffffff" }), svgEl("stop", { offset: "1", "stop-color": "#e6edf5" })));
   svg.append(defs);
   // floor plate with a fine grid
   const Y = ls.length * (d + gap) - gap, m = 26;
-  svg.append(poly([pt(-m, -m), pt(w + m, -m), pt(w + m, Y + m), pt(-m, Y + m)], { fill: "url(#iso-floor)", stroke: "rgba(217,185,122,.35)", "stroke-width": 1 }));
-  for (let gx = 0; gx <= w; gx += 38) svg.append(svgEl("line", { x1: pt(gx, -m)[0], y1: pt(gx, -m)[1], x2: pt(gx, Y + m)[0], y2: pt(gx, Y + m)[1], stroke: "rgba(236,226,204,.05)" }));
-  for (let gy = 0; gy <= Y; gy += 38) svg.append(svgEl("line", { x1: pt(-m, gy)[0], y1: pt(-m, gy)[1], x2: pt(w + m, gy)[0], y2: pt(w + m, gy)[1], stroke: "rgba(236,226,204,.05)" }));
+  svg.append(poly([pt(-m, -m), pt(w + m, -m), pt(w + m, Y + m), pt(-m, Y + m)], { fill: "url(#iso-floor)", stroke: "rgba(16,52,92,.25)", "stroke-width": 1 }));
+  for (let gx = 0; gx <= w; gx += 38) svg.append(svgEl("line", { x1: pt(gx, -m)[0], y1: pt(gx, -m)[1], x2: pt(gx, Y + m)[0], y2: pt(gx, Y + m)[1], stroke: "rgba(16,52,92,.07)" }));
+  for (let gy = 0; gy <= Y; gy += 38) svg.append(svgEl("line", { x1: pt(-m, gy)[0], y1: pt(-m, gy)[1], x2: pt(w + m, gy)[0], y2: pt(w + m, gy)[1], stroke: "rgba(16,52,92,.07)" }));
   ls.forEach((l, i) => {
     const tone = lineTone(l), t = TONES[tone], y = i * (d + gap);
     const h = 14 + Math.min(100, l.avgPct) * 0.55;
     const g = svgEl("g", { "data-tone": tone });
     // soft shadow on the floor, then the three visible faces
-    g.append(poly([pt(6, y + 8), pt(w + 10, y + 8), pt(w + 10, y + d + 14), pt(6, y + d + 14)], { fill: "#000", opacity: ".38", filter: "url(#iso-blur)" }),
+    g.append(poly([pt(6, y + 8), pt(w + 10, y + 8), pt(w + 10, y + d + 14), pt(6, y + d + 14)], { fill: "#0f3a6b", opacity: ".22", filter: "url(#iso-blur)" }),
       poly([pt(0, y + d, 0), pt(w, y + d, 0), pt(w, y + d, h), pt(0, y + d, h)], { fill: t.left }),
       poly([pt(w, y, 0), pt(w, y + d, 0), pt(w, y + d, h), pt(w, y, h)], { fill: t.right }),
-      poly([pt(0, y, h), pt(w, y, h), pt(w, y + d, h), pt(0, y + d, h)], { fill: `url(#iso-top-${tone})`, stroke: "rgba(241,220,174,.35)", "stroke-width": 0.8 }));
+      poly([pt(0, y, h), pt(w, y, h), pt(w, y + d, h), pt(0, y + d, h)], { fill: `url(#iso-top-${tone})`, stroke: "rgba(255,255,255,.7)", "stroke-width": 0.8 }));
     // load inlay on the top face: a recessed track and a glowing fill
     const ix = 14, iw = w - 28, iy = y + 20, idp = d - 40, frac = Math.min(1, Math.max(0, l.avgPct / 100));
-    g.append(poly([pt(ix, iy, h + 0.4), pt(ix + iw, iy, h + 0.4), pt(ix + iw, iy + idp, h + 0.4), pt(ix, iy + idp, h + 0.4)], { fill: "rgba(0,0,0,.45)" }),
+    g.append(poly([pt(ix, iy, h + 0.4), pt(ix + iw, iy, h + 0.4), pt(ix + iw, iy + idp, h + 0.4), pt(ix, iy + idp, h + 0.4)], { fill: "rgba(15,58,107,.28)" }),
       poly([pt(ix, iy, h + 0.8), pt(ix + iw * frac, iy, h + 0.8), pt(ix + iw * frac, iy + idp, h + 0.8), pt(ix, iy + idp, h + 0.8)], { fill: `url(#iso-glow-${tone})`, class: tone === "bad" ? "iso-pulse" : "" }));
     const pk = Math.min(1, Math.max(0, l.peakPct / 100));
-    g.append(svgEl("line", { x1: pt(ix + iw * pk, iy - 4, h + 1)[0], y1: pt(ix + iw * pk, iy - 4, h + 1)[1], x2: pt(ix + iw * pk, iy + idp + 4, h + 1)[0], y2: pt(ix + iw * pk, iy + idp + 4, h + 1)[1], stroke: "#f1dcae", "stroke-width": 1.6, "stroke-linecap": "round" },
+    g.append(svgEl("line", { x1: pt(ix + iw * pk, iy - 4, h + 1)[0], y1: pt(ix + iw * pk, iy - 4, h + 1)[1], x2: pt(ix + iw * pk, iy + idp + 4, h + 1)[0], y2: pt(ix + iw * pk, iy + idp + 4, h + 1)[1], stroke: "#0f3a6b", "stroke-width": 1.8, "stroke-linecap": "round" },
       svgEl("title", {}, `peak ${l.peakPct.toFixed(0)} % on day ${l.peakDay}`)));
     // label to the right of the slab
     const [lx, ly] = pt(w, y + d / 2, h / 2);
-    g.append(svgEl("line", { x1: Number(lx) + 4, y1: ly, x2: Number(lx) + 22, y2: ly, stroke: "rgba(217,185,122,.55)" }),
+    g.append(svgEl("line", { x1: Number(lx) + 4, y1: ly, x2: Number(lx) + 22, y2: ly, stroke: "rgba(15,58,107,.4)" }),
       svgEl("text", { class: "iso-name", x: Number(lx) + 28, y: Number(ly) - 4 }, l.line),
       svgEl("text", { class: "iso-meta", x: Number(lx) + 28, y: Number(ly) + 11 }, `avg ${l.avgPct.toFixed(0)} %  ·  peak ${l.peakPct.toFixed(0)} % (day ${l.peakDay})`),
       svgEl("text", { class: "iso-meta", x: Number(lx) + 28, y: Number(ly) + 25 }, `${l.lots} lots  ·  ${fmt(l.changeoverMin, 0)} min changeover  ·  ${l.days} line-days`),

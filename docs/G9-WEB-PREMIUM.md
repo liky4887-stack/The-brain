@@ -29,3 +29,18 @@ installed or run from them. Makkook screens were used as a general visual refere
 ## Measured
 See the PR/branch CI run for the SHA and `docs/ui-premium-evidence/` for screenshots and
 `e2e-results.json` (headless Chrome, 1200 px and 390 px wide).
+
+## Update: light "coral and teal" skin, Overview, journey strip (owner's reference)
+Owner replaced the dark direction with reference screens (light, coral and teal, soft cards, wizard
+strip, 3D plant map, KPI cards with sparklines). Own names, own logo, own code, nothing copied.
+- Light theme (navy headings, coral actions, teal progress), journey strip from real session state,
+  grouped sidebar (Home, Inputs, Planning, System), 3D map recoloured, coral Gantt with blue
+  changeover blocks, "Data is ready" card.
+- New Overview tab: plan status, 8 KPI cards with sparklines. Every value is recomputed from the returned
+  plan (`daySeries` in `js/views/overview.js`, unit-tested).
+### Reference gap list (not built, with reason)
+Money savings headline (EGP), OEE, on-time-in-full against shipments, forecast accuracy, working
+capital: no such data in The-brain, would be invented. Live connectors (SAP/Odoo/Oracle...) and
+login: not supported, stay disabled and labelled "not tested live". Interventions with Approve and
+Audit trail, Procurement, Food safety, Strategy control, Lines and machines telemetry: no backend.
+Demo-tour control bar: not a product feature. Gantt filters by factory/SKU/horizon: not yet.

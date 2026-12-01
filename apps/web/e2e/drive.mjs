@@ -29,7 +29,7 @@ const clickText = (text) => ev(`(()=>{const b=[...document.querySelectorAll('#pa
 await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
 await send("Page.navigate", { url: base + "/" });
-await waitFor(`document.querySelectorAll('[role=tab]').length===4`);
+await waitFor(`document.querySelectorAll('[role=tab]').length===5`);
 check("four tabs render", true);
 check("synthetic banner visible on load", await ev(`document.body.innerText.includes('SYNTHETIC')`));
 check("empty state before data", await ev(`document.body.innerText.includes('No data loaded yet')`));
@@ -73,6 +73,11 @@ check("material checks limitation stated", await ev(`document.body.innerText.inc
 check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
 check("load bars svg has accessible label", await ev(`!!document.querySelector('svg[role=img][aria-label]')`));
 await shot("03-plan");
+
+// overview: figures recomputed from the plan, sparklines present, no invented business metrics
+await click("#tab-overview"); await waitFor(`document.querySelectorAll('.ov-card').length===8`);
+check("overview shows 8 measured cards with sparklines and the limits note", await ev(`document.querySelectorAll('.spark polyline').length>=4 && document.body.innerText.includes('not shown') && !/OEE\\s*\\d|EGP/.test(document.body.innerText)`));
+await shot("07-overview");
 
 // replan
 await click("#tab-replan"); await waitFor(`!!document.querySelector('#f-actuals')`);
