@@ -62,3 +62,6 @@ FEASIBLE or a time-limit stop show as "Not proven optimal"; an
   messages, demo, plan, replan, capabilities, 390 px layout, no console errors).
   Committed evidence: `docs/g9-web-evidence/` (screenshots, results JSON, log).
 Screenshots use SYNTHETIC data: they prove render and arithmetic only.
+
+## Redesign (branch feat/g9-web-redesign, cut from feat/makkook-base = g9-web + g9-explain-scenarios; NOT merged)
+Layout only: top bar with session chips (data loaded, plan ready, SYNTHETIC), left sidebar navigation where each section shows the backend endpoints it is tied to, responsive stack under 800 px. Same four sections, same tab ids and keyboard behaviour (Arrow keys incl. Up/Down), same "not computed" gap, same disabled connectors. No backend, solver, default or behaviour change. Evidence: docs/g9-web-redesign-evidence/ (JS unit 32/32, headless-Chrome e2e 23/23, screenshots).

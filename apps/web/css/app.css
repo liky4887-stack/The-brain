@@ -40,3 +40,20 @@ code{background:#f1f3f6;padding:1px 5px;border-radius:4px}
 .banner [lang=ar]{display:block;margin-top:2px}
 td.wrap{white-space:normal;min-width:260px;max-width:480px}
 .table-wrap.full{max-height:none}
+
+/* G9 web redesign: product layout (sidebar + top bar). No behaviour change. */
+#app{max-width:1360px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid var(--line);background:#f5f7fa;color:var(--muted)}
+.chip.on{background:#e8f4ea;border-color:#8fc49a;color:var(--ok)}
+.chip.syn{background:#fff4d6;border-color:#e0c36a;color:var(--warn)}
+.shell{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.sidebar{position:sticky;top:8px}
+.sidenav[role=tablist]{display:flex;flex-direction:column;gap:4px;border-bottom:none;margin:0}
+.sidenav [role=tab]{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;margin:0}
+.sidenav [role=tab][aria-selected=true]{background:#eef4fb;border-color:var(--accent);border-bottom:1px solid var(--accent);color:var(--accent)}
+.nav-label{font-weight:600}.nav-backend{font-size:11px;color:var(--muted);font-weight:400}
+.side-note{margin-top:12px}
+.content{min-width:0}
+@media (max-width:800px){.shell{grid-template-columns:1fr}.sidebar{position:static}.sidenav[role=tablist]{flex-direction:row;flex-wrap:wrap}.sidenav [role=tab]{flex:1 1 45%}}
