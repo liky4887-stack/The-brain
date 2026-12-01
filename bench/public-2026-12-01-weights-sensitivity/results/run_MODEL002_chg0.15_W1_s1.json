@@ -1,0 +1,206 @@
+{
+ "instance": "MODEL002",
+ "chg": 0.15,
+ "weights_id": "W1",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.01
+ },
+ "sha": "b755c2a5fbbc628b5fd423992b2f3f80fd463d60",
+ "machine": "e2b.local",
+ "cpus": 2,
+ "concurrency": "sequential, one process (G9 docs work only in parallel)",
+ "total_wall_s": 1.7,
+ "error": null,
+ "n_bucket_calls": 10,
+ "n_opt": 10,
+ "n_limit": 0,
+ "n_optimal_inconsistent": 0,
+ "bucket_calls": [
+  {
+   "call": 0,
+   "limit_s": 60.0,
+   "wall_s": 0.19,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 1951.0000000000005,
+   "dual_bound": 1951.0000000000002,
+   "gap_from_solution": 1.1654211965311738e-16,
+   "status_consistency": "consistent",
+   "node_count": 1
+  },
+  {
+   "call": 1,
+   "limit_s": 60.0,
+   "wall_s": 0.056,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 926.9999999999991,
+   "dual_bound": 926.9999999999991,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 3
+  },
+  {
+   "call": 2,
+   "limit_s": 60.0,
+   "wall_s": 0.15,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 1121.0000000000005,
+   "dual_bound": 1121.0000000000005,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 21
+  },
+  {
+   "call": 3,
+   "limit_s": 60.0,
+   "wall_s": 0.106,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 942.9999999999982,
+   "dual_bound": 942.9999999999982,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 3
+  },
+  {
+   "call": 4,
+   "limit_s": 60.0,
+   "wall_s": 0.32,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 1082.6666666666647,
+   "dual_bound": 1082.6666666666645,
+   "gap_from_solution": 2.100126312591433e-16,
+   "status_consistency": "consistent",
+   "node_count": 5
+  },
+  {
+   "call": 5,
+   "limit_s": 60.0,
+   "wall_s": 0.175,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 1092.9999999999998,
+   "dual_bound": 1092.9999999999998,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 3
+  },
+  {
+   "call": 6,
+   "limit_s": 60.0,
+   "wall_s": 0.153,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 8631.666666666672,
+   "dual_bound": 8631.66666666667,
+   "gap_from_solution": 2.1073443562995044e-16,
+   "status_consistency": "consistent",
+   "node_count": 6
+  },
+  {
+   "call": 7,
+   "limit_s": 60.0,
+   "wall_s": 0.058,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 908606583.6666669,
+   "dual_bound": 908606583.6666669,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 17
+  },
+  {
+   "call": 8,
+   "limit_s": 60.0,
+   "wall_s": 0.141,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 1183401037.3333232,
+   "dual_bound": 1183401037.3333232,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 147
+  },
+  {
+   "call": 9,
+   "limit_s": 60.0,
+   "wall_s": 0.148,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 291434170.6666542,
+   "dual_bound": 291434170.6666542,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 94
+  }
+ ],
+ "contaminated": false,
+ "seq_status": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok"
+ ],
+ "brain_validator_problems": [],
+ "brain_kpis": {
+  "changeover_minutes": 21240.0,
+  "setups": 86,
+  "assignments": 109,
+  "proxy_cost": 1183405254.5666518,
+  "production_minutes": 470829.60000000056,
+  "energy_proxy": 470829.60000000056,
+  "backlog_unit_days": 1183399.999999985,
+  "early_unit_days": 954566.6666666726,
+  "backlog_units_end": 129966.66666666405
+ },
+ "raw_check": {
+  "problems": [],
+  "prod_days": 326.9650000000003,
+  "setup_days": 14.75,
+  "dataset_cost_recomputed": {
+   "setup": 6667.0,
+   "holding": 6392.598382781203,
+   "backorder": 12267.629735836375
+  },
+  "backlog_units_end": 129966.66666666405,
+  "fifo_max_age_days": {
+   "P003": 21,
+   "P004": 35,
+   "P022": 35
+  },
+  "shelflife_fields": {
+   "P003": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P004": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P022": [
+    "AFFINE_LINEAR",
+    50
+   ]
+  },
+  "demand_units": {
+   "P003": 2715400.0,
+   "P004": 1268500.0,
+   "P022": 505600.0
+  },
+  "produced_units": {
+   "P003": 2621100.000000001,
+   "P004": 1268500.0000000002,
+   "P022": 469933.3333333359
+  }
+ },
+ "dataset_cost": {
+  "setup": 6667.0,
+  "holding": 6392.598382781203,
+  "backorder": 12267.629735836375,
+  "total": 25327.22811861758
+ },
+ "proxy_under_W0": 1183405254.5666518,
+ "proxy_under_own": 1183413845.666652,
+ "proxy_default_kpi_check": 1183405254.5666518
+}

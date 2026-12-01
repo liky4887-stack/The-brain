@@ -1,0 +1,248 @@
+{
+ "instance": "MODEL004",
+ "chg": 0.3,
+ "weights_id": "W0",
+ "weights": {
+  "setup": 50.0,
+  "late": 1000.0,
+  "early": 0.001
+ },
+ "sha": "a3f4c1d8e7ef1819bb84f6d565549dc46ff0af8e",
+ "machine": "e2b.local",
+ "cpus": 2,
+ "concurrency": "sequential, one process (G9 docs work only in parallel)",
+ "total_wall_s": 540.9,
+ "error": null,
+ "n_bucket_calls": 10,
+ "n_opt": 1,
+ "n_limit": 9,
+ "n_optimal_inconsistent": 0,
+ "bucket_calls": [
+  {
+   "call": 0,
+   "limit_s": 60.0,
+   "wall_s": 60.064,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1984.1500000000003,
+   "dual_bound": 1273.758933816694,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 44516
+  },
+  {
+   "call": 1,
+   "limit_s": 60.0,
+   "wall_s": 60.009,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1541.9500000000005,
+   "dual_bound": 1222.7816314873803,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 77985
+  },
+  {
+   "call": 2,
+   "limit_s": 60.0,
+   "wall_s": 60.007,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1931.1000000000001,
+   "dual_bound": 1228.5310102029055,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 52846
+  },
+  {
+   "call": 3,
+   "limit_s": 60.0,
+   "wall_s": 60.013,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1606.1999999999998,
+   "dual_bound": 1184.3859347393604,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 98816
+  },
+  {
+   "call": 4,
+   "limit_s": 60.0,
+   "wall_s": 60.004,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1755.8999999999996,
+   "dual_bound": 1212.9786548885186,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 41811
+  },
+  {
+   "call": 5,
+   "limit_s": 60.0,
+   "wall_s": 60.007,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1849.65,
+   "dual_bound": 1275.5514562071655,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 36874
+  },
+  {
+   "call": 6,
+   "limit_s": 60.0,
+   "wall_s": 60.007,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1535.7,
+   "dual_bound": 1288.8701914383876,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 108620
+  },
+  {
+   "call": 7,
+   "limit_s": 60.0,
+   "wall_s": 60.007,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1744.4,
+   "dual_bound": 1251.1074355442558,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 62828
+  },
+  {
+   "call": 8,
+   "limit_s": 60.0,
+   "wall_s": 60.007,
+   "status": "eached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1622.1000000000001,
+   "dual_bound": 1297.0933188244092,
+   "gap_from_solution": null,
+   "status_consistency": "not-checked",
+   "node_count": 77776
+  },
+  {
+   "call": 9,
+   "limit_s": 60.0,
+   "wall_s": 0.474,
+   "status": "nated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 815.599999999999,
+   "dual_bound": 815.599999999999,
+   "gap_from_solution": 0.0,
+   "status_consistency": "consistent",
+   "node_count": 215
+  }
+ ],
+ "contaminated": false,
+ "seq_status": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok"
+ ],
+ "brain_validator_problems": [],
+ "brain_kpis": {
+  "changeover_minutes": 64260.0,
+  "setups": 131,
+  "assignments": 131,
+  "proxy_cost": 9270.200000405635,
+  "production_minutes": 501147.0,
+  "energy_proxy": 501147.0,
+  "backlog_unit_days": 4.05634636990726e-10,
+  "early_unit_days": 2720199.9999999995,
+  "backlog_units_end": 1.509761204943061e-10
+ },
+ "raw_check": {
+  "problems": [],
+  "prod_days": 348.01875000000007,
+  "setup_days": 44.625,
+  "dataset_cost_recomputed": {
+   "setup": 20170.5,
+   "holding": 925835.9829469263,
+   "backorder": 1.5712421483981635e-10
+  },
+  "backlog_units_end": 1.546140993013978e-10,
+  "fifo_max_age_days": {
+   "P002": 14,
+   "P011": 21,
+   "P012": 21,
+   "P016": 49,
+   "P017": 42,
+   "P018": 35,
+   "P019": 21,
+   "P020": 63,
+   "P021": 56
+  },
+  "shelflife_fields": {
+   "P002": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P011": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P012": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P016": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P017": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P018": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P019": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P020": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P021": [
+    "AFFINE_LINEAR",
+    50
+   ]
+  },
+  "demand_units": {
+   "P002": 718400.0,
+   "P011": 1156700.0,
+   "P012": 848300.0,
+   "P016": 205300.0,
+   "P017": 215500.0,
+   "P018": 207000.0,
+   "P019": 214800.0,
+   "P020": 81200.0,
+   "P021": 115100.0
+  },
+  "produced_units": {
+   "P002": 718400.0,
+   "P011": 1156700.0,
+   "P012": 848300.0,
+   "P016": 205300.0,
+   "P017": 215500.0,
+   "P018": 207000.0,
+   "P019": 214799.99999999985,
+   "P020": 81200.0,
+   "P021": 115100.0
+  }
+ },
+ "dataset_cost": {
+  "setup": 20170.5,
+  "holding": 925835.9829469263,
+  "backorder": 1.5712421483981635e-10,
+  "total": 946006.4829469264
+ },
+ "proxy_under_W0": 9270.200000405635,
+ "proxy_under_own": 9270.200000405635,
+ "proxy_default_kpi_check": 9270.200000405635
+}
