@@ -1,0 +1,88 @@
+{
+  "instance": "SET1",
+  "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+  "class": {
+    "linking_m": "v2",
+    "weights": "50/1000/0.001",
+    "chg_allowance": 0.15,
+    "days": 5,
+    "bucket_time_s": 60.0,
+    "seq_time_s": 10.0,
+    "link_bom": true,
+    "bom_lead_days": 1
+  },
+  "mapping": {
+    "instance": "SET1",
+    "periods": 50,
+    "cap_min_per_period": 14400.0,
+    "machines": [
+      "OPER001",
+      "OPER005"
+    ],
+    "materials": [
+      "P001",
+      "P005",
+      "P006",
+      "P023",
+      "P027",
+      "P029"
+    ],
+    "produced": [
+      "P001",
+      "P005",
+      "P006",
+      "P023",
+      "P027",
+      "P029"
+    ],
+    "raw": [],
+    "alternatives_dropped": 0,
+    "demand_lines": 90,
+    "dropped": {
+      "zero": 170,
+      "outside": 184
+    },
+    "demand_units": 156800.0,
+    "deviations": [
+      "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+      "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+      "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+      "periods are weekly; 1 period maps to 1 Brain day bucket",
+      "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+      "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+      "zero-quantity demand rows dropped; demand outside periods dropped"
+    ]
+  },
+  "status": "ok",
+  "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "bucket_objective": 11633983.555555556,
+  "problems": [],
+  "kpis": {
+    "changeover_minutes": 2520.0,
+    "setups": 13,
+    "assignments": 21,
+    "proxy_cost": 11634495.255555535,
+    "production_minutes": 92398.40000000005,
+    "energy_proxy": 92398.40000000005,
+    "backlog_unit_days": 11633.333333333312,
+    "early_unit_days": 511922.22222222236,
+    "backlog_units_end": 7177.777777777763,
+    "repair_moves": [],
+    "gap_vs_bucket_relaxation": 4.398321499555624e-05
+  },
+  "produced_units": {
+    "P006": 4122.222222222228,
+    "P005": 10800.00000000001,
+    "P029": 37099.999999999935,
+    "P027": 97200.00000000009
+  },
+  "deviations": [
+    "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+    "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+    "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+    "periods are weekly; 1 period maps to 1 Brain day bucket",
+    "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+    "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+    "zero-quantity demand rows dropped; demand outside periods dropped"
+  ]
+}

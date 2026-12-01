@@ -28,3 +28,16 @@ physics. End backlog 11100 units vs 0 in the physically impossible
 3a plan. Follow-up: intermediate lead time in the bucket plan
 (stage 3c) so intermediates are planned one bucket earlier.
 Measured attempt, not a benchmark claim; set1-linkbom-stage3b.json.
+
+## Stage 3c lead-time before/after, same day (code: feat/bom-lead e69d35a, merged to main at 3d665e9)
+
+Same instance, same class, same limits; bom_lead_days is the only
+difference between the two rows. lead 0: sequencing problems -
+3 chunks (6000 units) honestly unproducible, end backlog 11100.
+lead 1: status ok, zero problems, zero BOM timing findings, no
+unproduced chunks; end backlog 7177.8 is the bucket level's own
+capacity-bounded lateness choice (reported through the normal
+backlog KPI), not a sequencing failure. P027 overproduction also
+drops (115200 -> 97200) because fake same-day pull disappears.
+Measured attempts, not benchmark claims; set1-lead0-stage3c.json,
+set1-lead1-stage3c.json.
