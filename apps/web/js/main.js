@@ -21,7 +21,7 @@ export async function start(rootEl) {
       store.set({ plan: p && p.ok ? p.data : null, replanResult: null });
     },
     go(tab) { store.set({ tab }); } };
-  const banner = el("div", { class: "banner", role: "note" }, NOTICES.synthetic.en, " ", el("span", { dir: "rtl", lang: "ar" }, NOTICES.synthetic.ar));
+  const banner = el("div", { class: "banner", role: "note" }, NOTICES.synthetic.en, el("span", { dir: "rtl", lang: "ar" }, NOTICES.synthetic.ar));
   const tablist = el("div", { role: "tablist", "aria-label": "Sections" });
   const panel = el("main", { id: "panel", role: "tabpanel", tabindex: "-1" });
   clear(rootEl).append(el("header", {}, el("h1", {}, "The Brain: planner (local)"), el("p", { class: "sub" }, "Local single-user tool. No login, no hosting, no external connection.")), banner, tablist, panel);

@@ -64,7 +64,7 @@ class Session:
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
-CAPABILITIES = [
+CAPABILITIES: list[dict] = [
     {"id": "data.demo", "label": "Synthetic demo plant", "status": "available",
      "backend": "synthetic.generate_fnb_factory", "endpoint": "POST /api/data/demo",
      "note": "SYNTHETIC data, not a real plant."},
@@ -293,7 +293,7 @@ def run_replan(s: Session, req: ReplanRequest) -> dict:
             produced[(a.sku, a.day)] = produced.get((a.sku, a.day), 0.0) + a.qty
         horizon = req.as_of_day + req.window_days
         out = evaluate_execution(s.factory, s.horizon_start, horizon, produced)
-        old = {}
+        old: dict = {}
         for a in s.plan.assignments:
             old[(a.sku, a.day)] = old.get((a.sku, a.day), 0.0) + a.qty
         keep = dict(req.actuals)

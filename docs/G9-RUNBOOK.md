@@ -14,6 +14,9 @@ Cockpit screenshot: SYNTHETIC data, proves render and arithmetic only.
 Replan: beat keeping the old plan, but only slightly beat naive shifting
 (which ignores capacity); downtime is not covered.
 
+## Web UI (branch feat/g9-web, not merged)
+See docs/G9-WEB.md: `python -m brain_core.web`, function map, limits, tests.
+
 ## Run the cockpit locally (no hosting, no account, no network)
     cd packages/brain-core
     python -m brain_core.cockpit --out cockpit.html     # open the file
