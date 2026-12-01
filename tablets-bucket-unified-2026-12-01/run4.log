@@ -1,0 +1,11 @@
+MODEL MODEL002 {'rows': 100, 'cols': 120, 'nnz': 480, 'n_integer': 30} Optimization terminated successfully. (HiGHS Statu 896.8 896.7999999999998 0.52s
+MODEL MODEL003 {'rows': 190, 'cols': 240, 'nnz': 960, 'n_integer': 60} Optimization terminated successfully. (HiGHS Statu 808.0099999999999 808.01 0.96s
+MODEL MODEL004 {'rows': 280, 'cols': 360, 'nnz': 1440, 'n_integer': 90} Time limit reached. (HiGHS Status 13: Time limit r 1976.2 1302.6236772135712 60.01s
+SET SET1 {'rows': 85, 'cols': 90, 'nnz': 300, 'n_integer': 30} Optimization terminated successfully. (HiGHS Statu 7200555.099999955 7200555.099999955 0.04s
+Traceback (most recent call last):
+  File "/tmp/wm/bench/public-2026-12-01-tablets-bucket/bucket_run.py", line 79, in <module>
+    fac, info = tsa.build_multi(tables, inst)
+  File "/tmp/bench/harness/tablets_set_adapter.py", line 82, in build_multi
+    raise MappingError(f"{inst}: per-machine capacities differ "
+tablets_set_adapter.MappingError: SET2: per-machine capacities differ {'OPER002': 10.0, 'OPER006': 15.0}; solve_window takes one cap_min
+EXIT=1

@@ -1,0 +1,10 @@
+{
+ "family": "SET",
+ "instance": "SET4",
+ "class": "tablets-bucket-unified",
+ "status": "NOT BUILDABLE through harness: MappingError: SET4: P060 neither produced nor consumed",
+ "objective": null,
+ "dual_bound": null,
+ "gap": null,
+ "wall_s": null
+}

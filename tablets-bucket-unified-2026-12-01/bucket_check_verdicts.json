@@ -1,0 +1,55 @@
+{
+ "MODEL001": {
+  "verdict": "PASS",
+  "recomputed_objective": 54700555.09999999,
+  "errors": [],
+  "instance": "MODEL001"
+ },
+ "MODEL002": {
+  "verdict": "PASS",
+  "recomputed_objective": 896.8,
+  "errors": [],
+  "instance": "MODEL002"
+ },
+ "MODEL003": {
+  "verdict": "PASS",
+  "recomputed_objective": 808.0099999999999,
+  "errors": [],
+  "instance": "MODEL003"
+ },
+ "MODEL004": {
+  "verdict": "PASS",
+  "recomputed_objective": 1976.2,
+  "errors": [],
+  "instance": "MODEL004"
+ },
+ "SET1": {
+  "verdict": "PASS",
+  "recomputed_objective": 7200555.099999955,
+  "errors": [],
+  "instance": "SET1"
+ },
+ "SET2": {
+  "verdict": "PASS",
+  "recomputed_objective": 56809500.05879627,
+  "errors": [],
+  "instance": "SET2"
+ },
+ "SET3": {
+  "verdict": "PASS",
+  "recomputed_objective": 901399.020478124,
+  "errors": [],
+  "instance": "SET3"
+ },
+ "SET4": {
+  "verdict": "SKIP",
+  "reason": "no MIP dump (instance not buildable)",
+  "instance": "SET4"
+ },
+ "SET5": {
+  "verdict": "PASS",
+  "recomputed_objective": 415479648.1593052,
+  "errors": [],
+  "instance": "SET5"
+ }
+}

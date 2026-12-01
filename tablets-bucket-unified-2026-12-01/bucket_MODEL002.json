@@ -1,0 +1,26 @@
+{
+ "family": "MODEL",
+ "instance": "MODEL002",
+ "class": "tablets-bucket-unified",
+ "days": 10,
+ "cap_min": 14400.0,
+ "chg_allowance": 0.15,
+ "link_bom": false,
+ "linking_m": "v2",
+ "weights": "50/1000/0.001",
+ "size": {
+  "rows": 100,
+  "cols": 120,
+  "nnz": 480,
+  "n_integer": 30
+ },
+ "wall_s": 0.517,
+ "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "objective": 896.8,
+ "dual_bound": 896.7999999999998,
+ "gap": 0.0,
+ "node_count": 343,
+ "limit_s": 60.0,
+ "mip_rel_gap": 0.0,
+ "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2"
+}
