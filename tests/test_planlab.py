@@ -145,3 +145,45 @@ def test_markdown_never_claims_proof_and_shows_limit_status_verbatim(report):
     md2 = render_markdown(fake)
     assert "Time limit reached" in md2 and "proven optimal" not in md2.lower()
     assert "not proven within the limit" in md2
+
+
+# ---- explanation layer, extended (feat/explain) ----
+
+def test_most_loaded_is_sorted_and_binding_flag_is_measured(solved):
+    from brain_core.planlab import most_loaded
+    p, _, plan = solved
+    rows = most_loaded(p.factory, plan, CAP, top_n=3)
+    loads = [r["load_pct"] for r in rows]
+    assert loads == sorted(loads, reverse=True) and len(rows) <= 3
+    peak = rows[0]["used_min"]
+    tight = most_loaded(p.factory, plan, peak, top_n=3)
+    assert tight[0]["binding"] is True
+
+
+def test_late_causes_distinguish_capacity_from_other_reasons(solved):
+    from brain_core.planlab import late_causes
+    p, _, plan = solved
+    # no production at all: every order late, capacity was NOT the limit (all line-days empty)
+    empty = replace(plan, assignments=[], problems=[])
+    rows = late_causes(p.factory, empty, CAP)
+    assert rows and all(r["capacity_was_the_limit"] is False for r in rows)
+    # drop one SKU's lots from the real plan: its orders become late; the flag must equal "no slack found"
+    victim = plan.assignments[0].sku
+    cut = replace(plan, assignments=[x for x in plan.assignments if x.sku != victim], problems=[])
+    rows2 = late_causes(p.factory, cut, 1.0)
+    assert rows2 and all(r["capacity_was_the_limit"] == (not r["line_days_with_slack_before_due"]) for r in rows2)
+    rows3 = late_causes(p.factory, cut, CAP * 10)
+    assert all(r["capacity_was_the_limit"] is False for r in rows3)
+
+
+def test_explain_full_labels_alternatives_and_never_claims_proof(solved):
+    from brain_core.planlab import explain_full
+    p, hs, plan = solved
+    e = explain_full(p.factory, hs, 3, CAP, plan, bucket_time_s=10.0, seq_time_s=3.0, seed=3)
+    assert e["solver_as_returned"]["bucket_status"]
+    assert "not proven optimal" in e["best_measured_like_for_like"]["meaning"]
+    for a in e["alternatives"]:
+        assert set(a["inputs"]) >= {"weights", "cap_min", "chg_allowance", "like_for_like_with_base"}
+        assert ("DIFFERENT INPUT" in a["label"]) == (not a["inputs"]["like_for_like_with_base"])
+    assert any("DIFFERENT INPUT" in a["label"] for a in e["alternatives"])
+    assert e["class"]["data"] == "SYNTHETIC"
