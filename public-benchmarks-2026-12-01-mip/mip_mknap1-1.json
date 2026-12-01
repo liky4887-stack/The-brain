@@ -1,0 +1,30 @@
+{
+ "status_code": 0,
+ "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "wall_s": 0.002,
+ "solver": "scipy.optimize.milp (HiGHS as bundled in scipy 1.15.3)",
+ "params": {
+  "time_limit": 60.0,
+  "mip_rel_gap": 0.0,
+  "disp": false,
+  "threads": "library default (not exposed via scipy 1.15.3)",
+  "seed": "none exposed"
+ },
+ "n": 6,
+ "m": 10,
+ "objective": 3800.0,
+ "dual_bound_max": 3800.0,
+ "mip_gap": 0.0,
+ "node_count": 0,
+ "x": [
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  1.0
+ ],
+ "family": "mknap1",
+ "instance": "mknap1-1",
+ "class": "public-benchmark-mip"
+}
