@@ -307,7 +307,7 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     # off: with link_bom False, inter is empty and planned == active,
     # leaving the model bit-identical.
     inter: list[str] = []
-    req: dict[str, float] = {}
+    req_bom: dict[str, float] = {}
     parents: dict = {}
     if link_bom:
         recipes: dict = {}
@@ -336,14 +336,14 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             raise ValueError(
                 f"link_bom: cyclic BOM through {sorted(_bom.cycles)}; "
                 "linked planning of cyclic structures is not supported")
-        req = {s: sum(dem[s]) for s in active}
+        req_bom = {s: sum(dem[s]) for s in active}
         for lvl in range(1, max((_bom.levels.get(i, 0) for i in inter),
                                 default=0) + 1):
             for i in inter:
                 if _bom.levels.get(i) != lvl:
                     continue
-                req[i] = sum(ratio * req.get(p, 0.0)
-                             for p, ratio in parents.get(i, []))
+                req_bom[i] = sum(ratio * req_bom.get(p, 0.0)
+                                 for p, ratio in parents.get(i, []))
     planned = active + inter
     lines = sorted({l for s in planned for l in sku[s][1]})
     cap_eff = cap_min * (1.0 - chg_allowance)
@@ -470,7 +470,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     # requirement proxy from the BOM explosion stands in for demand)
     for s in planned:
         M = linking_m(sku[s], cap_eff,
-                      sum(dem[s]) if s in active_set else req.get(s, 0.0))
+                      sum(dem[s]) if s in active_set
+                      else req_bom.get(s, 0.0))
         for t in range(days):
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
