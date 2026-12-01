@@ -183,3 +183,48 @@ def crosscheck(replay: dict, validator_kpis: dict, validator_problems: list[str]
             "problem_verdict_agrees": both_clean,
             "replay_findings": len(replay["findings"]),
             "validator_problems": len(validator_problems)}
+
+
+FAULT_KINDS = ("over_capacity", "unknown_sku", "ineligible_line", "wrong_changeover")
+_KIND_MARKERS = (("over_capacity", "over capacity"), ("unknown_sku", "unknown SKU"),
+                 ("ineligible_line", "not eligible"),
+                 ("wrong_changeover", "recorded changeover"),
+                 ("missing_changeover_rule", "no changeover rule"),
+                 ("duplicate_position", "duplicate position"))
+
+
+def fault_events(replay: dict) -> list[dict]:
+    """Replay findings as structured events: kind, line, day and the original
+    text. Unrecognised text is kept with kind "other", never dropped."""
+    import re
+    out = []
+    for f in replay["findings"]:
+        kind = next((k for k, m in _KIND_MARKERS if m in f), "other")
+        m = re.match(r"(\S+) day (\d+)", f)
+        out.append({"kind": kind, "line": m.group(1) if m else None,
+                    "day": int(m.group(2)) if m else None, "text": f})
+    return out
+
+
+def inject_fault(plan, kind: str):
+    """Return a copy of a plan with ONE synthetic fault, to test the replay.
+    Needs a plan with at least one line-day holding two lots for
+    wrong_changeover. Never used on real plans."""
+    from dataclasses import replace
+    a = list(plan.assignments)
+    if kind == "over_capacity":
+        a = [replace(x, qty=x.qty * 1000) for x in a]
+    elif kind == "unknown_sku":
+        a[0] = replace(a[0], sku="NOT-A-SKU")
+    elif kind == "ineligible_line":
+        a[0] = replace(a[0], line="NOT-A-LINE")
+    elif kind == "wrong_changeover":
+        groups: dict = {}
+        for x in a:
+            groups.setdefault((x.line, x.day), []).append(x)
+        g = sorted(next(v for v in groups.values() if len(v) > 1), key=lambda x: x.seq_pos)
+        i = a.index(g[1])
+        a[i] = replace(g[1], chg_from_prev_min=g[1].chg_from_prev_min + 99)
+    else:
+        raise ValueError(f"kind must be one of {FAULT_KINDS}")
+    return replace(plan, assignments=a)

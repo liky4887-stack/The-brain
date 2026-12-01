@@ -145,3 +145,15 @@ def test_markdown_never_claims_proof_and_shows_limit_status_verbatim(report):
     md2 = render_markdown(fake)
     assert "Time limit reached" in md2 and "proven optimal" not in md2.lower()
     assert "not proven within the limit" in md2
+
+
+@pytest.mark.parametrize("kind", ["over_capacity", "unknown_sku", "ineligible_line",
+                                  "wrong_changeover"])
+def test_each_injected_fault_is_reported_as_a_structured_event(solved, kind):
+    from brain_core.planlab.replay import fault_events, inject_fault
+    p, _, plan = solved
+    clean = replay_plan(p.factory, plan, CAP)
+    assert fault_events(clean) == []
+    ev = fault_events(replay_plan(p.factory, inject_fault(plan, kind), CAP))
+    assert any(e["kind"] == kind for e in ev)
+    assert all(e["text"] for e in ev)
