@@ -269,7 +269,8 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                      lab_cap: dict | None = None,
                      shelf_days: dict | None = None,
                      link_bom: bool = False,
-                     bom_lead_days: int = 0
+                     bom_lead_days: int = 0,
+                     cap_min_by_line: dict | None = None
                      ) -> tuple[MIP, dict]:
     """Assemble the level-1 MIP over [horizon_start, +days).
 
@@ -356,6 +357,17 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     planned = active + inter
     lines = sorted({l for s in planned for l in sku[s][1]})
     cap_eff = cap_min * (1.0 - chg_allowance)
+    # F6 (opt-in, default None = bit-identical): per-line daily
+    # capacity in minutes. Lines missing from the dict keep cap_min;
+    # unknown line names are rejected (typo guard).
+    cap_eff_l: dict = {}
+    if cap_min_by_line:
+        known = {r.name for r in factory.resources}
+        extra = sorted(set(cap_min_by_line) - known)
+        if extra:
+            raise ValueError(f"cap_min_by_line: unknown lines {extra}")
+        cap_eff_l = {l: v * (1.0 - chg_allowance)
+                     for l, v in cap_min_by_line.items()}
 
     v3 = linking_m_version() == "v3"
     dem3: dict[str, list[float]] = {}
@@ -474,13 +486,15 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent = [(xidx[(s, t, l)], 1.0 / sku[s][0])
                    for s in planned if (s, t, l) in xidx]
             if ent:
-                add_row(ent, "L", cap_override.get((l, t), cap_eff), "line-day capacity")
+                add_row(ent, "L", cap_override.get((l, t), cap_eff_l.get(l, cap_eff)),
+                        "line-day capacity")
     # linking: sum_l x_itl <= M_it * y_it, tight M (intermediates: the
     # requirement proxy from the BOM explosion stands in for demand)
     for s in planned:
         M = linking_m(sku[s], cap_eff,
                       sum(dem[s]) if s in active_set
-                      else req_bom.get(s, 0.0))
+                      else req_bom.get(s, 0.0),
+                      line_cap=cap_eff_l or None)
         for t in range(days):
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
@@ -626,7 +640,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                   lab_cap: dict | None = None,
                   shelf_days: dict | None = None,
                   link_bom: bool = False,
-                  bom_lead_days: int = 0
+                  bom_lead_days: int = 0,
+                  cap_min_by_line: dict | None = None
                   ) -> BucketResult:
     """Level 1 solve; objective recomputed from the assignment.
 
@@ -641,7 +656,8 @@ def solve_buckets(factory: Factory, horizon_start: datetime, days: int,
                                  cap_override, weights, unit_cost_extra,
                                  mat_cap=mat_cap, lab_cap=lab_cap,
                                  shelf_days=shelf_days, link_bom=link_bom,
-                                 bom_lead_days=bom_lead_days)
+                                 bom_lead_days=bom_lead_days,
+                                 cap_min_by_line=cap_min_by_line)
     if not maps["active"]:
         return BucketResult("no-demand", 0.0, 0.0, {}, maps["skipped"], 0, 0)
     res = solve_mip(mip, time_limit_s=time_limit_s, mip_rel_gap=0.0,
@@ -746,18 +762,23 @@ def matrices_duration(mtx, a: str, b: str) -> float:
     return math.inf if d is None else d.total_seconds() / 60.0
 
 
-def chunk_lots(sku: dict, qty: dict, cap_min: float
+def chunk_lots(sku: dict, qty: dict, cap_min: float,
+               cap_min_by_line: dict | None = None
                ) -> dict[int, list[tuple[str, float]]]:
     """(sku, day) quantities -> per-day chunked lots named 'SKU#k'.
 
     Chunks never exceed half a line-day of production so any two share
     a line; chunks of one SKU share its setup state, so sequencing
-    places them adjacently at zero changeover when useful.
+    places them adjacently at zero changeover when useful. With
+    cap_min_by_line (F6) the chunk bound uses the SMALLEST eligible
+    line's capacity, so a chunk still fits wherever it lands.
     """
     day_lots: dict[int, list[tuple[str, float]]] = {}
     for (s, t), q in sorted(qty.items()):
         rate = sku[s][0]
-        max_chunk = math.floor(0.5 * cap_min * rate)
+        cap_s = min((cap_min_by_line or {}).get(l, cap_min)
+                    for l in sku[s][1])
+        max_chunk = math.floor(0.5 * cap_s * rate)
         n_chunks = max(1, math.ceil(q / max_chunk))
         for k in range(n_chunks):
             lo = k * max_chunk
@@ -806,7 +827,8 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
                      blacklist: frozenset,
                      weights: "ObjectiveWeights | None",
                      link_bom: bool = False,
-                     bom_timing: dict | None = None):
+                     bom_timing: dict | None = None,
+                     cap_min_by_line: dict | None = None):
     """Build the integrated day CP-SAT model. Returns (info, problems):
     info is None when the model cannot be built (problems explains).
 
@@ -930,7 +952,8 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
         members_all = [name for s in states for name in state_chunks[(l, s)]]
         load = (sum(prod[c] * x[(c, l)] for c in members_all)
                 + sum(lit * cst for lit, cst in arc_costs))
-        m.add(load <= int(cap_min))  # type: ignore[operator]
+        cap_l = int((cap_min_by_line or {}).get(l, cap_min))
+        m.add(load <= cap_l)  # type: ignore[operator]
         line_data[l] = (states, D, arcs)
         total_cost_terms.extend(arc_costs)
     if weights is not None and weights.energy:
@@ -949,8 +972,9 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
             mtx = res_mtx[l]
             if mtx is None:
                 continue  # unreachable: the line loop already rejected
+            cap_l = int((cap_min_by_line or {}).get(l, cap_min))
             for s in states:
-                t_group[(l, s)] = m.new_int_var(0, int(cap_min),
+                t_group[(l, s)] = m.new_int_var(0, cap_l,
                                                 f"tb_{l}_{s}")
             prod_g = {s: sum(prod[c] * x[(c, l)]
                              for c in state_chunks[(l, s)])
@@ -973,10 +997,16 @@ def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
             for s in states:
                 # every group, including the tour's last, finishes
                 # inside the day even when it idled first
-                m.add(t_group[(l, s)] + prod_g[s] <= int(cap_min))
+                m.add(t_group[(l, s)] + prod_g[s] <= cap_l)
         start_vars = {}
         for name, _ in chunks:
-            sv = m.new_int_var(0, int(cap_min), f"ts_{name}")
+            # the bound must cover whichever eligible line the chunk
+            # lands on (caps may differ per line, F6)
+            cap_hi = int(max([cap_min]
+                             + [cap_min_by_line.get(l, cap_min)
+                                for l in sku[name.split("#")[0]][1]]
+                             if cap_min_by_line else [cap_min]))
+            sv = m.new_int_var(0, cap_hi, f"ts_{name}")
             for l in sku[name.split("#")[0]][1]:
                 if (name, l) not in x:
                     continue
@@ -1044,7 +1074,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     det_limit: bool = False,
                     pin_fractions: tuple = (0.25,),
                     link_bom: bool = False,
-                    bom_timing: dict | None = None
+                    bom_timing: dict | None = None,
+                    cap_min_by_line: dict | None = None
                     ) -> tuple[list[LotAssignment], list[str]]:
     """One day, one integrated CP-SAT model, exact at the true cost level.
 
@@ -1058,6 +1089,10 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
     changeovers <= cap_min. No allowances, no reserves at this level.
     A hint (chunk -> line, e.g. from the bucket level) seeds the search
     but never constrains it (CP-SAT Primer, Coding Patterns).
+
+    cap_min_by_line (F6, opt-in, default None = bit-identical):
+    per-line daily capacity in minutes; lines missing from the dict
+    keep cap_min.
 
     link_bom / bom_timing (F3 stage 3b, opt-in, default off =
     bit-identical model): enforce intermediate-before-parent order at
@@ -1124,7 +1159,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                 if prev is not None and prev != st:
                     chg = min_in_h.get(st, 0.0)
                 e = prod[name] + chg
-                over = max(0.0, load.get(l, 0.0) + e - 0.9 * cap_min)
+                cap_l = (cap_min_by_line or {}).get(l, cap_min)
+                over = max(0.0, load.get(l, 0.0) + e - 0.9 * cap_l)
                 return (over, load.get(l, 0.0))
             line = min(elig, key=_hcost)
             chg = 0.0
@@ -1136,7 +1172,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
             tail_h[line] = st
     built, build_problems = _build_day_model(
         factory, chunks, day, cap_min, sku, prod, state, hint, fixed,
-        blacklist, weights, link_bom=link_bom, bom_timing=bom_timing)
+        blacklist, weights, link_bom=link_bom, bom_timing=bom_timing,
+        cap_min_by_line=cap_min_by_line)
     if built is None:
         return [], build_problems
     m = built["m"]
@@ -1201,7 +1238,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                         # not the optimistic tail->state entry (the exact
                         # tour pays at least this per extra state group)
                         chg = min_in.get(st, 0.0)
-                    if load.get(l, 0.0) + prod[name] + chg <= 0.9 * cap_min:
+                    cap_l = (cap_min_by_line or {}).get(l, cap_min)
+                    if load.get(l, 0.0) + prod[name] + chg <= 0.9 * cap_l:
                         if best is None or load.get(l, 0.0) < load.get(best, 0.0):
                             best, best_chg = l, chg
                 if best is None:
@@ -1216,7 +1254,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     fixed=pinned,  # type: ignore[arg-type]
                     line_blacklist=line_blacklist, weights=weights,
                     num_workers=num_workers, unknown_attempts=1, det_limit=det_limit,
-                    notes=notes, link_bom=link_bom, bom_timing=bom_timing)
+                    notes=notes, link_bom=link_bom, bom_timing=bom_timing,
+                    cap_min_by_line=cap_min_by_line)
                 if asg:
                     if notes is not None:
                         notes.append(
@@ -1281,7 +1320,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                  weights: ObjectiveWeights = DEFAULT_WEIGHTS,
                  seq_num_workers: int | None = None,
                  link_bom: bool = False,
-                 bom_lead_days: int = 0
+                 bom_lead_days: int = 0,
+                 cap_min_by_line: dict | None = None
                  ) -> WindowPlan:
     """One window: buckets -> sequencing -> independent validation.
 
@@ -1292,12 +1332,18 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     resulting start times (stage 3a findings become measured checks
     when lots carry start_min). bom_lead_days (stage 3c, opt-in,
     default 0 = unchanged) makes the bucket plan intermediates ahead
-    of consumption; requires link_bom.
+    of consumption; requires link_bom. cap_min_by_line (F6, opt-in,
+    default None = unchanged): per-line daily capacity in minutes at
+    every level (bucket, chunking, exact day, validator); lines
+    missing from the dict keep cap_min, unknown names are rejected.
+    Per-line RATES are not modelled (no measured need); rates stay
+    SKU-level.
     """
     bucket = solve_buckets(factory, horizon_start, days, cap_min,
                            chg_allowance, bucket_time_s, inv0,
                            extra_due_day0, cap_override, weights,
-                           link_bom=link_bom, bom_lead_days=bom_lead_days)
+                           link_bom=link_bom, bom_lead_days=bom_lead_days,
+                           cap_min_by_line=cap_min_by_line)
     if bucket.objective is None:
         return WindowPlan(horizon_start, days, [], bucket,
                           f"bucket-level failed: {bucket.status}",
@@ -1308,7 +1354,7 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     for (s, t, l), q in bucket.qty.items():
         qty[(s, t)] = qty.get((s, t), 0.0) + q
     sku = _sku_data(factory)
-    day_lots = chunk_lots(sku, qty, cap_min)
+    day_lots = chunk_lots(sku, qty, cap_min, cap_min_by_line)
     # bucket line split as per-chunk hints: chunk -> its SKU's largest
     # bucket line that day
     day_hint: dict[int, dict[str, str]] = {}
@@ -1392,7 +1438,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                 det_limit=vdense,
                 pin_fractions=(VERY_DENSE_PIN_FRACTIONS if vdense
                                else (0.25,)),
-                link_bom=link_bom, bom_timing=day_bom_timing)
+                link_bom=link_bom, bom_timing=day_bom_timing,
+                cap_min_by_line=cap_min_by_line)
             if not day_problems:
                 break
             if not any("INFEASIBLE" in p for p in day_problems):
@@ -1443,7 +1490,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     v_problems, kpis = validate_window_plan(factory, plan, cap_min,
                                             inv0=inv0,
                                             day0=window_start_day,
-                                            link_bom=link_bom)
+                                            link_bom=link_bom,
+                                            cap_min_by_line=cap_min_by_line)
     plan.problems.extend(v_problems)
     kpis["repair_moves"] = repair_moves
     if day_notes:
@@ -1629,7 +1677,8 @@ def _bom_timing_findings(factory: Factory, plan: WindowPlan,
 def validate_window_plan(factory: Factory, plan: WindowPlan,
                          cap_min: float, inv0: dict | None = None,
                          day0: int = 0,
-                         link_bom: bool = False
+                         link_bom: bool = False,
+                         cap_min_by_line: dict | None = None
                          ) -> tuple[list[str], dict]:
     """Independent check from records + returned assignments only.
 
@@ -1684,8 +1733,9 @@ def validate_window_plan(factory: Factory, plan: WindowPlan,
                                 f"{l} day {t} pos {a.seq_pos}: recorded "
                                 f"changeover {a.chg_from_prev_min} != {chg}")
             prev = state
-        if not (total <= cap_min + 0.05):   # NaN-safe: NaN fails too
-            problems.append(f"{l} day {t}: {total:.1f} min > {cap_min}")
+        cap_l = (cap_min_by_line or {}).get(l, cap_min)
+        if not (total <= cap_l + 0.05):   # NaN-safe: NaN fails too
+            problems.append(f"{l} day {t}: {total:.1f} min > {cap_l}")
     if link_bom:
         problems.extend(_bom_timing_findings(factory, plan, inv0, day0))
     walk = _daily_walk(factory, plan.horizon_start, plan.days,
