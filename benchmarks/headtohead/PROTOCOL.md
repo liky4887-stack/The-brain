@@ -75,3 +75,7 @@ Closed competitors; real customer data; sizes outside S, M, L; materials/BOM tim
 
 ## Amendments
 Amendment 1 (before the owner saw the protocol, no run executed): the run count was written as 125; the correct count in runorder.json is 225 (150 S + 50 M + 25 L). The time estimate already used 225 runs and is unchanged.
+
+Amendment 2 (2026-12-01, before any run, no run executed): CI on 6575022 failed the pyflakes gate on three unused imports in env_pins.py and gen_instances.py. They were removed (one kept with a noqa marker). Behaviour-neutral: the regenerated env JSON and instances.json are byte-identical to the pinned files. No pinned value, instance, seed, budget or order changed.
+
+Amendment 3 (2026-12-01, before any run, no run executed): section 4 says "energy x 0.001". The product's DEFAULT_WEIGHTS.energy is 0.0, and the protocol also says weights are read from DEFAULT_WEIGHTS at run time. The code value governs: energy weight 0.0 for all systems, so the energy term is absent from every objective. The "0.001" in section 4 was a writing error. The old text is left unedited.

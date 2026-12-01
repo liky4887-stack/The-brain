@@ -1,7 +1,7 @@
 """Pre-registered instance sets for the head-to-head protocol (see PROTOCOL.md).
 Generates each synthetic factory from its pinned parameters and writes a content
 digest, so any later change to an instance is detectable. Runs NO solver."""
-import json, sys, platform
+import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "packages" / "brain-core"))
