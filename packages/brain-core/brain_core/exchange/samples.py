@@ -45,3 +45,27 @@ def write_fake_samples(factory, directory: str | Path) -> list[str]:
         "Raw-material consumption and BOM are not part of this sample.\n"
         "Never run against a live system.\n")
     return sorted(p.name for p in d.iterdir())
+
+
+def write_fake_extra_samples(factory, directory: str | Path) -> list[str]:
+    """FAKE SCADA/CRM/purchasing sample files (validated only; no engine function reads them)."""
+    from datetime import datetime, timedelta
+    d = Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    t0 = min((x.due for x in factory.demands), default=datetime(2026, 12, 1)) - timedelta(days=3)
+    lines = [r.name for r in factory.resources]
+    ev = []
+    for i, ln in enumerate(lines):
+        ev += [[(t0 + timedelta(hours=8 * i)).isoformat(), ln, "RUN"],
+               [(t0 + timedelta(hours=8 * i + 5)).isoformat(), ln, "STOP"],
+               [(t0 + timedelta(hours=8 * i + 6)).isoformat(), ln, "RUN"]]
+    _w(d / "scada_line_events.csv", ["TS", "WORK_CENTER", "EVENT"], ev)
+    _w(d / "scada_tag_readings.csv", ["TS", "TAG", "VALUE", "UNIT"],
+       [[(t0 + timedelta(minutes=15 * k)).isoformat(), f"{lines[0]}.TEMP" if lines else "TAG", 70 + k % 5, "C"] for k in range(8)])
+    skus = sorted({m.item for op in factory.operations for m in op.materials if m.quantity > 0})[:3]
+    _w(d / "crm_opportunities.csv", ["OPP_NO", "ACCOUNT", "MATERIAL_NO", "EXPECTED_QTY", "EXPECTED_DATE", "STAGE", "PROBABILITY"],
+       [[f"OPP-{i:03d}", f"ACCOUNT-{i}", s, 1000 * (i + 1), (t0 + timedelta(days=10 + i)).date().isoformat(), "QUOTE", 0.3 + 0.1 * i]
+        for i, s in enumerate(skus)])
+    _w(d / "erp_purchase_orders.csv", ["PO_NO", "MATERIAL_NO", "QTY", "ETA"],
+       [[f"PO-{i:03d}", f"RAW-{i:02d}", 5000, (t0 + timedelta(days=2 + i)).date().isoformat()] for i in range(3)])
+    return sorted(p.name for p in d.iterdir())

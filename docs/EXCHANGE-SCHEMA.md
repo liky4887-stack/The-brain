@@ -27,3 +27,11 @@ sequence, material, quantity, changeover_min, start_min, end_min`). `validate_pl
 (types, required keys, positive quantity, end >= start). CSV columns: WO_NO, WORK_CENTER, PLAN_DATE, SEQ,
 MATERIAL_NO, QTY, CHANGEOVER_MIN, START_MIN, END_MIN, DATA_LABEL (SYNTHETIC for synthetic data).
 Start/end minutes come from the replay of the returned sequence; they are not BOM-aware.
+
+## Shapes for ERP, MES, SCADA and CRM (branch feat/exchange-schema)
+
+`exchange/shapes.py` defines generic column rules for 10 files and `validate_exchange_dir` returns findings (errors reject a file/row; nothing is repaired).
+New fake sample files: `erp_purchase_orders.csv`, `scada_line_events.csv` (TS, WORK_CENTER, EVENT RUN|STOP|FAULT), `scada_tag_readings.csv`,
+`crm_opportunities.csv` (STAGE LEAD|QUOTE|WON|LOST, PROBABILITY 0..1). These four are VALIDATED ONLY: no engine function reads them (downtime is not
+supported by the engine, so SCADA stop events are not used for planning). Invented column names; no vendor mapping; no live system; synthetic data.
+Checks: required columns, number/probability/date/enum types, duplicate keys, empty and unknown files.
