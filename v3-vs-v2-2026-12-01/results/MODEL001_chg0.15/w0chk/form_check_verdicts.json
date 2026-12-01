@@ -1,0 +1,16 @@
+{
+ "v2": {
+  "verdict": "PASS",
+  "v2_objective_of_mapped_solution": 54700555.09999998,
+  "arm_reported_objective": 54700555.09999999,
+  "offset_reported_minus_v2": 7.450580596923828e-09,
+  "errors": []
+ },
+ "v3": {
+  "verdict": "PASS",
+  "v2_objective_of_mapped_solution": 54700555.1,
+  "arm_reported_objective": 54700555.09999999,
+  "offset_reported_minus_v2": -1.4901161193847656e-08,
+  "errors": []
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "SET1": "adapter 5c28af7: NotImplementedError: linking-M v3 does not combine with priority_weighting, enforce_maxlateness, safety_weight, shelf_days or link_bom",
+ "SET2": "adapter 5314b8f: NotImplementedError: linking-M v3 does not combine with priority_weighting, enforce_maxlateness, safety_weight, shelf_days or link_bom",
+ "SET3": "adapter 5c28af7: NotImplementedError: linking-M v3 does not combine with priority_weighting, enforce_maxlateness, safety_weight, shelf_days or link_bom",
+ "SET4": "not buildable through harness: MappingError",
+ "SET5": "adapter 5314b8f: NotImplementedError: linking-M v3 does not combine with priority_weighting, enforce_maxlateness, safety_weight, shelf_days or link_bom"
+}

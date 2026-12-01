@@ -1,0 +1,291 @@
+{
+ "instance": "MODEL001",
+ "arm": "v3",
+ "chg": 0.15,
+ "linking_m": "v3",
+ "sha": "991b4bc81d0bc200405a21932f861d9605dbecfa",
+ "machine": "e2b.local",
+ "cpus": 2,
+ "concurrency": "sequential, one process",
+ "class": {
+  "window": 10,
+  "freeze": 5,
+  "windows": 10,
+  "chg": 0.15,
+  "bucket_limit_s": 60.0,
+  "seq_limit_s": 10.0,
+  "weights": [
+   50.0,
+   1000.0,
+   0.001
+  ]
+ },
+ "total_wall_s": 7.1,
+ "error": null,
+ "solve_mip_calls": [
+  {
+   "call": 0,
+   "limit_s": 60.0,
+   "size": [
+    301,
+    351
+   ],
+   "n_integer": 30,
+   "wall_s": 0.101,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 54700555.09999999,
+   "dual_bound": 54700555.09999999,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 1
+  },
+  {
+   "call": 1,
+   "limit_s": 60.0,
+   "size": [
+    290,
+    340
+   ],
+   "n_integer": 30,
+   "wall_s": 0.033,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 96900499.99999999,
+   "dual_bound": 96900499.99999999,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 1
+  },
+  {
+   "call": 2,
+   "limit_s": 60.0,
+   "size": [
+    334,
+    384
+   ],
+   "n_integer": 30,
+   "wall_s": 0.047,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 129000499.99999997,
+   "dual_bound": 129000499.99999999,
+   "gap_primary": -1.1551242974909136e-16,
+   "gap_secondary": -1.1551242974909133e-16,
+   "node_count": 1
+  },
+  {
+   "call": 3,
+   "limit_s": 60.0,
+   "size": [
+    279,
+    329
+   ],
+   "n_integer": 30,
+   "wall_s": 4.424,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 125800500.0,
+   "dual_bound": 125300549.99999855,
+   "gap_primary": 0.00397414954631695,
+   "gap_secondary": 0.003990006428554792,
+   "node_count": 7041
+  },
+  {
+   "call": 4,
+   "limit_s": 60.0,
+   "size": [
+    246,
+    296
+   ],
+   "n_integer": 30,
+   "wall_s": 0.667,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 62900549.999991074,
+   "dual_bound": 62900549.99999107,
+   "gap_primary": 1.1845016612612902e-16,
+   "gap_secondary": 1.1845016612612904e-16,
+   "node_count": 51
+  },
+  {
+   "call": 5,
+   "limit_s": 60.0,
+   "size": [
+    224,
+    274
+   ],
+   "n_integer": 30,
+   "wall_s": 0.33,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 17200451.800008446,
+   "dual_bound": 17200451.800008446,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 7
+  },
+  {
+   "call": 6,
+   "limit_s": 60.0,
+   "size": [
+    257,
+    307
+   ],
+   "n_integer": 30,
+   "wall_s": 0.395,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 414.8000038619417,
+   "dual_bound": 414.8000038619417,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 29
+  },
+  {
+   "call": 7,
+   "limit_s": 60.0,
+   "size": [
+    312,
+    362
+   ],
+   "n_integer": 30,
+   "wall_s": 0.747,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 7300775.29999876,
+   "dual_bound": 7300775.29999876,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 179
+  },
+  {
+   "call": 8,
+   "limit_s": 60.0,
+   "size": [
+    246,
+    296
+   ],
+   "n_integer": 30,
+   "wall_s": 0.111,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 7300608.600000702,
+   "dual_bound": 7300608.600000702,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 3
+  },
+  {
+   "call": 9,
+   "limit_s": 60.0,
+   "size": [
+    169,
+    219
+   ],
+   "n_integer": 30,
+   "wall_s": 0.002,
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "objective": 208.40000681211532,
+   "dual_bound": 208.40000681211532,
+   "gap_primary": 0.0,
+   "gap_secondary": 0.0,
+   "node_count": 1
+  }
+ ],
+ "window_status": [
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  },
+  {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "seq_status": "ok",
+   "problems": []
+  }
+ ],
+ "brain_validator_problems": [],
+ "brain_kpis": {
+  "changeover_minutes": 4500.0,
+  "setups": 55,
+  "assignments": 99,
+  "proxy_cost": 253902792.30002016,
+  "production_minutes": 564479.9999999976,
+  "energy_proxy": 564479.9999999976,
+  "backlog_unit_days": 253900.00000002014,
+  "early_unit_days": 42299.99999999706,
+  "backlog_units_end": 6.812115316279233e-10
+ },
+ "raw_check": {
+  "problems": [],
+  "prod_days": 391.99999999999824,
+  "setup_days": 3.125,
+  "dataset_cost_recomputed": {
+   "setup": 1412.5,
+   "holding": 22062.33954136078,
+   "backorder": 205106.05020277557
+  },
+  "backlog_units_end": 6.80557832311024e-10,
+  "fifo_max_age_days": {
+   "P001": 91,
+   "P005": 126,
+   "P006": 63
+  },
+  "shelflife_fields": {
+   "P001": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P005": [
+    "AFFINE_LINEAR",
+    50
+   ],
+   "P006": [
+    "AFFINE_LINEAR",
+    50
+   ]
+  },
+  "demand_units": {
+   "P001": 10300.0,
+   "P005": 63700.0,
+   "P006": 82800.0
+  },
+  "produced_units": {
+   "P001": 10299.999999999325,
+   "P005": 63699.999999999985,
+   "P006": 82800.0
+  }
+ }
+}
