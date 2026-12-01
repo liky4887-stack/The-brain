@@ -23,6 +23,9 @@ THREADS = 2
 
 
 def git_sha(path) -> str:
+    import os
+    if os.environ.get("HARNESS_SHA"):
+        return os.environ["HARNESS_SHA"]  # pinned by the runner: results commits move HEAD
     return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
