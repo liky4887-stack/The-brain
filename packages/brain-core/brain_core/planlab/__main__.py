@@ -18,7 +18,8 @@ from .explain import explain_structured, runner_ups
 from .replay import crosscheck, replay_plan
 from .repro import bucket_hash, plan_hash
 from .runner import render_markdown
-from .tradeoff import DEMO_PARAMS, NOT_MODELED, demo_plant, run_tradeoff_demo
+from .tradeoff import (DEMO_PARAMS, NOT_MODELED, demo_plant, department_views,
+                       run_tradeoff_demo)
 
 
 def main(argv=None) -> int:
@@ -34,6 +35,7 @@ def main(argv=None) -> int:
     wj("tradeoff.json", t)
     (out / "tradeoff.md").write_text(render_markdown(t) + "\n".join(["", "Not modeled:"] + [f"- {x}" for x in NOT_MODELED]) + "\n")
 
+    wj("department_views.json", department_views())
     p = demo_plant()
     cap = float(p.day_capacity_minutes)
     hs, days = p.params.horizon_start, p.params.days

@@ -1,0 +1,142 @@
+{
+ "base (default weights)": {
+  "plan": {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "consistency": "consistent",
+   "lots": 46,
+   "validator_problems": 0
+  },
+  "production": {
+   "setups": 37,
+   "changeover_minutes": 1890.0
+  },
+  "sales": {
+   "late_units_end": 8.185452315956354e-12,
+   "backlog_unit_days": 1.6370904631912708e-11
+  },
+  "warehouse": {
+   "peak_stock_units": 93490.00000000003,
+   "stock_unit_days": 306840.00000000006,
+   "basis": "finished-goods units only (no volume/pallet records)"
+  },
+  "cash": {
+   "stock_value_days": 290636.0000000002,
+   "basis": "stock x item cost record"
+  },
+  "cash_cycle": {
+   "value": null,
+   "not_computed": "payment terms and receivable dates are not in the records"
+  },
+  "purchasing": {
+   "raw_materials": 4,
+   "peak_daily_units": 84577.5,
+   "total_units": 958335.0
+  },
+  "label": "SYNTHETIC; warehouse and cash are report only, not constraints"
+ },
+ "Sales first": {
+  "plan": {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "consistency": "consistent",
+   "lots": 46,
+   "validator_problems": 0
+  },
+  "production": {
+   "setups": 38,
+   "changeover_minutes": 1650.0
+  },
+  "sales": {
+   "late_units_end": 4.274625098332763e-11,
+   "backlog_unit_days": 6.093614501878619e-11
+  },
+  "warehouse": {
+   "peak_stock_units": 82648.95909757439,
+   "stock_unit_days": 269455.83639029774,
+   "basis": "finished-goods units only (no volume/pallet records)"
+  },
+  "cash": {
+   "stock_value_days": 259408.6691122381,
+   "basis": "stock x item cost record"
+  },
+  "cash_cycle": {
+   "value": null,
+   "not_computed": "payment terms and receivable dates are not in the records"
+  },
+  "purchasing": {
+   "raw_materials": 4,
+   "peak_daily_units": 84577.5,
+   "total_units": 958335.0
+  },
+  "label": "SYNTHETIC; warehouse and cash are report only, not constraints"
+ },
+ "Production first": {
+  "plan": {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "consistency": "consistent",
+   "lots": 46,
+   "validator_problems": 0
+  },
+  "production": {
+   "setups": 37,
+   "changeover_minutes": 1890.0
+  },
+  "sales": {
+   "late_units_end": 1.6370904631912708e-11,
+   "backlog_unit_days": 1.6370904631912708e-11
+  },
+  "warehouse": {
+   "peak_stock_units": 93490.00000000006,
+   "stock_unit_days": 306840.0000000001,
+   "basis": "finished-goods units only (no volume/pallet records)"
+  },
+  "cash": {
+   "stock_value_days": 290636.0000000001,
+   "basis": "stock x item cost record"
+  },
+  "cash_cycle": {
+   "value": null,
+   "not_computed": "payment terms and receivable dates are not in the records"
+  },
+  "purchasing": {
+   "raw_materials": 4,
+   "peak_daily_units": 84577.5,
+   "total_units": 958335.0
+  },
+  "label": "SYNTHETIC; warehouse and cash are report only, not constraints"
+ },
+ "Warehouse first (low stock)": {
+  "plan": {
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "consistency": "consistent",
+   "lots": 60,
+   "validator_problems": 0
+  },
+  "production": {
+   "setups": 55,
+   "changeover_minutes": 1230.0
+  },
+  "sales": {
+   "late_units_end": 1.8690116121433675e-10,
+   "backlog_unit_days": 2.6147972675971687e-10
+  },
+  "warehouse": {
+   "peak_stock_units": 60064.00774378443,
+   "stock_unit_days": 202567.43078804342,
+   "basis": "finished-goods units only (no volume/pallet records)"
+  },
+  "cash": {
+   "stock_value_days": 162053.9446304348,
+   "basis": "stock x item cost record"
+  },
+  "cash_cycle": {
+   "value": null,
+   "not_computed": "payment terms and receivable dates are not in the records"
+  },
+  "purchasing": {
+   "raw_materials": 4,
+   "peak_daily_units": 85606.5,
+   "total_units": 958335.0009999999
+  },
+  "label": "SYNTHETIC; warehouse and cash are report only, not constraints"
+ }
+}

@@ -17,6 +17,8 @@ demonstration of the scenario runner, not a model of those departments:
 from __future__ import annotations
 
 from ..synthetic import FnbParams, generate_fnb_factory
+from ..rolling.two_level import solve_window
+from .metrics import stock_and_purchasing_metrics
 from .runner import ScenarioSpec, run_scenarios
 
 DEMO_PARAMS = dict(seed=5, n_lines=3, n_skus=40, days=5, active_fraction=0.9,
@@ -54,3 +56,35 @@ def run_tradeoff_demo(*, bucket_time_s: float = 20.0, seq_time_s: float = 5.0,
                         seq_num_workers=seq_num_workers)
     rep["not_modeled"] = list(NOT_MODELED)
     return rep
+
+
+def department_views(seq_num_workers: int | None = 1, bucket_time_s: float = 20.0,
+                     seq_time_s: float = 5.0) -> dict:
+    """For each department scenario: the chosen plan's summary and the metrics each
+    department would look at. Warehouse and cash are REPORT ONLY (no constraint).
+    Purchasing = raw-material units needed per day from the lots chosen."""
+    from ..rolling.two_level import DEFAULT_WEIGHTS, validate_window_plan
+    from dataclasses import replace
+    p = demo_plant()
+    cap = float(p.day_capacity_minutes)
+    out = {}
+    for sp in DEPARTMENT_SCENARIOS:
+        plan = solve_window(p.factory, p.params.horizon_start, p.params.days, cap, 0.15,
+                            bucket_time_s, seq_time_s,
+                            weights=replace(DEFAULT_WEIGHTS, **sp.weights),
+                            seq_num_workers=seq_num_workers)
+        probs, k = validate_window_plan(p.factory, plan, cap)
+        m = stock_and_purchasing_metrics(p.factory, plan)
+        raw = m["purchasing"]["raw_material_units_needed"]
+        out[sp.name] = {
+            "plan": {"bucket_status": plan.bucket.status if plan.bucket else None,
+                     "consistency": plan.bucket.status_consistency if plan.bucket else None,
+                     "lots": len(plan.assignments), "validator_problems": len(probs)},
+            "production": {"setups": k["setups"], "changeover_minutes": k["changeover_minutes"]},
+            "sales": {"late_units_end": k["backlog_units_end"], "backlog_unit_days": k["backlog_unit_days"]},
+            "warehouse": m["warehouse"], "cash": m["cash"], "cash_cycle": m["cash_cycle"],
+            "purchasing": {"raw_materials": len(raw),
+                           "peak_daily_units": max((max(v) for v in raw.values()), default=0.0),
+                           "total_units": sum(sum(v) for v in raw.values())},
+            "label": "SYNTHETIC; warehouse and cash are report only, not constraints"}
+    return out
