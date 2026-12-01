@@ -1,0 +1,568 @@
+[
+ {
+  "seed": 106,
+  "margin": 0.15,
+  "h1": {
+   "judge_on_final_lots": 13529.000000000033,
+   "judge_formula_on_bucket_qty": 3.2741809263825417e-11,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 842.5,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 13,
+   "cells_final": 13,
+   "cells_differing": 2,
+   "total_qty_bucket": 208590.0,
+   "total_qty_final": 208590.0,
+   "examples": [
+    [
+     "SKU-0011",
+     3,
+     14360.0,
+     831.0
+    ],
+    [
+     "SKU-0011",
+     4,
+     22720.0,
+     36249.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 13529.000000000033,
+   "backlog_10x_limits": 13529.000000000033,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 842.5,
+   "bucket_obj_10x": 842.5
+  },
+  "h4": [
+   {
+    "sku": "SKU-0011",
+    "first_late_day": 3,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0011": [
+    3
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 107,
+  "margin": 0.15,
+  "h1": {
+   "judge_on_final_lots": 9030.000000005313,
+   "judge_formula_on_bucket_qty": 5.313268047757447e-09,
+   "bucket_formula_on_bucket_qty": 4.982211976312101e-09,
+   "bucket_objective": 717.0498450388243,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 13,
+   "cells_final": 13,
+   "cells_differing": 2,
+   "total_qty_bucket": 198539.99999999523,
+   "total_qty_final": 198539.99999999517,
+   "examples": [
+    [
+     "SKU-0004",
+     2,
+     8390.0,
+     0.0
+    ],
+    [
+     "SKU-0004",
+     4,
+     0.0,
+     8390.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 9030.000000005313,
+   "backlog_10x_limits": 9030.000000005313,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 717.0498450388243,
+   "bucket_obj_10x": 717.0498450388243
+  },
+  "h4": [
+   {
+    "sku": "SKU-0000",
+    "first_late_day": 5,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   },
+   {
+    "sku": "SKU-0004",
+    "first_late_day": 2,
+    "n_late_days": 2,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0000": [
+    5
+   ],
+   "SKU-0004": [
+    2,
+    3
+   ]
+  },
+  "late_skus_bucket": {
+   "SKU-0000": [
+    5
+   ]
+  }
+ },
+ {
+  "seed": 109,
+  "margin": 0.15,
+  "h1": {
+   "judge_on_final_lots": 9193.000000000033,
+   "judge_formula_on_bucket_qty": 3.2741809263825417e-11,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 699.48,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 12,
+   "cells_final": 14,
+   "cells_differing": 4,
+   "total_qty_bucket": 221579.99999999997,
+   "total_qty_final": 221579.99999999997,
+   "examples": [
+    [
+     "SKU-0001",
+     2,
+     16500.0,
+     1828.0
+    ],
+    [
+     "SKU-0001",
+     3,
+     0.0,
+     14672.0
+    ],
+    [
+     "SKU-0004",
+     3,
+     28430.0,
+     1647.0
+    ],
+    [
+     "SKU-0004",
+     4,
+     0.0,
+     26783.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 9193.000000000033,
+   "backlog_10x_limits": 9193.000000000033,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 699.48,
+   "bucket_obj_10x": 699.48
+  },
+  "h4": [
+   {
+    "sku": "SKU-0004",
+    "first_late_day": 3,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0004": [
+    3
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 103,
+  "margin": 0.0,
+  "h1": {
+   "judge_on_final_lots": 83078.0,
+   "judge_formula_on_bucket_qty": 5.4569682106375694e-12,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 729.8666497416749,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 13,
+   "cells_final": 14,
+   "cells_differing": 4,
+   "total_qty_bucket": 208500.0,
+   "total_qty_final": 161644.0,
+   "examples": [
+    [
+     "SKU-0002",
+     3,
+     26840.0,
+     1359.0
+    ],
+    [
+     "SKU-0009",
+     4,
+     27060.0,
+     10582.0
+    ],
+    [
+     "SKU-0009",
+     5,
+     0.0,
+     16478.0
+    ],
+    [
+     "SKU-0010",
+     5,
+     21870.0,
+     495.0
+    ]
+   ],
+   "seq_status": "sequencing problems",
+   "n_plan_problems": 2
+  },
+  "h3": {
+   "backlog_default_limits": 83078.0,
+   "backlog_10x_limits": 83078.0,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 729.8666497416749,
+   "bucket_obj_10x": 729.8666497416749
+  },
+  "h4": [
+   {
+    "sku": "SKU-0002",
+    "first_late_day": 3,
+    "n_late_days": 3,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   },
+   {
+    "sku": "SKU-0010",
+    "first_late_day": 5,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0002": [
+    3,
+    4,
+    5
+   ],
+   "SKU-0010": [
+    5
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 104,
+  "margin": 0.0,
+  "h1": {
+   "judge_on_final_lots": 15610.000000000062,
+   "judge_formula_on_bucket_qty": 6.184563972055912e-11,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 768.0705023980404,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 13,
+   "cells_final": 13,
+   "cells_differing": 2,
+   "total_qty_bucket": 207510.0,
+   "total_qty_final": 207510.0,
+   "examples": [
+    [
+     "SKU-0000",
+     1,
+     24400.0,
+     0.0
+    ],
+    [
+     "SKU-0000",
+     2,
+     0.0,
+     24400.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 15610.000000000062,
+   "backlog_10x_limits": 15610.000000000062,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 768.0705023980404,
+   "bucket_obj_10x": 768.0705023980404
+  },
+  "h4": [
+   {
+    "sku": "SKU-0000",
+    "first_late_day": 1,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0000": [
+    1
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 106,
+  "margin": 0.0,
+  "h1": {
+   "judge_on_final_lots": 13529.0,
+   "judge_formula_on_bucket_qty": 0.0,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 823.37,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 13,
+   "cells_final": 13,
+   "cells_differing": 2,
+   "total_qty_bucket": 208590.0,
+   "total_qty_final": 208590.0,
+   "examples": [
+    [
+     "SKU-0011",
+     3,
+     14360.0,
+     831.0
+    ],
+    [
+     "SKU-0011",
+     4,
+     22720.0,
+     36249.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 13529.0,
+   "backlog_10x_limits": 13529.0,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 823.37,
+   "bucket_obj_10x": 823.37
+  },
+  "h4": [
+   {
+    "sku": "SKU-0011",
+    "first_late_day": 3,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0011": [
+    3
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 107,
+  "margin": 0.0,
+  "h1": {
+   "judge_on_final_lots": 13780.0,
+   "judge_formula_on_bucket_qty": 0.0,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 645.4124588600563,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 12,
+   "cells_final": 12,
+   "cells_differing": 4,
+   "total_qty_bucket": 198540.0,
+   "total_qty_final": 198540.0,
+   "examples": [
+    [
+     "SKU-0004",
+     2,
+     8390.0,
+     0.0
+    ],
+    [
+     "SKU-0004",
+     4,
+     0.0,
+     8390.0
+    ],
+    [
+     "SKU-0011",
+     3,
+     9730.0,
+     0.0
+    ],
+    [
+     "SKU-0011",
+     4,
+     0.0,
+     9730.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 13780.0,
+   "backlog_10x_limits": 13780.0,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 645.4124588600563,
+   "bucket_obj_10x": 645.4124588600563
+  },
+  "h4": [
+   {
+    "sku": "SKU-0004",
+    "first_late_day": 2,
+    "n_late_days": 2,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   },
+   {
+    "sku": "SKU-0011",
+    "first_late_day": 3,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0004": [
+    2,
+    3
+   ],
+   "SKU-0011": [
+    3
+   ]
+  },
+  "late_skus_bucket": {}
+ },
+ {
+  "seed": 109,
+  "margin": 0.0,
+  "h1": {
+   "judge_on_final_lots": 9193.0,
+   "judge_formula_on_bucket_qty": 0.0,
+   "bucket_formula_on_bucket_qty": 0.0,
+   "bucket_objective": 695.66,
+   "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+  },
+  "h2": {
+   "cells_bucket": 12,
+   "cells_final": 13,
+   "cells_differing": 2,
+   "total_qty_bucket": 221580.0,
+   "total_qty_final": 221580.0,
+   "examples": [
+    [
+     "SKU-0004",
+     3,
+     28430.0,
+     1647.0
+    ],
+    [
+     "SKU-0004",
+     4,
+     0.0,
+     26783.0
+    ]
+   ],
+   "seq_status": "ok",
+   "n_plan_problems": 0
+  },
+  "h3": {
+   "backlog_default_limits": 9193.0,
+   "backlog_10x_limits": 9193.0,
+   "bucket_status_10x": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bucket_obj_default": 695.66,
+   "bucket_obj_10x": 695.66
+  },
+  "h4": [
+   {
+    "sku": "SKU-0004",
+    "first_late_day": 3,
+    "n_late_days": 1,
+    "eligible_lines": [
+     "LINE-01",
+     "LINE-02"
+    ],
+    "max_free_minutes_below_85pct": 1224.0,
+    "max_free_minutes_below_full": 1440.0
+   }
+  ],
+  "late_skus_final": {
+   "SKU-0004": [
+    3
+   ]
+  },
+  "late_skus_bucket": {}
+ }
+]
