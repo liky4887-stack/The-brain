@@ -1,0 +1,1 @@
+DONE MODEL003 0.3 W1 wall 4.9 err None opt/limit/incons 10 0 0
