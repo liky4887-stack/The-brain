@@ -11,3 +11,20 @@ validator clean on capacity; exact 9:1 intermediate production);
 stage-3b limit (sequencing does not enforce intermediate-before-parent
 order between lines). Measured attempt, not a benchmark claim; no
 comparison to any other class or run. SET2-5 not attempted yet.
+
+## Stage 3b re-run, same day (code: feat/bom-precedence d680e09, merged to main at 0e502ac)
+
+Same instance, same class, same limits; engine now enforces
+intermediate-before-parent order at the minute level (partial flow).
+Result: zero BOM timing findings (order enforced and measured via lot
+start minutes), at an honest cost: 3 chunks (P005#0 twice + P006#0,
+6000 units total) reported "could not be produced inside the horizon"
+because the bucket plan's same-day produce+consume mixes are
+physically impossible once order is enforced (parents consume
+intermediates 9x faster than OPER005 makes them, so a parent lot
+planned on the same day as its full-day intermediate lot cannot
+run). The stage-3a plan "produced" these units only by violating
+physics. End backlog 11100 units vs 0 in the physically impossible
+3a plan. Follow-up: intermediate lead time in the bucket plan
+(stage 3c) so intermediates are planned one bucket earlier.
+Measured attempt, not a benchmark claim; set1-linkbom-stage3b.json.
