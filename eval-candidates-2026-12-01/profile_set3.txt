@@ -1,0 +1,57 @@
+wall_s 1.260
+         2119611 function calls (2113550 primitive calls) in 1.259 seconds
+
+   Ordered by: internal time
+   List reduced from 2250 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.412    0.412    0.412    0.412 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:9(_highs_wrapper)
+      143    0.079    0.001    0.285    0.002 {method 'Parse' of 'pyexpat.xmlparser' objects}
+    99648    0.077    0.000    0.122    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1641(_start)
+    42845    0.061    0.000    0.125    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_reader.py:189(parse_cell)
+      331    0.037    0.000    0.037    0.000 {built-in method marshal.loads}
+   327915    0.036    0.000    0.036    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1624(_fixname)
+       10    0.034    0.003    0.034    0.003 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2458(solve)
+    99626    0.031    0.000    0.050    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1653(_end)
+    94478    0.029    0.000    0.042    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1314(read_events)
+    99626    0.028    0.000    0.084    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1582(handler)
+     8122    0.026    0.000    0.516    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_reader.py:125(parse)
+     2394    0.023    0.000    0.024    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/descriptors/base.py:19(__init__)
+    42845    0.021    0.000    0.021    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/utils/cell.py:206(coordinate_to_tuple)
+     8485    0.019    0.000    0.021    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/utils/datetime.py:100(from_excel)
+    99648    0.016    0.000    0.016    0.000 {method 'start' of 'xml.etree.ElementTree.TreeBuilder' objects}
+94354/94346    0.015    0.000    0.349    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1245(iterator)
+   145746    0.011    0.000    0.011    0.000 {built-in method builtins.isinstance}
+   128535    0.011    0.000    0.011    0.000 {method 'get' of 'xml.etree.ElementTree.Element' objects}
+     8113    0.010    0.000    0.153    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_reader.py:282(parse_row)
+       37    0.010    0.000    0.010    0.000 {built-in method _imp.create_dynamic}
+     8113    0.009    0.000    0.135    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_reader.py:303(<listcomp>)
+     8113    0.009    0.000    0.009    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_read_only.py:105(_get_row)
+    99626    0.008    0.000    0.008    0.000 {method 'end' of 'xml.etree.ElementTree.TreeBuilder' objects}
+    42845    0.007    0.000    0.007    0.000 {method 'findtext' of 'xml.etree.ElementTree.Element' objects}
+     8122    0.007    0.000    0.533    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_read_only.py:60(_cells_by_row)
+
+
+         2119611 function calls (2113550 primitive calls) in 1.259 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2250 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.259    1.259 /tmp/eval/profile_brain.py:31(run_set3)
+        1    0.002    0.002    0.693    0.693 /tmp/eval/profile_brain.py:19(load_tables)
+        1    0.001    0.001    0.563    0.563 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:1313(solve_window)
+     8122    0.007    0.000    0.533    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_read_only.py:60(_cells_by_row)
+     8122    0.026    0.000    0.516    0.000 /usr/local/lib/python3.10/dist-packages/openpyxl/worksheet/_reader.py:125(parse)
+        1    0.000    0.000    0.498    0.498 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:632(solve_buckets)
+        1    0.000    0.000    0.495    0.495 /tmp/wm/packages/brain-core/brain_core/solvers/highs_mip.py:138(solve_mip)
+        1    0.000    0.000    0.412    0.412 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_milp.py:152(milp)
+        1    0.412    0.412    0.412    0.412 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:9(_highs_wrapper)
+94354/94346    0.015    0.000    0.349    0.000 /usr/lib/python3.10/xml/etree/ElementTree.py:1245(iterator)
+      133    0.000    0.000    0.285    0.002 /usr/lib/python3.10/xml/etree/ElementTree.py:1290(feed)
+      133    0.000    0.000    0.285    0.002 /usr/lib/python3.10/xml/etree/ElementTree.py:1710(feed)
+      143    0.079    0.001    0.285    0.002 {method 'Parse' of 'pyexpat.xmlparser' objects}
+    386/5    0.001    0.000    0.198    0.040 <frozen importlib._bootstrap>:1022(_find_and_load)
+    384/5    0.001    0.000    0.198    0.040 <frozen importlib._bootstrap>:987(_find_and_load_unlocked)
+
+

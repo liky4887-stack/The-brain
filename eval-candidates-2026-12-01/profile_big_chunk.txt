@@ -1,0 +1,30 @@
+wall_s 0.001
+chunks 106
+         3435 function calls in 0.001 seconds
+
+   Ordered by: internal time
+   List reduced from 22 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.001    0.001 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:230(_sku_data)
+        1    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:765(chunk_lots)
+      658    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:779(<genexpr>)
+      760    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:242(<genexpr>)
+      120    0.000    0.000    0.000    0.000 {method 'total_seconds' of 'datetime.timedelta' objects}
+      120    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+      210    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+      120    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:234(<listcomp>)
+      554    0.000    0.000    0.000    0.000 {method 'get' of 'dict' objects}
+      240    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:243(<genexpr>)
+        1    0.000    0.000    0.000    0.000 /tmp/eval/profile_big.py:31(<dictcomp>)
+      120    0.000    0.000    0.000    0.000 {built-in method builtins.next}
+      104    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.001    0.001 /tmp/eval/profile_big.py:28(stage_chunk)
+      106    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+      106    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+      104    0.000    0.000    0.000    0.000 {built-in method math.floor}
+      104    0.000    0.000    0.000    0.000 {built-in method math.ceil}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+        1    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/synthetic/fnb_factory.py:93(day_capacity_minutes)
+
+

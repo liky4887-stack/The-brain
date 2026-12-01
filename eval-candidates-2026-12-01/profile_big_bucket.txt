@@ -1,0 +1,30 @@
+wall_s 38.786
+bucket_status Optimization terminated successfully. (HiGHS Status 7: Optimal)
+         160777 function calls (158902 primitive calls) in 38.785 seconds
+
+   Ordered by: internal time
+   List reduced from 807 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1   38.681   38.681   38.683   38.683 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:9(_highs_wrapper)
+        2    0.020    0.010    0.021    0.010 /usr/local/lib/python3.10/dist-packages/scipy/constants/_codata.py:2019(parse_constants_2018toXXXX)
+       34    0.008    0.000    0.008    0.000 {built-in method _imp.create_dynamic}
+      131    0.007    0.000    0.007    0.000 {built-in method marshal.loads}
+     1600    0.007    0.000    0.010    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:474(add_row)
+    78513    0.004    0.000    0.004    0.000 {method 'append' of 'list' objects}
+    34/24    0.003    0.000    0.041    0.002 {built-in method _imp.exec_dynamic}
+        1    0.003    0.003    0.020    0.020 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:261(build_bucket_mip)
+       26    0.002    0.000    0.002    0.000 {built-in method numpy.array}
+        4    0.002    0.000    0.003    0.001 /usr/local/lib/python3.10/dist-packages/scipy/constants/_codata.py:1993(parse_constants_2002to2014)
+    160/1    0.002    0.000    0.080    0.080 {built-in method builtins.exec}
+       16    0.002    0.000    0.002    0.000 {built-in method numpy.asarray}
+        1    0.002    0.002    0.002    0.002 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:132(<listcomp>)
+      566    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+      200    0.001    0.000    0.005    0.000 <frozen importlib._bootstrap_external>:1536(find_spec)
+      131    0.001    0.000    0.001    0.000 {method 'read' of '_io.BufferedReader' objects}
+     7129    0.001    0.000    0.001    0.000 {method 'replace' of 'str' objects}
+    95/92    0.001    0.000    0.001    0.000 {built-in method builtins.__build_class__}
+      131    0.001    0.000    0.001    0.000 {built-in method io.open_code}
+      520    0.001    0.000    0.001    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:544(<listcomp>)
+
+

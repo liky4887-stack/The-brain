@@ -1,0 +1,21 @@
+wall_s 0.024 chunks 200
+         42222 function calls in 0.024 seconds
+
+   Ordered by: internal time
+   List reduced from 62 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1148    0.006    0.000    0.010    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:859(add)
+        1    0.003    0.003    0.024    0.024 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:822(_build_day_model)
+      891    0.002    0.000    0.003    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:237(__init__)
+     1352    0.001    0.000    0.002    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:326(__init__)
+      859    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2328(assert_is_boolean_variable)
+     1148    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:878(<listcomp>)
+       43    0.001    0.000    0.002    0.000 {built-in method builtins.sum}
+      891    0.001    0.000    0.004    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:709(new_bool_var)
+     3388    0.001    0.000    0.001    0.000 {method 'extend' of 'google._upb._message.RepeatedScalarContainer' objects}
+     5014    0.001    0.000    0.001    0.000 {method 'append' of 'google._upb._message.RepeatedScalarContainer' objects}
+      224    0.001    0.000    0.001    0.000 /tmp/wm/packages/brain-core/brain_core/records/models.py:84(duration_between)
+     2243    0.001    0.000    0.001    0.000 {method 'add' of 'google._upb._message.RepeatedCompositeContainer' objects}
+
+

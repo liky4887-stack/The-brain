@@ -1,0 +1,57 @@
+wall_s 1.409
+         57984 function calls (57983 primitive calls) in 1.409 seconds
+
+   Ordered by: internal time
+   List reduced from 312 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.274    1.274    1.274    1.274 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:9(_highs_wrapper)
+        5    0.104    0.021    0.104    0.021 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2458(solve)
+      832    0.004    0.000    0.007    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:859(add)
+        5    0.003    0.001    0.018    0.004 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:822(_build_day_model)
+      571    0.002    0.000    0.002    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:237(__init__)
+      891    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:326(__init__)
+      440    0.001    0.000    0.002    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:474(add_row)
+        1    0.001    0.001    0.003    0.003 /tmp/wm/packages/brain-core/brain_core/synthetic/fnb_factory.py:182(_generate_once)
+      236    0.001    0.000    0.001    0.000 /tmp/wm/packages/brain-core/brain_core/records/models.py:84(duration_between)
+    14104    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+        8    0.001    0.000    0.002    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:230(_sku_data)
+      231    0.001    0.000    0.001    0.000 {built-in method builtins.sum}
+      832    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:878(<listcomp>)
+      571    0.001    0.000    0.003    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:709(new_bool_var)
+        1    0.001    0.001    0.004    0.004 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:261(build_bucket_mip)
+      508    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2328(assert_is_boolean_variable)
+       19    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:952(add_circuit)
+        1    0.001    0.001    1.406    1.406 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:1313(solve_window)
+      564    0.001    0.000    0.001    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     3627    0.001    0.000    0.001    0.000 {method 'append' of 'google._upb._message.RepeatedScalarContainer' objects}
+     2280    0.000    0.000    0.000    0.000 {method 'extend' of 'google._upb._message.RepeatedScalarContainer' objects}
+     1462    0.000    0.000    0.000    0.000 {method 'add' of 'google._upb._message.RepeatedCompositeContainer' objects}
+      571    0.000    0.000    0.000    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:425(append)
+       26    0.000    0.000    0.000    0.000 {built-in method numpy.array}
+        1    0.000    0.000    0.000    0.000 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:132(<listcomp>)
+
+
+         57984 function calls (57983 primitive calls) in 1.409 seconds
+
+   Ordered by: cumulative time
+   List reduced from 312 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.409    1.409 /tmp/eval/profile_brain.py:41(run_synth)
+        1    0.001    0.001    1.406    1.406 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:1313(solve_window)
+        1    0.000    0.000    1.279    1.279 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:632(solve_buckets)
+        1    0.000    0.000    1.275    1.275 /tmp/wm/packages/brain-core/brain_core/solvers/highs_mip.py:138(solve_mip)
+        1    0.000    0.000    1.275    1.275 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_milp.py:152(milp)
+        1    1.274    1.274    1.274    1.274 /usr/local/lib/python3.10/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py:9(_highs_wrapper)
+        5    0.000    0.000    0.125    0.025 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:1063(solve_day_exact)
+        5    0.104    0.021    0.104    0.021 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2458(solve)
+        5    0.003    0.001    0.018    0.004 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:822(_build_day_model)
+      832    0.004    0.000    0.007    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:859(add)
+        1    0.001    0.001    0.004    0.004 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:261(build_bucket_mip)
+        1    0.000    0.000    0.003    0.003 /tmp/wm/packages/brain-core/brain_core/synthetic/fnb_factory.py:162(generate_fnb_factory)
+        1    0.001    0.001    0.003    0.003 /tmp/wm/packages/brain-core/brain_core/synthetic/fnb_factory.py:182(_generate_once)
+      571    0.001    0.000    0.003    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:709(new_bool_var)
+      571    0.002    0.000    0.002    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:237(__init__)
+
+

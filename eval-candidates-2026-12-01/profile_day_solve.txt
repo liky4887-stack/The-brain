@@ -1,0 +1,29 @@
+wall_s 1.843 chunks 32
+         22575 function calls in 1.843 seconds
+
+   Ordered by: internal time
+   List reduced from 95 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    1.830    1.830    1.830    1.830 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2458(solve)
+      598    0.003    0.000    0.005    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:859(add)
+        1    0.002    0.002    0.012    0.012 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:822(_build_day_model)
+      386    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:237(__init__)
+      634    0.001    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:326(__init__)
+      190    0.001    0.000    0.001    0.000 /tmp/wm/packages/brain-core/brain_core/records/models.py:84(duration_between)
+      598    0.000    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:878(<listcomp>)
+      357    0.000    0.000    0.000    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2328(assert_is_boolean_variable)
+      386    0.000    0.000    0.002    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:709(new_bool_var)
+     2716    0.000    0.000    0.000    0.000 {method 'append' of 'google._upb._message.RepeatedScalarContainer' objects}
+       40    0.000    0.000    0.001    0.000 {built-in method builtins.sum}
+        4    0.000    0.000    0.001    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:952(add_circuit)
+     1615    0.000    0.000    0.000    0.000 {method 'extend' of 'google._upb._message.RepeatedScalarContainer' objects}
+      386    0.000    0.000    0.000    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:425(append)
+        1    0.000    0.000    0.000    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2192(_set_objective)
+     1020    0.000    0.000    0.000    0.000 {method 'add' of 'google._upb._message.RepeatedCompositeContainer' objects}
+        1    0.000    0.000    1.843    1.843 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:1063(solve_day_exact)
+      304    0.000    0.000    0.000    0.000 /home/sandbox/.local/lib/python3.10/site-packages/ortools/sat/python/cp_model.py:2495(value)
+        1    0.000    0.000    0.000    0.000 /tmp/wm/packages/brain-core/brain_core/rolling/two_level.py:230(_sku_data)
+     1818    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}
+
+
