@@ -1,0 +1,92 @@
+{
+ "j301_1": {
+  "verdict": "PASS",
+  "recomputed_makespan": 43,
+  "errors": [],
+  "instance": "j301_1"
+ },
+ "j301_2": {
+  "verdict": "PASS",
+  "recomputed_makespan": 47,
+  "errors": [],
+  "instance": "j301_2"
+ },
+ "j301_3": {
+  "verdict": "PASS",
+  "recomputed_makespan": 47,
+  "errors": [],
+  "instance": "j301_3"
+ },
+ "j301_4": {
+  "verdict": "PASS",
+  "recomputed_makespan": 62,
+  "errors": [],
+  "instance": "j301_4"
+ },
+ "j301_5": {
+  "verdict": "PASS",
+  "recomputed_makespan": 39,
+  "errors": [],
+  "instance": "j301_5"
+ },
+ "j301_6": {
+  "verdict": "PASS",
+  "recomputed_makespan": 48,
+  "errors": [],
+  "instance": "j301_6"
+ },
+ "j301_7": {
+  "verdict": "PASS",
+  "recomputed_makespan": 60,
+  "errors": [],
+  "instance": "j301_7"
+ },
+ "j301_8": {
+  "verdict": "PASS",
+  "recomputed_makespan": 53,
+  "errors": [],
+  "instance": "j301_8"
+ },
+ "j301_9": {
+  "verdict": "PASS",
+  "recomputed_makespan": 49,
+  "errors": [],
+  "instance": "j301_9"
+ },
+ "j301_10": {
+  "verdict": "PASS",
+  "recomputed_makespan": 45,
+  "errors": [],
+  "instance": "j301_10"
+ },
+ "j601_1": {
+  "verdict": "PASS",
+  "recomputed_makespan": 77,
+  "errors": [],
+  "instance": "j601_1"
+ },
+ "j601_2": {
+  "verdict": "PASS",
+  "recomputed_makespan": 68,
+  "errors": [],
+  "instance": "j601_2"
+ },
+ "j601_3": {
+  "verdict": "PASS",
+  "recomputed_makespan": 68,
+  "errors": [],
+  "instance": "j601_3"
+ },
+ "j601_4": {
+  "verdict": "PASS",
+  "recomputed_makespan": 91,
+  "errors": [],
+  "instance": "j601_4"
+ },
+ "j601_5": {
+  "verdict": "PASS",
+  "recomputed_makespan": 73,
+  "errors": [],
+  "instance": "j601_5"
+ }
+}
