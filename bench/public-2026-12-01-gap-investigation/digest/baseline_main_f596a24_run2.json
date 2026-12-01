@@ -1,0 +1,249 @@
+{
+ "MODEL001_v2": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "fb2bad9812a5bc5bdf57efe088a7a0c9467c48fc5da37a13ffd7dfaa57af5cd5"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "5031cfaea9ec4872cdda0a2a66abfccf36cf7ec5db1dd759fda7ae979536b669"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "99f3da5ce7823079f7f745c051721c24beba60b62c96bb0b6eb5359bc3ff475d"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "da778a3426a8839edba60b537b0161138d76979589c8b3aebb6c141dda6cb7ad"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "c5a8cccde6072b2ad89dae570e1fed5350a738da3541e52027e479141259ebe0"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "9df37d733a55c05f9f6938ba6fd91fc32b08338aebfc5b5f79c595ffd82e0b24"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "8a9658cec895d53382cd1dd0d9c824f9911a4db2a1033b47ff90c2bca44b4935"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "148a9ceb6508bdee2f766875e2d4af0337a3488e01a5eaf7fcc5d29dd2f98626"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "f81c465273adbd0ea7ae6a2932fe08d0c6e361974be11768f319fc916ab24fc8"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "2742c8f79b1ffb3adf8d451c5cbe67203bcb55c99084800a424a95300241f88c"
+   }
+  ],
+  "assignments_sha256": "606aa5f3fa6537c437115c71d38974ddcef2bed7d370266fa7713c148ef2b4ae",
+  "bucket_status_obj_gap_sha256": "b5f7d417d69d6bebaf3696ce3cdf820a07b45b69ed52275815ba05be5d8dbb59",
+  "problems": []
+ },
+ "MODEL002_v2": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "b86adcd26a748459bd7526a607fda734b6e85c5668538d93e8a6a50e30eef647"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "1ee119729b90953b83720169463228393b98c2acfa7e23afeebdede4f43f4edc"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "bce6bc13f1805b95054575319ac23f6672b28cc92002b100eb38bd444328773d"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "6375cbc2a8c7cdecd155923637ee7c964e976bdfc12f8776a3e0e5bb55c9f847"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "f6bcdcac61fdb910a5b4c6b7c7405f2293dceb19689462df2e7e8f841e7f9cb7"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "411ebc4615779e4e47f3d7708ec7100526c4dbce9dce2951ee669fd9c8187902"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "e8cbeec4cca58ff246e43107e0e0af4eccb0a272bdbdff319b094442a5bf2d0f"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "ca2ced81ddff616d0734e52c227c4dd9757e0b771639e993faddb2d00bdb0393"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "84892e41d8170ae68f6ee8989fb777911bc6183d5bd1171a714f2e0b66c7a53e"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "05534977175f1a15e0f75af6a94ca41fe3f75d99be01477142d5881e27f5d72e"
+   }
+  ],
+  "assignments_sha256": "214c8213d5f116a316a6b4a3bbd59fef56dd8507168523c54749025e67b375b0",
+  "bucket_status_obj_gap_sha256": "6ad29ef516881e1d944907c9db292a9daedf1e801448e47181b8d39251130382",
+  "problems": []
+ },
+ "MODEL003_v2": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "23b7d0b4e4ce4946cf1a01deca6e27ddc4fed2a1c9bf34fa0b0a6e9407bd91f0"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "82a4d8f8f82eb8482714aa03ead9e34a46144ad5d9122ac5210069a8431a6d2f"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "bbbb81b5afcc0c7e268c8b4d075dbd68c67cc95612320b929f735e6a68e2ee1d"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "694838cd501cc0b9320f74d30876b731c44c458af59f214299d2f5536b6f07ea"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "215147b68b85781a3cd3c4b0f6fd7e517ce6c3f64933bf3a03e14eb8baa2f5ca"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "b01cd67574a5c5d9c27728ca7124b9fb2919124252b191034565bf22e2fe4e4a"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "778b9f118950ac3a9702d5e2dcdb19ce58bfdb7cfb5ccbd92f56cf9ee6afd9c7"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "d715992af53946790d4f0e58650e82f94aa3e124ae3b3e0dd027b4014f6adbe5"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "ae53b831020988eadd59dfa36f8e9a6b48408eca0e4ef156da6e61c9eeeecf86"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "c07915940ffaa3c7cc7dde65ee34c5dce1c9321feca17acff6d89b33c5a64e5e"
+   }
+  ],
+  "assignments_sha256": "9fac5c4449f85f6909f3e404ec5b2c6413261e67789ccc1bda4ef0b4c5bd5a52",
+  "bucket_status_obj_gap_sha256": "5b33859552af9879d13ac1ad703b079adc6f8266c28416ea891d2428c9081a1d",
+  "problems": []
+ },
+ "MODEL004_v3": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "24e7ac8bcc69bd7dc74066f3f0061cacfbf4351308fce37eb269bad5e57c13d6"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "1efa9ebe268523f249b5a750a71b039745c66952c5ecd05b01833d78e6a7031a"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "ca7d2bd2a5963b504c2665fb98520c255d78e38283190ef6cd93401d85414944"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "3b7535e316ea179de3124ae03cc40cec9b7479efa5eea8fbe801e6af32bb3977"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "160cec04852478518fe59c9f4e6fef28d6a05c24be7a5b7a4962ca52afe3f7ba"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "19aca81b2be5f4db52e1020393cfa7923ab22137e09803219f439f31fdd5eb78"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "baa048caf6df16baf90646698315c4c5ff2c8065b7055ecfe5151243501f0b33"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "b450b2937a3aac860a6f3e60974736445cce61616394ddd90b9160e6ffeb3b02"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "caf524d30118fbde0d06d563edb63d010cdaaad4ffa0cb860bdf5cb6472a2c83"
+   },
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "e81ac5b0ee1f9ad749a9e4b1ce8fc7faa94708efb7c194d8bc6a111d875a2879"
+   }
+  ],
+  "assignments_sha256": "0d87e7198b9400486615d175e9217a4a121377e9ebb81d2739ed3274b7820930",
+  "bucket_status_obj_gap_sha256": "06ec9e0ea6b0bb3aa1e0b2bd24d6c1fd7ae26a4f5cd858826482e7a21f07636b",
+  "problems": []
+ },
+ "SET1_first_window": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "00733feeb293b615c1f4ece750948e03c8916c9d74a4232b0214c593ef9d4ec1"
+   }
+  ],
+  "bucket": [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "7200555.099999955",
+   "0.0"
+  ],
+  "qty_sha256": "d98487d7707493c2ecff54e707c3d66485a3c8c4b5669fc5d3ad2c725cee33b1"
+ },
+ "SET2_first_window": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "5ec1fa7da1990cc84f7cb10e1a36300ac360a0d1fd49e786df107f0b0a6100c5"
+   }
+  ],
+  "bucket": [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "56809500.05879627",
+   "0.0"
+  ],
+  "qty_sha256": "deedd9a037f257bf4a03131ece32a3c817b234aef453e716defcc07a411b6632"
+ },
+ "SET3_first_window": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "6711c5440e8bdca6a3ed8af58d5728378e8beffbe8ec64275effe8dfb2f55795"
+   }
+  ],
+  "bucket": [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "901399.020478124",
+   "0.0"
+  ],
+  "qty_sha256": "e6063a27674ffd8e1484f1d434280dd3d93dbedf1735f46dfa1698ab6092049a"
+ },
+ "SET4_first_window": {
+  "not_buildable": "MappingError"
+ },
+ "SET5_first_window": {
+  "solve_mip_calls": [
+   {
+    "status": " successfully. (HiGHS Status 7: Optimal)",
+    "digest": "9110ea635a3a9a7a0cff6c7dd1b09459a5df9d694f72db50e5b41d358acd131f"
+   }
+  ],
+  "bucket": [
+   "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "415479648.1593052",
+   "0.0"
+  ],
+  "qty_sha256": "860a997f2e692cd8f7618204b19fcc7892d97c9f810db5ab2c2aa59316aeda92"
+ }
+}
