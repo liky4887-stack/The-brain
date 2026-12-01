@@ -1,0 +1,9 @@
+SET2 base adapter refused: SET2: per-machine capacities differ {'OPER002': 10.0, 'OPER006': 15.0}; solve_window takes -> F6 adapter
+SET SET2 {'rows': 85, 'cols': 90, 'nnz': 312, 'n_integer': 30} Optimization terminated successfully. (HiGHS Statu 56809500.05879627 56809500.05879628 0.21s
+SET SET3 {'rows': 170, 'cols': 190, 'nnz': 645, 'n_integer': 65} Optimization terminated successfully. (HiGHS Statu 901399.020478124 901399.020478124 0.80s
+SET4 base adapter refused: SET4: P060 neither produced nor consumed -> F6 adapter
+SET4 NOT BUILDABLE: SET4: P060 neither produced nor consumed
+SET5 base adapter refused: SET5: per-machine capacities differ {'OPER001': 10.0, 'OPER005': 10.0, 'OPER002': 10.0, 'O -> F6 adapter
+SET SET5 {'rows': 275, 'cols': 280, 'nnz': 1323, 'n_integer': 110} Optimization terminated successfully. (HiGHS Statu 415479648.1593052 415479648.1593052 0.29s
+DONE_RUN
+EXIT=0

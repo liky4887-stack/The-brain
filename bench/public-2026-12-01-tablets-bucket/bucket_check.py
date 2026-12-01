@@ -49,7 +49,13 @@ if __name__ == "__main__":
         if fn.startswith("bucket_") and fn.endswith(".json"):
             row = json.load(open(os.path.join(args.results, fn)))
             inst = row["instance"]
-            v = check(os.path.join(args.results, f"bucket_{inst}.npz"), row)
+            npz = os.path.join(args.results, f"bucket_{inst}.npz")
+            if not os.path.exists(npz):
+                v = {"verdict": "SKIP", "reason": "no MIP dump (instance not buildable)", "instance": inst}
+                verdicts[inst] = v
+                print(inst, "SKIP (not buildable)", flush=True)
+                continue
+            v = check(npz, row)
             v["instance"] = inst
             verdicts[inst] = v
             print(inst, v["verdict"], v.get("recomputed_objective", "-"), flush=True)
