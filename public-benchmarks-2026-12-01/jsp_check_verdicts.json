@@ -1,0 +1,38 @@
+{
+ "ft06": {
+  "verdict": "PASS",
+  "recomputed_makespan": 55,
+  "errors": [],
+  "instance": "ft06"
+ },
+ "ft10": {
+  "verdict": "PASS",
+  "recomputed_makespan": 930,
+  "errors": [],
+  "instance": "ft10"
+ },
+ "la01": {
+  "verdict": "PASS",
+  "recomputed_makespan": 666,
+  "errors": [],
+  "instance": "la01"
+ },
+ "la02": {
+  "verdict": "PASS",
+  "recomputed_makespan": 655,
+  "errors": [],
+  "instance": "la02"
+ },
+ "la16": {
+  "verdict": "PASS",
+  "recomputed_makespan": 945,
+  "errors": [],
+  "instance": "la16"
+ },
+ "orb01": {
+  "verdict": "PASS",
+  "recomputed_makespan": 1059,
+  "errors": [],
+  "instance": "orb01"
+ }
+}
