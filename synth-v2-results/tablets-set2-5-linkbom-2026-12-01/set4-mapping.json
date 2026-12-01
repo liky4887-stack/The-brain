@@ -1,0 +1,27 @@
+{
+  "instance": "SET4",
+  "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+  "class": {
+    "linking_m": "v2",
+    "weights": "50/1000/0.001",
+    "chg_allowance": 0.15,
+    "days": 5,
+    "bucket_time_s": 60.0,
+    "seq_time_s": 10.0,
+    "link_bom": true,
+    "bom_lead_days": 1
+  },
+  "status": "mapping failed",
+  "problems": [
+    "mapping: SET4: P060 neither produced nor consumed"
+  ],
+  "deviations": [
+    "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+    "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+    "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+    "periods are weekly; 1 period maps to 1 Brain day bucket",
+    "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+    "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+    "zero-quantity demand rows dropped; demand outside periods dropped"
+  ]
+}

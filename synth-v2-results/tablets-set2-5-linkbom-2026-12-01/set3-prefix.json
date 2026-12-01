@@ -1,0 +1,123 @@
+{
+  "instance": "SET3",
+  "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+  "class": {
+    "linking_m": "v2",
+    "weights": "50/1000/0.001",
+    "chg_allowance": 0.15,
+    "days": 5,
+    "bucket_time_s": 60.0,
+    "seq_time_s": 10.0,
+    "link_bom": true,
+    "bom_lead_days": 1
+  },
+  "mapping": {
+    "instance": "SET3",
+    "periods": 50,
+    "cap_min_per_period": 21600.0,
+    "machines": [
+      "OPER003",
+      "OPER007"
+    ],
+    "materials": [
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P013",
+      "P014",
+      "P015",
+      "P038",
+      "P039",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P049"
+    ],
+    "produced": [
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P013",
+      "P014",
+      "P015",
+      "P038",
+      "P039",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P049"
+    ],
+    "raw": [],
+    "alternatives_dropped": 0,
+    "demand_lines": 166,
+    "dropped": {
+      "zero": 514,
+      "outside": 356
+    },
+    "demand_units": 416400.0,
+    "deviations": [
+      "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+      "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+      "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+      "periods are weekly; 1 period maps to 1 Brain day bucket",
+      "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+      "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+      "zero-quantity demand rows dropped; demand outside periods dropped"
+    ]
+  },
+  "status": "sequencing problems",
+  "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "bucket_objective": 1146164.709419259,
+  "problems": [
+    "day 4: P007#0 (5208 units) could not be produced inside the horizon (repair moved it past the last day)"
+  ],
+  "kpis": {
+    "changeover_minutes": 9180.0,
+    "setups": 31,
+    "assignments": 34,
+    "proxy_cost": 8956134.574260414,
+    "production_minutes": 143303.5584000001,
+    "energy_proxy": 143303.5584000001,
+    "backlog_unit_days": 8952.539768455872,
+    "early_unit_days": 2044805.804540669,
+    "backlog_units_end": 5696.666666666668,
+    "repair_moves": [
+      "day 0: P007#0 (4172 units) moved to day 1 after infeasible day mix",
+      "day 1: P007#0 (5208 units) moved to day 2 after infeasible day mix",
+      "day 2: P007#0 (5208 units) moved to day 3 after infeasible day mix",
+      "day 3: P007#0 (5208 units) moved to day 4 after infeasible day mix",
+      "day 4: P007#0 (5208 units) moved to day 5 after infeasible day mix"
+    ],
+    "gap_vs_bucket_relaxation": 6.814003084075346
+  },
+  "produced_units": {
+    "P010": 4100.0,
+    "P013": 2900.0,
+    "P015": 211.3333333333338,
+    "P044": 94300.0,
+    "P041": 115200.0,
+    "P045": 87000.0,
+    "P039": 3170.000000000007,
+    "P038": 3170.0000000000073,
+    "P007": 13991.999999999998,
+    "P043": 273700.0,
+    "P009": 11900.0,
+    "P049": 1000.0,
+    "P014": 100.0
+  },
+  "deviations": [
+    "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+    "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+    "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+    "periods are weekly; 1 period maps to 1 Brain day bucket",
+    "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+    "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+    "zero-quantity demand rows dropped; demand outside periods dropped"
+  ]
+}
