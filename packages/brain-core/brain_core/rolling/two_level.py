@@ -1069,6 +1069,13 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
     """
     from ortools.sat.python import cp_model
 
+    names = [n for n, _ in chunks]
+    if len(set(names)) != len(names):
+        # variables are keyed by chunk name; duplicates would merge
+        # into one variable and silently drop the other's quantity
+        dup = sorted({n for n in names if names.count(n) > 1})
+        return [], [f"day {day}: duplicate chunk names "
+                    f"{', '.join(dup)}; refusing to solve"]
     sku = _sku_data(factory)
     prod = {name: math.ceil(q / sku[name.split("#")[0]][0] - 1e-9)
             for name, q in chunks}
@@ -1398,7 +1405,20 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                 f"day {t}: {name} ({q:.0f} units) moved to day {t + 1} "
                 "after infeasible day mix")
             if t + 1 < days:
-                pending.setdefault(t + 1, []).append((name, q))
+                # chunk names repeat across days (each day's lots are
+                # numbered from #0), so a moved chunk can collide with
+                # a same-SKU chunk already queued for the target day.
+                # The day model keys variables by name and would merge
+                # the two silently (measured on SET3 2026-12-01: only
+                # consecutive infeasible days prevented a silent unit
+                # drop) - rename until unique.
+                nxt = pending.setdefault(t + 1, [])
+                taken = {n for n, _ in nxt}
+                k = 0
+                while name in taken:
+                    k += 1
+                    name = f"{name}#mv{k}"
+                nxt.append((name, q))
             else:
                 problems.append(
                     f"day {t}: {name} ({q:.0f} units) could not be "
