@@ -63,12 +63,12 @@ class MipBuilder:
 
 
 def build_mip(D: Data):
-    B = MipBuilder(); X = {}
+    B = MipBuilder()
     inf = float("inf")
     y, q = {}, {}
     arcs, srt, end, u = {}, {}, {}, {}
     for l in D.lines:
-        K = D.elig[l]
+        K = D.elig[l]; n = len(K)
         for d in range(D.days):
             for k in K:
                 mq = D.cap * D.rate[k]
