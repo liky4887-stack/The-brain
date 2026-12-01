@@ -1,0 +1,64 @@
+Running HiGHS 1.9.0 (git hash: fa40bdf): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [3e-02, 6e+04]
+  Cost   [1e-03, 1e+03]
+  Bound  [1e+00, 6e+04]
+  RHS    [1e+00, 4e+04]
+Presolving model
+27062 rows, 27209 cols, 147690 nonzeros  0s
+27062 rows, 27209 cols, 147690 nonzeros  0s
+
+Solving MIP model with:
+   27062 rows
+   27209 cols (25172 binary, 0 integer, 203 implied int., 1834 continuous)
+   147690 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.3s
+ R       0       0         0   0.00%   399.1753751     1925380000       100.00%        0      0      0      2352     0.5s
+ C       0       0         0   0.00%   571.9580918     1708240050       100.00%      339     31      0      4061     1.7s
+ L       0       0         0   0.00%   689.959931      750335399.9641   100.00%      734     83      0      6294     7.0s
+ L       0       0         0   0.00%   689.959931      239297807.5945   100.00%      734     83      0     11927    11.3s
+
+Symmetry detection completed in 0.2s
+Found 21 generator(s)
+
+ L       0       0         0   0.00%   689.959931      225659538.1827   100.00%      734     58      0     17092    16.5s
+        51       0         1   0.00%   689.959931      225659538.1827   100.00%      735     58      6    132670    42.2s
+ L     102      94         4   0.00%   734.5653885     221637717.5456   100.00%      744     61     11    142150    52.0s
+ L     207     185        11   0.00%   735.3609305     177541535.5947   100.00%     1120    121     45    159005    65.0s
+       289     192        21   0.00%   735.3609305     177541535.5947   100.00%     1130    121     77    184975    70.1s
+ L     307     251        28   0.00%   735.3609305     136750661.5373   100.00%     1161     69    118    185299    79.3s
+       421     312        48   0.00%   735.3609305     136750661.5373   100.00%     1218     82    198    223712   103.8s
+ L     508     363        71   0.00%   735.3609305     104705690.5821   100.00%     1248     92    329    228058   117.5s
+       548     389        79   0.00%   735.3609305     104705690.5821   100.00%     1255     92    364    249454   119.9s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      104705690.582
+  Dual bound        735.360930485
+  Gap               100% (tolerance: 0.01%)
+  P-D integral      119.402605455
+  Solution status   feasible
+                    104705690.582 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            119.91 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 12
+  Nodes             548
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     249454 (total)
+                    123847 (strong br.)
+                    6467 (separation)
+                    77933 (heuristics)
+ROW {"run": "M-205-B1-r1", "status": "Time limit reached", "valid": true, "wall_s": 120.0956147060001}
