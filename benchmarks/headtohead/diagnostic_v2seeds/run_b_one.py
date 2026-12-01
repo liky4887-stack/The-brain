@@ -1,5 +1,5 @@
 """Spec B: one DIAGNOSTIC run, args: SEED ARM(v1|v2). Env var BRAIN_LINKING_M is set by the parent. Margin 0.15 (product default), 30 s budget."""
-import sys, json, os, time
+import sys, json, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / "packages" / "brain-core"))
