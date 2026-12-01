@@ -26,7 +26,7 @@ Out: closed competitors (e.g. Makkook, commercial APS products). They cannot be 
 - Wall budget per run, same for every system: S 30 s, M 120 s, L 300 s. System A splits its budget bucket 80 % / sequencing 20 % (the 20 s / 5 s ratio used so far). Baselines get the whole budget for one solve. Model build time counts inside the budget for every system.
 - Seeds: solver random seed 1 for HiGHS and CP-SAT. System A uses its engine defaults and records them. Instance seeds as above.
 - Repetitions: class S is run 3 times per system (variance), M and L once.
-- Run order: runorder.json (125 runs, shuffle seed 20261201), interleaved across systems so that machine drift hits all systems alike. One run at a time, each in a fresh process, hard kill at budget + 30 s. Status "killed" is recorded, never retried silently.
+- Run order: runorder.json (225 runs: 5 systems x 25 instances, class S three times, shuffle seed 20261201), interleaved across systems so that machine drift hits all systems alike. One run at a time, each in a fresh process, hard kill at budget + 30 s. Status "killed" is recorded, never retried silently.
 - Threads: solver thread settings are set explicitly and written into every row. Primary class: every system gets the 2 threads the machine has. Where the product's own stages choose their own threading, that is recorded as found, not changed.
 - Estimated total wall time (ESTIMATE, upper bound, solves can stop earlier): 3,600 s per system x 5 systems = about 5 hours.
 
@@ -74,4 +74,4 @@ Closed competitors; real customer data; sizes outside S, M, L; materials/BOM tim
 - Whether to drop the extra A-w1 row (saves about 1 hour, estimate).
 
 ## Amendments
-(none)
+Amendment 1 (before the owner saw the protocol, no run executed): the run count was written as 125; the correct count in runorder.json is 225 (150 S + 50 M + 25 L). The time estimate already used 225 runs and is unchanged.
