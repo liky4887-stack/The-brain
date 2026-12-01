@@ -39,3 +39,11 @@ def test_badge_never_defaults_to_ok_and_flags_inconsistent():
     bad = render_cockpit_html(p.factory, pl, p.day_capacity_minutes,
                               "optimal-inconsistent")
     assert "red" in bad and "not proven optimal" in bad
+
+
+def test_cli_writes_labelled_synthetic_page(tmp_path):
+    from brain_core.cockpit.__main__ import main
+    out = tmp_path / "c.html"
+    assert main(["--out", str(out)]) == 0
+    h = out.read_text(encoding="utf-8")
+    assert "SYNTHETIC demo data" in h and "<svg" in h
