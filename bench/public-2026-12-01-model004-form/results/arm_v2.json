@@ -1,0 +1,19 @@
+{
+ "arm": "v2",
+ "instance": "MODEL004",
+ "size": [
+  280,
+  360
+ ],
+ "wall_s": 601.786,
+ "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+ "objective": 1907.0,
+ "dual_bound": 1414.440598591472,
+ "gap_primary": 0.2582901947606334,
+ "gap_secondary": 0.3482361874362404,
+ "node_count": 514831,
+ "limit_s": 600.0,
+ "mip_rel_gap": 0.0,
+ "linking_m": "v2",
+ "ncols_v2": 360
+}
