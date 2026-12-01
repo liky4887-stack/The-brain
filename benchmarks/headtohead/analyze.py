@@ -1,5 +1,5 @@
 """Builds RESULTS.md from results/*.json only (pushed raw rows)."""
-import json,glob,collections,statistics as st
+import json,glob,collections
 R={}
 for f in sorted(glob.glob('results/*.json')):
     if f.endswith('.lots.json'):continue
