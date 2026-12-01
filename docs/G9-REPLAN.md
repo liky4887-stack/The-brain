@@ -43,13 +43,13 @@ it can be infeasible), `replan`.
   every row has 0 replan findings. keep leaves 7,382 to 35,040 end-backlog
   units. replan vs naive on backlog unit-days: better in 2 rows (seed 2:
   22,210 vs 25,950 and 8,884 vs 12,624), equal in 6. replan holds less early
-  stock than naive in 7 of 8 rows (equal in 1).
+  stock than naive in all 8 rows.
 - Utilization 0.8 (2 valid rows, seed 5): replan is better than keep, but
   it does NOT clear the backlog (end backlog 40,472 and 18,574 units, 1
   validator finding each) because capacity is short; naive shows 0 backlog
   only because it ignores capacity, so that comparison is not like for like.
 - Reading: on the valid cases replan is never worse than keep or capacity-
   unchecked naive on backlog; the gain over naive is small and mostly in early
-  stock. Seven seeds' worth of coverage is thin (valid rows are few, one
+  stock. Five seeds of coverage is thin (valid rows are few, one
   seed carries the high-utilization result). Not a general or real-plant
   claim.
