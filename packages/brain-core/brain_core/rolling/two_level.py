@@ -143,6 +143,10 @@ class LotAssignment:
     qty: float
     seq_pos: int            # 0-based position on the line-day
     chg_from_prev_min: float
+    # minute of the day the lot starts, measured by the stage-3b
+    # precedence model; -1 = not measured (link_bom off or no same-day
+    # BOM need that day)
+    start_min: float = -1.0
 
 
 @dataclass(frozen=True)
@@ -769,45 +773,54 @@ def _identical_line_groups(lines: list[str],
                           []).append(l)
     return [sorted(g) for g in groups.values() if len(g) >= 2]
 
-def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
-                    day: int, cap_min: float, window_start_day: int = 0,
-                    time_limit_s: float = 60.0,
-                    hint: dict | None = None,
-                    fixed: dict | None = None,
-                    line_blacklist: frozenset | None = None,
-                    weights: "ObjectiveWeights | None" = None,
-                    num_workers: int | None = None,
-                    unknown_attempts: int = 3,
-                    notes: list | None = None,
-                    max_limit_s: float = 120.0,
-                    det_limit: bool = False,
-                    pin_fractions: tuple = (0.25,)
-                    ) -> tuple[list[LotAssignment], list[str]]:
-    """One day, one integrated CP-SAT model, exact at the true cost level.
+def _bom_consumption(factory: Factory) -> dict:
+    """{parent sku: {consumed item: ratio}} from operations (positive
+    material = produced, negative = consumed)."""
+    recipes: dict = {}
+    for op in factory.operations:
+        produced = [m.item for m in op.materials if m.quantity > 0]
+        consumed = {m.item: -m.quantity for m in op.materials
+                    if m.quantity < 0}
+        if produced and consumed:
+            recipes.setdefault(produced[0], {}).update(consumed)
+    return recipes
 
-    Lots of the same setup state are interchangeable for changeover
-    purposes (same state -> zero changeover), so the model decides:
-    (i) which eligible line each chunk runs on (exactly one),
-    (ii) per line, a circuit over the distinct STATES present on it.
-    The exact lot-level cost follows: concatenate each state group's
-    chunks; changeovers happen only between state groups, priced by the
-    setup matrix. Capacity per line-day: production + exact state-tour
-    changeovers <= cap_min. No allowances, no reserves at this level.
-    A hint (chunk -> line, e.g. from the bucket level) seeds the search
-    but never constrains it (CP-SAT Primer, Coding Patterns).
-    """
+
+def _build_day_model(factory: Factory, chunks: list[tuple[str, float]],
+                     day: int, cap_min: float,
+                     sku: dict, prod: dict, state: dict,
+                     hint: dict | None,
+                     fixed: dict | None,
+                     blacklist: frozenset,
+                     weights: "ObjectiveWeights | None",
+                     link_bom: bool = False,
+                     bom_timing: dict | None = None):
+    """Build the integrated day CP-SAT model. Returns (info, problems):
+    info is None when the model cannot be built (problems explains).
+
+    F3 stage 3b (opt-in, default off = bit-identical model): when
+    link_bom is set and bom_timing names same-day quantities of
+    intermediates that consumption depends on (computed by
+    solve_window's stock walk), add per-state-group start-time
+    variables propagated over each line's state tour (t_j = t_i +
+    production_i + changeover_ij on active arcs, 0 on the start arc),
+    a start-time variable per chunk (state-group time plus the
+    within-group sorted offset), and FIFO-matched precedence rows:
+    each consuming lot starts no earlier than the end of the producer
+    lot that covers its cumulative same-day need. FIFO matching is a
+    restriction (another feasible flow might order differently), but
+    never an unsound one: producing intermediates before consuming
+    them is always physically valid. Stock already covering
+    consumption is offset first (covered quantity needs no same-day
+    order). With link_bom False or no same-day need, no variable or
+    constraint is added and the model is bit-identical to the
+    default."""
     from ortools.sat.python import cp_model
 
-    sku = _sku_data(factory)
     matrices = {m.name: m for m in factory.setup_matrices}
     res_mtx = {r.name: matrices.get(r.setup_matrix)  # type: ignore[arg-type]
                for r in factory.resources}
     m = cp_model.CpModel()
-    prod = {name: math.ceil(q / sku[name.split("#")[0]][0] - 1e-9)
-            for name, q in chunks}
-    state = {name: sku[name.split("#")[0]][2] for name, q in chunks}
-    qty_of = dict(chunks)
-    blacklist = line_blacklist or frozenset()
     x = {}
     for name, _ in chunks:
         for l in sku[name.split("#")[0]][1]:
@@ -817,49 +830,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
         eligible = [x[(name, l)] for l in sku[name.split("#")[0]][1]
                     if (name, l) in x]
         if not eligible:
-            return [], [f"day {day}: {name} has no eligible line"]
+            return None, [f"day {day}: {name} has no eligible line"]
         m.add_exactly_one(eligible)
-    if hint is None:
-        # Automatic greedy warm start (CP-SAT Primer, Coding Patterns):
-        # biggest chunks first onto the least-loaded eligible line. A
-        # hint seeds the search but never constrains it. Measured need:
-        # dense days (130+ chunks) with a single CP-SAT worker and no
-        # incumbent seed can burn the whole budget without finding ANY
-        # feasible point (plant 43 day 5: UNKNOWN after 100 s); the
-        # greedy hint makes the same model decide (fabric signature
-        # 3b7e07ee1b2f).
-        # capacity-aware, in minutes: production + a conservative
-        # changeover charge (cheapest incoming arc per extra state
-        # group), preferring lines that stay under 90% of the day
-        # capacity. Measured: quantity-only seeds overload lines on
-        # dense days and give CP-SAT nothing repairable (plant 155
-        # day 4, 138 chunks, UNKNOWN at 110 s).
-        min_in_h = _min_incoming_changeover(factory)
-        load: dict[str, float] = {}  # line -> minutes used
-        tail_h: dict[str, str] = {}
-        hint = {}
-        for name, q in sorted(chunks, key=lambda cq: -cq[1]):
-            elig = [l for l in sku[name.split("#")[0]][1]
-                    if (name, l) in x]
-            if not elig:
-                continue
-            st = state[name]
-            def _hcost(l, name=name, st=st):
-                chg = 0.0
-                prev = tail_h.get(l)
-                if prev is not None and prev != st:
-                    chg = min_in_h.get(st, 0.0)
-                e = prod[name] + chg
-                over = max(0.0, load.get(l, 0.0) + e - 0.9 * cap_min)
-                return (over, load.get(l, 0.0))
-            line = min(elig, key=_hcost)
-            chg = 0.0
-            prev = tail_h.get(line)
-            if prev is not None and prev != st:
-                chg = min_in_h.get(st, 0.0)
-            hint[name] = line
-            load[line] = load.get(line, 0.0) + prod[name] + chg
-            tail_h[line] = st
     if hint:
         for (name, l), var in x.items():
             m.add_hint(var, 1 if hint.get(name) == l else 0)
@@ -868,8 +840,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
             if (name, l) in x:
                 m.add(x[(name, l)] == 1)
             else:
-                return [], [f"day {day}: fixed chunk {name} cannot "
-                            f"run on {l}"]
+                return None, [f"day {day}: fixed chunk {name} cannot "
+                              f"run on {l}"]
     lines = sorted({l for name, _ in chunks
                     for l in sku[name.split("#")[0]][1]})
     # Symmetry breaking (Williams ch.6; patterns.symmetry_break_order):
@@ -899,7 +871,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
     for l in lines:
         mtx = res_mtx.get(l)
         if mtx is None:
-            return [], [f"{l}: no setup matrix"]
+            return None, [f"{l}: no setup matrix"]
         states = sorted(s for (ll, s) in state_chunks if ll == l)
         if not states:
             continue
@@ -918,8 +890,8 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     continue
                 d = mtx.duration_between(states[i], states[j])
                 if d is None:
-                    return [], [f"{l} day {day}: no changeover rule "
-                                f"{states[i]} -> {states[j]}"]
+                    return None, [f"{l} day {day}: no changeover rule "
+                                  f"{states[i]} -> {states[j]}"]
                 lit = m.new_bool_var(f"t_{l}_{i}_{j}")
                 arcs.append((i, j, lit))
                 arc_costs.append((lit, int(d.total_seconds() // 60)))
@@ -953,7 +925,187 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
             per_min = weights.energy * (2.0 - eff.get(l, 1.0))
             total_cost_terms.append(
                 (var, int(round(per_min * prod[name] * 1000))))
+    start_vars: dict | None = None
+    if link_bom and bom_timing and any(v > 1e-9
+                                       for v in bom_timing.values()):
+        recipes = _bom_consumption(factory)
+        t_group: dict = {}
+        for l, (states, D, arcs) in line_data.items():
+            mtx = res_mtx[l]
+            if mtx is None:
+                continue  # unreachable: the line loop already rejected
+            for s in states:
+                t_group[(l, s)] = m.new_int_var(0, int(cap_min),
+                                                f"tb_{l}_{s}")
+            prod_g = {s: sum(prod[c] * x[(c, l)]
+                             for c in state_chunks[(l, s)])
+                      for s in states}
+            for (a, b, lit) in arcs:
+                if a != D and b != D and a != b:
+                    # lower bounds, not equalities: a line may idle
+                    # (e.g. a parent lot waiting on another line's
+                    # intermediate), so times are earliest-start bounds
+                    # propagated over the tour. The first group is
+                    # bounded only by its var's 0 lower bound.
+                    d = mtx.duration_between(states[a], states[b])
+                    if d is None:
+                        continue  # unreachable: checked in the line loop
+                    cost = int(d.total_seconds() // 60)
+                    m.add(t_group[(l, states[b])]
+                          >= t_group[(l, states[a])]
+                          + prod_g[states[a]] + cost
+                          ).only_enforce_if(lit)
+            for s in states:
+                # every group, including the tour's last, finishes
+                # inside the day even when it idled first
+                m.add(t_group[(l, s)] + prod_g[s] <= int(cap_min))
+        start_vars = {}
+        for name, _ in chunks:
+            sv = m.new_int_var(0, int(cap_min), f"ts_{name}")
+            for l in sku[name.split("#")[0]][1]:
+                if (name, l) not in x:
+                    continue
+                s = state[name]
+                members = sorted(state_chunks[(l, s)])
+                off = sum(prod[members[k]] * x[(members[k], l)]
+                          for k in range(members.index(name)))
+                m.add(sv == t_group[(l, s)] + off
+                      ).only_enforce_if(x[(name, l)])
+            start_vars[name] = sv
+        for item, need in sorted(bom_timing.items()):
+            if need <= 1e-9:
+                continue
+            prods = sorted((name, q) for name, q in chunks
+                           if name.split("#")[0] == item)
+            cons = sorted((name, q * recipes[s][item])
+                          for name, q in chunks
+                          for s in [name.split("#")[0]]
+                          if item in recipes.get(s, {}))
+            if not prods or not cons:
+                # no same-day producer (or consumer): nothing to
+                # order; a shortfall is the validator's balance finding
+                continue
+            covered = max(0.0, sum(q for _, q in cons) - need)
+            cum_p = 0.0
+            pi = 0
+            cum_c = 0.0
+            for cname, cq in cons:
+                cum_c += cq
+                target = cum_c - covered
+                if target <= 1e-9:
+                    continue
+                while (pi < len(prods)
+                       and cum_p + prods[pi][1] < target - 1e-9):
+                    cum_p += prods[pi][1]
+                    pi += 1
+                if pi >= len(prods):
+                    break  # production short: validator reports balance
+                m.add(start_vars[cname]
+                      >= start_vars[prods[pi][0]] + prod[prods[pi][0]])
     m.minimize(sum(lit * cst for lit, cst in total_cost_terms))
+    return ({"m": m, "x": x, "state_chunks": state_chunks,
+             "line_data": line_data, "res_mtx": res_mtx,
+             "start_vars": start_vars},
+            [])
+
+
+def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
+                    day: int, cap_min: float, window_start_day: int = 0,
+                    time_limit_s: float = 60.0,
+                    hint: dict | None = None,
+                    fixed: dict | None = None,
+                    line_blacklist: frozenset | None = None,
+                    weights: "ObjectiveWeights | None" = None,
+                    num_workers: int | None = None,
+                    unknown_attempts: int = 3,
+                    notes: list | None = None,
+                    max_limit_s: float = 120.0,
+                    det_limit: bool = False,
+                    pin_fractions: tuple = (0.25,),
+                    link_bom: bool = False,
+                    bom_timing: dict | None = None
+                    ) -> tuple[list[LotAssignment], list[str]]:
+    """One day, one integrated CP-SAT model, exact at the true cost level.
+
+    Lots of the same setup state are interchangeable for changeover
+    purposes (same state -> zero changeover), so the model decides:
+    (i) which eligible line each chunk runs on (exactly one),
+    (ii) per line, a circuit over the distinct STATES present on it.
+    The exact lot-level cost follows: concatenate each state group's
+    chunks; changeovers happen only between state groups, priced by the
+    setup matrix. Capacity per line-day: production + exact state-tour
+    changeovers <= cap_min. No allowances, no reserves at this level.
+    A hint (chunk -> line, e.g. from the bucket level) seeds the search
+    but never constrains it (CP-SAT Primer, Coding Patterns).
+
+    link_bom / bom_timing (F3 stage 3b, opt-in, default off =
+    bit-identical model): enforce intermediate-before-parent order at
+    the minute level via start-time variables over the state tour; see
+    _build_day_model. When enforcement is active every returned lot
+    carries its start minute in LotAssignment.start_min (else -1), so
+    the independent validator can measure the order instead of
+    assuming it.
+    """
+    from ortools.sat.python import cp_model
+
+    sku = _sku_data(factory)
+    prod = {name: math.ceil(q / sku[name.split("#")[0]][0] - 1e-9)
+            for name, q in chunks}
+    state = {name: sku[name.split("#")[0]][2] for name, q in chunks}
+    qty_of = dict(chunks)
+    blacklist = line_blacklist or frozenset()
+    if hint is None:
+        # Automatic greedy warm start (CP-SAT Primer, Coding Patterns):
+        # biggest chunks first onto the least-loaded eligible line. A
+        # hint seeds the search but never constrains it. Measured need:
+        # dense days (130+ chunks) with a single CP-SAT worker and no
+        # incumbent seed can burn the whole budget without finding ANY
+        # feasible point (plant 43 day 5: UNKNOWN after 100 s); the
+        # greedy hint makes the same model decide (fabric signature
+        # 3b7e07ee1b2f).
+        # capacity-aware, in minutes: production + a conservative
+        # changeover charge (cheapest incoming arc per extra state
+        # group), preferring lines that stay under 90% of the day
+        # capacity. Measured: quantity-only seeds overload lines on
+        # dense days and give CP-SAT nothing repairable (plant 155
+        # day 4, 138 chunks, UNKNOWN at 110 s).
+        min_in_h = _min_incoming_changeover(factory)
+        load: dict[str, float] = {}  # line -> minutes used
+        tail_h: dict[str, str] = {}
+        hint = {}
+        for name, q in sorted(chunks, key=lambda cq: -cq[1]):
+            elig = [l for l in sku[name.split("#")[0]][1]
+                    if l not in blacklist]
+            if not elig:
+                continue
+            st = state[name]
+            def _hcost(l, name=name, st=st):
+                chg = 0.0
+                prev = tail_h.get(l)
+                if prev is not None and prev != st:
+                    chg = min_in_h.get(st, 0.0)
+                e = prod[name] + chg
+                over = max(0.0, load.get(l, 0.0) + e - 0.9 * cap_min)
+                return (over, load.get(l, 0.0))
+            line = min(elig, key=_hcost)
+            chg = 0.0
+            prev = tail_h.get(line)
+            if prev is not None and prev != st:
+                chg = min_in_h.get(st, 0.0)
+            hint[name] = line
+            load[line] = load.get(line, 0.0) + prod[name] + chg
+            tail_h[line] = st
+    built, build_problems = _build_day_model(
+        factory, chunks, day, cap_min, sku, prod, state, hint, fixed,
+        blacklist, weights, link_bom=link_bom, bom_timing=bom_timing)
+    if built is None:
+        return [], build_problems
+    m = built["m"]
+    x = built["x"]
+    state_chunks = built["state_chunks"]
+    line_data = built["line_data"]
+    res_mtx = built["res_mtx"]
+    start_vars = built["start_vars"]
     solver = cp_model.CpSolver()
     if num_workers is not None:
         solver.parameters.num_workers = num_workers
@@ -993,7 +1145,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
             load: dict[str, float] = {}  # type: ignore[no-redef]
             tail_st: dict[str, str] = {}
             min_in = _min_incoming_changeover(factory)
-            pinned = {}  # type: ignore[assignment]
+            pinned: dict = {}
             for name, q in sorted(chunks, key=lambda cq: -cq[1]):
                 if len(pinned) >= max(1, int(len(chunks) * frac)):
                     break
@@ -1001,7 +1153,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                 best = None
                 best_chg = 0.0
                 for l in sku[name.split("#")[0]][1]:
-                    if (name, l) not in x:
+                    if l in blacklist:
                         continue
                     chg = 0.0
                     prev = tail_st.get(l)
@@ -1025,7 +1177,7 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     fixed=pinned,  # type: ignore[arg-type]
                     line_blacklist=line_blacklist, weights=weights,
                     num_workers=num_workers, unknown_attempts=1, det_limit=det_limit,
-                    notes=notes)
+                    notes=notes, link_bom=link_bom, bom_timing=bom_timing)
                 if asg:
                     if notes is not None:
                         notes.append(
@@ -1071,13 +1223,14 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
                     chg = 0.0  # line start, or same state as previous lot
                 else:
                     chg = matrices_duration(res_mtx[l], prev, s_i)
-                assignments.append(LotAssignment(l, window_start_day + day,
-                                                 name.split("#")[0],
-                                                 qty_of[name], pos, chg))
+                assignments.append(LotAssignment(
+                    l, window_start_day + day, name.split("#")[0],
+                    qty_of[name], pos, chg,
+                    float(solver.value(start_vars[name]))
+                    if start_vars else -1.0))
                 pos += 1
                 prev = s_i
     return assignments, []
-
 
 def solve_window(factory: Factory, horizon_start: datetime, days: int,
                  cap_min: float, chg_allowance: float = DEFAULT_CHG_ALLOWANCE,
@@ -1093,10 +1246,11 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
     """One window: buckets -> sequencing -> independent validation.
 
     link_bom (F3 stage 3, opt-in, default False = unchanged): the
-    bucket level plans intermediates (stage 2) and the validator adds
-    BOM timing findings (stage 3a). The sequencing level does NOT
-    enforce intermediate-before-parent order yet (stage 3b); the
-    validator measures and reports violations instead.
+    bucket level plans intermediates (stage 2), the sequencing level
+    enforces intermediate-before-parent order at the minute level
+    (stage 3b, see _build_day_model), and the validator measures the
+    resulting start times (stage 3a findings become measured checks
+    when lots carry start_min).
     """
     bucket = solve_buckets(factory, horizon_start, days, cap_min,
                            chg_allowance, bucket_time_s, inv0,
@@ -1139,10 +1293,40 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                                                    for t, lots in
                                                    day_lots.items()}
     day_notes: list[str] = []
+    # stage 3b: day-by-day intermediate stock walk over the ACTUAL
+    # lots queued for each day (repair moves included), so the day
+    # model gets the same-day quantity that must be produced before
+    # consumption. Days are solved in order and repair only pushes
+    # lots forward, so pending[t] is final when day t is solved. The
+    # walk uses planned chunk quantities; if a day fails, later walks
+    # are approximate and the validator's measured check is the
+    # verdict.
+    bom_recipes = _bom_consumption(factory) if link_bom else {}
+    bom_stock: dict[str, float] = {}
+    if link_bom:
+        for i in {it for r in bom_recipes.values() for it in r}:
+            if i in sku:
+                bom_stock[i] = (inv0 or {}).get(i, 0.0)
     for t in range(days):
         lots = pending.pop(t, [])
         if not lots:
             continue
+        day_bom_timing: dict = {}
+        if link_bom:
+            consum_b: dict[str, float] = {}
+            prod_b: dict[str, float] = {}
+            for name, q in lots:
+                s = name.split("#")[0]
+                if s in bom_stock:
+                    prod_b[s] = prod_b.get(s, 0.0) + q
+                for it, ratio in bom_recipes.get(s, {}).items():
+                    if it in bom_stock:
+                        consum_b[it] = consum_b.get(it, 0.0) + q * ratio
+            for i in bom_stock:
+                need = max(0.0, consum_b.get(i, 0.0) - bom_stock[i])
+                if need > 1e-9:
+                    day_bom_timing[i] = need
+                bom_stock[i] += prod_b.get(i, 0.0) - consum_b.get(i, 0.0)
         day_asg: list[LotAssignment] = []
         day_problems: list[str] = []
         for attempt in range(MAX_DAY_REPAIRS + 1):
@@ -1165,7 +1349,8 @@ def solve_window(factory: Factory, horizon_start: datetime, days: int,
                              else (DENSE_DAY_MAX_S if dense else 120.0)),
                 det_limit=vdense,
                 pin_fractions=(VERY_DENSE_PIN_FRACTIONS if vdense
-                               else (0.25,)))
+                               else (0.25,)),
+                link_bom=link_bom, bom_timing=day_bom_timing)
             if not day_problems:
                 break
             if not any("INFEASIBLE" in p for p in day_problems):
@@ -1305,6 +1490,50 @@ def _bom_timing_findings(factory: Factory, plan: WindowPlan,
             p = prod.get((item, t), 0.0)
             need_same_day = max(0.0, c - stock)
             if need_same_day > 1e-9:
+                lots_t = [a for a in plan.assignments
+                          if a.day - day0 == t]
+                if lots_t and all(a.start_min >= 0 for a in lots_t):
+                    # stage 3b timed plan: MEASURE the order instead of
+                    # assuming it. A consumer lot may start once
+                    # producers covering its cumulative same-day need
+                    # (net of the stock that covered earlier
+                    # consumption) have finished.
+                    prods_t = sorted(
+                        (a.start_min
+                         + math.ceil(a.qty / sku[item][0] - 1e-9),
+                         a.qty)
+                        for a in lots_t if a.sku == item)
+                    cons_t = sorted(
+                        (a.start_min, a.qty * recipes[a.sku][item],
+                         a.sku, a.line)
+                        for a in lots_t
+                        if item in recipes.get(a.sku, {}))
+                    cum_p = 0.0
+                    pi = 0
+                    cum_c = 0.0
+                    for st, cq, csku, cline in cons_t:
+                        cum_c += cq
+                        target = cum_c - stock
+                        if target <= 1e-9:
+                            continue
+                        while (pi < len(prods_t)
+                               and prods_t[pi][0] <= st + 1e-9):
+                            cum_p += prods_t[pi][1]
+                            pi += 1
+                        if cum_p < target - 1e-6:
+                            findings.append(
+                                f"bom timing: {item} day {t}: measured "
+                                f"violation: {csku} lot on {cline} "
+                                f"starts at {st:.0f} min but only "
+                                f"{cum_p:.4g} of {target:.4g} same-day "
+                                "units were finished")
+                            break
+                    stock += p - c
+                    if stock < -1e-6:
+                        findings.append(
+                            f"bom balance violated: {item} end of day "
+                            f"{t}: {stock:.4g} units")
+                    continue
                 int_lines = {l for (l, lt), lots in by_ld.items()
                              if lt == t
                              and any(a.sku == item for a in lots)}
