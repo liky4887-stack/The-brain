@@ -1,0 +1,19 @@
+{
+ "arm": "v3",
+ "instance": "MODEL004",
+ "size": [
+  960,
+  1130
+ ],
+ "wall_s": 0.536,
+ "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "objective": 1884.7999999999997,
+ "dual_bound": 1884.7999999999995,
+ "gap_primary": 1.20635439008506e-16,
+ "gap_secondary": 1.20635439008506e-16,
+ "node_count": 11,
+ "limit_s": 600.0,
+ "mip_rel_gap": 0.0,
+ "linking_m": "v3",
+ "ncols_v2": 360
+}

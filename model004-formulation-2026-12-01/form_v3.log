@@ -1,0 +1,74 @@
+07:48:28 BUILD_DONE arm=v3 size=(960, 1130) ncols_v2=360
+07:48:28 Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+07:48:28 Coefficient ranges:
+07:48:28   Matrix [9e-02, 2e+05]
+07:48:28   Cost   [9e-01, 2e+08]
+07:48:28   Bound  [1e+00, 1e+00]
+07:48:28   RHS    [1e+00, 2e+04]
+07:48:28 Presolving model
+07:48:28 960 rows, 950 cols, 3230 nonzeros  0s
+07:48:28 870 rows, 860 cols, 3660 nonzeros  0s
+07:48:28 
+07:48:28 Solving MIP model with:
+07:48:28    870 rows
+07:48:28    860 cols (90 binary, 0 integer, 0 implied int., 770 continuous)
+07:48:28    3660 nonzeros
+07:48:28 MIP-Timing:      0.0053 - starting analytic centre calculation
+07:48:28 
+07:48:28 Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+07:48:28      P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+07:48:28      z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+07:48:28 
+07:48:28         Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+07:48:28 Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+07:48:28 
+07:48:28          0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+07:48:28  S       0       0         0   0.00%   0               1962.452124      100.00%        0      0      0         0     0.0s
+07:48:28  R       0       0         0   0.00%   1876.930888     1927.6             2.63%        0      0      0       299     0.0s
+07:48:28  L       0       0         0   0.00%   1879.086846     1884.8             0.30%        8      1      2       307     0.1s
+07:48:28 
+07:48:28 63.3% inactive integer columns, restarting
+07:48:28 Model after restart has 369 rows, 464 cols (33 bin., 0 int., 0 impl., 431 cont.), and 1646 nonzeros
+07:48:28 
+07:48:28          0       0         0   0.00%   1879.159405     1884.8             0.30%        2      0      0       491     0.1s
+07:48:28          0       0         0   0.00%   1879.159405     1884.8             0.30%        2      2      0       526     0.1s
+07:48:28 
+07:48:29 12.1% inactive integer columns, restarting
+07:48:29 Model after restart has 331 rows, 425 cols (29 bin., 0 int., 0 impl., 396 cont.), and 1477 nonzeros
+07:48:29 
+07:48:29          0       0         0   0.00%   1880.797389     1884.8             0.21%        5      0      0       716     0.2s
+07:48:29          0       0         0   0.00%   1880.797389     1884.8             0.21%        5      5      0       741     0.2s
+07:48:29  L       0       0         0   0.00%   1882.479678     1884.8             0.12%      478     28      0       818     0.2s
+07:48:29 
+07:48:29 3.4% inactive integer columns, restarting
+07:48:29 Model after restart has 321 rows, 415 cols (28 bin., 0 int., 0 impl., 387 cont.), and 1429 nonzeros
+07:48:29 
+07:48:29          0       0         0   0.00%   1882.479678     1884.8             0.12%       11      0      0       955     0.2s
+07:48:29          0       0         0   0.00%   1882.479678     1884.8             0.12%       11     11      0       985     0.2s
+07:48:29         11       0         6 100.00%   1884.8          1884.8             0.00%      274     11     26      2195     0.4s
+07:48:29 
+07:48:29 Solving report
+07:48:29   Status            Optimal
+07:48:29   Primal bound      1884.8
+07:48:29   Dual bound        1884.8
+07:48:29   Gap               0%
+07:48:29   P-D integral      0.0029531364782
+07:48:29   Solution status   feasible
+07:48:29                     1884.8 (objective)
+07:48:29                     0 (bound viol.)
+07:48:29                     7.32747196253e-15 (int. viol.)
+07:48:29                     0 (row viol.)
+07:48:29   Timing            0.40 (total)
+07:48:29                     0.00 (presolve)
+07:48:29                     0.00 (solve)
+07:48:29                     0.00 (postsolve)
+07:48:29   Max sub-MIP depth 5
+07:48:29   Nodes             11
+07:48:29   Repair LPs        0 (0 feasible; 0 iterations)
+07:48:29   LP iterations     2195 (total)
+07:48:29                     513 (strong br.)
+07:48:29                     238 (separation)
+07:48:29                     910 (heuristics)
+07:48:29 SOLVE_DONE wall=0.54
+07:48:29 DONE_RUN
+EXIT
