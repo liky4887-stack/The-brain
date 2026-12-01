@@ -1,0 +1,132 @@
+{
+  "instance": "SET5",
+  "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+  "class": {
+    "linking_m": "v2",
+    "weights": "50/1000/0.001",
+    "chg_allowance": 0.15,
+    "days": 5,
+    "bucket_time_s": 60.0,
+    "seq_time_s": 10.0,
+    "link_bom": true,
+    "bom_lead_days": 1,
+    "cap_min_by_line": "per-machine"
+  },
+  "mapping": {
+    "instance": "SET5",
+    "periods": 50,
+    "cap_min_per_period": 21600.0,
+    "cap_min_by_line": {
+      "OPER001": 14400.0,
+      "OPER002": 14400.0,
+      "OPER005": 14400.0,
+      "OPER006": 21600.0,
+      "OPER014": 21600.0
+    },
+    "machines": [
+      "OPER001",
+      "OPER002",
+      "OPER005",
+      "OPER006",
+      "OPER014"
+    ],
+    "materials": [
+      "P001",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P029",
+      "P030",
+      "P038",
+      "P039",
+      "P071",
+      "P073",
+      "P075",
+      "P076",
+      "P080",
+      "P081",
+      "P082"
+    ],
+    "produced": [
+      "P001",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P029",
+      "P030",
+      "P038",
+      "P039",
+      "P071",
+      "P073",
+      "P075",
+      "P076",
+      "P080",
+      "P081",
+      "P082"
+    ],
+    "raw": [],
+    "alternatives_dropped": 0,
+    "demand_lines": 197,
+    "dropped": {
+      "zero": 309,
+      "outside": 382
+    },
+    "demand_units": 4646300.0,
+    "deviations": [
+      "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+      "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+      "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+      "periods are weekly; 1 period maps to 1 Brain day bucket",
+      "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+      "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+      "zero-quantity demand rows dropped; demand outside periods dropped"
+    ]
+  },
+  "status": "sequencing problems",
+  "bucket_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "bucket_objective": 415479648.1593052,
+  "problems": [
+    "OPER002 day 0: no changeover rule P004 -> P022",
+    "OPER014 day 1: no changeover rule P073 -> P076",
+    "OPER006 day 2: no changeover rule P030 -> P038",
+    "OPER002 day 3: no changeover rule P003 -> P004",
+    "OPER002 day 4: no changeover rule P003 -> P004"
+  ],
+  "kpis": {
+    "changeover_minutes": 0.0,
+    "setups": 0,
+    "assignments": 0,
+    "proxy_cost": 1214800000.0,
+    "production_minutes": 0.0,
+    "energy_proxy": 0.0,
+    "backlog_unit_days": 1214800.0,
+    "early_unit_days": 0.0,
+    "backlog_units_end": 443700.0,
+    "repair_moves": [],
+    "gap_vs_bucket_relaxation": 1.9238495925899493
+  },
+  "produced_units": {},
+  "deviations": [
+    "shelf life (BOMHeader.shelflifetype/shelflifefix, SET rows use type MIN) is not modelled; unit/semantics unverified",
+    "same-product setup charged 0; no setup before the first lot of a period (as in the single-level mapping)",
+    "dataset cost fields unused by the fixed objective; recomputed independently for reporting only",
+    "periods are weekly; 1 period maps to 1 Brain day bucket",
+    "BOM alternative ALT001 chosen where alternatives exist (bomalternative column); other alternatives dropped, counted",
+    "intermediate lots carry the dataset's per-BOMHeader lot size and production time; sequence-dependent setups per machine kept",
+    "zero-quantity demand rows dropped; demand outside periods dropped"
+  ]
+}
