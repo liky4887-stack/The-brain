@@ -1,0 +1,28 @@
+{
+ "run": "L-304-B1s-r1",
+ "system": "B1s",
+ "cls": "L",
+ "seed": 304,
+ "rep": 1,
+ "status": "process exit -9 with no row (see log)",
+ "valid": false,
+ "has_plan": false,
+ "killed": false,
+ "wall_s": 174.702169528,
+ "label": "SYNTHETIC",
+ "fallback_row": true,
+ "instance_digest": "91640d4de89eae1cf22efec2d8e6e7136cefd0976c90425fb420804790faeed5",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "budget_s": 300
+}
