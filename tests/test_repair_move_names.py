@@ -62,9 +62,12 @@ def test_moved_chunk_keeps_its_quantity_next_day():
     assert day1 == [30.0, 50.0]
 
 
-def test_day_model_refuses_duplicate_chunk_names():
-    f = two_level_factory([dem("D0", "A", 0, 10)])
+def test_day_model_normalizes_duplicate_chunk_names():
+    # Accepted legacy input: interchangeable same-SKU lots repeated
+    # under one name. Every lot keeps its quantity (pre-normalize the
+    # merged variable produced only one).
+    f = two_level_factory([dem("D0", "A", 1, 10)])
     asg, problems = solve_day_exact(f, [("A#0", 40.0), ("A#0", 30.0)],
                                     0, CAP, time_limit_s=5)
-    assert asg == []
-    assert any("duplicate chunk names" in p for p in problems)
+    assert not problems
+    assert sum(a.qty for a in asg) == 70.0

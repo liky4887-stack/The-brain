@@ -1069,13 +1069,24 @@ def solve_day_exact(factory: Factory, chunks: list[tuple[str, float]],
     """
     from ortools.sat.python import cp_model
 
-    names = [n for n, _ in chunks]
-    if len(set(names)) != len(names):
-        # variables are keyed by chunk name; duplicates would merge
-        # into one variable and silently drop the other's quantity
-        dup = sorted({n for n in names if names.count(n) > 1})
-        return [], [f"day {day}: duplicate chunk names "
-                    f"{', '.join(dup)}; refusing to solve"]
+    # Chunk names key the model's variables; repeated names (accepted
+    # input for interchangeable same-SKU lots, and what a repair move
+    # produces when the target day already has the same name) would
+    # merge into one variable and silently drop the other's quantity
+    # (measured on SET3 2026-12-01). Normalize to unique names so
+    # every lot keeps its quantity; hints keyed by the original name
+    # simply do not apply to renamed lots (hints never constrain).
+    seen: set = set()
+    uniq: list[tuple[str, float]] = []
+    for n, q in chunks:
+        nn = n
+        k = 1
+        while nn in seen:
+            k += 1
+            nn = f"{n}#d{k}"
+        seen.add(nn)
+        uniq.append((nn, q))
+    chunks = uniq
     sku = _sku_data(factory)
     prod = {name: math.ceil(q / sku[name.split("#")[0]][0] - 1e-9)
             for name, q in chunks}
