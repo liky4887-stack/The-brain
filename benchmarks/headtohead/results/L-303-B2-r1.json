@@ -1,0 +1,97 @@
+{
+ "run": "L-303-B2-r1",
+ "system": "B2",
+ "cls": "L",
+ "seed": 303,
+ "rep": 1,
+ "budget_s": 300.0,
+ "instance_digest": "c99f6c0bb90a56f7a2e05727053fa85070f643f79e190c13d411bdbc99e95290",
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "machine": "2 vCPU sandbox (env.json)",
+ "label": "SYNTHETIC",
+ "error": null,
+ "wall_s": 301.37224196400075,
+ "peak_rss_mb": 1795.1484375,
+ "over_budget": true,
+ "build_s": 1.7433152880003036,
+ "status": "FEASIBLE",
+ "threads": 2,
+ "random_seed": 1,
+ "time_limit_s": 298.2566847119997,
+ "time_to_first_solution_s": 42.91163820300062,
+ "objective": 1366125754138.0,
+ "solver_gap": "see log (unverified)",
+ "has_plan": true,
+ "valid": true,
+ "validator_problems": [],
+ "n_problems": 0,
+ "kpis": {
+  "proxy_cost": 1365930699.772,
+  "setups": 127,
+  "changeover_minutes": 9450.0,
+  "backlog_unit_days": 1365924.0,
+  "early_unit_days": 349772.0,
+  "backlog_units_end": 523685.0
+ },
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 9450.0,
+    "validator": 9450.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 127,
+    "validator": 127,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 212,
+    "validator": 212,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 26164.39915723333,
+    "validator": 26164.39915723333,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 1365924.0,
+    "validator": 1365924.0,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 349772.0,
+    "validator": 349772.0,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 523685.0,
+    "validator": 523685.0,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ }
+}
