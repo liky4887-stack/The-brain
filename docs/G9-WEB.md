@@ -68,3 +68,17 @@ Layout only: top bar with session chips (data loaded, plan ready, SYNTHETIC), le
 
 ## Design-reference notes (branch feat/g9-web-polish, from feat/g9-web-redesign; NOT merged)
 Own CSS only; no third-party code was copied. Ideas adapted from public guidance in emilkowalski/skills (MIT): strong ease-out curve, named transition properties, press scale on buttons, tabular numbers, 65ch line cap, reduced-motion respected, no animation on keyboard-driven actions (tab switching has none). Content entrance is 180 ms and only for first paint of a section. Not used: hyperframes (video tool), taste-skill (landing-page generator; photographs and marketing sections do not fit a local planning tool; its scripts and hooks were not run), awesome (a list).
+
+## UI structure items (branch feat/g9-ui-structure; main 10666d3 + feat/g9-web-polish; NOT merged)
+Own names and colours (teal, amber), no third-party assets, text or code. SYNTHETIC demo data in all evidence.
+| Item | UI | Backend capability |
+|---|---|---|
+| CSV-only import stepper (JSON moved under "Advanced") | Data tab, 5 steps, file names checked against the server schema | GET /api/csv-schema (`ingest.TABLES`), POST /api/data/csv |
+| Model summary card | Data and Plan tabs | GET /api/factory counts |
+| Run-certification table | Plan tab; gap "not computed", BOM "not checked", downtime "not supported" | GET /api/plan (solver block, validator) |
+| KPI cards | Plan tab (existing, kept) | GET /api/plan |
+| Needs you now | Plan tab: validator findings, late SKUs, solver status, line load 95 %+, import findings | GET /api/plan, GET /api/session |
+| Gantt with changeovers | Plan tab | GET /api/plan-timeline (`planlab.replay_plan`) |
+| Excel export | Plan tab, sheets Plan lines and Timeline, validator-gated like CSV | GET /api/plan.xlsx |
+| 2D line map | Plan tab: schematic boxes per line with load. Not a floor plan: the data has no coordinates | GET /api/plan |
+Not replayed in the Gantt: BOM/material, shifts, downtime. No solver, weight, limit, tolerance or default change.

@@ -80,6 +80,14 @@ def make_server(host: str = "127.0.0.1", port: int = 8080,
                         return self._send(200, svc.factory_summary(session))
                     if path == "/api/plan":
                         return self._send(200, svc.plan_payload(session))
+                    if path == "/api/csv-schema":
+                        return self._send(200, svc.csv_schema())
+                    if path == "/api/plan-timeline":
+                        return self._send(200, svc.plan_timeline(session))
+                    if path == "/api/plan.xlsx":
+                        return self._send(
+                            200, svc.export_xlsx(session),
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
                     if path == "/api/plan-lines.csv":
                         return self._send(200, svc.export_lines_csv(session),
                                           "text/csv; charset=utf-8")

@@ -2,6 +2,7 @@ import { el, svgEl, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
 import { describeSolver, describeGap } from "../status.js";
 import { validatePlanForm } from "../validate.js";
+import { summaryCard, certTable, needsYouList, ganttChart, lineMap } from "./parts.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
 const ctl = (id) => CONTROLS.find((c) => c.id === id);
@@ -77,7 +78,8 @@ export function renderPlan(root, ctx) {
   root.append(form, msg);
   const p = st.plan;
   if (!p) { root.append(empty("No plan yet.")); return; }
-  root.append(solverBlock(p.solver));
+  root.append(needsYouList(p, sess), certTable(p), solverBlock(p.solver));
+  if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
   const k = p.kpis || {};
   const cards = [["Setups", k.setups], ["Changeover min", k.changeover_minutes], ["Backlog units (end)", k.backlog_units_end],
     ["Backlog unit-days", k.backlog_unit_days], ["Late SKUs", p.late.total_late_skus], ["Validator findings", p.problems.length]];
@@ -90,6 +92,12 @@ export function renderPlan(root, ctx) {
   const { svg, rows } = loadBars(p);
   root.append(el("h3", {}, "Line load (measured minutes)"), rows.length ? svg : empty("No production assigned."),
     el("p", { class: "hint" }, "Dark part = changeover minutes; bar = total minutes used against the capacity input."));
+  root.append(el("h3", {}, "Line map"), lineMap(p));
+  const tlState = controlState(ctl("timeline"), st.capabilities);
+  const tlBox = el("div", { class: "messages", "aria-live": "polite" });
+  root.append(el("h3", {}, "Gantt with changeovers"), tlBox);
+  if (tlState.enabled) api.planTimeline().then((r) => { clear(tlBox); tlBox.append(r.ok ? ganttChart(r.data) : errorBox(r.error)); });
+  else tlBox.append(disabledControl(ctl("timeline"), tlState));
   root.append(el("h3", {}, `Lots in sequence (${p.assignments.length})`),
     p.assignments.length ? table(["Day", "Line", "Pos", "SKU", "Qty", "Changeover min"], p.assignments.map((a) => [a.day, a.line, a.seq_pos, a.sku, fmt(a.qty, 1), fmt(a.changeover_from_prev_min, 0)]), "Planned lots") : empty("No lots."));
   root.append(el("h3", {}, "Late orders"),
@@ -99,6 +107,8 @@ export function renderPlan(root, ctx) {
   root.append(el("h3", {}, "Per-demand lateness reasons"),
     p.demands && p.demands.length ? table(["Demand", "Item", "Due day", "Qty", "Covered day", "Late days", "Reason", "Detail"], p.demands.map((d) => [d.demand, d.item, d.due_day, fmt(d.quantity, 0), d.covered_day ?? "–", d.late_days, d.reason, d.detail]), "Demand reports") : empty("No demand reports."));
   const exp = controlState(ctl("export-lines"), st.capabilities);
+  const xl = controlState(ctl("export-xlsx"), st.capabilities);
+  const xlMsg = el("div", { class: "messages", "aria-live": "polite" });
   const expMsg = el("div", { class: "messages", "aria-live": "polite" });
   root.append(el("h3", {}, "Export"), exp.enabled ? el("button", { type: "button", onclick: async () => {
     clear(expMsg).append(loading("Checking the plan with the validator…"));
@@ -106,5 +116,12 @@ export function renderPlan(root, ctx) {
     if (!r.ok) { expMsg.append(errorBox(r.error)); return; }
     const a = el("a", { href: URL.createObjectURL(new Blob([r.data], { type: "text/csv" })), download: "plan-lines.csv" }, "plan-lines.csv");
     document.body.append(a); a.click(); a.remove(); expMsg.append(el("p", { class: "ok" }, "Validated and downloaded."));
-  } }, "Download plan lines (CSV)") : disabledControl(ctl("export-lines"), exp), expMsg);
+  } }, "Download plan lines (CSV)") : disabledControl(ctl("export-lines"), exp),
+    xl.enabled ? el("button", { type: "button", class: "secondary", onclick: async () => {
+      clear(xlMsg).append(loading("Checking the plan with the validator…"));
+      const r = await api.planXlsx(); clear(xlMsg);
+      if (!r.ok) { xlMsg.append(errorBox(r.error)); return; }
+      const a = el("a", { href: URL.createObjectURL(r.data), download: "plan.xlsx" }, "plan.xlsx");
+      document.body.append(a); a.click(); a.remove(); xlMsg.append(el("p", { class: "ok" }, "Validated and downloaded (sheets: Plan lines, Timeline)."));
+    } }, "Download plan (Excel)") : disabledControl(ctl("export-xlsx"), xl), expMsg, xlMsg);
 }

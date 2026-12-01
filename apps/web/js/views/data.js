@@ -1,5 +1,6 @@
 import { el, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
+import { summaryCard } from "./parts.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
 const ctl = (id) => CONTROLS.find((c) => c.id === id);
@@ -35,11 +36,31 @@ export function renderData(root, ctx) {
   });
 
   const csvState = controlState(ctl("import-csv"), st.capabilities);
+  const imported = st.session && st.session.loaded && st.session.source === "CSV import";
+  const stepsEl = el("ol", { class: "stepper", "aria-label": "CSV import steps" });
+  const checkBox = el("div", { class: "messages", "aria-live": "polite" });
+  let schema = null;
+  const drawSteps = (n) => { clear(stepsEl); ["Choose files", "Check file names", "Import", "Review findings", "Make plan"].forEach((t, i) =>
+    stepsEl.append(el("li", { class: i < n ? "done" : i === n ? "now" : "" }, el("b", {}, `Step ${i + 1}`), i < n ? el("span", { class: "tick" }, "✓ ") : null, t))); };
+  drawSteps(imported ? 4 : 0);
   const csvForm = el("form", { class: "card", novalidate: true },
     el("h3", {}, "Import CSV files"),
-    el("p", { class: "hint" }, "Choose the table files (items.csv, resources.csv, demands.csv, …). Bad rows become findings; nothing is silently fixed."),
+    el("p", { class: "hint" }, "CSV only. Choose the table files (items.csv, resources.csv, demands.csv, …). Bad rows become findings; nothing is silently fixed."),
+    stepsEl,
     el("div", { class: "field" }, el("label", { for: "csv-files" }, "CSV files"),
-      el("input", { id: "csv-files", type: "file", name: "csvfiles", multiple: true, accept: ".csv" })),
+      el("input", { id: "csv-files", type: "file", name: "csvfiles", multiple: true, accept: ".csv",
+        onchange: async (e) => {
+          clear(checkBox); const names = [...e.target.files].map((f) => f.name);
+          if (!names.length) { drawSteps(0); return; }
+          if (!schema) { const r = await api.csvSchema(); if (r.ok) schema = r.data; }
+          if (!schema) { checkBox.append(errorBox({ kind: "network", message: "Could not read the file schema from the server.", fields: {} })); return; }
+          const known = new Map(schema.files.map((f) => [f.file, f]));
+          const bad = names.filter((n) => !known.has(n));
+          checkBox.append(el("p", { class: bad.length ? "bad" : "ok" }, bad.length ? `Not a known file name: ${bad.join(", ")}. The server will reject the import.` : `All ${names.length} file name(s) match the schema.`),
+            el("ul", {}, names.filter((n) => known.has(n)).map((n) => el("li", {}, `${n}: required columns ${known.get(n).required.join(", ")}`))));
+          drawSteps(bad.length ? 1 : 2);
+        } })),
+    checkBox,
     csvState.enabled ? el("button", { type: "submit" }, "Import CSV") : disabledControl(ctl("import-csv"), csvState));
   csvForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -72,13 +93,14 @@ export function renderData(root, ctx) {
   const conn = el("div", { class: "card" }, el("h3", {}, "Connectors that need an account"),
     notice("needsAccount", "warn"), disabledControl(ctl("rest-connector"), restState), disabledControl(ctl("erp-connector"), erpState));
 
-  root.append(el("div", { class: "grid" }, demoForm, csvForm, jsonForm, conn), msg);
+  root.append(el("div", { class: "grid" }, demoForm, csvForm, conn), el("details", { class: "adv" }, el("summary", {}, "Advanced: JSON import (not the main path)"), jsonForm), msg);
   const sess = st.session;
   if (sess && sess.loaded) {
     root.append(el("h3", {}, "Current data"),
       el("p", {}, `Source: ${sess.source}`),
       sess.synthetic ? el("p", { class: "badge synthetic" }, "SYNTHETIC") : null,
       sess.data_quality_score != null ? el("p", {}, `Data-quality score: ${fmt(sess.data_quality_score, 1)} (rows read ${fmt(sess.rows_read)}, kept ${fmt(sess.rows_kept)}). The score summarises the findings; read them.`) : null);
+    if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
     if (sess.findings.length) root.append(table(["Severity", "Code", "Table", "Row", "Detail"], sess.findings.map((f) => [f.severity, f.code, f.table, f.row, f.detail]), "Import findings"));
     const fr = ctx.factory;
     if (fr) {

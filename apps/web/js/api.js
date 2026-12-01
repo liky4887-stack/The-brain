@@ -38,5 +38,14 @@ export const api = (f = globalThis.fetch) => ({
   plan: (b) => request("POST", "/api/plan", b, f),
   getPlan: () => request("GET", "/api/plan", undefined, f),
   replan: (b) => request("POST", "/api/replan", b, f),
+  csvSchema: () => request("GET", "/api/csv-schema", undefined, f),
+  planTimeline: () => request("GET", "/api/plan-timeline", undefined, f),
+  planXlsx: async () => {
+    try {
+      const res = await f("/api/plan.xlsx");
+      if (!res.ok) { const e = await res.json().catch(() => ({})); return { ok: false, status: res.status, error: { fields: {}, ...(e.error || { kind: "http", message: `HTTP ${res.status}` }) } }; }
+      return { ok: true, status: res.status, data: await res.blob() };
+    } catch { return { ok: false, status: 0, error: { kind: "network", message: "Cannot reach the local server. Is it running?", fields: {} } }; }
+  },
   planLinesCsv: () => request("GET", "/api/plan-lines.csv", undefined, f),
 });

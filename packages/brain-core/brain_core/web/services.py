@@ -90,6 +90,15 @@ CAPABILITIES: list[dict] = [
     {"id": "export.csv", "label": "Download plan lines (CSV)", "status": "available",
      "backend": "connectors.plan_lines / push_plan", "endpoint": "GET /api/plan-lines.csv",
      "note": "Refused when the validator finds problems."},
+    {"id": "data.csv-schema", "label": "CSV file schema", "status": "available",
+     "backend": "ingest.TABLES", "endpoint": "GET /api/csv-schema",
+     "note": "Expected file names, required and optional columns."},
+    {"id": "plan.timeline", "label": "Gantt timeline with changeovers", "status": "available",
+     "backend": "planlab.replay_plan", "endpoint": "GET /api/plan-timeline",
+     "note": "Start/end minutes replayed from records and assignments; no shifts, calendars or downtime."},
+    {"id": "export.xlsx", "label": "Download plan (Excel)", "status": "available",
+     "backend": "connectors.plan_lines / push_plan / planlab.replay_plan", "endpoint": "GET /api/plan.xlsx",
+     "note": "Refused when the validator finds problems. Plain .xlsx written with the standard library."},
     {"id": "replan.downtime", "label": "Line downtime in replan", "status": "unavailable",
      "backend": None, "endpoint": None,
      "note": "Not supported: needs a capacity override in the solver (owner closed this)."},
@@ -348,3 +357,89 @@ def export_lines_csv(s: Session) -> str:
 
 class ExportRefused(Exception):
     """Plan not exported: the validator or solver reported problems."""
+
+
+def csv_schema() -> dict:
+    return {"files": [{"file": fname, "table": t, "required": list(req),
+                       "optional": sorted(opt)}
+                      for t, (fname, req, opt) in TABLES.items()],
+            "note": "Files are matched by exact name. Bad rows become findings."}
+
+
+def plan_timeline(s: Session) -> dict:
+    """Minute-level blocks per line and day, replayed from records only."""
+    if s.factory is None or s.plan is None or s.plan_req is None:
+        raise NoPlan("no plan yet")
+    from ..planlab.replay import replay_plan
+    rep = replay_plan(s.factory, s.plan, s.plan_req.cap_min)
+    return {"capacity_minutes_per_line_day": s.plan_req.cap_min,
+            "blocks": [{"line": b["line"], "day": b["day"], "sku": b["sku"],
+                        "pos": b["pos"], "qty": b["qty"],
+                        "changeover_min": b["changeover_min"],
+                        "start_min": b["start_min"], "end_min": b["end_min"]}
+                       for b in rep["timeline"]],
+            "replay_findings": rep["findings"],
+            "not_replayed": rep["not_replayed"]}
+
+
+def _col(n: int) -> str:
+    return chr(ord("A") + n)
+
+
+def _sheet_xml(rows: list[list]) -> str:
+    from xml.sax.saxutils import escape
+    out = []
+    for r, row in enumerate(rows, 1):
+        cells = []
+        for c, v in enumerate(row):
+            ref = f"{_col(c)}{r}"
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                cells.append(f'<c r="{ref}"><v>{v}</v></c>')
+            else:
+                cells.append(f'<c r="{ref}" t="inlineStr"><is><t>{escape(str(v))}</t></is></c>')
+        out.append(f'<row r="{r}">{"".join(cells)}</row>')
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            f'<sheetData>{"".join(out)}</sheetData></worksheet>')
+
+
+def export_xlsx(s: Session) -> bytes:
+    """Plan lines + timeline as .xlsx (stdlib zipfile), only when the
+    independent validator finds nothing (same gate as the CSV export)."""
+    import zipfile
+    export_lines_csv(s)  # raises NoPlan / ExportRefused
+    tl = plan_timeline(s)
+    assert s.plan is not None  # export_lines_csv raised NoPlan otherwise
+    head: list[list] = [["item", "resource", "start_date", "quantity", "sequence"]]
+    sheets = [("Plan lines", head
+               + [[ln.item, ln.resource, str(ln.start_date), ln.quantity, ln.sequence]
+                  for ln in plan_lines(s.plan)]),
+              ("Timeline", [["line", "day", "pos", "sku", "qty", "changeover_min",
+                             "start_min", "end_min"]]
+               + [[b["line"], b["day"], b["pos"], b["sku"], b["qty"],
+                   b["changeover_min"], b["start_min"], b["end_min"]]
+                  for b in tl["blocks"]])]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml",
+                   '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                   '<Default Extension="xml" ContentType="application/xml"/>'
+                   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+                   + "".join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+                             for i in range(1, len(sheets) + 1)) + '</Types>')
+        z.writestr("_rels/.rels",
+                   '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+        z.writestr("xl/workbook.xml",
+                   '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                   'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+                   + "".join(f'<sheet name="{n}" sheetId="{i}" r:id="rId{i}"/>'
+                             for i, (n, _) in enumerate(sheets, 1)) + '</sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels",
+                   '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                   + "".join(f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>'
+                             for i in range(1, len(sheets) + 1)) + '</Relationships>')
+        for i, (_, rows) in enumerate(sheets, 1):
+            z.writestr(f"xl/worksheets/sheet{i}.xml", _sheet_xml(rows))
+    return buf.getvalue()
