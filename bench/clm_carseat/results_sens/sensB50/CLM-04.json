@@ -1,0 +1,55 @@
+{
+ "bucket_time_s": 30.0,
+ "chg_allowance_override": "0.50",
+ "instance": "CLM-04.txt",
+ "sha256": "0266e3cd608ffe10c58dfb25618d3fdf1bc303fa84fa9ef4d5f8b41408677dcf",
+ "J_K_T": [
+  43,
+  2,
+  6
+ ],
+ "git_head": "a64bbc1ee053f9ce1ca8ce1a0782d1dff157acaa",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 8.2,
+ "bucket": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 334454794.86304355,
+  "mip_gap": 0.0
+ },
+ "plan_status": null,
+ "engine_problems": [
+  "day 5: P15#0 (1440 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 5: P36#0 (1500 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 5: P27#0 (10140 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 5: P4#0 (9107 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+ ],
+ "n_lots": 42,
+ "checker": {
+  "machine_period_cells": 10,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "hours_used_total": 693.22,
+  "changeover_hours_in_plan": 205.0,
+  "changeover_hours_part_index_order": 205.0,
+  "changeover_hours_random_order_mean_200": 250.81,
+  "changeover_hours_random_order_min_max": [
+   219.0,
+   282.0
+  ],
+  "required_units_total": 533195.0,
+  "final_shortfall_units": 294536.6,
+  "periods_with_cum_shortfall_cells": 63,
+  "source_metric_total_shortage_sum_over_parts_periods": 447283.2
+ },
+ "deviations": [
+  "INFERENCE inventory position p[j,t] = stock minus cumulative demand WITHOUT production; required cumulative production by period t = max over s<=t of max(0,-p[j,s]); demand increments are due at end of period t (v2: due at engine time day t+1 = end of period t; v1 used day t and put period-1 demand at the window start); no initial stock is invented; period-1 demand cannot be separated from initial stock",
+  "INFERENCE units: rate = parts per hour, changeover and capacity in hours (units are not stated in the file)",
+  "INFERENCE rate: engine keeps one rate per part; a part runnable on several machines uses the SLOWEST listed rate",
+  "machine priority (preferred machine) matrix is not used",
+  "changeover is counted only between consecutive lots inside one machine-period; the engine charges no carry-over setup across periods and none before the first lot of a period",
+  "one dataset period = one engine day bucket, capacity hours*60 minutes, constant 105 h per machine-period in all files read",
+  "the engine objective weights and the 15% changeover allowance stay at defaults; dataset objective (total changeover time) is recomputed by the checker, not optimised directly"
+ ]
+}

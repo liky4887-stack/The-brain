@@ -1,0 +1,53 @@
+{
+ "bucket_time_s": 30.0,
+ "chg_allowance_override": "0.30",
+ "instance": "CLM-11.txt",
+ "sha256": "8592abcf6b1453bf852b9fc3d4aaeb8bd9cebbc0e4fe63e0ec9d4f5ff1d4b798",
+ "J_K_T": [
+  60,
+  4,
+  8
+ ],
+ "git_head": "a64bbc1ee053f9ce1ca8ce1a0782d1dff157acaa",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 30.3,
+ "bucket": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 45683429.22859259,
+  "mip_gap": 1.4933420255668255e-05
+ },
+ "plan_status": null,
+ "engine_problems": [
+  "day 7: P2#0 (10692 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 7: P45#0 (2873 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "day 7: P9#0 (4698 units) could not be produced inside the horizon (repair moved it past the last day)"
+ ],
+ "n_lots": 92,
+ "checker": {
+  "machine_period_cells": 32,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "hours_used_total": 2445.59,
+  "changeover_hours_in_plan": 373.0,
+  "changeover_hours_part_index_order": 373.0,
+  "changeover_hours_random_order_mean_200": 436.5,
+  "changeover_hours_random_order_min_max": [
+   394.0,
+   474.0
+  ],
+  "required_units_total": 1092179.0,
+  "final_shortfall_units": 59786.2,
+  "periods_with_cum_shortfall_cells": 17,
+  "source_metric_total_shortage_sum_over_parts_periods": 69684.1
+ },
+ "deviations": [
+  "INFERENCE inventory position p[j,t] = stock minus cumulative demand WITHOUT production; required cumulative production by period t = max over s<=t of max(0,-p[j,s]); demand increments are due at end of period t (v2: due at engine time day t+1 = end of period t; v1 used day t and put period-1 demand at the window start); no initial stock is invented; period-1 demand cannot be separated from initial stock",
+  "INFERENCE units: rate = parts per hour, changeover and capacity in hours (units are not stated in the file)",
+  "INFERENCE rate: engine keeps one rate per part; a part runnable on several machines uses the SLOWEST listed rate",
+  "machine priority (preferred machine) matrix is not used",
+  "changeover is counted only between consecutive lots inside one machine-period; the engine charges no carry-over setup across periods and none before the first lot of a period",
+  "one dataset period = one engine day bucket, capacity hours*60 minutes, constant 105 h per machine-period in all files read",
+  "the engine objective weights and the 15% changeover allowance stay at defaults; dataset objective (total changeover time) is recomputed by the checker, not optimised directly"
+ ]
+}

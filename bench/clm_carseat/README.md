@@ -18,6 +18,16 @@ CLSP car-seat set, Colmenar et al. 2024, licence cc-by-4.0 per the Zenodo record
 
 Across all 20 v2 runs the engine plan changeover equals part-index order (checked from the `checker` block of every JSON). The shortfall is not an engine-quality claim. Instance origin is unverified.
 
+## Sensitivity runs (PARTIAL: Set B done, Set A not done)
+
+Protocol and amendment history: `CLM_PROTOCOL.md` (written before the sensitivity runs; baseline is the v2 results). Runner: `clm_run_v2s.py` = v2 plus env `CLM_BUCKET` (bucket time limit, s) and `CLM_CHG` (changeover allowance). This is SENSITIVITY, not tuning, and no engine default was changed.
+
+- Set B (allowance alone, bucket 30 s): `results_sens/sensB30` (`CLM_CHG=0.30`) and `results_sens/sensB50` (`CLM_CHG=0.50`), 14 instances each (11 fixed instances plus 07, 08, 09, which are infeasible by construction and excluded from conclusions). `e*.txt` are the per-run logs as received. Summary table as received: `sens_tools/sensitivity_B_table.txt`.
+- Set A (time limit alone, `CLM_BUCKET=120`): NOT done. `results_sens/sensA` holds only two partial files: `CLM-04.json` and `INVALID_frozen_CLM-03.json` (the CLM-03 run was marked invalid by the source worker; reason not stated in the files). `sens_tools/sens_progress.txt` is the run log as received (it ends mid-Set-A). Do not draw Set A conclusions.
+- `sens_tools/tab.py` has hardcoded `/tmp` paths, as received, not rerun.
+- Most solves end at the time limit (bucket status TL), so shortfall and hours vary run to run; shortfall is not an engine-quality claim. Engine changeover equals part-index order in every Set B run listed in the table (checked by the table's `plan_chg=idx` columns).
+- Rerun check 2026-12-02: `CLM_CHG=0.30 python bench/clm_carseat/clm_run_v2s.py <CLM-17.txt>` in place gave the same final shortfall (0) and same plan changeover as the committed `sensB30/CLM-17.json`; `hours_used_total` and the 200-random-order baseline mean differ slightly (403.38 vs 399.30 mean), so reruns are not bit-identical. Other instances not rerun.
+
 ## Reproduce in place
 
 From the repo root with `config/ci-requirements.txt` installed, using the instance files from the GitHub copy of the code (https://github.com/jmcolmenar/CLSP, folder `instances/`; the Zenodo zip itself was not downloadable from this environment, so identity with the Zenodo copy is shown only by the sha256 stored in each result JSON, which matches the GitHub file):
@@ -28,4 +38,4 @@ Proven on 2026-12-02 for CLM-01 and CLM-02, in place: v1 reruns gave JSONs ident
 
 ## Notes
 
-- Only the `sys.path` line in `clm_run.py` and `clm_run_v2.py` was changed (`../../packages/brain-core`). Not wired into CI or the tests.
+- Only the `sys.path` line in `clm_run.py`, `clm_run_v2.py` and `clm_run_v2s.py` was changed (`../../packages/brain-core`). Not wired into CI or the tests.
