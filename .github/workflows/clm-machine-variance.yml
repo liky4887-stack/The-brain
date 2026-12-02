@@ -1,0 +1,39 @@
+name: clm-machine-variance
+# CLM car-seat set (Colmenar et al. 2024, cc-by-4.0 per Zenodo record; instance origin unverified).
+# Measures whether the time-limited engine results change with the machine. Same code and inputs as the
+# local replicate runs, only the host differs. Protocol: benchmarks/CLM_PROTOCOL.md ("Machine-variance protocol").
+# Trigger: push to branch clm-variance/run only. Artifacts only. No defaults changed, no merge.
+# BRAIN_LINKING_M is deliberately NOT set (the local runs used the engine default, v1).
+on:
+  push:
+    branches: [clm-variance/run]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        rep: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.14.4" "ortools==9.15.6755" "highspy==1.16.0"
+      - name: run base and allowance 0.30 on 11 instances
+        env:
+          PYTHONPATH: packages/brain-core
+        run: bash benchmarks/clm_machine_variance.sh ${{ matrix.rep }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clm-variance-rep${{ matrix.rep }}
+          path: |
+            out/base
+            out/b30
+            out/machine.txt
+            out/progress.txt
