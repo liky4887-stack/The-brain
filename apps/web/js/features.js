@@ -19,6 +19,8 @@ export function controlState(control, capabilities) {
   const cap = capabilities.find((c) => c.id === control.capability);
   if (!cap) return { enabled: false, reason: "Not reported by the server: treated as unavailable." };
   if (cap.status === "available") return { enabled: true, reason: "" };
-  const prefix = cap.status === "disabled" ? "Needs setup/account, not tested live. " : "Not supported. ";
-  return { enabled: false, reason: prefix + (cap.note || "") };
+  const lead = "Needs setup/account, not tested live";
+  const note = cap.note || "";
+  const prefix = cap.status === "disabled" ? (note.startsWith(lead) ? "" : lead + ". ") : "Not supported. ";
+  return { enabled: false, reason: prefix + note };
 }

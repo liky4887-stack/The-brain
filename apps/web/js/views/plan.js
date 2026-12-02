@@ -52,7 +52,7 @@ export function loadBars(plan) {
 
 export function renderPlan(root, ctx, part = "make") {
   const { api, store } = ctx; const st = store.get();
-  clear(root); root.append(el("h2", {}, { make: "Make a plan", model: "Modeling and composition", cert: "Certification", schedule: "Scheduling" }[part]), part === "cert" || part === "model" ? notice("status") : null);
+  clear(root); root.append(el("h2", {}, { make: "Make a plan", model: "Modeling and composition", cert: "Certification", schedule: "Scheduling" }[part]), ...(part === "cert" || part === "model" ? [notice("status")] : []));
   if (!st.session || !st.session.loaded) { root.append(empty("No data yet."), el("button", { type: "button", onclick: () => ctx.go("connect") }, "Start guided setup")); return; }
   const sess = st.session;
   const runState = controlState(ctl("run-plan"), st.capabilities);

@@ -17,7 +17,7 @@ export function renderInterventions(root, ctx) {
   const p = needPlan(root, ctx, "Interventions"); if (!p) return;
   const items = needsYou(p, ctx.store.get().session);
   root.append(items.length ? needsYouList(p, ctx.store.get().session) : el("p", { class: "ok" }, "Nothing needs a decision: no validator finding, no late order, solver status consistent."),
-    p.late.late_skus.length ? table(["SKU", "First late day", "Shortfall units"], p.late.late_skus.map((s) => [s.sku, s.day, fmt(s.shortfall_units, 0)]), "Late SKUs") : null,
+    ...(p.late.late_skus.length ? [table(["SKU", "First late day", "Shortfall units"], p.late.late_skus.map((s) => [s.sku, s.day, fmt(s.shortfall_units, 0)]), "Late SKUs")] : []),
     slot("Approve and apply an intervention", "Approving changes needs a backend and an audit log. Not built: this page only lists what the engine found."));
 }
 export function renderStrategy(root, ctx) {
