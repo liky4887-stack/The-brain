@@ -203,7 +203,6 @@ def test_engine_error_is_surfaced_not_hidden():
 
 def test_model_size_matches_independent_build():
     """Counts equal an independently built bucket MIP of the same tiny factory."""
-    from datetime import datetime
     from brain_core.rolling.two_level import build_bucket_mip
     from brain_core.synthetic import FnbParams, generate_fnb_factory
     from brain_core.web import services as svc
