@@ -217,3 +217,34 @@ def test_model_size_matches_independent_build():
     assert blk["constraints"] == int(mip.A.shape[0])
     assert blk["integer_variables"] == int(mip.integrality.sum())
     assert blk["variables"] > 0 and blk["constraints"] > 0
+
+
+def test_forecast_gate_and_measured_values():
+    """Short history is 'not computed'; long history reports measured MAE vs naive."""
+    from brain_core.forecast import make_synthetic_history, rolling_origin_mae
+    from brain_core.web.services import forecast_rows
+    season = 13
+    long_h = make_synthetic_history(1, 104, season, seed=3)["SKU-0000"]
+    short_h = long_h[:30]            # needs 2*13+8 = 34
+    rows = {r["sku"]: r for r in forecast_rows({"L": long_h, "S": short_h}, season)}
+    assert rows["S"]["computed"] is False and "not computed" in rows["S"]["reason"]
+    assert "next_week" not in rows["S"]
+    z, n, cov = rolling_origin_mae(long_h, season, origins=8)
+    assert rows["L"]["computed"] and rows["L"]["mae_forecast"] == z
+    assert rows["L"]["mae_seasonal_naive"] == n and rows["L"]["range_coverage"] == cov
+    assert rows["L"]["lower"] <= rows["L"]["next_week"] <= rows["L"]["upper"]
+
+
+def test_forecast_endpoint_synthetic_vs_uploaded():
+    from brain_core.web import services as svc
+    s = svc.Session()
+    import pytest
+    with pytest.raises(svc.NoData):
+        svc.forecast_report(s)
+    svc.load_demo(s, {"n_skus": 8})
+    r = svc.forecast_report(s)
+    assert r["available"] and "SYNTHETIC" in r["history_source"]
+    assert r["summary"]["skus_computed"] == len(r["rows"]) > 0
+    s.synthetic = False          # same data presented as uploaded
+    r2 = svc.forecast_report(s)
+    assert r2["available"] is False and r2["rows"] == [] and "not computed" in r2["reason"]

@@ -121,6 +121,9 @@ for (const pg of ["interventions","strategy","audit","lines","quality","forecast
   check("page " + pg + " renders a heading and no invented numbers", await ev(`document.querySelector('#panel h2')&&document.querySelector('#panel h2').textContent.length>0`));
   await shot("p-" + pg, false);
 }
+await click("#tab-forecast"); await waitFor(`!!document.querySelector('[aria-label="Demand forecast"]')`); await sleep(900);
+check("forecast card: SYNTHETIC label, measured MAE vs naive, per-SKU rows, no business-accuracy claim", await ev(`(()=>{const c=document.querySelector('[aria-label="Demand forecast"]');const t=c.innerText.toLowerCase();return t.includes('synthetic')&&t.includes('mae vs seasonal-naive')&&c.querySelectorAll('tbody tr').length>=1&&t.includes('says nothing about real demand')})()`));
+await shot("p-forecast", false);
 // narrow viewport
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
 await click("#tab-scheduling"); await sleep(400);
