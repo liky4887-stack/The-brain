@@ -62,3 +62,28 @@ export function renderForecast(root, ctx) {
 export function renderProcurement(root, ctx) {
   clear(root); root.append(el("h2", {}, "Procurement"), slot("Material and purchasing", "Material feasibility is NOT checked: the engine's BOM linking is off in this tool. No stock cover, supplier or purchase figures exist."));
 }
+
+export function renderBacktest(root, ctx) {
+  clear(root); root.append(el("h2", {}, "Back-test: optimizer vs naive planner"));
+  const box = el("div", { class: "backtest-box", "aria-live": "polite" }, loading("Reading the stored back-test…"));
+  root.append(box);
+  ctx.api.backtest().then((r) => {
+    clear(box);
+    if (!r.ok) { box.append(slot("Back-test", (r.error && r.error.message) || "Not available.")); return; }
+    const b = r.data;
+    if (!b.available) { box.append(slot("Back-test", b.reason)); return; }
+    const sm = b.summary, pr = b.params || {};
+    const week = (x) => [x.week + 1, x.seed, fmt(x.opt_changeover_min, 0), fmt(x.naive_changeover_min, 0), fmt(x.opt_late_units, 0), fmt(x.naive_late_units, 0) + (x.naive_late_units > 0 ? " (naive late)" : ""), `${x.opt_problems} / ${x.naive_problems}`];
+    box.append(el("section", { class: "card", "aria-label": "Back-test" }, el("h3", {}, "Back-test on SYNTHETIC weekly plants"),
+      el("p", { class: "hint" }, b.label),
+      el("p", { class: "hint" }, "Naive baseline: " + b.baseline),
+      el("p", { class: "hint" }, "Both plans are scored by one validator: " + b.scorer + "."),
+      el("div", { class: "summary-grid" }, [["weeks", sm.weeks], ["changeover minutes, optimizer", fmt(sm.opt_changeover_min, 0)], ["changeover minutes, naive", fmt(sm.naive_changeover_min, 0)],
+        ["changeover reduction", sm.changeover_reduction_pct === null ? "not computed" : `${fmt(sm.changeover_reduction_pct, 1)}%`],
+        ["weeks optimizer had fewer changeovers", `${sm.weeks_optimizer_fewer_changeover} of ${sm.weeks}`],
+        ["late units, optimizer / naive", `${fmt(sm.opt_late_units, 0)} / ${fmt(sm.naive_late_units, 0)}`],
+        ["weeks the naive plan was late", `${sm.weeks_naive_late} of ${sm.weeks}`]].map(([n, v]) => el("div", {}, el("b", {}, typeof v === "number" ? fmt(v) : v), el("span", {}, n)))),
+      table(["Week", "Seed", "Changeover min, optimizer", "Changeover min, naive", "Late units, optimizer", "Late units, naive", "Validator problems (opt / naive)"], b.weeks.map(week), "Back-test per week", true),
+      el("p", { class: "hint" }, `Lateness: the naive plan was late in ${sm.weeks_naive_late} of ${sm.weeks} weeks, so the late-units gap comes from ${sm.weeks_naive_late === 1 ? "a single instance" : sm.weeks_naive_late + " instances"}; the changeover reduction is the consistent result. Instances: ${pr.n_lines} lines, ${pr.n_skus} SKUs, ${pr.days} days, utilization ${pr.utilization}; solver time limits ${pr.bucket_time_s} s / ${pr.seq_time_s} s. Code base ${String(b.code_base_sha).slice(0, 7)}. This is a stored result (regenerate with benchmarks/backtest_report.py), on generated plants, not real demand or a real planner.`)));
+  });
+}

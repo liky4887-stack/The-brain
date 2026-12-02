@@ -39,6 +39,7 @@ export const api = (f = globalThis.fetch) => ({
   getPlan: () => request("GET", "/api/plan", undefined, f),
   replan: (b) => request("POST", "/api/replan", b, f),
   csvSchema: () => request("GET", "/api/csv-schema", undefined, f),
+  backtest: () => request("GET", "/api/backtest", undefined, f),
   forecast: () => request("GET", "/api/forecast", undefined, f),
   planTimeline: () => request("GET", "/api/plan-timeline", undefined, f),
   planXlsx: async () => {

@@ -248,3 +248,38 @@ def test_forecast_endpoint_synthetic_vs_uploaded():
     s.synthetic = False          # same data presented as uploaded
     r2 = svc.forecast_report(s)
     assert r2["available"] is False and r2["rows"] == [] and "not computed" in r2["reason"]
+
+
+def test_backtest_report_recomputes_from_rows(tmp_path):
+    import json
+    from brain_core.web import services as svc
+    r = svc.backtest_report()
+    assert r["available"] and len(r["weeks"]) == 12 and "SYNTHETIC" in r["label"]
+    s = r["summary"]
+    assert s["opt_changeover_min"] == sum(w["opt_changeover_min"] for w in r["weeks"])
+    assert s["naive_changeover_min"] == sum(w["naive_changeover_min"] for w in r["weeks"])
+    assert s["optimizer_plans_with_problems"] == 0 and s["naive_plans_with_problems"] == 0
+    # missing file: stated, no numbers
+    m = svc.backtest_report(tmp_path / "none.json")
+    assert m["available"] is False and m["summary"] is None and "not computed" in m["reason"]
+    bad = tmp_path / "bad.json"; bad.write_text(json.dumps({"x": 1}))
+    assert svc.backtest_report(bad)["available"] is False
+
+
+def test_backtest_harness_deterministic_small():
+    from brain_core.backtest import run_backtest
+    """One small instance run twice gives identical validated numbers."""
+    from brain_core.synthetic import FnbParams
+    small = FnbParams(seed=0, n_lines=3, n_skus=40, days=4, active_fraction=0.9,
+                      utilization=0.55, n_raw_materials=5,
+                      families=("DAIRY", "BAKERY", "SAUCE"))
+    a = run_backtest(1, 96 * 15, small, bucket_time_s=20, seq_time_s=5, week0_seed=42)
+    b = run_backtest(1, 96 * 15, small, bucket_time_s=20, seq_time_s=5, week0_seed=42)
+    wa, wb = a.weeks[0], b.weeks[0]
+    assert (wa.optimizer_changeover_min, wa.naive_changeover_min) == (wb.optimizer_changeover_min, wb.naive_changeover_min)
+    assert not wa.optimizer_problems and not wa.naive_problems
+
+
+def test_backtest_endpoint_registered():
+    from brain_core.web import services as svc
+    assert any(c["id"] == "backtest.synthetic" for c in svc.CAPABILITIES)
