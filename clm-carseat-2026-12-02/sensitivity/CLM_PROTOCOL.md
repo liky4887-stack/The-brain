@@ -38,3 +38,11 @@ Declared differences: vCPU 2 -> 4, RAM 2 GB -> 16 GB, OS 22.04 -> 24.04, CPU mod
 
 ### Time limits (fixed, not editable after the commit)
 Bucket 30 s and day stage 8 s (engine defaults used by the runner), unchanged on both machines. No time limit is changed in this protocol. If any limit were to change, it needs a new written section committed BEFORE its run, as a new commit; this section is never edited after its commit. The workflow must run exactly the commit that contains this section; machine.txt records git HEAD, and a run whose HEAD differs from the protocol commit is invalid.
+
+## Machine-variance, allowance 0.50 arm (SENSITIVITY), written before any run of this arm
+Separate second run, appended to the file as pushed (021d740 plus this section). Earlier sections are not edited.
+Purpose: complete the allowance sweep (0.15, 0.30, 0.50) on the second machine. Not a clean comparison with the local machine: the runner differs in more than one thing at once (vCPU 2 -> 4, RAM 2 -> 16 GB, OS 22.04 -> 24.04, CPU model, host load). Any difference cannot be attributed to one of them (HYPOTHESIS only).
+Same as the 0.15/0.30 machine protocol: code clm_run_v2s.py, 11 instances (03 04 05 06 11 12 13 14 17 19 20) with SHA-256 check, Python 3.10, pinned packages, engine defaults (bucket 30 s, day 8 s, unchanged and frozen at this commit), BRAIN_LINKING_M unset. Only change: CLM_CHG=0.50.
+Route: same free GitHub-hosted runner (public repo, ubuntu-latest, documented 4 vCPU / 16 GB), workflow .github/workflows/clm-machine-variance-b50.yml, push to branch clm-variance/run-b50 at the commit containing this section, matrix rep 1 and 2, sequential. Artifacts only. No spend, no merge, no default change. machine.txt is written before the first solve; run HEAD must equal the protocol commit, else invalid.
+Local comparator: a SINGLE local run per instance at 0.50 (Set B r0), no local replicates (the 4-run replicate set covered 0.15 and 0.30 only), so local spread at 0.50 is unmeasured; local spread at the other two settings was 0.
+Comparison per instance: runner rep1, rep2 vs the local value; effect = shortfall(0.50) minus shortfall(0.15) on the same machine, compared with the local effect. All MEASURED; reasons HYPOTHESIS.
