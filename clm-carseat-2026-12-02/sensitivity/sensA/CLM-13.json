@@ -1,0 +1,58 @@
+{
+ "bucket_time_s": 120.0,
+ "chg_allowance_override": null,
+ "instance": "CLM-13.txt",
+ "sha256": "5468507d5d55ee0527af041c7848203889e4c0aed6bdc614989c088a0d4c6d8a",
+ "J_K_T": [
+  77,
+  4,
+  12
+ ],
+ "git_head": "a64bbc1ee053f9ce1ca8ce1a0782d1dff157acaa",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 121.1,
+ "bucket": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 359050045.7674607,
+  "mip_gap": 4.405872443802411e-06
+ },
+ "plan_status": null,
+ "engine_problems": [
+  "day 3: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 4: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 6: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 7: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 8: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 9: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers",
+  "day 10: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+ ],
+ "n_lots": 35,
+ "checker": {
+  "machine_period_cells": 12,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "hours_used_total": 1088.19,
+  "changeover_hours_in_plan": 135.0,
+  "changeover_hours_part_index_order": 135.0,
+  "changeover_hours_random_order_mean_200": 165.0,
+  "changeover_hours_random_order_min_max": [
+   135.0,
+   196.0
+  ],
+  "required_units_total": 2212387.0,
+  "final_shortfall_units": 1811092.5,
+  "periods_with_cum_shortfall_cells": 423,
+  "source_metric_total_shortage_sum_over_parts_periods": 7433711.7
+ },
+ "deviations": [
+  "INFERENCE inventory position p[j,t] = stock minus cumulative demand WITHOUT production; required cumulative production by period t = max over s<=t of max(0,-p[j,s]); demand increments are due at end of period t (v2: due at engine time day t+1 = end of period t; v1 used day t and put period-1 demand at the window start); no initial stock is invented; period-1 demand cannot be separated from initial stock",
+  "INFERENCE units: rate = parts per hour, changeover and capacity in hours (units are not stated in the file)",
+  "INFERENCE rate: engine keeps one rate per part; a part runnable on several machines uses the SLOWEST listed rate",
+  "machine priority (preferred machine) matrix is not used",
+  "changeover is counted only between consecutive lots inside one machine-period; the engine charges no carry-over setup across periods and none before the first lot of a period",
+  "one dataset period = one engine day bucket, capacity hours*60 minutes, constant 105 h per machine-period in all files read",
+  "the engine objective weights and the 15% changeover allowance stay at defaults; dataset objective (total changeover time) is recomputed by the checker, not optimised directly"
+ ]
+}

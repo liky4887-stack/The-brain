@@ -1,0 +1,14 @@
+A 03 rc=0 86s
+A 05 rc=0 121s
+A 06 rc=0 121s
+A 11 rc=0 120s
+A 12 rc=0 121s
+A 13 rc=0 122s
+A 14 rc=0 122s
+A 17 rc=0 121s
+A 19 rc=0 122s
+A 20 rc=0 123s
+A 07 rc=0 123s
+A 08 rc=0 121s
+A 09 rc=0 122s
+ADONE
