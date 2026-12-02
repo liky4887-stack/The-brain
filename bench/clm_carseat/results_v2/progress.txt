@@ -1,0 +1,21 @@
+01 rc=0 1s
+02 rc=0 2s
+03 rc=0 31s
+04 rc=0 9s
+05 rc=0 31s
+06 rc=0 31s
+07 rc=0 32s
+08 rc=0 31s
+09 rc=0 33s
+10 rc=0 3s
+11 rc=0 31s
+12 rc=0 31s
+13 rc=0 31s
+14 rc=0 32s
+15 rc=0 3s
+16 rc=0 3s
+17 rc=0 31s
+18 rc=0 31s
+19 rc=0 33s
+20 rc=0 32s
+ALLDONE
