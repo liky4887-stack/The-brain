@@ -44,6 +44,14 @@ Files in `machine_variance/`: `clm-variance-rep1.zip`, `clm-variance-rep2.zip` (
 
 Result, 22 cells (11 instances x base/b30): 15 identical on local, rep1 and rep2; 6 where both GitHub reps agree but differ from local (base 05, 06, 11, 12; b30 11, 19); 1 where the two GitHub reps differ from each other (base 13: 1,811,092 vs 1,818,892; local 1,954,108). Engine plan changeover equals part-index order in all cells. So the host machine changes the time-limited outcome on some instances. Reasons (core count, CPU speed) are hypotheses, not measured. Shortfall is not an engine-quality claim; instance origin is unverified.
 
+## Machine-variance run, allowance 0.50 arm
+
+Workflow `clm-machine-variance-b50` on branch `clm-variance/run-b50` (commit 19288f5, descends from 021d740): https://github.com/liky4887-stack/The-brain/actions/runs/46990348962 (2 jobs, both success). Same GitHub-hosted runner type as the 0.15/0.30 run (AMD EPYC 9V74, 4 vCPU, 16 GB; `machine.txt` in each zip). Files in `machine_variance_b50/`: both artifact zips and `summary_vs_local.txt` (table made by the Instinct worker from the JSONs' `checker.final_shortfall_units`).
+
+Local comparator is a single local run per instance at 0.50 (`results_sens/sensB50`); there are no local replicates at 0.50, so local spread there is unmeasured. Result, 11 instances: 9 identical in local, GitHub rep1 and rep2; GitHub rep1 equals local on all 11; GitHub rep2 differs from rep1 and local on 2 (CLM-05: 404,232 vs 324,488; CLM-13: 1,342,073 vs 1,337,841). Engine plan changeover equals part-index order in all runs. Shortfall is not an engine-quality claim; instance origin is unverified.
+
+`CLM_PROTOCOL.md` now also holds the 0.50-arm protocol (replaces the previous version).
+
 ## Reproduce in place
 
 From the repo root with `config/ci-requirements.txt` installed, using the instance files from the GitHub copy of the code (https://github.com/jmcolmenar/CLSP, folder `instances/`; the Zenodo zip itself was not downloadable from this environment, so identity with the Zenodo copy is shown only by the sha256 stored in each result JSON, which matches the GitHub file):
