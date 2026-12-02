@@ -7,7 +7,7 @@ import json, os, pickle, platform, subprocess, sys, time
 sys.path.insert(
     0,
     os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "packages", "brain-core"
+        os.path.dirname(os.path.abspath(__file__)), "..", "..", "packages", "brain-core"
     ),
 )
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
