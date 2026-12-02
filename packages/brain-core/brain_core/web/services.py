@@ -252,6 +252,12 @@ def _solver_block(plan: WindowPlan) -> dict:
         "computed_gap_note": ("not computed: the window result does not carry "
                               "the dual bound needed for gap_from_solution"),
         "bucket_objective": b.objective if b else None,
+        # Measured sizes of the level-1 bucket MIP as built (BucketResult
+        # fields, read only). The level-2 CP-SAT sequencing models are not
+        # counted; rule-family counts are not returned by the engine.
+        "model_size": ({"level": "bucket MIP (level 1)", "variables": b.n_vars,
+                        "integer_variables": b.n_binaries,
+                        "constraints": b.n_rows} if b and b.n_vars else None),
         "sequencing_status": plan.seq_status,
         "note": ("Statuses are the solver's own strings, shown verbatim. The "
                  "UI does not translate them into a claim of optimality."),

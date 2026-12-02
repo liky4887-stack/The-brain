@@ -86,7 +86,10 @@ export function renderPlan(root, ctx, part = "make") {
   root.append(el("div", { class: "cards" }, cards.map(([n, v]) => el("div", { class: "kpi" }, el("b", {}, fmt(v)), el("span", {}, n)))));
   if (part === "make") { root.append(el("p", { class: "ok" }, "Plan made."), el("button", { type: "button", onclick: () => ctx.go("cert") }, "Next: check the certification")); return; }
   if (part === "cert" || part === "model") {
-  if (part === "model") root.append(el("section", { class: "card", "aria-label": "Model assembly" }, el("h3", {}, "Model assembly"), el("p", {}, "Decision variables, constraints and rules: not computed (the engine does not return these counts, so none are shown). The model summary below lists the tables and sizes that were read.")));
+  if (part === "model") { const ms = p.solver && p.solver.model_size;
+    root.append(el("section", { class: "card", "aria-label": "Model assembly" }, el("h3", {}, "Model assembly"),
+      ms ? el("div", { class: "summary-grid" }, [["decision variables", ms.variables], ["integer (setup) variables", ms.integer_variables], ["constraints", ms.constraints]].map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))) : null,
+      el("p", { class: "hint" }, ms ? `Measured on the ${ms.level} as built for this plan (${sess.synthetic ? "SYNTHETIC data" : "loaded data"}). The sequencing models are not counted. Rule counts: not computed (the engine does not return them).` : "Decision variables, constraints and rules: not computed (no model size was returned for this plan)."))); }
   root.append(needsYouList(p, sess), certTable(p), solverBlock(p.solver));
   if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
   // validator
