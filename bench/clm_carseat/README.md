@@ -28,11 +28,13 @@ Protocol and amendment history: `CLM_PROTOCOL.md` (written before the sensitivit
 - Most solves end at the time limit, so shortfall and hours vary run to run; shortfall is not an engine-quality claim. Engine changeover equals part-index order in all 14 Set A runs (checked from the `checker` block of each JSON) and in every Set B run listed in the table.
 - Rerun check 2026-12-02 (Set B only): `CLM_CHG=0.30 python bench/clm_carseat/clm_run_v2s.py <CLM-17.txt>` in place gave the same final shortfall (0) and same plan changeover as the committed `sensB30/CLM-17.json`; `hours_used_total` and the 200-random-order baseline mean differ slightly (403.38 vs 399.30), so reruns are not bit-identical. Set A was not rerun here.
 
-## Replicate variance (PARTIAL: r0 to r2 of base and B30, r3 pending)
+## Replicate variance (complete: r0 to r3)
 
-`replicates/`: repeat runs of the v2 baseline (bucket 30 s, allowance 0.15) and of Set B30 (`CLM_CHG=0.30`) to see run-to-run variance. Per-run JSONs in `replicates/runs/{base_r1,base_r2,b30_r1,b30_r2}`, log `rep_progress.txt`, summary script `repsum.py` (as received; likely hardcoded `/tmp` paths, not rerun) and table `rep_partial_table.txt`. r0 is the earlier committed run (`results_v2` for base, `results_sens/sensB30` for B30), so n=3 per instance in the table (n=2 for B30 CLM-20, whose r2 is not done). The source worker's protocol commit for this study is 052fa23 (local, not in this repo; the protocol text was not supplied).
+`replicates/`: repeat runs of the v2 baseline (bucket 30 s, allowance 0.15) and of Set B30 (`CLM_CHG=0.30`) to see run-to-run variance. 66 per-run JSONs in `replicates/runs/{base_r1,base_r2,base_r3,b30_r1,b30_r2,b30_r3}` (11 instances each, plus logs), run log `rep_progress.txt` (ends with REPDONE), summary script `repsum.py` (as received; has hardcoded `/tmp` paths, not rerun) and final table `rep_final_table.txt`. r0 is the earlier committed run (`results_v2` for base, `results_sens/sensB30` for B30), so n=4 per instance and arm. This replaces the earlier partial push (r0 to r2).
 
-What the table shows, read from it, not recomputed: min, median and max shortfall are identical across the three runs of each instance for both arms ("invalid: []"), so on these 11 instances the runs repeated exactly in shortfall, and the base and B30 ranges do not overlap on any instance. Earlier reruns showed small differences in the random-order baseline mean and hours used, which this table does not cover. Still partial: r3 is pending. Shortfall is not an engine-quality claim; instance origin is unverified.
+What the table shows, read from it, not recomputed: min, median and max shortfall are identical across the four runs of each instance in both arms ("invalid: []"), and the base and B30 ranges do not overlap on any of the 11 instances. Earlier single reruns showed small differences in the random-order baseline mean and hours used, which this table does not cover. Shortfall is not an engine-quality claim; instance origin is unverified.
+
+The source worker's protocol commit for this study is 052fa23 (local, not in this repo). The attachment did not contain a protocol text, so `CLM_PROTOCOL.md` in this folder is still the version pushed earlier and may lack any replicate amendment.
 
 ## Reproduce in place
 
