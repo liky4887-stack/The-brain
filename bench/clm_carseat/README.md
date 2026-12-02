@@ -20,7 +20,7 @@ Across all 20 v2 runs the engine plan changeover equals part-index order (checke
 
 ## Sensitivity runs (Set A and Set B complete)
 
-Protocol and amendment history: `CLM_PROTOCOL.md` (written before the sensitivity runs; baseline is the v2 results). Runner: `clm_run_v2s.py` = v2 plus env `CLM_BUCKET` (bucket time limit, s) and `CLM_CHG` (changeover allowance). This is SENSITIVITY, not tuning, and no engine default was changed.
+Protocol and amendment history: `CLM_PROTOCOL.md` (updated 2026-12-03: now also holds the replicate protocol and the machine-variance protocol, replacing the earlier version that held only v1->v2 and sensitivity; written before the sensitivity runs; baseline is the v2 results). Runner: `clm_run_v2s.py` = v2 plus env `CLM_BUCKET` (bucket time limit, s) and `CLM_CHG` (changeover allowance). This is SENSITIVITY, not tuning, and no engine default was changed.
 
 - Set A (time limit alone, bucket 30 s -> 120 s, allowance default): `results_sens/sensA`, all 14 instances valid (11 fixed instances plus 07, 08, 09, which are infeasible by construction and excluded from conclusions). An earlier CLM-03 run in this set was marked INVALID by the source worker, discarded and rerun; the invalid file is not included (it was in the earlier partial push, commit df435da, and is removed here). `sens_tools/sensA_progress.txt` is the run log as received. In 12 of 14 runs the bucket solve stopped at the time limit; CLM-03 and CLM-04 ended before it (CLM-03 at 85.5 s).
 - Set B (allowance alone, bucket 30 s): `results_sens/sensB30` (`CLM_CHG=0.30`) and `results_sens/sensB50` (`CLM_CHG=0.50`), 14 instances each, same instance set. Summary table as received: `sens_tools/sensitivity_B_table.txt` (no Set A table was supplied).
@@ -35,6 +35,10 @@ Protocol and amendment history: `CLM_PROTOCOL.md` (written before the sensitivit
 What the table shows, read from it, not recomputed: min, median and max shortfall are identical across the four runs of each instance in both arms ("invalid: []"), and the base and B30 ranges do not overlap on any of the 11 instances. Earlier single reruns showed small differences in the random-order baseline mean and hours used, which this table does not cover. Shortfall is not an engine-quality claim; instance origin is unverified.
 
 The source worker's protocol commit for this study is 052fa23 (local, not in this repo). The attachment did not contain a protocol text, so `CLM_PROTOCOL.md` in this folder is still the version pushed earlier and may lack any replicate amendment.
+
+## Machine-variance run
+
+Workflow `clm-machine-variance` on branch `clm-variance/run` (commit 021d740, which is a separate lineage from this branch): https://github.com/liky4887-stack/The-brain/actions/runs/46978234149 (2 jobs, both success). Artifacts and per-cell comparison were reported separately and are not stored in this folder.
 
 ## Reproduce in place
 
