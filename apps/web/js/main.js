@@ -12,12 +12,12 @@ import { errorBox } from "./views/common.js";
 import { NOTICES } from "./notices.js";
 
 // Each section names the backend capability it is tied to (shown under its label).
-const BACKEND = { overview: "read-only view of GET /api/plan", interventions: "from the validator and late list", strategy: "settings of the last plan", audit: "not recorded", lines: "measured line load", quality: "no data", forecast: "orders from the plan", procurement: "BOM not checked", scheduling: "GET /api/plan/timeline , exports", capabilities: "GET /api/capabilities" };
+const BACKEND = { overview: "read-only view of GET /api/plan", interventions: "from the validator and late list", strategy: "settings of the last plan", audit: "not recorded", lines: "measured line load", quality: "no data", forecast: "orders from the plan", backtest: "GET /api/backtest (stored, synthetic)", procurement: "BOM not checked", scheduling: "GET /api/plan/timeline , exports", capabilities: "GET /api/capabilities" };
 const ICONS = { overview: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", data: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 4c0 1.7 3.6 3 8 3s8-1.3 8-3m-16 4c0 1.7 3.6 3 8 3s8-1.3 8-3", scheduling: "M4 6h10M4 12h16M4 18h12", replan: "M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5", capabilities: "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" };
 const icon = (id) => svgEl("svg", { class: "nav-ico", viewBox: "0 0 24 24", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, svgEl("path", { d: ICONS[id] || ICONS.scheduling }));
 const TABS = [["overview", "Home", renderOverview], ["interventions", "Interventions", PG.renderInterventions], ["strategy", "Strategy control", PG.renderStrategy], ["audit", "Audit trail", PG.renderAudit],
   ["lines", "Lines and machines", PG.renderLines], ["quality", "Quality and food safety", PG.renderQuality], ["scheduling", "Scheduling", (r, c) => renderPlan(r, c, "schedule")],
-  ["forecast", "Demand and output", PG.renderForecast], ["procurement", "Procurement", PG.renderProcurement], ["capabilities", "System limits", renderCapabilities]];
+  ["forecast", "Demand and output", PG.renderForecast], ["backtest", "Back-test", PG.renderBacktest], ["procurement", "Procurement", PG.renderProcurement], ["capabilities", "System limits", renderCapabilities]];
 // Guided flow (overlay): the onboarding path. Not a main page.
 const FLOW = [["connect", "Connect", connectView], ["data", "Ingest", renderData], ["model", "Modeling and composition", (r, c) => renderPlan(r, c, "model")], ["live", "Live", liveView], ["replan", "Replan", renderReplan]];
 const PAGES = TABS.map((t) => t[0]);

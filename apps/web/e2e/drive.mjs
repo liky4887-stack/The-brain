@@ -29,7 +29,7 @@ const clickText = (text) => ev(`(()=>{const b=[...document.querySelectorAll('#pa
 await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
 await send("Page.navigate", { url: base + "/" });
-await waitFor(`document.querySelectorAll('[role=tab]').length===10 && !!document.querySelector('.flow-card')`);
+await waitFor(`document.querySelectorAll('[role=tab]').length===11 && !!document.querySelector('.flow-card')`);
 check("ten sidebar pages and and the guided flow opens first", true);
 check("first screen is the Connect step with source tiles; only upload/demo are available", await ev(`document.querySelectorAll('.src-tile').length===6 && document.querySelectorAll('.src-tile.off').length===4 && document.body.innerText.includes('Connect')`));
 await click("#src-rest"); await sleep(150);
@@ -124,6 +124,9 @@ for (const pg of ["interventions","strategy","audit","lines","quality","forecast
 await click("#tab-forecast"); await waitFor(`!!document.querySelector('[aria-label="Demand forecast"]')`); await sleep(900);
 check("forecast card: SYNTHETIC label, measured MAE vs naive, per-SKU rows, no business-accuracy claim", await ev(`(()=>{const c=document.querySelector('[aria-label="Demand forecast"]');const t=c.innerText.toLowerCase();return t.includes('synthetic')&&t.includes('mae vs seasonal-naive')&&c.querySelectorAll('tbody tr').length>=1&&t.includes('says nothing about real demand')})()`));
 await shot("p-forecast", false);
+await click("#tab-backtest"); await waitFor(`!!document.querySelector('[aria-label="Back-test"]')`); await sleep(600);
+check("back-test card: SYNTHETIC label, naive documented, same validator, per-week rows, caveat", await ev(`(()=>{const c=document.querySelector('[aria-label="Back-test"]');const t=c.innerText.toLowerCase();return t.includes('synthetic')&&t.includes('naive baseline')&&t.includes('one validator')&&c.querySelectorAll('tbody tr').length===12&&t.includes('not real demand')})()`));
+await shot("p-backtest", false);
 // narrow viewport
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
 await click("#tab-scheduling"); await sleep(400);

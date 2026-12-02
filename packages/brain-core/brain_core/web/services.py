@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import tempfile
 import threading
 from dataclasses import dataclass, field
@@ -105,6 +106,10 @@ CAPABILITIES: list[dict] = [
      "backend": "forecast.forecast / rolling_origin_mae", "endpoint": "GET /api/forecast",
      "note": "Runs only on the SYNTHETIC demo. The import schema has no demand-history table, "
              "so uploaded data shows not computed."},
+    {"id": "backtest.synthetic", "label": "Back-test: optimizer vs naive planner (synthetic)", "status": "available",
+     "backend": "backtest.run_backtest / rolling.validate_window_plan", "endpoint": "GET /api/backtest",
+     "note": "Stored result of 12 SYNTHETIC weekly instances, both plans scored by the same validator. "
+             "Regenerate with benchmarks/backtest_report.py."},
     {"id": "replan.downtime", "label": "Line downtime in replan", "status": "unavailable",
      "backend": None, "endpoint": None,
      "note": "Not supported: needs a capacity override in the solver (owner closed this)."},
@@ -515,3 +520,53 @@ def forecast_report(s: Session) -> dict:
             "history_source": (f"SYNTHETIC weekly history ({FORECAST_WEEKS} weeks), generated "
                                "independently of this plant's orders. Not real demand."),
             "reason": None}
+
+
+BACKTEST_FILE = Path(__file__).resolve().parents[4] / "data" / "backtest" / "backtest_12w.json"
+BACKTEST_EPS = 1e-6   # same dust threshold as backtest.harness (MILP float noise)
+
+
+def _clean(x: float) -> float:
+    return 0.0 if abs(x) < BACKTEST_EPS else x
+
+
+def backtest_report(path: Path | None = None) -> dict:
+    """Stored synthetic back-test, summarised from the per-week rows.
+
+    Totals and win counts are recomputed here from the rows, never copied.
+    Missing or unreadable file: available False with a stated reason.
+    """
+    p = Path(path or BACKTEST_FILE)
+    try:
+        doc = json.loads(p.read_text())
+        weeks = doc["weeks"]
+    except (OSError, ValueError, KeyError):
+        return {"available": False, "weeks": [], "summary": None,
+                "reason": "not computed: no stored back-test result. Regenerate with "
+                          "benchmarks/backtest_report.py."}
+    rows = []
+    for w in weeks:
+        rows.append({"week": w["week"], "seed": w["seed"],
+                     "opt_changeover_min": _clean(w["optimizer_changeover_min"]),
+                     "naive_changeover_min": _clean(w["naive_changeover_min"]),
+                     "opt_late_units": _clean(w["optimizer_late_units"]),
+                     "naive_late_units": _clean(w["naive_late_units"]),
+                     "opt_problems": len(w["optimizer_problems"]),
+                     "naive_problems": len(w["naive_problems"])})
+    oc = sum(r["opt_changeover_min"] for r in rows)
+    nc = sum(r["naive_changeover_min"] for r in rows)
+    ol = sum(r["opt_late_units"] for r in rows)
+    nl = sum(r["naive_late_units"] for r in rows)
+    summary = {"weeks": len(rows), "opt_changeover_min": oc, "naive_changeover_min": nc,
+               "changeover_reduction_pct": (1 - oc / nc) * 100 if nc else None,
+               "weeks_optimizer_fewer_changeover": sum(r["opt_changeover_min"] < r["naive_changeover_min"] for r in rows),
+               "weeks_optimizer_worse_changeover": sum(r["opt_changeover_min"] > r["naive_changeover_min"] for r in rows),
+               "opt_late_units": ol, "naive_late_units": nl,
+               "weeks_naive_late": sum(r["naive_late_units"] > 0 for r in rows),
+               "weeks_optimizer_late": sum(r["opt_late_units"] > 0 for r in rows),
+               "optimizer_plans_with_problems": sum(1 for r in rows if r["opt_problems"]),
+               "naive_plans_with_problems": sum(1 for r in rows if r["naive_problems"])}
+    return {"available": True, "reason": None, "weeks": rows, "summary": summary,
+            "label": doc.get("label"), "baseline": doc.get("baseline"),
+            "scorer": doc.get("scorer"), "params": doc.get("params"),
+            "code_base_sha": doc.get("code_base_sha")}
