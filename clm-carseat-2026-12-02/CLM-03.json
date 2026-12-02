@@ -1,0 +1,48 @@
+{
+ "instance": "CLM-03.txt",
+ "sha256": "482a4ef4c66cc565d111d4f7260b6d9fbf5cf16d7938427913ee1b49d52dfb57",
+ "J_K_T": [
+  41,
+  2,
+  8
+ ],
+ "git_head": "0d3ac01154f3b90545c0a23d8b4709d3c0cd2240",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 30.2,
+ "bucket": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 3177.0900000000006,
+  "mip_gap": 0.034986527606940994
+ },
+ "plan_status": null,
+ "engine_problems": [
+  "day 5: exact assignment+sequencing INFEASIBLE; the bucket level's day mix cannot be realized with true changeovers"
+ ],
+ "n_lots": 41,
+ "checker": {
+  "machine_period_cells": 14,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "hours_used_total": 1006.36,
+  "changeover_hours_in_plan": 163.0,
+  "changeover_hours_part_index_order": 163.0,
+  "changeover_hours_random_order_mean_200": 196.41,
+  "changeover_hours_random_order_min_max": [
+   170.0,
+   222.0
+  ],
+  "required_units_total": 597080.0,
+  "final_shortfall_units": 64254.0,
+  "periods_with_cum_shortfall_cells": 21
+ },
+ "deviations": [
+  "INFERENCE inventory position p[j,t] = stock minus cumulative demand WITHOUT production; required cumulative production by period t = max over s<=t of max(0,-p[j,s]); demand increments are due at end of period t (engine day t-1); no initial stock is invented; period-1 demand cannot be separated from initial stock",
+  "INFERENCE units: rate = parts per hour, changeover and capacity in hours (units are not stated in the file)",
+  "INFERENCE rate: engine keeps one rate per part; a part runnable on several machines uses the SLOWEST listed rate",
+  "machine priority (preferred machine) matrix is not used",
+  "changeover is counted only between consecutive lots inside one machine-period; the engine charges no carry-over setup across periods and none before the first lot of a period",
+  "one dataset period = one engine day bucket, capacity hours*60 minutes, constant 105 h per machine-period in all files read",
+  "the engine objective weights and the 15% changeover allowance stay at defaults; dataset objective (total changeover time) is recomputed by the checker, not optimised directly"
+ ]
+}
