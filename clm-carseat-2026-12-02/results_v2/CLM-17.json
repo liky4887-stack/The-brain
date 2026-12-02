@@ -1,0 +1,50 @@
+{
+ "chg_allowance_override": null,
+ "instance": "CLM-17.txt",
+ "sha256": "1e3e9a7db01b0b181178ef5ead7a1ab3d40074de4db568b088793111154f7b14",
+ "J_K_T": [
+  77,
+  6,
+  8
+ ],
+ "git_head": "0d3ac01154f3b90545c0a23d8b4709d3c0cd2240",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 30.7,
+ "bucket": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 6072.561495878385,
+  "mip_gap": 0.0629795808803153
+ },
+ "plan_status": null,
+ "engine_problems": [
+  "day 7: P75#0 (14250 units) could not be produced inside the horizon (repair moved it past the last day)"
+ ],
+ "n_lots": 101,
+ "checker": {
+  "machine_period_cells": 42,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "hours_used_total": 2611.91,
+  "changeover_hours_in_plan": 343.0,
+  "changeover_hours_part_index_order": 343.0,
+  "changeover_hours_random_order_mean_200": 381.82,
+  "changeover_hours_random_order_min_max": [
+   357.0,
+   408.0
+  ],
+  "required_units_total": 1228679.0,
+  "final_shortfall_units": 14250.0,
+  "periods_with_cum_shortfall_cells": 6,
+  "source_metric_total_shortage_sum_over_parts_periods": 49104.0
+ },
+ "deviations": [
+  "INFERENCE inventory position p[j,t] = stock minus cumulative demand WITHOUT production; required cumulative production by period t = max over s<=t of max(0,-p[j,s]); demand increments are due at end of period t (v2: due at engine time day t+1 = end of period t; v1 used day t and put period-1 demand at the window start); no initial stock is invented; period-1 demand cannot be separated from initial stock",
+  "INFERENCE units: rate = parts per hour, changeover and capacity in hours (units are not stated in the file)",
+  "INFERENCE rate: engine keeps one rate per part; a part runnable on several machines uses the SLOWEST listed rate",
+  "machine priority (preferred machine) matrix is not used",
+  "changeover is counted only between consecutive lots inside one machine-period; the engine charges no carry-over setup across periods and none before the first lot of a period",
+  "one dataset period = one engine day bucket, capacity hours*60 minutes, constant 105 h per machine-period in all files read",
+  "the engine objective weights and the 15% changeover allowance stay at defaults; dataset objective (total changeover time) is recomputed by the checker, not optimised directly"
+ ]
+}
