@@ -38,7 +38,11 @@ The source worker's protocol commit for this study is 052fa23 (local, not in thi
 
 ## Machine-variance run
 
-Workflow `clm-machine-variance` on branch `clm-variance/run` (commit 021d740, which is a separate lineage from this branch): https://github.com/liky4887-stack/The-brain/actions/runs/46978234149 (2 jobs, both success). Artifacts and per-cell comparison were reported separately and are not stored in this folder.
+Workflow `clm-machine-variance` on branch `clm-variance/run` (commit 021d740, a separate lineage from this branch): https://github.com/liky4887-stack/The-brain/actions/runs/46978234149 (2 jobs, both success, 42 min). Runner: GitHub-hosted ubuntu, AMD EPYC 9V74, 4 vCPU, 16 GB, Python 3.10.22 (see `machine.txt` inside each zip) versus the local 2 vCPU / 2 GB machine of all earlier runs.
+
+Files in `machine_variance/`: `clm-variance-rep1.zip`, `clm-variance-rep2.zip` (workflow artifacts: per-run JSONs for base and b30, machine.txt, progress.txt, as downloaded) and `summary_vs_local.txt` (comparison table made by the Instinct worker from the JSONs' `checker.final_shortfall_units`, local value = replicate r1).
+
+Result, 22 cells (11 instances x base/b30): 15 identical on local, rep1 and rep2; 6 where both GitHub reps agree but differ from local (base 05, 06, 11, 12; b30 11, 19); 1 where the two GitHub reps differ from each other (base 13: 1,811,092 vs 1,818,892; local 1,954,108). Engine plan changeover equals part-index order in all cells. So the host machine changes the time-limited outcome on some instances. Reasons (core count, CPU speed) are hypotheses, not measured. Shortfall is not an engine-quality claim; instance origin is unverified.
 
 ## Reproduce in place
 
