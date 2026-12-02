@@ -13,3 +13,13 @@ Set A, time limit alone: CLM_BUCKET=120, allowance default 0.15.
 Set B, allowance alone: bucket 30 default, CLM_CHG=0.30; then CLM_CHG=0.50.
 Never both varied together. Runs sequential, one process at a time, in the background (tool limit 120 s per call).
 Metrics (raw-file checker): capacity violations, final shortfall, source-metric shortage, changeover hours vs index order and random mean, engine problems, bucket status.
+
+## Replicate protocol (run-to-run variance), written before the runs
+Question: how large is the run-to-run spread of final shortfall under the SAME setting, and does the allowance effect (0.15 -> 0.30) exceed it?
+Instances (fixed): 03 04 05 06 11 12 13 14 17 19 20 (the 11 testable; 07 08 09 excluded, infeasible by construction).
+Settings: BASE = v2, bucket 30 s, allowance 0.15 (runner clm_run_v2s.py, no env); B30 = same with CLM_CHG=0.30. Nothing else varies.
+Replicates: N = 3 new runs per instance and setting (r1..r3), plus the one earlier run of each setting already on file (v2 baseline, Set B 0.30), counted as r0 = 4 runs per cell.
+Seeds: the engine exposes no seed. Runs differ only through the wall-clock stopping point of the time-limited MIP/CP-SAT (and thread scheduling). I do not set seeds or thread counts, and I do not change them. State this as the only source of variation.
+Order: replicate-major (r1: every instance, BASE then B30; then r2; then r3), one process at a time, so machine drift is spread across cells.
+Validity: a run is INVALID if elapsed wall time exceeds recorded solve time by more than 10 s (session paused). Invalid runs are kept, marked, and re-run. Tool calls kept active throughout.
+Report: min / median / max final shortfall per cell; spread = max-min; allowance effect counted as exceeding spread when max(B30) < min(BASE) or min(B30) > max(BASE) (non-overlapping ranges). Also the changeover-hours-in-plan spread. All MEASURED; explanations are HYPOTHESIS.
