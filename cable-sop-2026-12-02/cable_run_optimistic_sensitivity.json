@@ -1,0 +1,161 @@
+{
+ "variant": "optimistic",
+ "label": "S&OP-level, no changeover, real cable manufacturer, CC BY 4.0, Pereira 2020",
+ "source": "https://data.mendeley.com/datasets/kg63y3j7pd/1",
+ "doi": "10.17632/kg63y3j7pd.1",
+ "xlsx_sha256": "0dbdb4a8e9afaf49c5f8e43afdf6bf5471521526e4474a7b1312bccf71dbdd6d",
+ "git_head": "c3dda1e747536b49b9c70044c72b583b3ca86361",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "machine": "Linux-6.1.189+-x86_64-with-glibc2.35",
+ "time_limit_s": 60.0,
+ "wall_s": 368.7,
+ "window_days": 35,
+ "freeze_days": 14,
+ "windows": [
+  {
+   "start": 0,
+   "days": 35,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 1272574309.6505036,
+   "mip_gap": 8.514346086188088e-06,
+   "n_binaries": 7805,
+   "n_vars": 21700,
+   "n_rows": 18410,
+   "skipped_future_demands": 138,
+   "wall_s": 60.5
+  },
+  {
+   "start": 14,
+   "days": 35,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 10332783900.420305,
+   "mip_gap": 3.7425973029535454e-06,
+   "n_binaries": 11585,
+   "n_vars": 80745,
+   "n_rows": 50610,
+   "skipped_future_demands": 111,
+   "wall_s": 61.4
+  },
+  {
+   "start": 28,
+   "days": 35,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 19782562904.15103,
+   "mip_gap": 4.418121385793534e-06,
+   "n_binaries": 11585,
+   "n_vars": 79800,
+   "n_rows": 50085,
+   "skipped_future_demands": 197,
+   "wall_s": 61.5
+  },
+  {
+   "start": 42,
+   "days": 35,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 31827488415.614033,
+   "mip_gap": 3.47445649959435e-06,
+   "n_binaries": 11900,
+   "n_vars": 80815,
+   "n_rows": 50505,
+   "skipped_future_demands": 201,
+   "wall_s": 61.2
+  },
+  {
+   "start": 56,
+   "days": 35,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 45702247451.45946,
+   "mip_gap": 2.4402897985303894e-06,
+   "n_binaries": 11900,
+   "n_vars": 81480,
+   "n_rows": 50820,
+   "skipped_future_demands": 246,
+   "wall_s": 62.2
+  },
+  {
+   "start": 70,
+   "days": 31,
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "objective": 54410280579.81995,
+   "mip_gap": 1.805774632568936e-06,
+   "n_binaries": 10695,
+   "n_vars": 73842,
+   "n_rows": 45880,
+   "skipped_future_demands": 203,
+   "wall_s": 61.9
+  }
+ ],
+ "backlog_units_carried_at_end": 2867903.326373978,
+ "lots_nonzero": 12769,
+ "info": {
+  "days": 101,
+  "cap_min": 547.4851485148515,
+  "n_items": 361,
+  "n_ops": 348,
+  "n_demand": 287,
+  "demand_units": 3630183.0,
+  "clipped_due_le_0": 9,
+  "n_resources": 46,
+  "initial_stock_units": 518332.0,
+  "excluded_finished_no_production_step": [
+   "7202031"
+  ],
+  "excluded_demand_units": 25413.0,
+  "external_bought_in_dataset": [
+   "8051071S",
+   "8081615B",
+   "8081735B",
+   "8081736B"
+  ],
+  "external_data_gap": [
+   "8000068T",
+   "8000083T",
+   "8000105T",
+   "8000120T",
+   "8000219T"
+  ]
+ },
+ "deviations": [
+  "DATA GAP: finished product 7202031 has forecast demand but NO production alternative or machine time in the dataset; its demand is excluded (amount in info) and nothing is invented for it",
+  "INFERENCE rate: the engine keeps one rate per SKU; a main alternative with several eligible machines uses the SLOWEST listed sec/m for all of them (conservative: a plan feasible at that rate is feasible at any listed rate)",
+  "INFERENCE capacity: the engine takes one constant daily capacity per line; each machine gets the MINIMUM over the 8 dataset periods of regular hours*60/days in period (conservative). Overtime hours are not used",
+  "INFERENCE alternatives: only the dataset's 'Main alternative?'=1 alternative of each product is mapped; the other alternatives are not selectable by the engine",
+  "INFERENCE demand: MTO products use their orders; MTS products use their orders due on or before day 15 (periods 1-2 have no forecast rows) and the 'Total demand - adjusted if orders are greater than forecasts' rows for periods 3-8 (due on the period's last day); MTS orders after day 15 are taken as already inside those adjusted totals",
+  "orders due on day <= 0 (already late in the dataset) are clipped to engine day 0 and counted",
+  "due day D (1..101) maps to engine day D-1 (end of day D)",
+  "INFERENCE packing: each finished product gets a second step (PACK-F on its packing machines, slowest listed sec/m) after its production step; successor consumption takes the pre-pack output",
+  "target stock / safety stock, holding cost, late penalty, margin, price and all cost fields are not used by the fixed objective",
+  "raw material (Cu, AL, Almelec, Outros) consumption is modelled as external supply; purchase caps and initial raw stock are checked afterwards by the independent checker, not enforced",
+  "products the dataset lets the plant BUY (4 of the 10 without machine rows) are external supply: purchase price/cap not enforced. 6 products have a main alternative with NO machine row (or no alternative) and are not purchasable per the dataset: DATA GAP, treated as external supply (INFERENCE, listed in info)",
+  "no changeover data exists in the dataset: setup time is 0 and the run uses chg_allowance=0 (the engine default reserves a share of capacity for changeovers)",
+  "minimum lot size maps to Operation.size_minimum; whether the engine enforces it at bucket level is checked by the independent checker"
+ ],
+ "checker": {
+  "problems": [],
+  "machine_period_cells_used": 239,
+  "hours_used_total": 1589.5,
+  "hours_regular_available_total": 29027.2,
+  "cells_over_regular": 0,
+  "cells_over_regular_plus_overtime": 0,
+  "worst_over_regular": [],
+  "min_lot_violations_lots_below_min": 8587,
+  "bom_items_short_vs_consumption": 0,
+  "bom_max_cumulative_shortfall_sum_m": 0.0,
+  "demand_units_total_recomputed": 3630183.0,
+  "unmet_units_at_horizon_end": 2892855.3,
+  "unmet_share_pct": 79.689,
+  "raw_consumed_kg": {
+   "Raw material Cu (kg/m)": 75785,
+   "Raw material AL (kg/m)": 204559,
+   "Raw material Almelec (kg/m)": 2,
+   "Raw material Outros (kg/m)": 57332
+  },
+  "raw_available_kg_initial_plus_4_monthly_caps": {
+   "Cu": 403500.0,
+   "Al": 840000.0,
+   "Almelec": 4150.0,
+   "Outros": 1230000.0
+  }
+ }
+}
