@@ -17,6 +17,8 @@ from pathlib import Path
 from ..cockpit.api import plan_to_dict
 from ..connectors import (JsonTablesSource, PlanLine, PushReceipt,
                           PushRefused, plan_lines, push_plan)
+from ..forecast import (forecast, make_synthetic_history,
+                        rolling_origin_mae, seasonal_naive_forecast)
 from ..ingest import TABLES, IngestReport, load_csvs
 from ..records.models import Factory
 from ..replan import Actuals, evaluate_execution, replan
@@ -99,6 +101,10 @@ CAPABILITIES: list[dict] = [
     {"id": "export.xlsx", "label": "Download plan (Excel)", "status": "available",
      "backend": "connectors.plan_lines / push_plan / planlab.replay_plan", "endpoint": "GET /api/plan.xlsx",
      "note": "Refused when the validator finds problems. Plain .xlsx written with the standard library."},
+    {"id": "forecast.synthetic", "label": "Demand forecast (synthetic history)", "status": "available",
+     "backend": "forecast.forecast / rolling_origin_mae", "endpoint": "GET /api/forecast",
+     "note": "Runs only on the SYNTHETIC demo. The import schema has no demand-history table, "
+             "so uploaded data shows not computed."},
     {"id": "replan.downtime", "label": "Line downtime in replan", "status": "unavailable",
      "backend": None, "endpoint": None,
      "note": "Not supported: needs a capacity override in the solver (owner closed this)."},
@@ -449,3 +455,63 @@ def export_xlsx(s: Session) -> bytes:
         for i, (_, rows) in enumerate(sheets, 1):
             z.writestr(f"xl/worksheets/sheet{i}.xml", _sheet_xml(rows))
     return buf.getvalue()
+
+
+FORECAST_SEASON = 13       # weeks per season of the generated history
+FORECAST_WEEKS = 104
+FORECAST_ORIGINS = 8       # rolling origins for the measured back-test
+FORECAST_MAX_SKUS = 8
+
+
+def forecast_rows(histories: dict[str, list[float]], season: int,
+                  origins: int = FORECAST_ORIGINS) -> list[dict]:
+    """Per-SKU forecast with the honesty gate.
+
+    A SKU needs at least 2 seasons plus the back-test origins of history;
+    below that nothing is computed for it (no number, a stated reason).
+    Accuracy is MEASURED by rolling_origin_mae against seasonal-naive.
+    """
+    need = 2 * season + origins
+    rows = []
+    for sku, h in histories.items():
+        if len(h) < need:
+            rows.append({"sku": sku, "weeks": len(h), "computed": False,
+                         "reason": f"not computed: {len(h)} weeks of history, "
+                                   f"{need} needed (2 seasons + {origins} back-test origins)"})
+            continue
+        z, n, cov = rolling_origin_mae(h, season, origins=origins)
+        f = forecast(h, season)
+        rows.append({"sku": sku, "weeks": len(h), "computed": True,
+                     "next_week": f.mean, "lower": f.lower, "upper": f.upper,
+                     "mae_forecast": z, "mae_seasonal_naive": n,
+                     "naive_next_week": seasonal_naive_forecast(h, season),
+                     "range_coverage": cov,
+                     "beats_naive": z < n})
+    return rows
+
+
+def forecast_report(s: Session) -> dict:
+    if s.factory is None:
+        raise NoData("no data loaded")
+    base = {"season_weeks": FORECAST_SEASON, "origins": FORECAST_ORIGINS}
+    if not s.synthetic:
+        return {**base, "available": False, "rows": [], "summary": None,
+                "reason": ("not computed: the import schema has no demand-history "
+                           "table, so there is nothing to forecast from. Orders are "
+                           "given inputs, not history.")}
+    skus = sorted({d.item for d in s.factory.demands})[:FORECAST_MAX_SKUS]
+    gen = make_synthetic_history(len(skus), FORECAST_WEEKS, FORECAST_SEASON, seed=3)
+    hist = {sku: h for sku, h in zip(skus, gen.values())}
+    rows = forecast_rows(hist, FORECAST_SEASON)
+    ok = [r for r in rows if r["computed"]]
+    z = sum(r["mae_forecast"] for r in ok)
+    n = sum(r["mae_seasonal_naive"] for r in ok)
+    summary = ({"skus_computed": len(ok), "skus_not_computed": len(rows) - len(ok),
+                "total_mae_forecast": z, "total_mae_seasonal_naive": n,
+                "improvement_pct": (1 - z / n) * 100 if n else None,
+                "mean_range_coverage": sum(r["range_coverage"] for r in ok) / len(ok)}
+               if ok else None)
+    return {**base, "available": True, "rows": rows, "summary": summary,
+            "history_source": (f"SYNTHETIC weekly history ({FORECAST_WEEKS} weeks), generated "
+                               "independently of this plant's orders. Not real demand."),
+            "reason": None}
