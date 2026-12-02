@@ -1,0 +1,117 @@
+[
+ {
+  "name": "four tabs render",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "synthetic banner visible on load",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "empty state before data",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "keyboard ArrowRight selects next tab",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "plan tab without data shows empty state",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "REST/ERP connector buttons are disabled with the required wording",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "invalid demo input shows a field error",
+  "ok": true,
+  "extra": "must be between 2 and 60"
+ },
+ {
+  "name": "demo load moves to Plan tab",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "client validation blocks days=0 with a message",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "plan renders KPI cards",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "solver status block shows a raw string and the no-proof caution",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "gap shown as computed/not computed and reported gap labelled unverified",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "validator section present with result",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "material checks limitation stated",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "lots table present",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "load bars svg has accessible label",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "replan tab shows downtime-not-supported notice",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "future-day actual rejected client side",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "replan outcome table renders",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "replan note states synthetic-only evidence",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "capabilities lists downtime as unavailable",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "no horizontal page overflow at 390px",
+  "ok": true,
+  "extra": "390/390"
+ },
+ {
+  "name": "no unexpected console/runtime errors",
+  "ok": true,
+  "extra": ""
+ }
+]
