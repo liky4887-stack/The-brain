@@ -199,3 +199,22 @@ def test_engine_error_is_surfaced_not_hidden():
     s = svc.Session()
     with pytest.raises(svc.NoData):
         svc.make_plan(s, parse_plan({"days": 3, "cap_min": 600}, False))
+
+
+def test_model_size_matches_independent_build():
+    """Counts equal an independently built bucket MIP of the same tiny factory."""
+    from datetime import datetime
+    from brain_core.rolling.two_level import build_bucket_mip
+    from brain_core.synthetic import FnbParams, generate_fnb_factory
+    from brain_core.web import services as svc
+    plant = generate_fnb_factory(FnbParams(seed=3, n_lines=2, n_skus=6, days=4,
+        active_fraction=0.9, utilization=0.6, n_raw_materials=4, families=("DAIRY", "BAKERY")))
+    f = plant.factory
+    hs = svc._suggest_horizon(f)
+    plan = svc.solve_window(f, hs, 4, 960.0, 0.1, 5.0, 2.0)
+    blk = svc._solver_block(plan)["model_size"]
+    mip, _ = build_bucket_mip(f, hs, 4, 960.0, 0.1)
+    assert blk["variables"] == len(mip.c)
+    assert blk["constraints"] == int(mip.A.shape[0])
+    assert blk["integer_variables"] == int(mip.integrality.sum())
+    assert blk["variables"] > 0 and blk["constraints"] > 0
