@@ -1,0 +1,43 @@
+name: loom-run
+# Loom set (figshare 4982237, CC BY 4.0) top-5 typesettings, machines 0-79: engine run with defaults.
+# Raw data is downloaded in the job, never committed or printed; only aggregates are uploaded.
+on:
+  push:
+    branches: [loom/run]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544" "highspy==1.9.0" pandas openpyxl python-docx
+      - name: fetch, verify hashes, map
+        run: |
+          mkdir -p /tmp/loom && cd /tmp/loom
+          curl -sL -o RealData.xlsx https://ndownloader.figshare.com/files/8387012
+          curl -sL -o LastSchedule.docx https://ndownloader.figshare.com/files/8387015
+          echo "e0440c57c3632def5691f5a2ac357ace2af092d18f5578d6ddb5d28bdd49c955  RealData.xlsx" | sha256sum -c -
+          echo "9dce041e40ff99c45e4bb45ab9bf0a1c6fb5d81d4c7c7eb745beb959cea58483  LastSchedule.docx" | sha256sum -c -
+          cp $GITHUB_WORKSPACE/bench/loom_subset/adapter.py $GITHUB_WORKSPACE/bench/loom_subset/baseline_checker.py .
+          python adapter.py 80
+          echo "0635dbfb865e65125e09f8dee9e1ef4bdac49342e92b2cf6c1e042f965298efa  subset_top5_m80.json" | sha256sum -c -
+          python baseline_checker.py
+      - name: engine run (defaults)
+        run: |
+          cd /tmp/loom
+          python $GITHUB_WORKSPACE/bench/loom_subset/loom_run.py subset_top5_m80.json /tmp/loom_out_${{ matrix.rep }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loom-out-${{ matrix.rep }}
+          path: /tmp/loom_out_${{ matrix.rep }}.json
+          retention-days: 30
