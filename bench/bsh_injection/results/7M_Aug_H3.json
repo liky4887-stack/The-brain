@@ -1,0 +1,76 @@
+{
+ "label": "real plant records (BSH), changeover times plant-derived, measurement unconfirmed",
+ "scope": "7M",
+ "period": "Aug",
+ "H_override": "3",
+ "window_end_s": 259200,
+ "days": 3,
+ "git_head": "75fc68fed66a296a6b0b08d50de9124ec2de1a32",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 0.1,
+ "dataset_zip_md5": "7b61808dfba811506e20f152b302d545",
+ "items": 52,
+ "demand_lines": 4,
+ "mapping_report": {
+  "products_missing_stock_assumed_0": [
+   "Up0169",
+   "Up0170",
+   "Up0010",
+   "Up0011",
+   "Up0008",
+   "Up0048",
+   "Up0175"
+  ],
+  "components_no_eligible_machine": [
+   "Lp0011",
+   "Lp0015",
+   "Lp0016",
+   "Lp0035",
+   "Lp0036",
+   "Lp0123",
+   "Lp0124",
+   "Lp0125"
+  ],
+  "rows_after_window_dropped": 5545,
+  "two_cavity_in_scope": [
+   "Up0049",
+   "Up0050",
+   "Up0051",
+   "Up0052",
+   "Up0046",
+   "Up0047",
+   "Up0122",
+   "Up0123",
+   "Up0048",
+   "Up0175"
+  ]
+ },
+ "machine_release_gt0": 4,
+ "pooled_required_machine_min_no_changeover": 369.0,
+ "available_machine_min": 30240.0,
+ "pooled_ratio": 0.012,
+ "bucket": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 150.12,
+  "mip_gap": 0.0
+ },
+ "engine_problems": [],
+ "n_lots": 3,
+ "checker": {
+  "machine_day_cells": 3,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "minutes_used_total": 369.0,
+  "changeover_min_in_plan": 0,
+  "changeover_min_component_index_order": 0,
+  "changeover_min_random_mean_200": 0.0,
+  "changeover_min_random_min_max": [
+   0,
+   0
+  ],
+  "required_units_total": 537.0,
+  "final_shortfall_units": 0.0,
+  "cum_late_cells": 0
+ }
+}

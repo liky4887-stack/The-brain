@@ -105,9 +105,11 @@ def build(d, elig, need):
     return fac
 
 
-def check(root, scope, period, lots, T_days):
+def check(root, scope, period, lots, T_days, wend=None):
     """independent: re-reads raw files, own netting code. lots: (machine, day, comp, qty, seq_pos)"""
     d = load(root, scope, period)
+    if wend:
+        d["wend"] = wend  # amendment 3: checker must use the same window as the run
     P, S = d["P"], d["S"]
     dem = d["dem"]; dem = dem[dem.req_time_sec <= d["wend"]].copy()
     dem["day"] = np.maximum(1, np.ceil(dem.req_time_sec / DAY)).astype(int)
@@ -177,8 +179,10 @@ def pooled_ratio(d, elig, need):
     return req_min, avail
 
 
-def main(root, scope, period, out):
+def main(root, scope, period, out, H=None):
     d = load(root, scope, period)
+    if H:  # section 2 of the protocol: window length override in days (epoch-0 snapshot only)
+        d["wend"] = int(H) * DAY
     elig, need, T_days, rep = mapping(d)
     req_min, avail = pooled_ratio(d, elig, need)
     fac = build(d, elig, need)
@@ -186,13 +190,13 @@ def main(root, scope, period, out):
     plan = solve_window(fac, H0, T_days, 1440.0, bucket_time_s=30.0, seq_time_s=8.0)
     wall = time.perf_counter() - t0
     lots = [(a.line, a.day, a.sku, a.qty, a.seq_pos) for a in plan.assignments]
-    chk = check(root, scope, period, lots, T_days)
+    chk = check(root, scope, period, lots, T_days, d["wend"])
     try:
         sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     except Exception:
         sha = "?"
     row = {"label": "real plant records (BSH), changeover times plant-derived, measurement unconfirmed",
-           "scope": scope, "period": period, "window_end_s": d["wend"], "days": T_days, "git_head": sha,
+           "scope": scope, "period": period, "H_override": H, "window_end_s": d["wend"], "days": T_days, "git_head": sha,
            "linking_m": linking_m_version(), "python": platform.python_version(), "wall_s": round(wall, 1),
            "dataset_zip_md5": "7b61808dfba811506e20f152b302d545",
            "items": len(elig), "demand_lines": len(need), "mapping_report": rep,
@@ -207,4 +211,4 @@ def main(root, scope, period, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
