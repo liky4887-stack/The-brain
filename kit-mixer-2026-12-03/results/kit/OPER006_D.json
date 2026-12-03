@@ -1,0 +1,124 @@
+{
+ "label": "anonymised real-world-derived (KIT), setup-time origin unconfirmed, unit conflict (H/D sensitivity)",
+ "reading": "D",
+ "data_sha256": "dd5ecd947dcfc26ebd2d82716879d600a10d99e04166c18174c33976cc60f5d2",
+ "gate": {
+  "instance": "SET2",
+  "machine": "OPER006",
+  "periods": 50,
+  "cap_units_total": 750.0,
+  "cap_min_per_period": 21600.0,
+  "items": [
+   "P030",
+   "P038",
+   "P039"
+  ],
+  "items_without_demand_dropped": [],
+  "missing_setup_pairs": [],
+  "dropped_demand_rows": {
+   "before_start": 3,
+   "after_horizon": 291,
+   "zero": 43
+  },
+  "demand_units": 4489500.0,
+  "required_min": 581988.2,
+  "capacity_min_total": 1080000.0,
+  "load_ratio": 0.539,
+  "pp_setup_rows": 3
+ },
+ "git_head": "f0514bb5bdf171d7d15874555787a96dc7a3e470",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "cpus": 2,
+ "periods_covered": 50,
+ "wall_s": 27.5,
+ "window_status": [
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  },
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "ok",
+   "problems": []
+  }
+ ],
+ "engine_problems": [],
+ "kpis": {
+  "changeover_minutes": 7920.0,
+  "setups": 66,
+  "assignments": 88,
+  "proxy_cost": 126439638.38912071,
+  "production_minutes": 581988.1881600001,
+  "energy_proxy": 581988.1881600001,
+  "backlog_unit_days": 126434.72222222257,
+  "early_unit_days": 1616166.898148148,
+  "backlog_units_end": 0.0
+ },
+ "checker": {
+  "periods_with_lots": 44,
+  "n_lots": 88,
+  "periods_over_capacity": 0,
+  "worst_over": [],
+  "used_min": 589908.2,
+  "production_min": 581988.2,
+  "changeover_min_plan": 7920.0,
+  "changeover_share_of_used": 0.0134,
+  "changeover_min_index_order": 7920.0,
+  "changeover_min_random_mean_200": 8622.0,
+  "required_units": 4489500.0,
+  "final_shortfall_units": 0.0,
+  "late_cells": 3
+ }
+}
