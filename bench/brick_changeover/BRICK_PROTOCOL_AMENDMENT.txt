@@ -1,0 +1,1 @@
+Amendment (written after the schema read, before shares): OEEdataset.csv has 65 data lines but 3 are empty, so the shift count is 62 (22 Sep to 18 Dec 2025). Protocol sections 3-4 use these 62 shifts. No other change.
