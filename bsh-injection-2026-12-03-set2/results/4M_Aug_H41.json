@@ -1,0 +1,66 @@
+{
+ "label": "real plant records (BSH), changeover times plant-derived, measurement unconfirmed",
+ "scope": "4M",
+ "period": "Aug",
+ "H_override": "41",
+ "window_end_s": 3542400,
+ "days": 41,
+ "git_head": "75fc68fed66a296a6b0b08d50de9124ec2de1a32",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 30.6,
+ "dataset_zip_md5": "7b61808dfba811506e20f152b302d545",
+ "items": 28,
+ "demand_lines": 398,
+ "mapping_report": {
+  "products_missing_stock_assumed_0": [
+   "Up0169",
+   "Up0170",
+   "Up0010",
+   "Up0011"
+  ],
+  "components_no_eligible_machine": [
+   "Lp0010",
+   "Lp0011",
+   "Lp0014",
+   "Lp0015",
+   "Lp0016",
+   "Lp0035",
+   "Lp0036",
+   "Lp0123",
+   "Lp0124",
+   "Lp0125"
+  ],
+  "rows_after_window_dropped": 0,
+  "two_cavity_in_scope": []
+ },
+ "machine_release_gt0": 4,
+ "pooled_required_machine_min_no_changeover": 179547.1,
+ "available_machine_min": 236160.0,
+ "pooled_ratio": 0.76,
+ "bucket": {
+  "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "objective": 9359.619724875123,
+  "mip_gap": 0.14603174081872944
+ },
+ "engine_problems": [
+  "day 40: Lp0122#0#mv1 (664 units) could not be produced inside the horizon (repair moved it past the last day)"
+ ],
+ "n_lots": 318,
+ "checker": {
+  "machine_day_cells": 154,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "minutes_used_total": 180831.8,
+  "changeover_min_in_plan": 2004.0,
+  "changeover_min_component_index_order": 2006.0,
+  "changeover_min_random_mean_200": 2360.3,
+  "changeover_min_random_min_max": [
+   2075.0,
+   2705.0
+  ],
+  "required_units_total": 192892.0,
+  "final_shortfall_units": 664.0,
+  "cum_late_cells": 42
+ }
+}

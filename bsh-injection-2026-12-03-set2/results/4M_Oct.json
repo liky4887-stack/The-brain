@@ -1,0 +1,62 @@
+{
+ "label": "real plant records (BSH), changeover times plant-derived, measurement unconfirmed",
+ "scope": "4M",
+ "period": "Oct",
+ "window_end_s": 1036800,
+ "days": 12,
+ "git_head": "6c3fe47460033ee5dd48cdc80a082b086cbf6b3d",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 4.2,
+ "dataset_zip_md5": "7b61808dfba811506e20f152b302d545",
+ "items": 28,
+ "demand_lines": 51,
+ "mapping_report": {
+  "products_missing_stock_assumed_0": [
+   "Up0010",
+   "Up0009",
+   "Up0011"
+  ],
+  "components_no_eligible_machine": [
+   "Lp0010",
+   "Lp0011",
+   "Lp0014",
+   "Lp0015",
+   "Lp0016",
+   "Lp0035",
+   "Lp0036",
+   "Lp0123",
+   "Lp0124",
+   "Lp0125"
+  ],
+  "rows_after_window_dropped": 4448,
+  "two_cavity_in_scope": []
+ },
+ "machine_release_gt0": 6,
+ "pooled_required_machine_min_no_changeover": 21975.4,
+ "available_machine_min": 69120.0,
+ "pooled_ratio": 0.318,
+ "bucket": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 1372.914931868132,
+  "mip_gap": 0.0
+ },
+ "engine_problems": [],
+ "n_lots": 46,
+ "checker": {
+  "machine_day_cells": 27,
+  "cells_over_capacity": 0,
+  "worst_over": [],
+  "minutes_used_total": 22334.4,
+  "changeover_min_in_plan": 359.0,
+  "changeover_min_component_index_order": 359.0,
+  "changeover_min_random_mean_200": 441.0,
+  "changeover_min_random_min_max": [
+   359.0,
+   612.0
+  ],
+  "required_units_total": 23383.0,
+  "final_shortfall_units": 0.0,
+  "cum_late_cells": 0
+ }
+}
