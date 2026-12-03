@@ -1,0 +1,99 @@
+{
+ "label": "SYNTHETIC BENCHMARK (DNWFFSP-SDST, CC BY 4.0). Not real plant data. Not evidence on the 26.6% claim.",
+ "scenario": "B",
+ "target_load": 0.9,
+ "gate": {
+  "n": 40,
+  "H": 1,
+  "cap": 1355.5,
+  "due": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proc_min": 1220.0,
+  "idx_setup_min": 559.0,
+  "load_ratio": 0.9,
+  "load_ratio_incl_index_setup": 1.312
+ },
+ "note": "gate: load incl index-order setup > 1, shown only",
+ "git_head": "f0514bb5bdf171d7d15874555787a96dc7a3e470",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 0.3,
+ "days_covered": 1,
+ "window_status": [
+  {
+   "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "gap": 0.0,
+   "seq": "sequencing problems",
+   "problems": [
+    "day 0: job_16#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)"
+   ]
+  }
+ ],
+ "engine_problems": [
+  "window 0: day 0: job_16#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)"
+ ],
+ "kpis": {
+  "changeover_minutes": 200.0,
+  "setups": 38,
+  "assignments": 38,
+  "proxy_cost": 4300.531914893618,
+  "production_minutes": 1115.175,
+  "energy_proxy": 1115.175,
+  "backlog_unit_days": 2.400531914893618,
+  "early_unit_days": 0.0,
+  "backlog_units_end": 2.400531914893618
+ },
+ "checker": {
+  "jobs_scheduled": 38,
+  "jobs_not_made": 3,
+  "jobs_late": 2,
+  "periods_with_jobs": 1,
+  "periods_over_capacity": 0,
+  "worst_over": [],
+  "used_min": 1315.2,
+  "changeover_min_plan": 200.0,
+  "changeover_share_of_used": 0.1521,
+  "changeover_min_index_order": 530.0,
+  "changeover_min_random_mean_200": 557.4
+ }
+}

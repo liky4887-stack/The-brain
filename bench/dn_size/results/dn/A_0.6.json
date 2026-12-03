@@ -1,0 +1,103 @@
+{
+ "label": "SYNTHETIC BENCHMARK (DNWFFSP-SDST, CC BY 4.0). Not real plant data. Not evidence on the 26.6% claim.",
+ "scenario": "A",
+ "target_load": 0.6,
+ "gate": {
+  "n": 40,
+  "H": 10,
+  "cap": 203.33333333333334,
+  "due": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "proc_min": 1220.0,
+  "idx_setup_min": 559.0,
+  "load_ratio": 0.6,
+  "load_ratio_incl_index_setup": 0.875
+ },
+ "git_head": "f0514bb5bdf171d7d15874555787a96dc7a3e470",
+ "linking_m": "v1",
+ "python": "3.10.12",
+ "wall_s": 30.1,
+ "days_covered": 10,
+ "window_status": [
+  {
+   "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "gap": 2.7179022297808435e-06,
+   "seq": "sequencing problems",
+   "problems": [
+    "day 9: job_31#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)",
+    "day 9: job_14#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)",
+    "day 9: job_39#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)"
+   ]
+  }
+ ],
+ "engine_problems": [
+  "window 0: day 9: job_31#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "window 0: day 9: job_14#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "window 0: day 9: job_39#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)",
+  "window 0: day 9: job_11#0 (1 units) could not be produced inside the horizon (repair moved it past the last day)"
+ ],
+ "kpis": {
+  "changeover_minutes": 245.0,
+  "setups": 36,
+  "assignments": 36,
+  "proxy_cost": 5800.095000000011,
+  "production_minutes": 1139.0000000000205,
+  "energy_proxy": 1139.0000000000205,
+  "backlog_unit_days": 4.000000000000011,
+  "early_unit_days": 95.00000000000175,
+  "backlog_units_end": 4.000000000000011
+ },
+ "checker": {
+  "jobs_scheduled": 36,
+  "jobs_not_made": 4,
+  "jobs_late": 4,
+  "periods_with_jobs": 8,
+  "periods_over_capacity": 0,
+  "worst_over": [],
+  "used_min": 1384.0,
+  "changeover_min_plan": 245.0,
+  "changeover_share_of_used": 0.177,
+  "changeover_min_index_order": 437.0,
+  "changeover_min_random_mean_200": 425.8
+ }
+}
