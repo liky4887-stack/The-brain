@@ -1,0 +1,75 @@
+{
+ "label": "real-derived (authors' description), subset (top-5 typesettings, machines 0-79), smoke run, limited; NOT validation",
+ "source": "figshare 4982237, CC BY 4.0, Eroglu & Ozmutlu 2017, DOI 10.1080/00405000.2017.1316177",
+ "subset_sha256": "0635dbfb865e65125e09f8dee9e1ef4bdac49342e92b2cf6c1e042f965298efa",
+ "smoke": false,
+ "git_head": "af2ee0562a7087d5564f2da8ee877223475745fc",
+ "linking_m": "v1",
+ "python": "3.11.18",
+ "machine": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+ "cpus": 4,
+ "wall_s": 755.8,
+ "engine_defaults": {
+  "bucket_time_s": 60.0,
+  "seq_time_s": 10.0
+ },
+ "bucket": {
+  "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "objective": 510632050.0,
+  "gap": 0.0,
+  "n_binaries": 871,
+  "n_vars": 48578,
+  "n_rows": 2693
+ },
+ "plan_status": "ok",
+ "engine_problems": [],
+ "n_engine_problems": 0,
+ "kpis": {
+  "changeover_minutes": 7200.0,
+  "setups": 871,
+  "assignments": 884,
+  "proxy_cost": 510632049.9999999,
+  "production_minutes": 2520766.999999999,
+  "energy_proxy": 2520766.999999999,
+  "backlog_unit_days": 510588.4999999999,
+  "early_unit_days": 0.0,
+  "backlog_units_end": 510588.4999999999,
+  "gap_vs_bucket_relaxation": -2.334543817819137e-16
+ },
+ "restricted_days": [
+  "day 0: decided with fixed-prefix restriction (largest 221 of 884 chunks pinned to capacity-aware greedy lines)"
+ ],
+ "checker": {
+  "changeover_upper_bound": {
+   "pairs": 804,
+   "max_finite_setup_min": 1440,
+   "ub_setup_min": 1157760,
+   "ub_share_of_true_prod_plus_ub": 0.3095,
+   "note": "ceiling for this machine assignment only, not a result; full-set ceiling 40.8% (protocol)"
+  },
+  "orders_expected": 871,
+  "orders_seen": 871,
+  "orders_missing": 0,
+  "orders_qty_mismatch": 10,
+  "orders_on_more_than_one_machine": 13,
+  "orders_split_into_chunks": 13,
+  "chunks_total": 884,
+  "ineligible": 0,
+  "forbidden_transitions": 0,
+  "machines_used": 80,
+  "consecutive_pairs": 804,
+  "type_changes": 19,
+  "production_min_true": 2582716.6,
+  "production_min_engine_rate": 2520767.0,
+  "setup_min_recomputed": 7200,
+  "setup_share_true": 0.0028,
+  "setup_share_engine_rate": 0.0028,
+  "makespan_true_min": 50087.0,
+  "machines_over_47054_true": 12,
+  "makespan_lower_bound_prod_only_min": 37892,
+  "setup_min_random_order_mean_200": 39205.8,
+  "setup_min_index_order": 34080,
+  "setup_min_type_grouped_order": 15000,
+  "authors_baseline_share_indicative": 0.0545
+ }
+}
