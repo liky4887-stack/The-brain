@@ -1,4 +1,4 @@
-# SPEC: bucket-model changeover fix for small-instance lateness (NOT RUN, awaiting owner "موافق")
+# SPEC: bucket-model changeover fix for small-instance lateness (NOT RUN, awaiting owner "موافق"; revision 2)
 
 Status: spec only. Nothing in this document has been executed. No default changes, no merge.
 
@@ -14,26 +14,32 @@ Status: spec only. Nothing in this document has been executed. No default change
 ## 2. Candidate change (on a feature branch, flag OFF by default)
 Add an opt-in flag `bucket_changeover="state"` : in the bucket model, replace the flat 15% allowance by a lower bound on changeover time derived from the setup matrix and the number of distinct states assigned to a line-day (e.g. (distinct_states - 1) x min off-diagonal setup). Default stays the current behaviour. No change to any default.
 
-## 3. Experiment design (to run ONLY after "موافق")
-Arms: A = current default; B = flag on. Same code, same limits, same machine, same seeds, paired.
-Seeds: the 4 losing seeds (106, 107, 109, 110) plus fresh seeds 111-120. Linking version fixed at the code default (v1) in both arms; a second pass with v2 is a separate labelled run, not mixed in.
-Metrics, per seed: lots late (count), max lateness days, total tardiness, day-repair moves, wall time, status. Time-limit stops are recorded as "no solution found within the limit", never "infeasible".
+## 3. Experiment design (to run ONLY after "موافق"; revision 2, after owner review)
+Arms: A = current default; B = flag on. Same code, same limits, same machine, paired per seed.
+Seeds, two roles:
+- DECISIVE seeds: 121 to 130 (class S), never seen. Check done for this revision (no run, no generation): benchmarks/headtohead/gen_instances.py pins S to seeds 101-110; the diagnostic used 111-120; a search of benchmarks/headtohead on every remote branch found no use of 121-130. The generator `make_instance("S", seed)` takes any integer seed, so 121-130 are valid. Scope of the check: headtohead code and reports on all remote branches as of 2026-12-04; a run done off-repo would not appear. If any of 121-130 is found to have been run, it is replaced by the next unused seed and this is disclosed.
+- REVIEW-ONLY seeds: the 4 losing seeds (106, 107, 109, 110) and 111-120. Reported in full, but they do NOT decide the verdict (they were seen before the criteria, and 106-110 shaped the hypothesis).
+Instance digests for 121-130 are recorded before any solve, as was done for 111-120.
+Linking version fixed at the code default (v1) in both arms. A v2 pass is a separate, labelled run.
+Metrics per seed: lots late, max lateness days, total tardiness, day-repair moves, wall time, status. A time-limit stop is written "no solution found within the limit", never "infeasible".
 
-## 4. Criteria, stated BEFORE running
-CONFIRM (the hypothesis is supported) only if ALL hold:
- 1. On the 4 losing seeds: B has strictly fewer late lots than A on at least 3 of 4, and no seed worse.
- 2. On 111-120: B is no worse than A on late lots in every seed, and total late lots over the 10 seeds do not increase.
- 3. Day-repair moves under B are lower than A on at least 3 of the 4 losing seeds.
- 4. Wall time under B is at most 1.5x A on median.
-KILL (hypothesis rejected) if ANY holds:
- 1. B fixes lateness on 0 or 1 of the 4 losing seeds.
- 2. B is worse than A on any of 111-120 for late lots.
- 3. Day-repair moves do not fall on at least 2 of the 4 losing seeds (then the cause is not the changeover model).
-INCONCLUSIVE: anything else (e.g. 2 of 4 fixed). Reported as such; no relabelling as a win.
-A confirm result supports only "this change reduces lateness on these seeds", not a default change. Default change and merge remain the owner's call.
+## 4. Criteria, fixed BEFORE any run, computed on seeds 121-130 only
+Primary, all must hold for CONFIRM:
+ P1. Total late lots over 121-130 under B is lower than under A.
+ P2. B is worse than A (more late lots) on at most 1 of the 10 seeds, and on none by more than 1 lot.
+ P3. Day-repair moves under B are lower than A on at least 6 of the 10 seeds.
+Secondary (reported, cannot decide the verdict alone, in either direction):
+ S1. Median wall time under B is at most 1.5x A.
+ S2. Review-only seeds: direction on the 4 losing seeds and on 111-120, reported as a table.
+KILL: P1 fails (B not lower in total late lots), OR B is worse than A on 3 or more seeds.
+INCONCLUSIVE: anything else; reported as inconclusive, not relabelled.
+If S1 fails while P1 to P3 hold, the report says CONFIRM on primary with a wall-time cost flagged, and the owner decides. If S1 holds while a primary fails, the verdict is not CONFIRM.
+A confirm supports only "this change reduces lateness on these 10 fresh seeds". Default change and merge stay the owner's call. If the baseline A has 0 late lots on most of 121-130 the test has no power; that is reported as INCONCLUSIVE (no headroom), not as confirm.
 
 ## 5. Post-hoc disclosure
-Criteria above are fixed before any run. Any criterion added or changed after seeing results will be marked POST-HOC in the report with the reason. Existing results on these seeds (section 1) were seen before this spec was written; the thresholds were chosen with that knowledge, which is itself disclosed here.
+- The ORIGINAL thresholds (revision 1) were set after the old results on 101-120 were seen. This is disclosed, and it is why those seeds are review-only now.
+- The criteria for 121-130 in section 4 are fixed in this document before any run on those seeds. Any change after a run is marked POST-HOC with the reason.
+- The hypothesis itself (section 1) came from seeds 104-110, so its direction is not independent of them; 121-130 are the independent test.
 
 ## 6. Resources and limits
 2 CPUs, 2 GB RAM box; the small instances only. No spend, free GitHub only. Results go to a feature branch, with the raw per-seed table.
