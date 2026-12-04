@@ -78,7 +78,12 @@ class RestSource:
                 findings.append(Finding("error", "bad_json", table, 0,
                                         "response is not JSON"))
         rep = JsonTablesSource(tables=tables).pull()
-        rep.findings = findings + rep.findings
+        failed = {f.table for f in findings}
+        # a table that failed to fetch is already reported; its empty
+        # stand-in file must not add a second, misleading finding
+        rep.findings = findings + [
+            f for f in rep.findings
+            if not (f.code == "header-only" and f.table in failed)]
         return rep.finalize()
 
 
