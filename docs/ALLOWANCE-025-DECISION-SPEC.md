@@ -13,8 +13,41 @@ One existing parameter, `chg_allowance` (two_level.py, default `DEFAULT_CHG_ALLO
 
 ## 3. The metric (pinned, taken from the independent validator)
 All measures come from `validate_window_plan` (packages/brain-core/brain_core/rolling/two_level.py on the pinned code SHA), which recomputes everything from the returned lots and the records, never from solver output.
-- LATENESS (primary): the validator's per-SKU daily stock walk (`_daily_walk`): stock = opening + cumulative production - cumulative demand, per SKU per day; stock below zero at end of day is backlog. Measures: `backlog_unit_days` (primary) and `backlog_units_end`.
-- STATED PLAINLY: the validator defines no per-order and no per-lot lateness. This spec deliberately does NOT use "late orders" or "late lots" as a metric. The unit question that stopped v3 cannot recur: the unit here is the validator's backlog unit-days, pinned now.
+- LATENESS (primary): the validator's per-SKU daily stock walk, quoted verbatim from the pinned code (packages/brain-core/brain_core/rolling/two_level.py, lines 1516-1545, at product SHA 261a7354057d62318d8959057d8998ef1086aeab):
+
+      def _daily_walk(factory: Factory, horizon_start: datetime, days: int,
+                      assignments: list[LotAssignment], inv0: dict | None = None,
+                      day0: int = 0) -> dict:
+          """Per-SKU day-by-day stock/backlog from returned assignments."""
+          inv0 = inv0 or {}
+          dem: dict[str, list[float]] = {}
+          for d in factory.demands:
+              day = due_day(d.due, horizon_start)
+              if 0 <= day < days:
+                  dem.setdefault(d.item, [0.0] * days)[day] += d.quantity
+          prod: dict[str, list[float]] = {}
+          for a in assignments:
+              day = a.day - day0
+              if 0 <= day < days:
+                  prod.setdefault(a.sku, [0.0] * days)[day] += a.qty
+          backlog_days = 0.0
+          early_days = 0.0
+          end_backlog = 0.0
+          for s in sorted(set(dem) | set(prod)):
+              stock = inv0.get(s, 0.0)
+              for t in range(days):
+                  stock += prod.get(s, [0.0] * days)[t]
+                  stock -= dem.get(s, [0.0] * days)[t]
+                  if stock < 0:
+                      backlog_days += -stock
+                  else:
+                      early_days += stock
+              end_backlog += max(0.0, -stock)
+          return {"backlog_unit_days": backlog_days, "early_unit_days": early_days,
+                  "backlog_units_end": end_backlog}
+
+  In words (the quote above is the definition; these words only paraphrase it): stock per SKU starts at opening stock, each day adds that day's production and subtracts that day's demand, and any below-zero end-of-day stock counts as backlog. Measures: `backlog_unit_days` (primary) and `backlog_units_end`.
+- STATED PLAINLY: the validator defines no per-order and no per-lot lateness; what exists is the per-SKU stock walk quoted above. This spec deliberately does NOT use "late orders" or "late lots" as a metric. The unit question that stopped v3 cannot recur: the unit here is the validator's backlog unit-days, quoted and pinned now.
 - COST: `proxy_cost` at the repo's default weights (setups x 50 + backlog unit-days x 1000 + early unit-days x 0.001), reported with its components (setups, changeover_minutes, early_unit_days) so the tradeoff is visible, since proxy_cost itself contains the lateness term.
 - OUTPUT: total produced units (sum of lot quantities) and validator `production_minutes` per plan.
 - Guard only: wall time per run.
@@ -24,7 +57,7 @@ Seed audit 2026-12-04, read-only, across every remote branch: the class generato
 - Class S: seeds 191-250 (60), params as gen_instances.py: 2 lines, 12 SKUs, 6 days, utilisation 0.5, 4 raw materials.
 - Class M: seeds 211-240 (30): 4 lines, 30 SKUs, 7 days, utilisation 0.65, 8 raw materials.
 - Class L: seeds 306-315 (10): 6 lines, 60 SKUs, 7 days, utilisation 0.8, 12 raw materials.
-Instance digests (gen_instances.py digest) are written to the results file and its SHA-256 recorded BEFORE any solve. Harness: benchmarks/headtohead on the unmerged branch feat/bench-results, pinned at 4d967a6758a411b8ca8a087c13c801b2b5f7d693; if the branch later moves, this SHA is what the result depends on. Product code pinned at the main SHA recorded at run time in the results file. Environment must match env.json (highspy 1.9.0, ortools 9.12.4544, scipy 1.15.3, numpy 2.2.6, Python 3.10.12, 2 CPU, 1982 MB) or the run aborts.
+Instance digests (gen_instances.py digest) are written to the results file and its SHA-256 recorded BEFORE any solve. Harness: benchmarks/headtohead on the unmerged branch feat/bench-results, pinned at 4d967a6758a411b8ca8a087c13c801b2b5f7d693; if the branch later moves, this SHA is what the result depends on. Product code pinned NOW at main 261a7354057d62318d8959057d8998ef1086aeab (the validator quote in section 3 is from this SHA). Instance digests are frozen before ANY run of the solver on these seeds; unlike v3, there is no smoke run before the freeze - the first process that touches a seed is the digest writer. Environment must match env.json (highspy 1.9.0, ortools 9.12.4544, scipy 1.15.3, numpy 2.2.6, Python 3.10.12, 2 CPU, 1982 MB) or the run aborts.
 
 ## 5. Budgets and arms
 Per benchmarks/headtohead/PROTOCOL.md: class S 30 s per run (bucket 24 s / sequencing 6 s), class M 120 s (96/24), class L 300 s (240/60). One run per seed per arm, each in a fresh process. Arm order interleaved per seed (A then B) so drift hits both alike.
@@ -47,6 +80,7 @@ Guard, reported not deciding: median wall-time ratio B/A per class; flagged if a
 Verdict:
 - CONFIRM-CHANGE = G1-G3 pass AND BEN1 AND BEN2 AND COST1-COST3 on all three classes. It means only: the evidence supports asking the owner to change the default to 0.25. The default change itself is a separate owner decision and a separate change. Nothing here changes the default.
 - KILL = any gate fails, or BEN2 fails with 5 or more harmed on-time seeds, or any COST criterion fails on any class.
+- WRITTEN RULE for the mixed case: if the benefit side passes (BEN1 and BEN2) but the cost side fails (any of COST1-COST3 on any class), the verdict is KILL "rejected by cost": the lateness improvement and the cost numbers are both reported in full, and the default stays 0.15. An improvement that costs more than the limits above is not a success, and the cost numbers are not negotiable after the run.
 - Anything else = INCONCLUSIVE, reported as such.
 - Changing any rule in this section after a run is marked POST-HOC with the reason.
 
