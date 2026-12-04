@@ -18,7 +18,21 @@ export function renderInterventions(root, ctx) {
   const items = needsYou(p, ctx.store.get().session);
   root.append(items.length ? needsYouList(p, ctx.store.get().session) : el("p", { class: "ok" }, "Nothing needs a decision: no validator finding, no late order, solver status consistent."),
     ...(p.late.late_skus.length ? [table(["SKU", "First late day", "Shortfall units"], p.late.late_skus.map((s) => [s.sku, s.day, fmt(s.shortfall_units, 0)]), "Late SKUs")] : []),
-    decisionPanel(items, ctx));
+    whyLate(p, ctx), decisionPanel(items, ctx));
+}
+// Per late order: what was due, what the plan made by then, how busy its lines were. Facts only.
+function whyLate(p, ctx) {
+  const box = el("section", { class: "card", "aria-label": "Why each order is late" }, el("h3", {}, "Why each order is late"));
+  if (!p.late.late_skus.length) { box.append(el("p", { class: "hint" }, "No late order in this plan.")); return box; }
+  box.append(loading("Reading the late orders…"));
+  ctx.api.explainLate().then((r) => {
+    box.querySelectorAll(".state").forEach((n) => n.remove());
+    if (!r.ok) { box.append(slot("Why late", (r.error && r.error.message) || "Not available.")); return; }
+    box.append(r.data.orders.length ? lateTable(wrapCells(table(["Order", "SKU", "Due day", "Qty", "Made by then", "Late units", "Eligible lines, their use up to the due day"],
+      r.data.orders.map((o) => [o.order, o.item, o.due_day, fmt(o.quantity, 0), fmt(o.made_by_due, 0) + (o.earlier_due > 0 ? ` (${fmt(o.earlier_due, 0)} owed to earlier orders first)` : ""), fmt(o.late, 0), `${o.lines.join(", ") || "none recorded"}: ${fmt(o.line_use_pct, 0)} %`]), "Late orders, measured", true)))
+      : el("p", { class: "hint" }, "No order is late by this accounting."), el("p", { class: "hint" }, r.data.note));
+  });
+  return box;
 }
 // Records a typed decision in the audit log. It records only: the plan is not changed
 // (changing a plan is a replan). There is no login, so "Who" is a label the person types.
@@ -49,6 +63,7 @@ export function renderStrategy(root, ctx) {
     el("button", { type: "button", onclick: () => ctx.go("model") }, "Open the Modeling step"));
 }
 // Audit text (finding, note, who) is free text: let it wrap instead of forcing a horizontal scroll.
+const lateTable = (t) => { t.classList.add("late"); return t; };
 const wrapCells = (t) => { t.classList.add("wrap-cells"); return t; };
 export function renderAudit(root, ctx) {
   clear(root); root.append(el("h2", {}, "Audit trail"));
