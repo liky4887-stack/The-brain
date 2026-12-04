@@ -64,22 +64,23 @@ Per benchmarks/headtohead/PROTOCOL.md: class S 30 s per run (bucket 24 s / seque
 
 ## 6. Gates (checked before any verdict)
 - G1 determinism: re-run arm A on (a) every seed late under A and (b) every seed where the arms differ in validity. The re-run lots must be identical to the first run. Any difference: STOP, report, no verdict.
-- G2 validity: a run with validator findings is INVALID and recorded raw. If invalid runs exceed 2 of 60 on S or 1 of 30 on M or 1 of 10 on L under either arm: STOP, report; the comparison is not trustworthy.
+- G2 validity: a run with validator findings is INVALID and recorded raw. Numeric limits per class, per arm: at most 2 of 60 invalid on S, 1 of 30 on M, 1 of 10 on L; above that: STOP, report, the comparison is not trustworthy. Termination status is recorded verbatim per run, and an out-of-memory kill is recorded as OOM, separately from a time-limit exit; OOM counts toward the invalid limits and is named in the report (class L has OOM history on this machine).
 - G3 headroom (class S benefit question only): at least 8 of the 60 S seeds must have backlog_unit_days > 0 under A. If fewer: the benefit side is untestable; report the cost side for all classes, mark benefit "no headroom", no CONFIRM-CHANGE.
 
 ## 7. Decision criteria (fixed here, before any run)
-Thresholds below are proposed by the spec's author and pinned now. They are NOT derived from the v3 numbers (those are post-hoc and a different unit).
+Thresholds below are proposed by the spec's author and pinned now. DISCLOSURE: the choice of backlog_unit_days as the metric and the 50% figure in BEN1 were made AFTER seeing the v3 backlog numbers (287,641.5 down to 30,410.2 unit-days under 0.25, about an 89% drop). The v3 numbers are post-hoc and were judged in a unit that was not the pinned one; they influenced the choice of metric and threshold here, and that influence is recorded openly. The seeds below are fresh, so no seed result was seen before these criteria were fixed.
 Benefit, on class S:
-- BEN1: on the S seeds late under A, total backlog unit-days under B is less than 50% of the total under A.
-- BEN2 (no harm): B has backlog_unit_days > 0 on at most 2 of the S seeds that were on time under A.
+- BEN1: the SUM of backlog_unit_days over the S seeds late under A (not a per-seed median): the total under B must be less than 50% of the total under A.
+- BEN2 (no harm, all classes): any seed of any class that was on time under A (backlog_unit_days = 0) and is late under B (backlog_unit_days > 0) is counted as harmed, per class. Limits: at most 2 harmed seeds on S, at most 1 on M, at most 1 on L.
 Cost, on every class (S, M, L separately; no pooling across classes):
 - COST1: median per-seed proxy_cost ratio B/A <= 1.05. Seeds where both arms have proxy_cost 0 are excluded from the median; a seed where A is 0 and B is not counts as B worse.
 - COST2: median per-seed produced-units ratio B/A >= 0.98.
-- COST3: B worse than A on proxy_cost (relative difference > 1e-4) on at most one third of the class's seeds.
+- COST3: B worse than A on proxy_cost (relative difference > 1e-4) on at most: S 20 of 60 seeds, M 10 of 30, L 3 of 10 (whole numbers; one third of 10 rounds down to 3).
+- COST4 (cost WITHOUT the lateness term, so a lateness improvement cannot mask a real cost rise): proxy_cost has a lateness component by construction - at the pinned SHA 261a735, two_level.py lines 44-46 pin SETUP_W = 50.0, LATE_W = 1000.0, EARLY_W = 0.001, and lines 1749-1750 compute proxy_cost = SETUP_W x setups + LATE_W x backlog_unit_days + EARLY_W x early_unit_days. COST4 uses the same formula minus the lateness term, i.e. cost_nolate = 50 x setups + 0.001 x early_unit_days, judged by the SAME limits as COST1 and COST3: median per-seed ratio B/A <= 1.05 per class, and B worse than A on at most 20 (S) / 10 (M) / 3 (L) seeds. Seeds where both arms have cost_nolate 0 are excluded from the median; A = 0 and B > 0 counts as B worse.
 Guard, reported not deciding: median wall-time ratio B/A per class; flagged if above 1.5.
 Verdict:
-- CONFIRM-CHANGE = G1-G3 pass AND BEN1 AND BEN2 AND COST1-COST3 on all three classes. It means only: the evidence supports asking the owner to change the default to 0.25. The default change itself is a separate owner decision and a separate change. Nothing here changes the default.
-- KILL = any gate fails, or BEN2 fails with 5 or more harmed on-time seeds, or any COST criterion fails on any class.
+- CONFIRM-CHANGE = G1-G3 pass AND BEN1 AND BEN2 (all classes) AND COST1-COST4 on all three classes. It means only: the evidence supports asking the owner to change the default to 0.25. The default change itself is a separate owner decision and a separate change. Nothing here changes the default.
+- KILL = any gate fails, or harm reaches 5 or more on-time seeds on S or 3 or more on M or L, or any of COST1-COST4 fails on any class.
 - WRITTEN RULE for the mixed case: if the benefit side passes (BEN1 and BEN2) but the cost side fails (any of COST1-COST3 on any class), the verdict is KILL "rejected by cost": the lateness improvement and the cost numbers are both reported in full, and the default stays 0.15. An improvement that costs more than the limits above is not a success, and the cost numbers are not negotiable after the run.
 - Anything else = INCONCLUSIVE, reported as such.
 - Changing any rule in this section after a run is marked POST-HOC with the reason.
