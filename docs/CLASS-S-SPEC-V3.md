@@ -48,3 +48,10 @@ Arm A on S-101 took 0.5 s in the earlier benchmark (one row read, not an average
 
 ## 8. Approval needed
 The owner's typed "موافق" for this spec (including the numbers in sections 4 and 5). Until then nothing runs, not even Stage 0.
+
+## 9. Run record (2026-12-04, added after the run, per the owner's 22:35 review)
+- Verdict per the pre-stated gates and P1-P3: CONFIRM. Gates G1 (19/19 identical reruns) and G2 (19 of 60 late under A, needed >= 8) passed before arm B ran.
+- UNIT NOTE (owner's question, answered plainly): sections 4 and 5 say "lots late" / "late lots", but the pinned harness and the validator have no per-lot lateness measure. P1 and P2 were judged on LATE SKUs (late_order_report: a SKU is late when its cumulative stock goes negative at end of day; gate totals A = 21, B = 3) and on backlog unit-days (A = 287641.5, B = 30410.2). The measured unit therefore differs from the pinned wording; both measured quantities agree in direction and size.
+- Harness pinning: benchmarks/headtohead was taken from the UNMERGED branch feat/bench-results at 4d967a6758a411b8ca8a087c13c801b2b5f7d693. The result depends on that branch at that SHA; the branch can still change.
+- Guards (pinned as reported, not deciding): P4 proxy_cost median ratio B/A over the 60 seeds = 1.027 (range 0.00 to 5.65). S1 wall time median ratio B/A = 1.25 (max 2.9), below the 1.5 flag.
+- NOT measured: the throughput/output cost of holding 0.25, and any effect on classes M and L. Changing the default to 0.25 is NOT approved; that needs a new spec measuring the cost on fresh seeds and a separate owner decision.
