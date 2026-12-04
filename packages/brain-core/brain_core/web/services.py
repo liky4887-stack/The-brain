@@ -89,6 +89,10 @@ CAPABILITIES: list[dict] = [
     {"id": "plan.late", "label": "Late orders and reasons", "status": "available",
      "backend": "cockpit.late_order_report / demand_reports", "endpoint": "GET /api/plan",
      "note": ""},
+    {"id": "plan.late.why", "label": "Why each order is late", "status": "available",
+     "backend": "explain.late_orders", "endpoint": "GET /api/explain/late",
+     "note": "Orders of one SKU are taken first-due-first, like the validator's stock walk. "
+             "Read-only: reports the plan, changes nothing. Opening stock is not in the web session, so it is not used."},
     {"id": "replan.run", "label": "Replan from actuals", "status": "available",
      "backend": "replan.replan", "endpoint": "POST /api/replan",
      "note": "Production quantities only. Synthetic evidence only: beat the old "
@@ -620,3 +624,20 @@ def record_decision(s: Session, body: dict) -> dict:
 
 def audit_snapshot(s: Session) -> dict:
     return s.audit.snapshot()
+
+
+def explain_late_payload(s: Session) -> dict:
+    """Per late order: measured due vs made and line-day use. Read-only."""
+    if s.factory is None:
+        raise NoData("no data loaded")
+    if s.plan is None or s.plan_req is None:
+        raise NoPlan("no plan yet")
+    from ..explain.why import late_orders
+    rows = late_orders(s.factory, s.plan, s.plan_req.cap_min)
+    return {"orders": [{"item": r["item"], "order": r["order"], "quantity": r["quantity"],
+                        "due_day": r["due_day"], "made_by_due": r["made_by_due"],
+                        "earlier_due": r["earlier_due"], "late": r["late"], "lines": r["lines"],
+                        "line_use_pct": r["pct"], "used_min": r["used_min"], "avail_min": r["avail_min"]}
+                       for r in rows],
+            "note": "Measured from the returned plan. Orders of one SKU are served first-due-first. "
+                    "It reports facts, not a cause: a busy line is evidence, not a verdict."}

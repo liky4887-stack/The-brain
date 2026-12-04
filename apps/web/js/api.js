@@ -51,5 +51,6 @@ export const api = (f = globalThis.fetch) => ({
   },
   decide: (b) => request("POST", "/api/decisions", b, f),
   audit: () => request("GET", "/api/audit", undefined, f),
+  explainLate: () => request("GET", "/api/explain/late", undefined, f),
   planLinesCsv: () => request("GET", "/api/plan-lines.csv", undefined, f),
 });

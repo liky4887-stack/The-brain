@@ -85,6 +85,8 @@ def make_server(host: str = "127.0.0.1", port: int = 8080,
                         return self._send(200, svc.forecast_report(session))
                     if path == "/api/backtest":
                         return self._send(200, svc.backtest_report())
+                    if path == "/api/explain/late":
+                        return self._send(200, svc.explain_late_payload(session))
                     if path == "/api/audit":
                         return self._send(200, svc.audit_snapshot(session))
                     if path == "/api/csv-schema":
