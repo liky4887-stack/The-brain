@@ -33,6 +33,7 @@ Secondary (reported, cannot decide the verdict alone, in either direction):
  S2. Review-only seeds: direction on the 4 losing seeds and on 111-120, reported as a table.
 KILL: P1 fails (B not lower in total late lots), OR B is worse than A on 3 or more seeds.
 INCONCLUSIVE: anything else; reported as inconclusive, not relabelled.
+Explicit and intentional: if B is worse than A on exactly 2 of the 10 seeds, the verdict is INCONCLUSIVE (P2 fails, so not CONFIRM; the KILL rule needs 3 or more worse seeds, so not KILL), provided P1 holds. It is a deliberate gap between the two rules, not an oversight, and it is reported as inconclusive without relabelling.
 If S1 fails while P1 to P3 hold, the report says CONFIRM on primary with a wall-time cost flagged, and the owner decides. If S1 holds while a primary fails, the verdict is not CONFIRM.
 A confirm supports only "this change reduces lateness on these 10 fresh seeds". Default change and merge stay the owner's call. If the baseline A has 0 late lots on most of 121-130 the test has no power; that is reported as INCONCLUSIVE (no headroom), not as confirm.
 
