@@ -48,8 +48,8 @@ def test_duplicate_key_is_reported_later_row_skipped():
     s = _load({**GOOD, "items.csv": "name,cost,unit\nA,1,kg\nA,2,kg\nB,2,kg\n"})
     f = s.findings[0]
     assert f.code == "duplicate-key" and "later rows skipped" in f.detail
-    # observed: the kept counter does NOT drop for the skipped duplicate (recorded as is)
-    assert s.rows_kept == s.rows_read
+    # fixed: the kept counter drops for the skipped duplicate (6 read, 5 kept)
+    assert (s.rows_read, s.rows_kept) == (6, 5)
 
 
 def test_bad_and_negative_numbers():
@@ -68,7 +68,9 @@ def test_empty_file_and_header_only_file():
     assert s.findings[0].code == "empty-file" and "no header row" in s.findings[0].detail
     assert any(f.code == "unknown-item" for f in s.findings)
     s = _load({**GOOD, "demands.csv": "name,item,due,quantity\n"})
-    assert s.findings == []   # observed gap: header-only demands raises no finding
+    # fixed: header-only is reported (info, not scored); the score stays 100
+    assert [(f.code, f.severity, f.table) for f in s.findings] == [("header-only", "info", "demands")]
+    assert s.score == 100.0
 
 
 def test_unknown_file_name_is_rejected_with_the_allowed_list():
@@ -79,20 +81,39 @@ def test_unknown_file_name_is_rejected_with_the_allowed_list():
 
 def test_wrong_delimiter_looks_like_missing_columns():
     s = _load({**GOOD, "demands.csv": "name;item;due;quantity\nD1;A;2026-12-05;100\n"})
-    assert s.findings[0].code == "missing-column" and "name, item, due, quantity" in s.findings[0].detail
+    f = s.findings[0]
+    assert (f.code, f.severity) == ("wrong-delimiter", "error") and "semicolon-separated" in f.detail
+    assert s.factory is not None or s.rows_kept == 0   # not parsed: no silent decimal-comma risk
+    s = _load({**GOOD, "demands.csv": "name\titem\tdue\tquantity\nD1\tA\t2026-12-05\t100\n"})
+    assert s.findings[0].code == "wrong-delimiter" and "tab-separated" in s.findings[0].detail
 
 
-def test_wrong_encoding_replacement_chars_are_accepted_silently():
-    # observed gap: U+FFFD (what the browser gives for non-UTF-8 bytes) raises no finding.
+def test_genuinely_missing_column_in_a_semicolon_file_stays_missing_column():
+    s = _load({**GOOD, "demands.csv": "name;item;due\nD1;A;2026-12-05\n"})
+    assert s.findings[0].code == "missing-column"
+
+
+def test_wrong_encoding_replacement_chars_are_reported():
+    # fixed: U+FFFD (what the browser gives for non-UTF-8 bytes) is a warning that names the row.
     s = _load({**GOOD, "items.csv": "name,cost,unit\nCaf\ufffd,1,kg\nA,1,kg\nB,2,kg\n"})
-    assert not any("encod" in f.detail.lower() or "utf" in f.detail.lower() for f in s.findings)
+    f = [f for f in s.findings if f.code == "invalid-encoding"]
+    assert len(f) == 1 and f[0].severity == "warning" and f[0].row == 1 and "U+FFFD" in f[0].detail
+    assert s.score == 99.0   # one warning, WARN_W = 1
 
 
-def test_utf8_bom_in_the_text_breaks_the_first_column_name():
-    # observed: a BOM left in the text hides the first header. Browsers strip it in File.text();
-    # direct API callers must not send it.
-    s = _load({**GOOD, "items.csv": "\ufeffname,cost,unit\nA,1,kg\n"})
-    assert s.findings[0].code == "missing-column" and "name" in s.findings[0].detail
+def test_invalid_utf8_bytes_on_disk_are_reported_not_crashed(tmp_path):
+    from brain_core.ingest import load_csvs
+    for n, t in GOOD.items():
+        (tmp_path / n).write_text(t, encoding="utf-8")
+    (tmp_path / "items.csv").write_bytes(b"name,cost,unit\nCaf\xe9,1,kg\nA,1,kg\nB,2,kg\n")
+    rep = load_csvs(tmp_path)
+    assert any(f.code == "invalid-encoding" for f in rep.findings)
+
+
+def test_utf8_bom_is_tolerated():
+    # fixed: a leading BOM no longer hides the first header
+    s = _load({**GOOD, "items.csv": "\ufeffname,cost,unit\nA,1,kg\nB,2,kg\n"})
+    assert s.findings == [] and s.score == 100.0
 
 
 def test_oversized_upload_is_rejected():
