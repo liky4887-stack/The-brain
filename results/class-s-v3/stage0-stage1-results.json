@@ -1,10 +1,13 @@
 {
  "summary": {
-  "spec": "docs/CLASS-S-SPEC-V3.md @ 75f922d27056cbddbe7f9ee59a29f704157bf3e2 (branch docs/class-s-spec-v3)",
+  "verdict": "NONE (no CONFIRM). The pinned late-lots criterion could not be evaluated. The SKU/backlog numbers below are POST-HOC diagnostic evidence only and do not decide.",
+  "pinned_criterion": "late lots: NOT EVALUATED - 'late lot' is not defined in the spec, the pinned harness, or the validator; no per-lot lateness measure exists. Owner decision 2026-12-04 22:48.",
+  "reading_note": "The numbers below (late SKUs, backlog unit-days, P1-P3 as computed) are POST-HOC diagnostic evidence in a unit chosen after the run. They are not the pinned criterion and decide nothing.",
   "code_sha": "0e2eefdfc63241d8874d3b7eb1eab471865f539f",
   "harness": "benchmarks/headtohead @ origin/feat/bench-results",
-  "env": "python 3.10.12, highspy 1.9.0, ortools 9.12.4544, scipy 1.15.3, numpy 2.2.6, 2 CPU, 1982 MB (matches harness env.json)",
   "digests_sha256": "51a79dcdb7fa752683a0c8c1f0ebd11a24eb2fe9b4579aa21c481b1d847993cf",
+  "env": "python 3.10.12, highspy 1.9.0, ortools 9.12.4544, scipy 1.15.3, numpy 2.2.6, 2 CPU, 1982 MB (matches harness env.json)",
+  "spec": "docs/CLASS-S-SPEC-V3.md @ 75f922d27056cbddbe7f9ee59a29f704157bf3e2 (branch docs/class-s-spec-v3)",
   "seeds": "131-190",
   "G1": {
    "rerun_seeds": 19,
@@ -67,9 +70,7 @@
    "result": "POST-HOC diagnostic, not a verdict",
    "unit": "late SKUs / backlog unit-days (POST-HOC diagnostic, NOT the pinned late-lots unit)"
   },
-  "verdict": "NONE (no CONFIRM). The pinned late-lots criterion could not be evaluated. The SKU/backlog numbers below are POST-HOC diagnostic evidence only and do not decide.",
-  "invalid_runs": [],
-  "pinned_criterion": "late lots: NOT EVALUATED - 'late lot' is not defined in the spec, the pinned harness, or the validator; no per-lot lateness measure exists. Owner decision 2026-12-04 22:48."
+  "invalid_runs": []
  },
  "rows": [
   {
