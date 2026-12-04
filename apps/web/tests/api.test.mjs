@@ -29,3 +29,12 @@ test("api wrapper hits the documented endpoints", async () => {
   await a.plan({}); await a.replan({}); await a.loadDemo({}); await a.getPlan();
   assert.deepEqual(seen, ["POST /api/plan", "POST /api/replan", "POST /api/data/demo", "GET /api/plan"]);
 });
+test("decide posts the typed decision to /api/decisions; audit reads /api/audit", async () => {
+  const seen = [];
+  const f = async (u, o) => { seen.push([o.method, u, o.body]); return resp(200, { seq: 1 }); };
+  const a = api(f);
+  await a.decide({ finding: "x", decision: "defer", note: "", actor: "me" });
+  await a.audit();
+  assert.deepEqual(seen.map((s) => [s[0], s[1]]), [["POST", "/api/decisions"], ["GET", "/api/audit"]]);
+  assert.deepEqual(JSON.parse(seen[0][2]), { finding: "x", decision: "defer", note: "", actor: "me" });
+});
