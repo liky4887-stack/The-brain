@@ -130,3 +130,24 @@ def test_capability_is_declared_with_backend_and_endpoint(base):
     st, d = _call(base, "GET", "/api/capabilities")
     c = {x["id"]: x for x in d["capabilities"]}["decision.audit"]
     assert c["status"] == "available" and c["backend"] and "/api/decisions" in c["endpoint"]
+
+
+def test_explain_late_endpoint_needs_a_plan_and_is_read_only(base):
+    st, body = _call(base, "GET", "/api/explain/late")
+    assert st in (409, 400) and body["error"]["kind"] in ("precondition", "no_data")
+    _call(base, "POST", "/api/data/demo", {"seed": 7, "n_lines": 2, "n_skus": 4, "days": 3})
+    _call(base, "POST", "/api/plan", {"days": 2, "cap_min": 200, "bucket_time_s": 5, "seq_time_s": 5})
+    before = _call(base, "GET", "/api/plan")[1]
+    st, d = _call(base, "GET", "/api/explain/late")
+    assert st == 200 and isinstance(d["orders"], list) and "first-due-first" in d["note"]
+    assert _call(base, "GET", "/api/plan")[1] == before
+    cap = {x["id"]: x for x in _call(base, "GET", "/api/capabilities")[1]["capabilities"]}["plan.late.why"]
+    assert cap["status"] == "available" and cap["endpoint"] == "GET /api/explain/late"
+
+
+def test_explain_late_orders_cover_exactly_the_late_skus_of_the_plan(base):
+    _call(base, "POST", "/api/data/demo", {"seed": 7, "n_lines": 2, "n_skus": 12, "days": 6})
+    _call(base, "POST", "/api/plan", {"days": 6, "cap_min": 150, "bucket_time_s": 5, "seq_time_s": 5})
+    plan = _call(base, "GET", "/api/plan")[1]
+    got = {o["item"] for o in _call(base, "GET", "/api/explain/late")[1]["orders"]}
+    assert got == {x["sku"] for x in plan["late"]["late_skus"]} and got
