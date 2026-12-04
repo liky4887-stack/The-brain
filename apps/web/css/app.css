@@ -145,6 +145,8 @@ details.adv{margin:12px 0}details.adv>summary{cursor:pointer;font:500 16px var(-
 /* ---------- tables ---------- */
 .table-wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:var(--r-lg);margin:10px 0;background:rgba(0,0,0,.18);box-shadow:var(--shadow-1)}
 .table-wrap.full{max-height:none}
+.table-wrap.wrap-cells td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.table-wrap.wrap-cells td:nth-child(4),.table-wrap.wrap-cells td:nth-child(5){min-width:140px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
 caption{text-align:left;padding:12px 16px;font:500 16px var(--serif);color:var(--gold-hi)}
 th,td{border-bottom:1px solid var(--line);padding:8px 16px;text-align:left;white-space:nowrap}
