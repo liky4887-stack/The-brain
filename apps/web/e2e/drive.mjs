@@ -121,6 +121,22 @@ for (const pg of ["interventions","strategy","audit","lines","quality","forecast
   check("page " + pg + " renders a heading and no invented numbers", await ev(`document.querySelector('#panel h2')&&document.querySelector('#panel h2').textContent.length>0`));
   await shot("p-" + pg, false);
 }
+// Decision recording through the real UI: approve, reject, defer, then read them back in Audit.
+await click("#tab-interventions"); await sleep(300);
+const nItems = await ev(`document.querySelectorAll('[aria-label="Record a decision"] li').length`);
+check("interventions lists at least one finding to decide on", nItems > 0, String(nItems));
+await setVal('[aria-label="Who is deciding (typed label)"]', "e2e planner");
+for (const [d, label] of [["approve", "Approve"], ["reject", "Reject"], ["defer", "Defer"]]) {
+  await setVal('[aria-label="Note"]', "e2e note " + d);
+  await ev(`(()=>{const b=[...document.querySelectorAll('[aria-label="Record a decision"] li button')].find(x=>x.textContent.trim()===${JSON.stringify(label)});b.click();return true})()`);
+  await waitFor(`document.querySelector('[aria-label="Record a decision"] .hint[aria-live]').textContent.includes(${JSON.stringify(": " + d + ".")})`);
+}
+check("each decision confirms 'The plan is unchanged'", await ev(`document.querySelector('[aria-label="Record a decision"] .hint[aria-live]').textContent.includes('The plan is unchanged')`));
+await shot("p-interventions-decided", false);
+await click("#tab-audit"); await waitFor(`!!document.querySelector('[aria-label="Audit entries, newest first"]')`);
+check("audit shows approve, reject and defer with notes and the typed label, chain intact", await ev(`(()=>{const t=document.body.innerText;return ['decision: approve','decision: reject','decision: defer','e2e note approve','e2e note reject','e2e note defer'].every(x=>t.includes(x))&&t.includes('e2e planner')&&t.includes('Hash chain intact')&&!t.includes('BROKEN')})()`));
+check("audit NOTE column readable without horizontal scroll", await ev(`(()=>{const w=document.querySelector('[aria-label="Audit entries, newest first"]');return w.scrollWidth<=w.clientWidth+1})()`), await ev(`(()=>{const w=document.querySelector('[aria-label="Audit entries, newest first"]');return w.scrollWidth+'/'+w.clientWidth})()`));
+await shot("p-audit-decided", false);
 await click("#tab-forecast"); await waitFor(`!!document.querySelector('[aria-label="Demand forecast"]')`); await sleep(900);
 check("forecast card: SYNTHETIC label, measured MAE vs naive, per-SKU rows, no business-accuracy claim", await ev(`(()=>{const c=document.querySelector('[aria-label="Demand forecast"]');const t=c.innerText.toLowerCase();return t.includes('synthetic')&&t.includes('mae vs seasonal-naive')&&c.querySelectorAll('tbody tr').length>=1&&t.includes('says nothing about real demand')})()`));
 await shot("p-forecast", false);
