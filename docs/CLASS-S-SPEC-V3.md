@@ -35,7 +35,7 @@ CONFIRM = P1 and P2 and P3. KILL = P1 fails, or B worse than A on 3 or more gate
 - KILL or INCONCLUSIVE: the class S lateness cause stays open; the next step would be a new spec on the repair loop, not another allowance value.
 
 ## 7. Resources
-Class S solves took about 0.5 s each in the earlier benchmark; 60 seeds x 2 arms plus reruns is minutes on the 2 CPU, 2 GB machine. Free GitHub only. Results go to a feature branch with the raw per-seed table and the Stage 0 SHA.
+Arm A on S-101 took 0.5 s in the earlier benchmark (one row read, not an average); 60 seeds x 2 arms plus reruns is minutes on the 2 CPU, 2 GB machine. Free GitHub only. Results go to a feature branch with the raw per-seed table and the Stage 0 SHA.
 
 ## 8. Approval needed
 The owner's typed "موافق" for this spec (including the numbers in sections 4 and 5). Until then nothing runs, not even Stage 0.
