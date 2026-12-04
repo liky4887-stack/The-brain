@@ -127,6 +127,8 @@ check("interventions has the 'Why each order is late' card", await ev(`!!documen
 await click("#tab-interventions"); await sleep(300);
 const nItems = await ev(`document.querySelectorAll('[aria-label="Record a decision"] li').length`);
 check("interventions lists at least one finding to decide on", nItems > 0, String(nItems));
+await waitFor(`[...document.querySelectorAll('[aria-label="Record a decision"] li .hint')].every(x=>x.textContent.includes('No decision recorded yet'))`);
+check("each finding shows no decision recorded before any is made", true);
 await setVal('[aria-label="Who is deciding (typed label)"]', "e2e planner");
 for (const [d, label] of [["approve", "Approve"], ["reject", "Reject"], ["defer", "Defer"]]) {
   await setVal('[aria-label="Note"]', "e2e note " + d);
@@ -134,9 +136,12 @@ for (const [d, label] of [["approve", "Approve"], ["reject", "Reject"], ["defer"
   await waitFor(`document.querySelector('[aria-label="Record a decision"] .hint[aria-live]').textContent.includes(${JSON.stringify(": " + d + ".")})`);
 }
 check("each decision confirms 'The plan is unchanged'", await ev(`document.querySelector('[aria-label="Record a decision"] .hint[aria-live]').textContent.includes('The plan is unchanged')`));
+await waitFor(`[...document.querySelectorAll('[aria-label="Record a decision"] li .hint')].some(x=>x.textContent.includes('Latest decision: defer'))`);
+check("interventions shows the latest decision per finding after deciding", await ev(`[...document.querySelectorAll('[aria-label="Record a decision"] li .hint')].some(x=>x.textContent.includes('Latest decision: defer'))`));
 await shot("p-interventions-decided", false);
 await click("#tab-audit"); await waitFor(`!!document.querySelector('[aria-label="Audit entries, newest first"]')`);
 check("audit shows approve, reject and defer with notes and the typed label, chain intact", await ev(`(()=>{const t=document.body.innerText;return ['decision: approve','decision: reject','decision: defer','e2e note approve','e2e note reject','e2e note defer'].every(x=>t.includes(x))&&t.includes('e2e planner')&&t.includes('Hash chain intact')&&!t.includes('BROKEN')})()`));
+check("audit lists the latest decision per finding", await ev(`(()=>{const t=document.querySelector('[aria-label="Latest decision per finding"]');return t&&t.innerText.includes('defer')&&t.innerText.includes('e2e planner')})()`));
 check("audit NOTE column readable without horizontal scroll", await ev(`(()=>{const w=document.querySelector('[aria-label="Audit entries, newest first"]');return w.scrollWidth<=w.clientWidth+1})()`), await ev(`(()=>{const w=document.querySelector('[aria-label="Audit entries, newest first"]');return w.scrollWidth+'/'+w.clientWidth})()`));
 await shot("p-audit-decided", false);
 await click("#tab-forecast"); await waitFor(`!!document.querySelector('[aria-label="Demand forecast"]')`); await sleep(900);

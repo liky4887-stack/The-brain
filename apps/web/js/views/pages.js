@@ -31,9 +31,18 @@ function whyLate(p, ctx) {
     box.append(r.data.orders.length ? lateTable(wrapCells(table(["Order", "SKU", "Due day", "Qty", "Made by then", "Late units", "Eligible lines, their use up to the due day"],
       r.data.orders.map((o) => [o.order, o.item, o.due_day, fmt(o.quantity, 0), fmt(o.made_by_due, 0) + (o.earlier_due > 0 ? ` (${fmt(o.earlier_due, 0)} owed to earlier orders first)` : ""), fmt(o.late, 0), `${o.lines.join(", ") || "none recorded"}: ${fmt(o.line_use_pct, 0)} %`]), "Late orders, measured", true)))
       : el("p", { class: "hint" }, "No order is late by this accounting."), el("p", { class: "hint" }, r.data.note));
+    const early = r.data.orders.filter((o) => o.due_day <= 1);
+    if (early.length) box.append(el("p", { class: "hint" }, `Due before it can be produced: ${early.map((o) => `${o.order} (${o.item}, due day ${o.due_day})`).join("; ")}. An order due on day 0 or 1 has no earlier line-days, and no opening stock is recorded here, so only same-day output can cover it - the lines can look idle and the order is still late.`));
   });
   return box;
 }
+// Latest recorded decision per finding (entries are oldest first, so the last one wins).
+function latestDecisions(entries) {
+  const m = new Map();
+  for (const e of entries || []) if (e.kind === "decision") m.set(e.finding, e);
+  return m;
+}
+const decisionLine = (d) => d ? `Latest decision: ${d.decision} (entry ${d.seq}, ${(d.at || "").replace("T", " ").slice(0, 19)} UTC, by ${d.actor || "untyped"})${d.note ? ` - note: ${d.note}` : ""}. Records only: the plan is unchanged.` : "No decision recorded yet for this finding.";
 // Records a typed decision in the audit log. It records only: the plan is not changed
 // (changing a plan is a replan). There is no login, so "Who" is a label the person types.
 function decisionPanel(items, ctx) {
@@ -41,18 +50,28 @@ function decisionPanel(items, ctx) {
   const sec = el("section", { class: "card", "aria-label": "Record a decision" }, el("h3", {}, "Record a decision"),
     el("p", { class: "hint" }, "Approve, reject or defer a finding. This writes one entry to the audit trail and changes nothing in the plan. To change the plan, use Replan. There is no login: the name below is only what you type."));
   if (!items.length) { sec.append(el("p", { class: "hint" }, "No findings to decide on for this plan.")); return sec; }
+  const spots = new Map();
   const actor = el("input", { type: "text", maxlength: 80, "aria-label": "Who is deciding (typed label)", placeholder: "Your name (typed, not verified)" });
   const note = el("input", { type: "text", maxlength: 1000, "aria-label": "Note", placeholder: "Note (optional)" });
+  const refresh = () => ctx.api.audit().then((r) => {
+    if (!r.ok) return;
+    const m = latestDecisions(r.data.entries);
+    spots.forEach((spot, key) => { spot.textContent = decisionLine(m.get(key)); });
+  });
   const send = async (item, decision, btns) => {
     btns.forEach((b) => { b.disabled = true; });
     const r = await ctx.api.decide({ finding: item.text.slice(0, 500), decision, note: note.value, actor: actor.value });
     btns.forEach((b) => { b.disabled = false; });
     status.textContent = r.ok ? `Recorded entry ${r.data.seq}: ${decision}. The plan is unchanged.` : ((r.error && r.error.message) || "Not recorded.") + Object.entries((r.error && r.error.fields) || {}).map(([k, v]) => ` ${k}: ${v}`).join("");
+    if (r.ok) refresh();
   };
   sec.append(el("div", { class: "row" }, actor, note), el("ul", { class: "todo-list" }, items.map((i) => {
     const btns = ["approve", "reject", "defer"].map((d) => el("button", { type: "button", class: d === "approve" ? "" : "secondary", onclick: () => send(i, d, btns) }, d[0].toUpperCase() + d.slice(1)));
-    return el("li", { class: i.level }, el("span", {}, i.text), " ", ...btns);
+    const spot = el("div", { class: "hint" });
+    spots.set(i.text.slice(0, 500), spot);
+    return el("li", { class: i.level }, el("span", {}, i.text), " ", ...btns, spot);
   })), status);
+  refresh();
   return sec;
 }
 export function renderStrategy(root, ctx) {
@@ -75,6 +94,7 @@ export function renderAudit(root, ctx) {
     const a = r.data, c = a.chain;
     box.append(el("p", { class: c.ok ? "ok" : "bad" }, c.ok ? `Hash chain intact: ${c.count} entries.` : `Hash chain BROKEN at entry ${c.first_bad_seq}: an earlier entry was changed or removed.`),
       el("p", { class: "hint" }, a.persisted ? "Saved to the file named by BRAIN_AUDIT_LOG." : "Kept in memory only: it is lost when the server stops. Set BRAIN_AUDIT_LOG to a file path to keep it."),
+      latestDecisions(a.entries).size ? wrapCells(table(["Finding", "Latest decision", "Entry", "Time (UTC)", "Who (typed)"], [...latestDecisions(a.entries)].map(([f, e]) => [f, e.decision, e.seq, (e.at || "").replace("T", " ").slice(0, 19), e.actor || ""]), "Latest decision per finding")) : "",
       a.entries.length ? wrapCells(table(["#", "Time (UTC)", "Event", "What", "Note", "Who (typed)"], [...a.entries].reverse().map((e) => [e.seq, (e.at || "").replace("T", " ").slice(0, 19), e.kind === "decision" ? `decision: ${e.decision}` : e.kind, e.finding || e.detail || "", e.note || "", e.actor || ""]), "Audit entries, newest first"))
         : empty("No entries yet. Loading data, making a plan and recording decisions will appear here."),
       el("p", { class: "hint" }, a.note));
