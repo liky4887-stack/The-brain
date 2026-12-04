@@ -118,6 +118,16 @@ VERY_DENSE_PIN_FRACTIONS = (0.25, 0.5, 1.0)
 # plant 2245: 332 vs 329 setups), so a gate that needs repeatable
 # results sets this.
 BUCKET_NODE_LIMIT: int | None = None
+# Bucket changeover model (opt-in, default "flat" = bit-identical). "flat"
+# reserves chg_allowance of every line-day. "state" (EXPERIMENT, spec
+# docs/BUCKET-MODEL-SPEC.md) drops the flat reserve and instead charges a
+# valid LOWER BOUND on the line-day's changeover time: one binary per
+# (setup state, line, day) that is 1 when any SKU of that state runs there;
+# every state present costs its cheapest incoming changeover, and the
+# largest one is credited back (the first state of the day needs no
+# changeover). Cross-day boundary changeovers are not charged (still a
+# lower bound). It never cuts a plan the exact day model could realize.
+BUCKET_CHG_MODEL: str = "flat"
 
 
 def _min_incoming_changeover(factory: Factory) -> dict:
@@ -293,6 +303,11 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     day-sequencing level and window rolling are stage 3; the stage-2
     surface is build_bucket_mip / solve_buckets directly.
     """
+    if BUCKET_CHG_MODEL not in ("flat", "state"):
+        raise ValueError("BUCKET_CHG_MODEL must be 'flat' or 'state'")
+    state_chg = BUCKET_CHG_MODEL == "state"
+    if state_chg:
+        chg_allowance = 0.0   # replaced by the per-state lower bound
     sku = _sku_data(factory)
     inv0 = inv0 or {}
     back0 = extra_due_day0 or {}
@@ -428,6 +443,18 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                     for tau in range(days):
                         widx[(s, tau, u)] = n; n += 1
                     wun[(s, u)] = n; n += 1
+    zidx: dict = {}
+    chg_in: dict = {}
+    if state_chg:
+        chg_in = _min_incoming_changeover(factory)
+        for s in planned:
+            st = sku[s][2]
+            if st is None or chg_in.get(st, 0.0) <= 0:
+                continue
+            for t in range(days):
+                for l in sku[s][1]:
+                    if (st, t, l) not in zidx:
+                        zidx[(st, t, l)] = n; n += 1
     n_vars = n
 
     eff = {r.name: r.efficiency for r in factory.resources}
@@ -490,8 +517,12 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent = [(xidx[(s, t, l)], 1.0 / sku[s][0])
                    for s in planned if (s, t, l) in xidx]
             if ent:
-                add_row(ent, "L", cap_override.get((l, t), cap_eff_l.get(l, cap_eff)),
-                        "line-day capacity")
+                base = cap_override.get((l, t), cap_eff_l.get(l, cap_eff))
+                if state_chg and base > 0:
+                    sts = sorted({k[0] for k in zidx if k[1] == t and k[2] == l})
+                    ent = ent + [(zidx[(st, t, l)], chg_in[st]) for st in sts]
+                    base = base + max((chg_in[st] for st in sts), default=0.0)
+                add_row(ent, "L", base, "line-day capacity")
     # linking: sum_l x_itl <= M_it * y_it, tight M (intermediates: the
     # requirement proxy from the BOM explosion stands in for demand)
     for s in planned:
@@ -503,6 +534,12 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
             add_row(ent, "L", 0.0, "setup linking (includes line capacity)")
+    for (st, t, l), zj in zidx.items():
+        cap_l = cap_override.get((l, t), cap_eff_l.get(l, cap_eff))
+        for s in planned:
+            if sku[s][2] == st and (s, t, l) in xidx:
+                add_row([(xidx[(s, t, l)], 1.0), (zj, -cap_l * sku[s][0])],
+                        "L", 0.0, "state changeover linking")
     if v3:
         for s in active:
             for u in range(days):
@@ -605,6 +642,9 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
     ub = np.full(n_vars, np.inf)
     integ = np.zeros(n_vars)
     for j in yidx.values():
+        ub[j] = 1.0
+        integ[j] = 1
+    for j in zidx.values():
         ub[j] = 1.0
         integ[j] = 1
     if weights.enforce_maxlateness:
