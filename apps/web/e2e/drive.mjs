@@ -121,6 +121,8 @@ for (const pg of ["interventions","strategy","audit","lines","quality","forecast
   check("page " + pg + " renders a heading and no invented numbers", await ev(`document.querySelector('#panel h2')&&document.querySelector('#panel h2').textContent.length>0`));
   await shot("p-" + pg, false);
 }
+await click("#tab-interventions"); await sleep(300);
+check("interventions has the 'Why each order is late' card", await ev(`!!document.querySelector('[aria-label="Why each order is late"]')`));
 // Decision recording through the real UI: approve, reject, defer, then read them back in Audit.
 await click("#tab-interventions"); await sleep(300);
 const nItems = await ev(`document.querySelectorAll('[aria-label="Record a decision"] li').length`);

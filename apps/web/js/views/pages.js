@@ -28,8 +28,8 @@ function whyLate(p, ctx) {
   ctx.api.explainLate().then((r) => {
     box.querySelectorAll(".state").forEach((n) => n.remove());
     if (!r.ok) { box.append(slot("Why late", (r.error && r.error.message) || "Not available.")); return; }
-    box.append(r.data.orders.length ? wrapCells(table(["Order", "SKU", "Due day", "Quantity", "Made by then", "Late units", "Eligible lines", "Line use before due"],
-      r.data.orders.map((o) => [o.order, o.item, o.due_day, fmt(o.quantity, 0), fmt(o.made_by_due, 0) + (o.earlier_due > 0 ? ` (${fmt(o.earlier_due, 0)} owed to earlier orders first)` : ""), fmt(o.late, 0), o.lines.join(", ") || "none recorded", `${fmt(o.line_use_pct, 0)} %`]), "Late orders, measured", true))
+    box.append(r.data.orders.length ? lateTable(wrapCells(table(["Order", "SKU", "Due day", "Qty", "Made by then", "Late units", "Eligible lines, their use up to the due day"],
+      r.data.orders.map((o) => [o.order, o.item, o.due_day, fmt(o.quantity, 0), fmt(o.made_by_due, 0) + (o.earlier_due > 0 ? ` (${fmt(o.earlier_due, 0)} owed to earlier orders first)` : ""), fmt(o.late, 0), `${o.lines.join(", ") || "none recorded"}: ${fmt(o.line_use_pct, 0)} %`]), "Late orders, measured", true)))
       : el("p", { class: "hint" }, "No order is late by this accounting."), el("p", { class: "hint" }, r.data.note));
   });
   return box;
@@ -63,6 +63,7 @@ export function renderStrategy(root, ctx) {
     el("button", { type: "button", onclick: () => ctx.go("model") }, "Open the Modeling step"));
 }
 // Audit text (finding, note, who) is free text: let it wrap instead of forcing a horizontal scroll.
+const lateTable = (t) => { t.classList.add("late"); return t; };
 const wrapCells = (t) => { t.classList.add("wrap-cells"); return t; };
 export function renderAudit(root, ctx) {
   clear(root); root.append(el("h2", {}, "Audit trail"));
