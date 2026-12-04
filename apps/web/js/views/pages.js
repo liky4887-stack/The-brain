@@ -48,6 +48,8 @@ export function renderStrategy(root, ctx) {
     el("p", { class: "hint" }, "Change them in the guided setup, Modeling step. Objective weights are fixed by the engine and not editable here."),
     el("button", { type: "button", onclick: () => ctx.go("model") }, "Open the Modeling step"));
 }
+// Audit text (finding, note, who) is free text: let it wrap instead of forcing a horizontal scroll.
+const wrapCells = (t) => { t.classList.add("wrap-cells"); return t; };
 export function renderAudit(root, ctx) {
   clear(root); root.append(el("h2", {}, "Audit trail"));
   const box = el("div", { "aria-live": "polite" }, loading("Reading the audit trail…"));
@@ -58,7 +60,7 @@ export function renderAudit(root, ctx) {
     const a = r.data, c = a.chain;
     box.append(el("p", { class: c.ok ? "ok" : "bad" }, c.ok ? `Hash chain intact: ${c.count} entries.` : `Hash chain BROKEN at entry ${c.first_bad_seq}: an earlier entry was changed or removed.`),
       el("p", { class: "hint" }, a.persisted ? "Saved to the file named by BRAIN_AUDIT_LOG." : "Kept in memory only: it is lost when the server stops. Set BRAIN_AUDIT_LOG to a file path to keep it."),
-      a.entries.length ? table(["#", "Time (UTC)", "Event", "What", "Note", "Who (typed)"], [...a.entries].reverse().map((e) => [e.seq, (e.at || "").replace("T", " ").slice(0, 19), e.kind === "decision" ? `decision: ${e.decision}` : e.kind, e.finding || e.detail || "", e.note || "", e.actor || ""]), "Audit entries, newest first")
+      a.entries.length ? wrapCells(table(["#", "Time (UTC)", "Event", "What", "Note", "Who (typed)"], [...a.entries].reverse().map((e) => [e.seq, (e.at || "").replace("T", " ").slice(0, 19), e.kind === "decision" ? `decision: ${e.decision}` : e.kind, e.finding || e.detail || "", e.note || "", e.actor || ""]), "Audit entries, newest first"))
         : empty("No entries yet. Loading data, making a plan and recording decisions will appear here."),
       el("p", { class: "hint" }, a.note));
   });
