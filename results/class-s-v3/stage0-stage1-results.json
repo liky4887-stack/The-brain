@@ -43,7 +43,8 @@
    "total_late_skus_B": 3,
    "backlog_unit_days_A": 287641.5,
    "backlog_unit_days_B": 30410.2,
-   "result": "PASS"
+   "result": "POST-HOC diagnostic, not a verdict",
+   "unit": "late SKUs / backlog unit-days (POST-HOC diagnostic, NOT the pinned late-lots unit)"
   },
   "P2": {
    "better": 16,
@@ -56,16 +57,19 @@
     170,
     172
    ],
-   "result": "PASS"
+   "result": "POST-HOC diagnostic, not a verdict",
+   "unit": "late SKUs / backlog unit-days (POST-HOC diagnostic, NOT the pinned late-lots unit)"
   },
   "P3": {
    "B_late_on_A_ontime": 0,
    "of": 41,
    "kill_at": 5,
-   "result": "PASS"
+   "result": "POST-HOC diagnostic, not a verdict",
+   "unit": "late SKUs / backlog unit-days (POST-HOC diagnostic, NOT the pinned late-lots unit)"
   },
-  "verdict": "CONFIRM (diagnostic only; no default change)",
-  "invalid_runs": []
+  "verdict": "NONE (no CONFIRM). The pinned late-lots criterion could not be evaluated. The SKU/backlog numbers below are POST-HOC diagnostic evidence only and do not decide.",
+  "invalid_runs": [],
+  "pinned_criterion": "late lots: NOT EVALUATED - 'late lot' is not defined in the spec, the pinned harness, or the validator; no per-lot lateness measure exists. Owner decision 2026-12-04 22:48."
  },
  "rows": [
   {
