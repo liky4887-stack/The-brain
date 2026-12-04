@@ -49,5 +49,7 @@ export const api = (f = globalThis.fetch) => ({
       return { ok: true, status: res.status, data: await res.blob() };
     } catch { return { ok: false, status: 0, error: { kind: "network", message: "Cannot reach the local server. Is it running?", fields: {} } }; }
   },
+  decide: (b) => request("POST", "/api/decisions", b, f),
+  audit: () => request("GET", "/api/audit", undefined, f),
   planLinesCsv: () => request("GET", "/api/plan-lines.csv", undefined, f),
 });

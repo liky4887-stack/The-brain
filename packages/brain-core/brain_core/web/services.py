@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import tempfile
 import threading
 from dataclasses import dataclass, field
@@ -26,6 +27,7 @@ from ..replan import Actuals, evaluate_execution, replan
 from ..rolling import solve_window
 from ..rolling.two_level import WindowPlan
 from ..synthetic import FnbParams, generate_fnb_factory
+from .audit import DECISIONS, MAX_FIELD, AuditLog
 from .models import (PlanRequest, ReplanRequest, ValidationError,
                      parse_demo)
 
@@ -65,6 +67,7 @@ class Session:
     plan: WindowPlan | None = None
     plan_req: PlanRequest | None = None
     lock: threading.Lock = field(default_factory=threading.Lock)
+    audit: AuditLog = field(default_factory=lambda: AuditLog(os.environ.get("BRAIN_AUDIT_LOG")))
 
 
 CAPABILITIES: list[dict] = [
@@ -110,6 +113,11 @@ CAPABILITIES: list[dict] = [
      "backend": "backtest.run_backtest / rolling.validate_window_plan", "endpoint": "GET /api/backtest",
      "note": "Stored result of 12 SYNTHETIC weekly instances, both plans scored by the same validator. "
              "Regenerate with benchmarks/backtest_report.py."},
+    {"id": "decision.audit", "label": "Record decisions and audit trail", "status": "available",
+     "backend": "web.audit.AuditLog", "endpoint": "POST /api/decisions, GET /api/audit",
+     "note": "Records typed approve/reject/defer decisions and tool events in a hash-chained log. "
+             "Records only: it changes no plan. No login, so the actor is a typed label. Kept in "
+             "memory unless BRAIN_AUDIT_LOG names a file."},
     {"id": "replan.downtime", "label": "Line downtime in replan", "status": "unavailable",
      "backend": None, "endpoint": None,
      "note": "Not supported: needs a capacity override in the solver (owner closed this)."},
@@ -121,7 +129,7 @@ CAPABILITIES: list[dict] = [
      "note": "Needs setup/account, not tested live. No field mapping was verified."},
     {"id": "hosting", "label": "Hosted / multi-user", "status": "unavailable",
      "backend": None, "endpoint": None,
-     "note": "Local single-user only; no auth, no persistence."},
+     "note": "Local single-user only; no auth. Data and plans are not persisted; the audit log is only if BRAIN_AUDIT_LOG is set."},
     {"id": "data.edit", "label": "Edit factory records", "status": "unavailable",
      "backend": None, "endpoint": None,
      "note": "Read-only views; change data through CSV/JSON import."},
@@ -570,3 +578,45 @@ def backtest_report(path: Path | None = None) -> dict:
             "label": doc.get("label"), "baseline": doc.get("baseline"),
             "scorer": doc.get("scorer"), "params": doc.get("params"),
             "code_base_sha": doc.get("code_base_sha")}
+
+
+def audit_event(s: Session, kind: str, detail: str) -> None:
+    """Record a tool event (data loaded, plan made, replan run) in the audit log."""
+    s.audit.record(kind, detail=detail[:500])
+
+
+def record_decision(s: Session, body: dict) -> dict:
+    """Record a typed decision on a finding of the current plan.
+
+    Only records. It changes no plan and calls no solver. The finding text is
+    stored as the person's page showed it; the server cannot re-derive it."""
+    if s.plan is None:
+        raise NoPlan("make a plan first: decisions refer to findings of a plan")
+    errs: dict[str, str] = {}
+    out: dict[str, str] = {}
+    for key, req in (("finding", True), ("decision", True), ("note", False), ("actor", False)):
+        v = body.get(key)
+        if v is None or v == "":
+            if req:
+                errs[key] = "required"
+            continue
+        if not isinstance(v, str):
+            errs[key] = "must be text"
+            continue
+        v = v.strip()
+        if key == "decision" and v not in DECISIONS:
+            errs[key] = "must be one of " + ", ".join(DECISIONS)
+        elif len(v) > MAX_FIELD.get(key, 20):
+            errs[key] = f"longer than {MAX_FIELD.get(key, 20)} characters"
+        elif v:
+            out[key] = v
+        elif req:
+            errs[key] = "required"
+    if errs:
+        raise ValidationError(errs)
+    out.setdefault("actor", "unnamed (no login in this tool)")
+    return s.audit.record("decision", **out)
+
+
+def audit_snapshot(s: Session) -> dict:
+    return s.audit.snapshot()

@@ -18,7 +18,28 @@ export function renderInterventions(root, ctx) {
   const items = needsYou(p, ctx.store.get().session);
   root.append(items.length ? needsYouList(p, ctx.store.get().session) : el("p", { class: "ok" }, "Nothing needs a decision: no validator finding, no late order, solver status consistent."),
     ...(p.late.late_skus.length ? [table(["SKU", "First late day", "Shortfall units"], p.late.late_skus.map((s) => [s.sku, s.day, fmt(s.shortfall_units, 0)]), "Late SKUs")] : []),
-    slot("Approve and apply an intervention", "Approving changes needs a backend and an audit log. Not built: this page only lists what the engine found."));
+    decisionPanel(items, ctx));
+}
+// Records a typed decision in the audit log. It records only: the plan is not changed
+// (changing a plan is a replan). There is no login, so "Who" is a label the person types.
+function decisionPanel(items, ctx) {
+  const status = el("p", { class: "hint", "aria-live": "polite" });
+  const sec = el("section", { class: "card", "aria-label": "Record a decision" }, el("h3", {}, "Record a decision"),
+    el("p", { class: "hint" }, "Approve, reject or defer a finding. This writes one entry to the audit trail and changes nothing in the plan. To change the plan, use Replan. There is no login: the name below is only what you type."));
+  if (!items.length) { sec.append(el("p", { class: "hint" }, "No findings to decide on for this plan.")); return sec; }
+  const actor = el("input", { type: "text", maxlength: 80, "aria-label": "Who is deciding (typed label)", placeholder: "Your name (typed, not verified)" });
+  const note = el("input", { type: "text", maxlength: 1000, "aria-label": "Note", placeholder: "Note (optional)" });
+  const send = async (item, decision, btns) => {
+    btns.forEach((b) => { b.disabled = true; });
+    const r = await ctx.api.decide({ finding: item.text.slice(0, 500), decision, note: note.value, actor: actor.value });
+    btns.forEach((b) => { b.disabled = false; });
+    status.textContent = r.ok ? `Recorded entry ${r.data.seq}: ${decision}. The plan is unchanged.` : ((r.error && r.error.message) || "Not recorded.") + Object.entries((r.error && r.error.fields) || {}).map(([k, v]) => ` ${k}: ${v}`).join("");
+  };
+  sec.append(el("div", { class: "row" }, actor, note), el("ul", { class: "todo-list" }, items.map((i) => {
+    const btns = ["approve", "reject", "defer"].map((d) => el("button", { type: "button", class: d === "approve" ? "" : "secondary", onclick: () => send(i, d, btns) }, d[0].toUpperCase() + d.slice(1)));
+    return el("li", { class: i.level }, el("span", {}, i.text), " ", ...btns);
+  })), status);
+  return sec;
 }
 export function renderStrategy(root, ctx) {
   const p = needPlan(root, ctx, "Strategy control"); if (!p) return;
@@ -28,7 +49,19 @@ export function renderStrategy(root, ctx) {
     el("button", { type: "button", onclick: () => ctx.go("model") }, "Open the Modeling step"));
 }
 export function renderAudit(root, ctx) {
-  clear(root); root.append(el("h2", {}, "Audit trail"), slot("Audit trail", "No events are recorded: this local tool has no login and no stored history. Nothing is invented here."));
+  clear(root); root.append(el("h2", {}, "Audit trail"));
+  const box = el("div", { "aria-live": "polite" }, loading("Reading the audit trail…"));
+  root.append(box);
+  ctx.api.audit().then((r) => {
+    clear(box);
+    if (!r.ok) { box.append(slot("Audit trail", (r.error && r.error.message) || "Not available.")); return; }
+    const a = r.data, c = a.chain;
+    box.append(el("p", { class: c.ok ? "ok" : "bad" }, c.ok ? `Hash chain intact: ${c.count} entries.` : `Hash chain BROKEN at entry ${c.first_bad_seq}: an earlier entry was changed or removed.`),
+      el("p", { class: "hint" }, a.persisted ? "Saved to the file named by BRAIN_AUDIT_LOG." : "Kept in memory only: it is lost when the server stops. Set BRAIN_AUDIT_LOG to a file path to keep it."),
+      a.entries.length ? table(["#", "Time (UTC)", "Event", "What", "Note", "Who (typed)"], [...a.entries].reverse().map((e) => [e.seq, (e.at || "").replace("T", " ").slice(0, 19), e.kind === "decision" ? `decision: ${e.decision}` : e.kind, e.finding || e.detail || "", e.note || "", e.actor || ""]), "Audit entries, newest first")
+        : empty("No entries yet. Loading data, making a plan and recording decisions will appear here."),
+      el("p", { class: "hint" }, a.note));
+  });
 }
 export function renderLines(root, ctx) {
   const p = needPlan(root, ctx, "Lines and machines"); if (!p) return;

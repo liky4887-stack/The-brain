@@ -1,6 +1,7 @@
 """Local HTTP server: JSON API + static front end (apps/web).
 
-Binds 127.0.0.1 by default. No authentication and no persistence: a local,
+Binds 127.0.0.1 by default. No authentication; data and plans are not persisted
+(the audit log is, only if BRAIN_AUDIT_LOG is set): a local,
 single-user tool (GitHub Pages/Actions terms prohibit customer-facing
 hosting, docs/DECISIONS.md). Stdlib only."""
 
@@ -84,6 +85,8 @@ def make_server(host: str = "127.0.0.1", port: int = 8080,
                         return self._send(200, svc.forecast_report(session))
                     if path == "/api/backtest":
                         return self._send(200, svc.backtest_report())
+                    if path == "/api/audit":
+                        return self._send(200, svc.audit_snapshot(session))
                     if path == "/api/csv-schema":
                         return self._send(200, svc.csv_schema())
                     if path == "/api/plan-timeline":
@@ -98,21 +101,34 @@ def make_server(host: str = "127.0.0.1", port: int = 8080,
                 elif method == "POST":
                     body = _json_body(self)
                     if path == "/api/data/demo":
-                        return self._send(200, svc.load_demo(session, body))
+                        out = svc.load_demo(session, body)
+                        svc.audit_event(session, "data_loaded", session.source)
+                        return self._send(200, out)
                     if path == "/api/data/csv":
-                        return self._send(200, svc.load_csv_files(
-                            session, body.get("files")))
+                        out = svc.load_csv_files(session, body.get("files"))
+                        if not out.get("import_failed"):
+                            svc.audit_event(session, "data_loaded", session.source)
+                        return self._send(200, out)
                     if path == "/api/data/json":
-                        return self._send(200, svc.load_json_tables(
-                            session, body.get("tables")))
+                        out = svc.load_json_tables(session, body.get("tables"))
+                        if not out.get("import_failed"):
+                            svc.audit_event(session, "data_loaded", session.source)
+                        return self._send(200, out)
                     if path == "/api/plan":
                         req = parse_plan(body, need_horizon=False)
-                        return self._send(200, svc.make_plan(session, req))
+                        out = svc.make_plan(session, req)
+                        svc.audit_event(session, "plan_made",
+                                        f"{req.days} days, cap {req.cap_min} min per line per day")
+                        return self._send(200, out)
                     if path == "/api/replan":
                         if session.plan_req is None:
                             raise svc.NoPlan("make a plan first")
                         req2 = parse_replan(body, session.plan_req.days)
-                        return self._send(200, svc.run_replan(session, req2))
+                        out = svc.run_replan(session, req2)
+                        svc.audit_event(session, "replan_run", "replan from actuals")
+                        return self._send(200, out)
+                    if path == "/api/decisions":
+                        return self._send(200, svc.record_decision(session, body))
                 return self._err(404, "not_found", f"{method} {path}")
             except ValidationError as e:
                 self._err(400, "invalid_input", "Input rejected", e.errors)
