@@ -77,40 +77,63 @@ def binding_line_days(factory: Factory, plan: WindowPlan,
             for _, line, day, u in rows]
 
 
-def explain_late(factory: Factory, plan: WindowPlan,
-                 cap_min: float) -> list[str]:
-    """Per late SKU, the measured facts: how much was due by when,
-    how much the plan produced by then, and how full the eligible
-    line-days before the due day were."""
+def late_orders(factory: Factory, plan: WindowPlan, cap_min: float,
+                inv0: dict | None = None) -> list[dict]:
+    """Per late order, measured facts, with orders of one SKU taken FIRST-DUE-FIRST:
+    production by an order's due day serves the earlier-due orders of the same SKU
+    before it (cumulative, like the independent validator's stock walk). An order is
+    late by clamp(cumulative demand through it - production by its due day - opening
+    stock, 0, its own quantity). Orders due on the same day are ordered by name.
+    inv0 is optional opening stock per SKU (default none, as before)."""
+    inv0 = inv0 or {}
     sku = _sku_data(factory)
     usage = _line_day_usage(factory, plan)
     produced_by: dict[tuple[str, int], float] = {}
     for a in plan.assignments:
         produced_by[(a.sku, a.day)] = (produced_by.get((a.sku, a.day), 0.0)
                                        + a.qty)
-    out = []
-    demands = sorted(factory.demands, key=lambda d: (d.due, d.item))
-    for d in demands:
+    out: list[dict] = []
+    cum: dict[str, float] = {}
+    for d in sorted(factory.demands, key=lambda d: (d.due, d.item, d.name)):
         dd = due_day(d.due, plan.horizon_start)
-        made = sum(q for (s, day), q in produced_by.items()
-                   if s == d.item and day <= dd)
-        if made >= d.quantity - 1e-9:
+        earlier = cum.get(d.item, 0.0)
+        cum[d.item] = earlier + d.quantity
+        made = inv0.get(d.item, 0.0) + sum(
+            q for (s, day), q in produced_by.items()
+            if s == d.item and day <= dd)
+        short = min(d.quantity, max(0.0, cum[d.item] - made))
+        if short <= 1e-9:
             continue
-        short = d.quantity - made
         lines = sku.get(d.item, (None, [], None))[1]
-        eligible = [(line, day) for line in lines
-                    for day in range(dd + 1)]
+        eligible = [(line, day) for line in lines for day in range(dd + 1)]
         used = sum(usage.get(ld, {"total_min": 0.0})["total_min"]
                    for ld in eligible)
         avail = cap_min * len(eligible)
-        pct = (100.0 * used / avail) if avail else 0.0
+        out.append({"item": d.item, "order": d.name, "quantity": d.quantity,
+                    "due_day": dd, "made_by_due": made, "earlier_due": earlier,
+                    "late": short, "lines": lines, "used_min": used,
+                    "avail_min": avail,
+                    "pct": (100.0 * used / avail) if avail else 0.0})
+    return out
+
+
+def explain_late(factory: Factory, plan: WindowPlan,
+                 cap_min: float, inv0: dict | None = None) -> list[str]:
+    """Per late order, the measured facts: how much was due by when, how much
+    the plan produced by then (after the earlier-due orders of the same SKU),
+    and how full the eligible line-days before the due day were."""
+    out = []
+    for r in late_orders(factory, plan, cap_min, inv0):
+        lines = r["lines"]
+        prior = (f" ({r['earlier_due']:.0f} of the SKU's output is owed to "
+                 f"earlier-due orders first)") if r["earlier_due"] > 1e-9 else ""
         out.append(
-            f"{d.item}: {d.quantity:.0f} units due day {dd} "
-            f"({d.name}); the plan makes {made:.0f} by then - "
-            f"{short:.0f} late. Its eligible lines "
+            f"{r['item']}: {r['quantity']:.0f} units due day {r['due_day']} "
+            f"({r['order']}); the plan makes {r['made_by_due']:.0f} by then"
+            f"{prior} - {r['late']:.0f} late. Its eligible lines "
             f"({', '.join(lines) if lines else 'none recorded'}) ran "
-            f"at {pct:.0f}% of minutes on days 0..{dd} "
-            f"({used:.0f} of {avail:.0f} min incl. changeovers).")
+            f"at {r['pct']:.0f}% of minutes on days 0..{r['due_day']} "
+            f"({r['used_min']:.0f} of {r['avail_min']:.0f} min incl. changeovers).")
     return out
 
 

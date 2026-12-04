@@ -13,7 +13,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
-import pytest
 
 from brain_core.copilot import answer
 from brain_core.explain import explain_late
@@ -66,10 +65,7 @@ def test_copilot_reads_full_rolling_result():
     assert b.evidence["late_units"] == 50.0, b
 
 
-@pytest.mark.xfail(strict=True, reason="KNOWN LIMIT: explain_late tests each order alone against the SKU's "
-                   "total production, so a SKU with several orders can look on time. A cumulative (FIFO) fix "
-                   "was merged and then reverted (bit-identity of the solution was not shown in 2 of 8 "
-                   "comparisons). This test documents the wrong answer; it will fail strictly when fixed.")
+# Was a strict xfail (known limit). Fixed by first-due-first accounting in explain_late.
 def test_explain_late_multi_order_sku_known_limit():
     f, res = _rolling()
     full = WindowPlan(H0, 6, res.assignments, None, "frozen")
