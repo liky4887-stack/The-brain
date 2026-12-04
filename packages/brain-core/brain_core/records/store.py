@@ -79,11 +79,11 @@ def save(factory: Factory, db_path: str) -> None:
                         "INSERT OR REPLACE INTO setup_rule VALUES (?,?,?,?,?)",
                         (m.name, r.from_setup, r.to_setup, _secs(r.duration),
                          r.cost))
-            for r in factory.resources:  # type: ignore[assignment]
+            for res in factory.resources:
                 con.execute(
                     "INSERT OR REPLACE INTO resource VALUES (?,?,?,?,?,?)",
-                    (r.name, r.location, r.maximum, r.maximum_calendar,  # type: ignore[attr-defined]
-                     r.setup_matrix, r.efficiency))  # type: ignore[attr-defined]
+                    (res.name, res.location, res.maximum, res.maximum_calendar,
+                     res.setup_matrix, res.efficiency))
             for op in factory.operations:
                 con.execute(
                     "INSERT OR REPLACE INTO operation VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -91,10 +91,10 @@ def save(factory: Factory, db_path: str) -> None:
                      _secs(op.duration_per), op.size_minimum, op.size_multiple,
                      op.size_maximum, op.cost, _iso(op.effective_start),
                      _iso(op.effective_end)))
-                for m in op.materials:  # type: ignore[assignment]
+                for om in op.materials:
                     con.execute(
                         "INSERT OR REPLACE INTO operation_material VALUES (?,?,?)",
-                        (op.name, m.item, m.quantity))  # type: ignore[attr-defined]
+                        (op.name, om.item, om.quantity))
                 for ld in op.loads:
                     con.execute(
                         "INSERT OR REPLACE INTO operation_resource VALUES (?,?,?,?,?)",

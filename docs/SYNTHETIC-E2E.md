@@ -7,6 +7,7 @@ what each stage did, failures included. Requested by the owner 2026-11-30 4:54 P
 
 Run 46444731922, SHA dc8cd28, workflow synth-e2e (free GitHub runner, runnervm3lb7s family, one job per 4-vCPU runner, 1 job each).
 Engine: linking M v2, default weights, default changeover allowance 0.15, bucket limit 60 s, sequence limit 10 s, no solver change.
+[NOTE 2026-12-04: linking M v2 was pinned on purpose in this run, not the code default (the code default is v1, two_level.py line 203): `BRAIN_LINKING_M: v2` in .github/workflows/synth-e2e.yml line 32 at SHA dc8cd28 (`git show dc8cd28:.github/workflows/synth-e2e.yml`); the script also records `linking_m` in its output JSON.]
 Company: 1 plant, 4 lines (L1, L2 beverage; L3 sauce; L4 snack), 10 SKUs, 8 raw materials, 22 order lines over 14 days, a 24x7 calendar,
 1440 minutes per line-day, a setup matrix (20 min same family, 60 min cross family, 120 min allergen state). Written as 11 CSV files by the
 test script itself, not by the repo's generator. Four scenarios, each a different class (not compared across classes except where stated):

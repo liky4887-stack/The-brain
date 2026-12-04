@@ -116,32 +116,71 @@ def _parse_due(raw: str, table: str, row: int,
         return None
 
 
+# Tables whose emptiness is worth a note; the others are legitimately empty
+# in a round-trip of a small plant (no calendars, no setup rules, ...).
+_MUST_HAVE_ROWS = frozenset({"demands"})
+
+
 def _read_rows(path: Path, table: str,
                findings: list[Finding]) -> list[dict[str, str]]:
-    """Rows of one CSV with defaults applied; missing file -> []."""
+    """Rows of one CSV with defaults applied; missing file -> [].
+
+    Text is read as UTF-8 with a leading BOM tolerated (utf-8-sig) and
+    undecodable bytes replaced by U+FFFD, which is then REPORTED (never
+    silently accepted). A header-only file and a semicolon/tab-separated
+    file each get their own finding instead of passing silently or looking
+    like "missing columns".
+    """
     if not path.exists():
         return []
-    with open(path, newline="") as fh:
-        reader = csv.DictReader(fh)
-        if reader.fieldnames is None:
-            findings.append(Finding("error", "empty-file", table, 0,
-                                    f"{path.name} has no header row"))
-            return []
-        fname, required, optional = TABLES[table]
-        missing = [c for c in required if c not in reader.fieldnames]
-        if missing:
-            findings.append(Finding("error", "missing-column", table, 0,
-                                    f"{path.name} lacks required "
-                                    f"column(s): {', '.join(missing)}"))
-            return []
-        rows = []
-        for raw in reader:
-            row = {k: (v or "").strip() for k, v in raw.items() if k}
-            for col, default in optional.items():
-                if not row.get(col):
-                    row[col] = default
-            rows.append(row)
-        return rows
+    with open(path, newline="", encoding="utf-8-sig",
+              errors="replace") as fh:
+        text = fh.read()
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    if reader.fieldnames is None:
+        findings.append(Finding("error", "empty-file", table, 0,
+                                f"{path.name} has no header row"))
+        return []
+    fname, required, optional = TABLES[table]
+    missing = [c for c in required if c not in reader.fieldnames]
+    if missing:
+        header = text.splitlines()[0] if text.strip() else ""
+        for delim, label in ((";", "semicolon"), ("\t", "tab")):
+            cols = [c.strip() for c in header.split(delim)]
+            if delim in header and all(c in cols for c in required):
+                findings.append(Finding(
+                    "error", "wrong-delimiter", table, 0,
+                    f"{path.name} looks {label}-separated; the importer "
+                    "reads comma-separated files only (not converted: a "
+                    "decimal comma would change numbers); export it with "
+                    "commas"))
+                return []
+        findings.append(Finding("error", "missing-column", table, 0,
+                                f"{path.name} lacks required "
+                                f"column(s): {', '.join(missing)}"))
+        return []
+    rows = []
+    bad_enc = []
+    for n, raw in enumerate(reader, start=1):
+        row = {k: (v or "").strip() for k, v in raw.items() if k}
+        if any("\ufffd" in v for v in row.values()):
+            bad_enc.append(n)
+        for col, default in optional.items():
+            if not row.get(col):
+                row[col] = default
+        rows.append(row)
+    if bad_enc:
+        findings.append(Finding(
+            "warning", "invalid-encoding", table, bad_enc[0],
+            f"{path.name}: {len(bad_enc)} row(s) contain U+FFFD "
+            f"(bytes that are not valid UTF-8, first at row {bad_enc[0]}); "
+            "rows are kept as read, so names may be wrong; re-export as "
+            "UTF-8"))
+    if not rows and table in _MUST_HAVE_ROWS:
+        findings.append(Finding(
+            "info", "header-only", table, 0,
+            f"{path.name} has a header and no data rows"))
+    return rows
 
 
 UNIT_TABLES = ("demands", "buffers", "operationmaterials")
@@ -228,6 +267,7 @@ def load_csvs(directory: str | Path) -> IngestReport:
                 findings.append(Finding(
                     "error", "duplicate-key", table, 0,
                     f"duplicate {k!r}; later rows skipped"))
+                report.rows_kept -= 1   # the skipped row is not kept
             else:
                 seen.add(k)
                 out.append(r)

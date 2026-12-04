@@ -75,3 +75,6 @@ Fixing a real None path changes behaviour and, in solve paths, needs the bit-ide
   run locally: all identical. This covers the rolling path on that one synthetic company ONLY.
 - NOT verified neutral by digest: the coupled, CG, ilp and flows paths (and every other solve path). They rest on the AST check and the tests only.
   They are not to be called "neutral" as a proven fact until covered by their own bit-identical check.
+
+## Update 2026-12-04: 82 -> 68 baseline lines
+`records/store.py` and `records/frepple_map.py`: 14 suppressions removed by renaming loop variables that were reused with a different type (`r` rule then resource, `m` matrix then material; now `res` and `om`). No annotation weakened, no guard changed. Checked: AST of each file is identical to main's after mapping `res`->`r` and `om`->`m`; mypy clean; `verify/check_type_ignore.py` clean; the records/store/frepple tests pass. Remaining 68 are unchanged (solve paths in `ilp/`, `rolling/` untouched).

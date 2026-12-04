@@ -47,12 +47,12 @@ def frepple_rows(factory: Factory) -> dict[str, list[dict]]:
                 "tosetup": r.to_setup, "duration": _dur(r.duration),
                 "cost": r.cost,
             })
-    for r in factory.resources:  # type: ignore[assignment]
+    for res in factory.resources:
         tables["resource"].append({
-            "name": r.name, "location": r.location or "",  # type: ignore[attr-defined]
-            "maximum": r.maximum,  # type: ignore[attr-defined]
-            "maximum_calendar": r.maximum_calendar or "",  # type: ignore[attr-defined]
-            "setupmatrix": r.setup_matrix or "", "efficiency": r.efficiency,  # type: ignore[attr-defined]
+            "name": res.name, "location": res.location or "",
+            "maximum": res.maximum,
+            "maximum_calendar": res.maximum_calendar or "",
+            "setupmatrix": res.setup_matrix or "", "efficiency": res.efficiency,
         })
     for op in factory.operations:
         tables["operation"].append({
@@ -64,9 +64,9 @@ def frepple_rows(factory: Factory) -> dict[str, list[dict]]:
             "sizemultiple": op.size_multiple or "",
             "sizemaximum": op.size_maximum or "", "cost": op.cost,
         })
-        for m in op.materials:  # type: ignore[assignment]
+        for om in op.materials:
             tables["operationmaterial"].append({
-                "operation": op.name, "item": m.item, "quantity": m.quantity,  # type: ignore[attr-defined]
+                "operation": op.name, "item": om.item, "quantity": om.quantity,
             })
         for ld in op.loads:
             tables["operationresource"].append({
