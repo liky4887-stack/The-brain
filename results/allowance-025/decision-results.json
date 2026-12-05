@@ -1,6 +1,11 @@
 {
  "summary": {
   "verdict": "KILL (default stays 0.15). Gate G1 FAILED (5 of 19 arm-A reruns not identical); cost criteria fail on L (and COST3 on S, M); harm on L = 8 seeds.",
+  "disclosures": {
+   "lateness_threshold_posthoc": "Late was evaluated as backlog_unit_days > 1e-9, not > 0 as the spec text says. Float noise around 1e-10 is common. The 1e-9 threshold was chosen AFTER seeing the noise: POST-HOC. Verdict is unchanged under strict > 0 (S lateA 43 lateB 45, M 28/27, L 9/10): the verdict rests on gate G1, which does not depend on the lateness threshold.",
+   "g1_determinism_failed": "G1 FAILED: 5 of 19 arm-A reruns not identical (S-196, S-239, S-246, M-212, M-217). Any number near its limit is not sufficient evidence on its own. The late L seeds 307 and 309 were NOT rerun, so there is no evidence their results are stable.",
+   "g1_cause_hypothesis": "Suspected cause of the G1 mismatches is HiGHS time limits (the M bucket hit its limit). This is a HYPOTHESIS, not measured."
+  },
   "spec": "docs/ALLOWANCE-025-DECISION-SPEC.md @ 608d7cae070bb6a85515dd43ded7f5b8b000a44e",
   "product_sha": "261a7354057d62318d8959057d8998ef1086aeab",
   "harness": "feat/bench-results @ 4d967a6758a411b8ca8a087c13c801b2b5f7d693",
