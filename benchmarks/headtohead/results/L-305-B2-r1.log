@@ -1,0 +1,870 @@
+
+Starting CP-SAT solver v9.12.4544
+Parameters: random_seed: 1 max_time_in_seconds: 298.58731906799994 log_search_progress: true num_workers: 2
+
+Initial optimization model '': (model_fingerprint: 0x211361d92fd96a5f)
+#Variables: 116'781 (#bools: 357 #ints: 714 in objective)
+  - 113'925 Booleans in [0,1]
+  - 42 in [0,23135]
+  - 42 in [0,23905]
+  - 42 in [0,24289]
+  - 42 in [0,24407]
+  - 42 in [0,24744]
+  - 42 in [0,25168]
+  - 42 in [0,25372]
+  - 42 in [0,25560]
+  - 42 in [0,25763]
+  - 42 in [0,27016]
+  - 42 in [0,27226]
+  - 42 in [0,28368]
+  - 42 in [0,29066]
+  - 42 in [0,29270]
+  - 42 in [0,29854]
+  - 42 in [0,29947]
+  - 42 in [0,30311]
+  - 42 in [0,30768]
+  - 42 in [0,31781]
+  - 42 in [0,31857]
+  - 42 in [0,33183]
+  - 42 in [0,33212]
+  - 42 in [0,33656]
+  - 42 in [0,34166]
+  - 42 in [0,34177]
+  - 42 in [0,41503]
+  - 42 in [0,41596]
+  - 42 in [0,42706]
+  - 42 in [0,42953]
+  - 42 in [0,43529]
+  - 42 in [0,44146]
+  - 42 in [0,44307]
+  - 42 in [0,44506]
+  - 42 in [0,45183]
+  - 42 in [0,46096]
+  - 42 in [0,46251]
+  - 42 in [0,47211]
+  - 42 in [0,47660]
+  - 42 in [0,48004]
+  - 42 in [0,48361]
+  - 42 in [0,49206]
+  - 42 in [0,49435]
+  - 42 in [0,49617]
+  - 42 in [0,51702]
+  - 42 in [0,51990]
+  - 42 in [0,52228]
+  - 42 in [0,52892]
+  - 42 in [0,53097]
+  - 42 in [0,53127]
+  - 42 in [0,57105]
+  - 42 in [0,57255]
+  - 714 in [0,1000000000]
+#kCircuit: 42
+#kLinear2: 6'426
+#kLinearN: 840 (#enforced: 84) (#terms: 116'676)
+
+Starting presolve at 0.01s
+  2.34e-02s  0.00e+00d  [DetectDominanceRelations] 
+  2.68e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3 
+  4.80e-05s  0.00e+00d  [ExtractEncodingFromLinear] 
+  2.88e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  8.74e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'403 nodes and 569'078 arcs.
+[Symmetry] Symmetry computation done. time: 0.0449523 dtime: 0.100215
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000553735s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00257835s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.23e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.35e+00s  1.00e+00d *[Probe] #probed=68'110 #new_binary_clauses=16'360 
+  2.68e-02s  2.02e-01d  [MaxClique] 
+  2.25e-02s  0.00e+00d  [DetectDominanceRelations] 
+  2.05e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  1.03e-02s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  9.91e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+  9.11e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.55e-03s  3.70e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=563 
+  3.08e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.94e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.55e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.24e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.90e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] #blocks=90 #saved_nz=4'763 
+  5.54e-02s  2.58e-01d  [FindBigHorizontalLinearOverlap] #linears=545 
+  1.48e-03s  1.09e-05d  [MergeClauses] 
+  2.11e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  2.12e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.32e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.21e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  9.99e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'423 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0345108 dtime: 0.10127
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000706126s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00234963s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.22e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.36e+00s  1.00e+00d *[Probe] #probed=67'656 #new_binary_clauses=16'251 
+  2.69e-02s  2.02e-01d  [MaxClique] 
+  2.08e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.01e-02s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  1.09e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  9.40e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.54e-03s  3.32e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=538 
+  3.18e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.70e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.72e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.17e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.58e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] 
+  4.97e-02s  2.37e-01d  [FindBigHorizontalLinearOverlap] #linears=502 
+  1.54e-03s  1.09e-05d  [MergeClauses] 
+  2.05e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.20e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.02e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.18e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.92e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  9.51e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'423 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0327011 dtime: 0.10127
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000651697s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00215489s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.29e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.28e+00s  1.00e+00d *[Probe] #probed=67'656 #new_binary_clauses=16'251 
+  2.69e-02s  2.02e-01d  [MaxClique] 
+  2.07e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.22e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  9.82e-03s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  1.14e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.01e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.58e-03s  3.32e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=538 
+  3.46e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.63e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.98e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.17e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.57e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] 
+  4.96e-02s  2.37e-01d  [FindBigHorizontalLinearOverlap] #linears=502 
+  1.54e-03s  1.09e-05d  [MergeClauses] 
+  2.26e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.61e-03s  0.00e+00d  [ExpandObjective] #entries=1'168 #tight_variables=96 #tight_constraints=48 #expands=41 
+
+Presolve summary:
+  - 72 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 1'436'135 times.
+  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 9'150 times.
+  - rule 'TODO linear2: contains a Boolean.' was applied 4'284 times.
+  - rule 'affine: new relation' was applied 72 times.
+  - rule 'bool_or: implications' was applied 2'142 times.
+  - rule 'bool_or: removed enforcement literal' was applied 42 times.
+  - rule 'deductions: 6426 stored' was applied 1 time.
+
+Starting CP-SAT solver v9.12.4544
+Parameters: random_seed: 1 max_time_in_seconds: 298.58731906799994 log_search_progress: true num_workers: 2
+
+Initial optimization model '': (model_fingerprint: 0x211361d92fd96a5f)
+#Variables: 116'781 (#bools: 357 #ints: 714 in objective)
+  - 113'925 Booleans in [0,1]
+  - 42 in [0,23135]
+  - 42 in [0,23905]
+  - 42 in [0,24289]
+  - 42 in [0,24407]
+  - 42 in [0,24744]
+  - 42 in [0,25168]
+  - 42 in [0,25372]
+  - 42 in [0,25560]
+  - 42 in [0,25763]
+  - 42 in [0,27016]
+  - 42 in [0,27226]
+  - 42 in [0,28368]
+  - 42 in [0,29066]
+  - 42 in [0,29270]
+  - 42 in [0,29854]
+  - 42 in [0,29947]
+  - 42 in [0,30311]
+  - 42 in [0,30768]
+  - 42 in [0,31781]
+  - 42 in [0,31857]
+  - 42 in [0,33183]
+  - 42 in [0,33212]
+  - 42 in [0,33656]
+  - 42 in [0,34166]
+  - 42 in [0,34177]
+  - 42 in [0,41503]
+  - 42 in [0,41596]
+  - 42 in [0,42706]
+  - 42 in [0,42953]
+  - 42 in [0,43529]
+  - 42 in [0,44146]
+  - 42 in [0,44307]
+  - 42 in [0,44506]
+  - 42 in [0,45183]
+  - 42 in [0,46096]
+  - 42 in [0,46251]
+  - 42 in [0,47211]
+  - 42 in [0,47660]
+  - 42 in [0,48004]
+  - 42 in [0,48361]
+  - 42 in [0,49206]
+  - 42 in [0,49435]
+  - 42 in [0,49617]
+  - 42 in [0,51702]
+  - 42 in [0,51990]
+  - 42 in [0,52228]
+  - 42 in [0,52892]
+  - 42 in [0,53097]
+  - 42 in [0,53127]
+  - 42 in [0,57105]
+  - 42 in [0,57255]
+  - 714 in [0,1000000000]
+#kCircuit: 42
+#kLinear2: 6'426
+#kLinearN: 840 (#enforced: 84) (#terms: 116'676)
+
+Starting presolve at 0.01s
+  2.34e-02s  0.00e+00d  [DetectDominanceRelations] 
+  2.68e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3 
+  4.80e-05s  0.00e+00d  [ExtractEncodingFromLinear] 
+  2.88e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  8.74e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'403 nodes and 569'078 arcs.
+[Symmetry] Symmetry computation done. time: 0.0449523 dtime: 0.100215
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000553735s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00257835s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.23e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.35e+00s  1.00e+00d *[Probe] #probed=68'110 #new_binary_clauses=16'360 
+  2.68e-02s  2.02e-01d  [MaxClique] 
+  2.25e-02s  0.00e+00d  [DetectDominanceRelations] 
+  2.05e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  1.03e-02s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  9.91e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+  9.11e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.55e-03s  3.70e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=563 
+  3.08e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.94e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.55e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.24e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.90e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] #blocks=90 #saved_nz=4'763 
+  5.54e-02s  2.58e-01d  [FindBigHorizontalLinearOverlap] #linears=545 
+  1.48e-03s  1.09e-05d  [MergeClauses] 
+  2.11e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  2.12e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.32e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.21e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  9.99e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'423 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0345108 dtime: 0.10127
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000706126s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00234963s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.22e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.36e+00s  1.00e+00d *[Probe] #probed=67'656 #new_binary_clauses=16'251 
+  2.69e-02s  2.02e-01d  [MaxClique] 
+  2.08e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.01e-02s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  1.09e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  9.40e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.54e-03s  3.32e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=538 
+  3.18e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.70e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.72e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.17e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.58e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] 
+  4.97e-02s  2.37e-01d  [FindBigHorizontalLinearOverlap] #linears=502 
+  1.54e-03s  1.09e-05d  [MergeClauses] 
+  2.05e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.20e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.02e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.18e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.92e-03s  0.00e+00d  [DetectDuplicateColumns] 
+  9.51e-04s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 337'423 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0327011 dtime: 0.10127
+[SAT presolve] num removable Booleans: 0 / 113925
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.000651697s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+[SAT presolve] [0.00215489s] clauses:4326 literals:10752 vars:2541 one_side_vars:357 simple_definition:2184 singleton_clauses:0
+  1.29e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.28e+00s  1.00e+00d *[Probe] #probed=67'656 #new_binary_clauses=16'251 
+  2.69e-02s  2.02e-01d  [MaxClique] 
+  2.07e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.22e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  9.82e-03s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  1.14e-03s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.01e-03s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.58e-03s  3.32e-04d  [DetectDominatedLinearConstraints] #relevant_constraints=538 
+  3.46e-04s  0.00e+00d  [DetectDifferentVariables] 
+  2.63e-03s  3.37e-04d  [ProcessSetPPC] #relevant_constraints=4'368 #num_inclusions=2'142 
+  3.98e-04s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.17e-03s  3.03e-04d  [FindBigAtMostOneAndLinearOverlap] 
+  5.57e-02s  1.00e+00d *[FindBigVerticalLinearOverlap] 
+  4.96e-02s  2.37e-01d  [FindBigHorizontalLinearOverlap] #linears=502 
+  1.54e-03s  1.09e-05d  [MergeClauses] 
+  2.26e-02s  0.00e+00d  [DetectDominanceRelations] 
+  1.23e-01s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.61e-03s  0.00e+00d  [ExpandObjective] #entries=1'168 #tight_variables=96 #tight_constraints=48 #expands=41 
+
+Presolve summary:
+  - 72 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 1'436'135 times.
+  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 9'150 times.
+  - rule 'TODO linear2: contains a Boolean.' was applied 4'284 times.
+  - rule 'affine: new relation' was applied 72 times.
+  - rule 'bool_or: implications' was applied 2'142 times.
+  - rule 'bool_or: removed enforcement literal' was applied 42 times.
+  - rule 'dual: reduced domain' was applied 2'530 times.
+  - rule 'linear matrix: common vertical rectangle' was applied 90 times.
+  - rule 'linear2: contains a Boolean.' was applied 4'284 times.
+  - rule 'linear: always true' was applied 191 times.
+  - rule 'linear: doubleton free' was applied 12 times.
+  - rule 'linear: negative clause' was applied 2'142 times.
+  - rule 'linear: negative reified and' was applied 42 times.
+  - rule 'linear: positive clause' was applied 42 times.
+  - rule 'linear: reduced variable domains' was applied 42 times.
+  - rule 'linear: remapped using affine relations' was applied 303 times.
+  - rule 'linear: simplified rhs' was applied 4'698 times.
+  - rule 'linear: tightened into equality' was applied 75 times.
+  - rule 'linear: variable substitution 0' was applied 3 times.
+  - rule 'linear: variable substitution 1' was applied 42 times.
+  - rule 'objective: expanded via tight equality' was applied 41 times.
+  - rule 'objective: variable not used elsewhere' was applied 191 times.
+  - rule 'presolve: 191 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: detect fully reified value encoding' was applied 2'142 times.
+  - rule 'variables: detect half reified value encoding' was applied 4'284 times.
+
+Presolved optimization model '': (model_fingerprint: 0x5ec77cf573572222)
+#Variables: 116'563 (#bools: 357 #ints: 928 in objective)
+  - 113'925 Booleans in [0,1]
+  - 421 different domains in [0,1551030] with a largest complexity of 1.
+#kBoolAnd: 2'142 (#enforced: 2'142) (#literals: 6'426)
+#kBoolOr: 42 (#literals: 2'184)
+#kCircuit: 42
+#kLinear1: 4'284 (#enforced: 4'284)
+#kLinear2: 36
+#kLinearN: 502 (#terms: 103'997)
+[Symmetry] Graph for symmetry has 337'115 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0326693 dtime: 0.101122
+
+Preloading model.
+#Bound   6.26s best:inf   next:[0,3.16930891e+12] initial_domain
+#Model   6.28s var:116563/116563 constraints:7048/7048
+
+Starting search at 6.32s with 2 workers.
+1 full problem subsolver: [default_lp]
+1 first solution subsolver: [fj]
+12 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, routing_full_path_lns, routing_path_lns, routing_random_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1      40.24s best:1.95154585e+12 next:[0,1.95154585e+12] rens_pump_lns (d=2.93e-01 s=14 t=0.10 p=0.00 stall=0 h=base)
+#2      40.77s best:1.92873374e+12 next:[0,1.92873374e+12] rnd_var_lns (d=5.00e-01 s=15 t=0.10 p=0.00 stall=0 h=base) [hint]
+#3      41.46s best:1.91865291e+12 next:[0,1.91865291e+12] rnd_cst_lns (d=5.00e-01 s=16 t=0.10 p=0.00 stall=0 h=base) [hint]
+#4      41.90s best:1.88149065e+12 next:[0,1.88149065e+12] graph_var_lns (d=5.00e-01 s=17 t=0.10 p=0.00 stall=0 h=base) [hint]
+#5      42.74s best:1.88148873e+12 next:[0,1.88148873e+12] graph_arc_lns (d=5.00e-01 s=18 t=0.10 p=0.00 stall=0 h=base) [hint]
+#6      43.48s best:1.88148856e+12 next:[0,1.88148856e+12] graph_cst_lns (d=5.00e-01 s=19 t=0.10 p=0.00 stall=0 h=base) [hint]
+#7      43.98s best:1.88148584e+12 next:[0,1.88148584e+12] graph_dec_lns (d=5.00e-01 s=20 t=0.10 p=0.00 stall=0 h=base) [hint]
+#8      48.44s best:1.85259513e+12 next:[0,1.85259513e+12] ls_restart_decay(batch:1 lin{mvs:76 evals:4'852} #w_updates:0 #perturb:0)
+#9      48.45s best:1.85259513e+12 next:[0,1.85259513e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'097} gen{mvs:44 evals:618} comp{mvs:8 btracks:18} #w_updates:0 #perturb:0)
+#10     48.46s best:1.85259413e+12 next:[0,1.85259413e+12] ls_restart_decay_perturb(batch:1 lin{mvs:2 evals:511} #w_updates:0 #perturb:0)
+#11     48.47s best:1.85258613e+12 next:[0,1.85258613e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'708} gen{mvs:32 evals:414} comp{mvs:6 btracks:13} #w_updates:0 #perturb:0)
+#12     48.47s best:1.85258613e+12 next:[0,1.85258613e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:1'152} gen{mvs:6 evals:0} comp{mvs:6 btracks:0} #w_updates:0 #perturb:0)
+#13     48.78s best:1.85151512e+12 next:[0,1.85151512e+12] graph_var_lns (d=2.93e-01 s=29 t=0.10 p=0.00 stall=0 h=base)
+#14     49.13s best:1.85151421e+12 next:[0,1.85151421e+12] graph_dec_lns (d=2.93e-01 s=30 t=0.10 p=0.00 stall=0 h=base)
+#15     49.14s best:1.84269317e+12 next:[0,1.84269317e+12] ls_restart_decay(batch:1 lin{mvs:19 evals:3'071} #w_updates:0 #perturb:0)
+#16     49.38s best:1.77202219e+12 next:[0,1.77202219e+12] rnd_var_lns (d=2.93e-01 s=32 t=0.10 p=0.00 stall=0 h=base)
+#17     49.39s best:1.68808318e+12 next:[0,1.68808318e+12] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:1'205} #w_updates:0 #perturb:0)
+#18     49.40s best:1.68808018e+12 next:[0,1.68808018e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:8'455} gen{mvs:66 evals:829} comp{mvs:10 btracks:28} #w_updates:0 #perturb:0)
+#19     50.20s best:1.68799817e+12 next:[0,1.68799817e+12] graph_cst_lns (d=2.93e-01 s=36 t=0.10 p=0.00 stall=0 h=base)
+#20     50.70s best:1.68799812e+12 next:[0,1.68799812e+12] graph_var_lns (d=1.86e-01 s=37 t=0.10 p=0.00 stall=0 h=base) [hint]
+#21     51.13s best:1.6189712e+12 next:[0,1.6189712e+12] rnd_var_lns (d=4.62e-01 s=38 t=0.10 p=0.50 stall=0 h=base)
+#22     51.14s best:1.58052411e+12 next:[0,1.58052411e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:1'259} gen{mvs:20 evals:0} comp{mvs:20 btracks:0} #w_updates:0 #perturb:0)
+#23     51.78s best:1.58052403e+12 next:[0,1.58052403e+12] graph_arc_lns (d=2.93e-01 s=40 t=0.10 p=0.00 stall=0 h=base)
+#24     52.27s best:1.56389098e+12 next:[0,1.56389098e+12] graph_dec_lns (d=1.86e-01 s=41 t=0.10 p=0.00 stall=0 h=base) [hint]
+#25     52.28s best:1.53062382e+12 next:[0,1.53062382e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'952} gen{mvs:15 evals:0} comp{mvs:15 btracks:0} #w_updates:0 #perturb:0)
+#26     52.29s best:1.53061982e+12 next:[0,1.53061982e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:16'136} gen{mvs:134 evals:1'868} comp{mvs:22 btracks:56} #w_updates:1 #perturb:0)
+#Bound  52.40s best:1.53061982e+12 next:[254657,1.53061982e+12] default_lp
+#27     52.69s best:1.53061583e+12 next:[254657,1.53061583e+12] rnd_cst_lns (d=1.86e-01 s=44 t=0.10 p=0.00 stall=1 h=base)
+#28     52.70s best:1.53059683e+12 next:[254657,1.53059683e+12] ls_restart(batch:1 lin{mvs:8 evals:1'855} #w_updates:0 #perturb:0)
+#29     52.93s best:1.51754579e+12 next:[254657,1.51754579e+12] rnd_var_lns (d=3.08e-01 s=46 t=0.10 p=0.33 stall=0 h=base)
+#30     53.31s best:1.44166599e+12 next:[254657,1.44166599e+12] graph_cst_lns (d=1.86e-01 s=47 t=0.10 p=0.00 stall=0 h=base)
+#31     53.32s best:1.39359792e+12 next:[254657,1.39359792e+12] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'099} gen{mvs:21 evals:0} comp{mvs:21 btracks:0} #w_updates:0 #perturb:0)
+#32     54.80s best:1.34970993e+12 next:[254657,1.34970993e+12] graph_dec_lns (d=1.24e-01 s=52 t=0.10 p=0.00 stall=0 h=base)
+#33     54.82s best:1.19099592e+12 next:[254657,1.19099592e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'663} gen{mvs:113 evals:1'952} comp{mvs:33 btracks:40} #w_updates:2 #perturb:0)
+#34     55.02s best:1.19099592e+12 next:[254657,1.19099592e+12] graph_var_lns (d=1.79e-01 s=54 t=0.10 p=0.25 stall=1 h=base)
+#Bound  55.05s best:1.19099592e+12 next:[421711,1.19099592e+12] default_lp
+#35     55.49s best:1.19068096e+12 next:[421711,1.19068096e+12] rnd_var_lns (d=4.46e-01 s=55 t=0.10 p=0.50 stall=0 h=base)
+#36     57.04s best:1.19049299e+12 next:[421711,1.19049299e+12] rnd_cst_lns (d=1.24e-01 s=56 t=0.10 p=0.00 stall=0 h=base)
+#37     57.52s best:1.19049199e+12 next:[421711,1.19049199e+12] graph_arc_lns (d=1.86e-01 s=57 t=0.10 p=0.00 stall=0 h=base)
+#38     57.53s best:1.18888398e+12 next:[421711,1.18888398e+12] ls_restart_decay(batch:1 lin{mvs:16 evals:2'593} #w_updates:0 #perturb:0)
+#39     59.11s best:1.16847498e+12 next:[421711,1.16847498e+12] graph_cst_lns (d=1.24e-01 s=60 t=0.10 p=0.00 stall=0 h=base)
+#40     59.12s best:1.08858498e+12 next:[421711,1.08858498e+12] ls_restart_perturb(batch:1 lin{mvs:13 evals:627} #w_updates:0 #perturb:0)
+  - rule 'deductions: 6426 stored' was applied 1 time.
+  - rule 'dual: reduced domain' was applied 2'530 times.
+  - rule 'linear matrix: common vertical rectangle' was applied 90 times.
+  - rule 'linear2: contains a Boolean.' was applied 4'284 times.
+  - rule 'linear: always true' was applied 191 times.
+  - rule 'linear: doubleton free' was applied 12 times.
+  - rule 'linear: negative clause' was applied 2'142 times.
+  - rule 'linear: negative reified and' was applied 42 times.
+  - rule 'linear: positive clause' was applied 42 times.
+  - rule 'linear: reduced variable domains' was applied 42 times.
+  - rule 'linear: remapped using affine relations' was applied 303 times.
+  - rule 'linear: simplified rhs' was applied 4'698 times.
+  - rule 'linear: tightened into equality' was applied 75 times.
+  - rule 'linear: variable substitution 0' was applied 3 times.
+  - rule 'linear: variable substitution 1' was applied 42 times.
+  - rule 'objective: expanded via tight equality' was applied 41 times.
+  - rule 'objective: variable not used elsewhere' was applied 191 times.
+  - rule 'presolve: 191 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: detect fully reified value encoding' was applied 2'142 times.
+  - rule 'variables: detect half reified value encoding' was applied 4'284 times.
+
+Presolved optimization model '': (model_fingerprint: 0x5ec77cf573572222)
+#Variables: 116'563 (#bools: 357 #ints: 928 in objective)
+  - 113'925 Booleans in [0,1]
+  - 421 different domains in [0,1551030] with a largest complexity of 1.
+#kBoolAnd: 2'142 (#enforced: 2'142) (#literals: 6'426)
+#kBoolOr: 42 (#literals: 2'184)
+#kCircuit: 42
+#kLinear1: 4'284 (#enforced: 4'284)
+#kLinear2: 36
+#kLinearN: 502 (#terms: 103'997)
+[Symmetry] Graph for symmetry has 337'115 nodes and 564'029 arcs.
+[Symmetry] Symmetry computation done. time: 0.0326693 dtime: 0.101122
+
+Preloading model.
+#Bound   6.26s best:inf   next:[0,3.16930891e+12] initial_domain
+#Model   6.28s var:116563/116563 constraints:7048/7048
+
+Starting search at 6.32s with 2 workers.
+1 full problem subsolver: [default_lp]
+1 first solution subsolver: [fj]
+12 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, routing_full_path_lns, routing_path_lns, routing_random_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1      40.24s best:1.95154585e+12 next:[0,1.95154585e+12] rens_pump_lns (d=2.93e-01 s=14 t=0.10 p=0.00 stall=0 h=base)
+#2      40.77s best:1.92873374e+12 next:[0,1.92873374e+12] rnd_var_lns (d=5.00e-01 s=15 t=0.10 p=0.00 stall=0 h=base) [hint]
+#3      41.46s best:1.91865291e+12 next:[0,1.91865291e+12] rnd_cst_lns (d=5.00e-01 s=16 t=0.10 p=0.00 stall=0 h=base) [hint]
+#4      41.90s best:1.88149065e+12 next:[0,1.88149065e+12] graph_var_lns (d=5.00e-01 s=17 t=0.10 p=0.00 stall=0 h=base) [hint]
+#5      42.74s best:1.88148873e+12 next:[0,1.88148873e+12] graph_arc_lns (d=5.00e-01 s=18 t=0.10 p=0.00 stall=0 h=base) [hint]
+#6      43.48s best:1.88148856e+12 next:[0,1.88148856e+12] graph_cst_lns (d=5.00e-01 s=19 t=0.10 p=0.00 stall=0 h=base) [hint]
+#7      43.98s best:1.88148584e+12 next:[0,1.88148584e+12] graph_dec_lns (d=5.00e-01 s=20 t=0.10 p=0.00 stall=0 h=base) [hint]
+#8      48.44s best:1.85259513e+12 next:[0,1.85259513e+12] ls_restart_decay(batch:1 lin{mvs:76 evals:4'852} #w_updates:0 #perturb:0)
+#9      48.45s best:1.85259513e+12 next:[0,1.85259513e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'097} gen{mvs:44 evals:618} comp{mvs:8 btracks:18} #w_updates:0 #perturb:0)
+#10     48.46s best:1.85259413e+12 next:[0,1.85259413e+12] ls_restart_decay_perturb(batch:1 lin{mvs:2 evals:511} #w_updates:0 #perturb:0)
+#11     48.47s best:1.85258613e+12 next:[0,1.85258613e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'708} gen{mvs:32 evals:414} comp{mvs:6 btracks:13} #w_updates:0 #perturb:0)
+#12     48.47s best:1.85258613e+12 next:[0,1.85258613e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:1'152} gen{mvs:6 evals:0} comp{mvs:6 btracks:0} #w_updates:0 #perturb:0)
+#13     48.78s best:1.85151512e+12 next:[0,1.85151512e+12] graph_var_lns (d=2.93e-01 s=29 t=0.10 p=0.00 stall=0 h=base)
+#14     49.13s best:1.85151421e+12 next:[0,1.85151421e+12] graph_dec_lns (d=2.93e-01 s=30 t=0.10 p=0.00 stall=0 h=base)
+#15     49.14s best:1.84269317e+12 next:[0,1.84269317e+12] ls_restart_decay(batch:1 lin{mvs:19 evals:3'071} #w_updates:0 #perturb:0)
+#16     49.38s best:1.77202219e+12 next:[0,1.77202219e+12] rnd_var_lns (d=2.93e-01 s=32 t=0.10 p=0.00 stall=0 h=base)
+#17     49.39s best:1.68808318e+12 next:[0,1.68808318e+12] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:1'205} #w_updates:0 #perturb:0)
+#18     49.40s best:1.68808018e+12 next:[0,1.68808018e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:8'455} gen{mvs:66 evals:829} comp{mvs:10 btracks:28} #w_updates:0 #perturb:0)
+#19     50.20s best:1.68799817e+12 next:[0,1.68799817e+12] graph_cst_lns (d=2.93e-01 s=36 t=0.10 p=0.00 stall=0 h=base)
+#20     50.70s best:1.68799812e+12 next:[0,1.68799812e+12] graph_var_lns (d=1.86e-01 s=37 t=0.10 p=0.00 stall=0 h=base) [hint]
+#21     51.13s best:1.6189712e+12 next:[0,1.6189712e+12] rnd_var_lns (d=4.62e-01 s=38 t=0.10 p=0.50 stall=0 h=base)
+#22     51.14s best:1.58052411e+12 next:[0,1.58052411e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:1'259} gen{mvs:20 evals:0} comp{mvs:20 btracks:0} #w_updates:0 #perturb:0)
+#23     51.78s best:1.58052403e+12 next:[0,1.58052403e+12] graph_arc_lns (d=2.93e-01 s=40 t=0.10 p=0.00 stall=0 h=base)
+#24     52.27s best:1.56389098e+12 next:[0,1.56389098e+12] graph_dec_lns (d=1.86e-01 s=41 t=0.10 p=0.00 stall=0 h=base) [hint]
+#25     52.28s best:1.53062382e+12 next:[0,1.53062382e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'952} gen{mvs:15 evals:0} comp{mvs:15 btracks:0} #w_updates:0 #perturb:0)
+#26     52.29s best:1.53061982e+12 next:[0,1.53061982e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:16'136} gen{mvs:134 evals:1'868} comp{mvs:22 btracks:56} #w_updates:1 #perturb:0)
+#Bound  52.40s best:1.53061982e+12 next:[254657,1.53061982e+12] default_lp
+#27     52.69s best:1.53061583e+12 next:[254657,1.53061583e+12] rnd_cst_lns (d=1.86e-01 s=44 t=0.10 p=0.00 stall=1 h=base)
+#28     52.70s best:1.53059683e+12 next:[254657,1.53059683e+12] ls_restart(batch:1 lin{mvs:8 evals:1'855} #w_updates:0 #perturb:0)
+#29     52.93s best:1.51754579e+12 next:[254657,1.51754579e+12] rnd_var_lns (d=3.08e-01 s=46 t=0.10 p=0.33 stall=0 h=base)
+#30     53.31s best:1.44166599e+12 next:[254657,1.44166599e+12] graph_cst_lns (d=1.86e-01 s=47 t=0.10 p=0.00 stall=0 h=base)
+#31     53.32s best:1.39359792e+12 next:[254657,1.39359792e+12] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'099} gen{mvs:21 evals:0} comp{mvs:21 btracks:0} #w_updates:0 #perturb:0)
+#32     54.80s best:1.34970993e+12 next:[254657,1.34970993e+12] graph_dec_lns (d=1.24e-01 s=52 t=0.10 p=0.00 stall=0 h=base)
+#33     54.82s best:1.19099592e+12 next:[254657,1.19099592e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'663} gen{mvs:113 evals:1'952} comp{mvs:33 btracks:40} #w_updates:2 #perturb:0)
+#34     55.02s best:1.19099592e+12 next:[254657,1.19099592e+12] graph_var_lns (d=1.79e-01 s=54 t=0.10 p=0.25 stall=1 h=base)
+#Bound  55.05s best:1.19099592e+12 next:[421711,1.19099592e+12] default_lp
+#35     55.49s best:1.19068096e+12 next:[421711,1.19068096e+12] rnd_var_lns (d=4.46e-01 s=55 t=0.10 p=0.50 stall=0 h=base)
+#36     57.04s best:1.19049299e+12 next:[421711,1.19049299e+12] rnd_cst_lns (d=1.24e-01 s=56 t=0.10 p=0.00 stall=0 h=base)
+#37     57.52s best:1.19049199e+12 next:[421711,1.19049199e+12] graph_arc_lns (d=1.86e-01 s=57 t=0.10 p=0.00 stall=0 h=base)
+#38     57.53s best:1.18888398e+12 next:[421711,1.18888398e+12] ls_restart_decay(batch:1 lin{mvs:16 evals:2'593} #w_updates:0 #perturb:0)
+#39     59.11s best:1.16847498e+12 next:[421711,1.16847498e+12] graph_cst_lns (d=1.24e-01 s=60 t=0.10 p=0.00 stall=0 h=base)
+#41     59.43s best:1.088584e+12 next:[421711,1.088584e+12] graph_var_lns (d=2.52e-01 s=62 t=0.10 p=0.40 stall=0 h=base)
+#42     60.84s best:1.08858289e+12 next:[421711,1.08858289e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:3'547} gen{mvs:21 evals:105} comp{mvs:13 btracks:4} #w_updates:0 #perturb:0)
+#43     61.20s best:1.08858288e+12 next:[421711,1.08858288e+12] graph_dec_lns (d=8.55e-02 s=65 t=0.10 p=0.00 stall=0 h=base) [hint]
+#44     61.58s best:1.0707799e+12 next:[421711,1.0707799e+12] rnd_var_lns (d=3.17e-01 s=67 t=0.10 p=0.40 stall=0 h=base)
+#45     61.59s best:1.05384489e+12 next:[421711,1.05384489e+12] ls_restart_decay(batch:1 lin{mvs:11 evals:2'376} #w_updates:0 #perturb:0)
+#46     62.11s best:1.05384469e+12 next:[421711,1.05384469e+12] graph_var_lns (d=1.83e-01 s=69 t=0.10 p=0.33 stall=0 h=base)
+#47     84.33s best:1.05383969e+12 next:[421711,1.05383969e+12] ls_restart_perturb(batch:1 lin{mvs:12 evals:2'387} #w_updates:0 #perturb:0)
+#48    106.13s best:1.04912569e+12 next:[421711,1.04912569e+12] graph_dec_lns (d=6.07e-02 s=73 t=0.10 p=0.00 stall=0 h=base)
+#49    106.14s best:1.03969769e+12 next:[421711,1.03969769e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'303} gen{mvs:15 evals:2} comp{mvs:5 btracks:5} #w_updates:0 #perturb:0)
+#50    107.19s best:1.03968869e+12 next:[421711,1.03968869e+12] rnd_var_lns (d=2.30e-01 s=77 t=0.10 p=0.33 stall=0 h=base) [hint]
+#51    107.20s best:1.03967969e+12 next:[421711,1.03967969e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'770} gen{mvs:10 evals:104} comp{mvs:4 btracks:3} #w_updates:0 #perturb:0)
+#52    107.76s best:1.03967969e+12 next:[421711,1.03967969e+12] graph_arc_lns (d=8.55e-02 s=80 t=0.10 p=0.00 stall=1 h=base) [hint]
+#53    108.23s best:1.02979169e+12 next:[421711,1.02979169e+12] rnd_var_lns (d=3.11e-01 s=82 t=0.10 p=0.43 stall=0 h=base)
+#54    108.26s best:1.02609669e+12 next:[421711,1.02609669e+12] ls_restart_decay(batch:1 lin{mvs:3 evals:997} #w_updates:0 #perturb:0)
+#55    108.62s best:1.00599054e+12 next:[421711,1.00599054e+12] graph_var_lns (d=1.80e-01 s=85 t=0.10 p=0.38 stall=1 h=base)
+#56    110.24s best:1.00598254e+12 next:[421711,1.00598254e+12] ls_restart(batch:1 lin{mvs:6 evals:1'395} #w_updates:0 #perturb:0)
+#57    110.69s best:1.00597955e+12 next:[421711,1.00597955e+12] graph_var_lns (d=1.37e-01 s=91 t=0.10 p=0.33 stall=0 h=base)
+#58    111.04s best:1.00597955e+12 next:[421711,1.00597955e+12] graph_arc_lns (d=6.07e-02 s=92 t=0.10 p=0.00 stall=0 h=base)
+#59    111.05s best:1.00597955e+12 next:[421711,1.00597955e+12] ls_restart_decay_perturb(batch:1 lin{mvs:3 evals:926} #w_updates:0 #perturb:0)
+#60    111.26s best:1.00370255e+12 next:[421711,1.00370255e+12] rnd_cst_lns (d=8.55e-02 s=94 t=0.10 p=0.00 stall=0 h=base) [hint]
+#61    113.34s best:9.98669547e+11 next:[421711,9.98669547e+11] ls_restart(batch:1 lin{mvs:5 evals:1'316} #w_updates:0 #perturb:0)
+#62    113.35s best:9.98666547e+11 next:[421711,9.98666547e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:5'155} gen{mvs:47 evals:620} comp{mvs:9 btracks:19} #w_updates:0 #perturb:0)
+#63    113.75s best:9.98665649e+11 next:[421711,9.98665649e+11] rnd_cst_lns (d=1.20e-01 s=99 t=0.10 p=0.20 stall=0 h=base)
+#64    114.08s best:9.84799698e+11 next:[421711,9.84799698e+11] rnd_var_lns (d=3.15e-01 s=100 t=0.10 p=0.44 stall=1 h=base)
+#65    114.09s best:9.73487696e+11 next:[421711,9.73487696e+11] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:2'212} #w_updates:0 #perturb:0)
+#66    114.29s best:9.70644696e+11 next:[421711,9.70644696e+11] graph_arc_lns (d=4.41e-02 s=102 t=0.10 p=0.00 stall=0 h=base) [hint]
+#67    114.30s best:9.70642696e+11 next:[421711,9.70642696e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:4'768} gen{mvs:31 evals:317} comp{mvs:9 btracks:11} #w_updates:0 #perturb:0)
+#68    114.46s best:9.70640696e+11 next:[421711,9.70640696e+11] ls_restart_perturb(batch:1 lin{mvs:5 evals:995} #w_updates:1 #perturb:0)
+#69    114.75s best:9.7002879e+11 next:[421711,9.7002879e+11] graph_arc_lns (d=5.97e-02 s=106 t=0.10 p=0.14 stall=0 h=base)
+#70    114.90s best:9.6967579e+11 next:[421711,9.6967579e+11] rnd_var_lns (d=2.42e-01 s=107 t=0.10 p=0.40 stall=0 h=base) [hint]
+#71    115.13s best:9.69675788e+11 next:[421711,9.69675788e+11] graph_var_lns (d=1.36e-01 s=108 t=0.10 p=0.36 stall=1 h=base)
+#72    115.14s best:9.64111785e+11 next:[421711,9.64111785e+11] ls_restart_perturb(batch:1 lin{mvs:10 evals:1'890} #w_updates:0 #perturb:0)
+#73    115.37s best:9.64080785e+11 next:[421711,9.64080785e+11] rnd_cst_lns (d=8.74e-02 s=110 t=0.10 p=0.17 stall=0 h=base) [hint]
+#74    115.38s best:9.64018784e+11 next:[421711,9.64018784e+11] ls_restart_perturb(batch:1 lin{mvs:5 evals:1'334} #w_updates:0 #perturb:0)
+#75    116.35s best:9.57800788e+11 next:[421711,9.57800788e+11] rnd_var_lns (d=3.12e-01 s=113 t=0.10 p=0.45 stall=0 h=base)
+#76    116.36s best:9.52586786e+11 next:[421711,9.52586786e+11] ls_restart_perturb(batch:1 lin{mvs:7 evals:1'468} #w_updates:0 #perturb:0)
+#77    116.57s best:9.52586786e+11 next:[421711,9.52586786e+11] graph_arc_lns (d=4.47e-02 s=115 t=0.10 p=0.12 stall=0 h=base)
+#78    117.55s best:9.5258479e+11 next:[421711,9.5258479e+11] rnd_cst_lns (d=1.18e-01 s=117 t=0.10 p=0.29 stall=0 h=base)
+#79    118.57s best:9.5257779e+11 next:[421711,9.5257779e+11] ls_restart_perturb(batch:1 lin{mvs:6 evals:1'396} #w_updates:0 #perturb:0)
+#80    119.19s best:9.5251179e+11 next:[421711,9.5251179e+11] rnd_var_lns (d=2.44e-01 s=122 t=0.10 p=0.42 stall=0 h=base) [hint]
+#81    119.20s best:9.5251179e+11 next:[421711,9.5251179e+11] ls_restart_decay(batch:1 lin{mvs:3 evals:882} #w_updates:0 #perturb:0)
+#82    119.21s best:9.5250779e+11 next:[421711,9.5250779e+11] ls_restart_decay_perturb(batch:1 lin{mvs:7 evals:1'502} #w_updates:1 #perturb:0)
+#83    119.53s best:9.52505735e+11 next:[421711,9.52505735e+11] rnd_cst_lns (d=8.87e-02 s=125 t=0.10 p=0.25 stall=0 h=base)
+#84    119.95s best:9.2721175e+11 next:[421711,9.2721175e+11] rnd_var_lns (d=3.09e-01 s=126 t=0.10 p=0.46 stall=0 h=base)
+#85    119.96s best:8.9682275e+11 next:[421711,8.9682275e+11] ls_restart(batch:1 lin{mvs:10 evals:1'836} #w_updates:0 #perturb:0)
+#86    122.40s best:8.76756809e+11 next:[421711,8.76756809e+11] graph_arc_lns (d=4.53e-02 s=130 t=0.10 p=0.20 stall=1 h=base)
+#87    122.41s best:8.76202809e+11 next:[421711,8.76202809e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:895} gen{mvs:5 evals:0} comp{mvs:5 btracks:0} #w_updates:0 #perturb:0)
+#88    122.69s best:8.7555381e+11 next:[421711,8.7555381e+11] graph_var_lns (d=1.37e-01 s=132 t=0.10 p=0.38 stall=1 h=base)
+#89    122.70s best:8.7512281e+11 next:[421711,8.7512281e+11] ls_restart_perturb(batch:1 lin{mvs:3 evals:987} #w_updates:0 #perturb:0)
+#90    123.10s best:8.7285081e+11 next:[421711,8.7285081e+11] rnd_cst_lns (d=6.74e-02 s=134 t=0.10 p=0.22 stall=0 h=base)
+#91    123.11s best:8.6603481e+11 next:[421711,8.6603481e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:2'584} gen{mvs:23 evals:1} comp{mvs:9 btracks:7} #w_updates:0 #perturb:0)
+#92    123.12s best:8.6603181e+11 next:[421711,8.6603181e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'440} gen{mvs:54 evals:626} comp{mvs:8 btracks:23} #w_updates:0 #perturb:0)
+#93    123.35s best:8.66030805e+11 next:[421711,8.66030805e+11] rnd_var_lns (d=2.46e-01 s=137 t=0.10 p=0.43 stall=0 h=base) [hint]
+#94    123.85s best:8.6509781e+11 next:[421711,8.6509781e+11] graph_arc_lns (d=3.51e-02 s=139 t=0.10 p=0.18 stall=0 h=base)
+#95    123.86s best:8.6509581e+11 next:[421711,8.6509581e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:4'404} gen{mvs:31 evals:2'408} comp{mvs:15 btracks:8} #w_updates:0 #perturb:0)
+#96    125.13s best:8.6509481e+11 next:[421711,8.6509481e+11] rnd_cst_lns (d=5.18e-02 s=144 t=0.10 p=0.20 stall=0 h=base) [hint]
+#97    125.59s best:8.65092817e+11 next:[421711,8.65092817e+11] rnd_var_lns (d=3.07e-01 s=145 t=0.10 p=0.47 stall=0 h=base)
+#98    126.13s best:8.65085816e+11 next:[421711,8.65085816e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:9'533} gen{mvs:119 evals:1'461} comp{mvs:33 btracks:43} #w_updates:1 #perturb:0)
+#40     59.12s best:1.08858498e+12 next:[421711,1.08858498e+12] ls_restart_perturb(batch:1 lin{mvs:13 evals:627} #w_updates:0 #perturb:0)
+#41     59.43s best:1.088584e+12 next:[421711,1.088584e+12] graph_var_lns (d=2.52e-01 s=62 t=0.10 p=0.40 stall=0 h=base)
+#42     60.84s best:1.08858289e+12 next:[421711,1.08858289e+12] ls_restart_compound(batch:1 lin{mvs:0 evals:3'547} gen{mvs:21 evals:105} comp{mvs:13 btracks:4} #w_updates:0 #perturb:0)
+#43     61.20s best:1.08858288e+12 next:[421711,1.08858288e+12] graph_dec_lns (d=8.55e-02 s=65 t=0.10 p=0.00 stall=0 h=base) [hint]
+#44     61.58s best:1.0707799e+12 next:[421711,1.0707799e+12] rnd_var_lns (d=3.17e-01 s=67 t=0.10 p=0.40 stall=0 h=base)
+#45     61.59s best:1.05384489e+12 next:[421711,1.05384489e+12] ls_restart_decay(batch:1 lin{mvs:11 evals:2'376} #w_updates:0 #perturb:0)
+#46     62.11s best:1.05384469e+12 next:[421711,1.05384469e+12] graph_var_lns (d=1.83e-01 s=69 t=0.10 p=0.33 stall=0 h=base)
+#47     84.33s best:1.05383969e+12 next:[421711,1.05383969e+12] ls_restart_perturb(batch:1 lin{mvs:12 evals:2'387} #w_updates:0 #perturb:0)
+#48    106.13s best:1.04912569e+12 next:[421711,1.04912569e+12] graph_dec_lns (d=6.07e-02 s=73 t=0.10 p=0.00 stall=0 h=base)
+#49    106.14s best:1.03969769e+12 next:[421711,1.03969769e+12] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'303} gen{mvs:15 evals:2} comp{mvs:5 btracks:5} #w_updates:0 #perturb:0)
+#50    107.19s best:1.03968869e+12 next:[421711,1.03968869e+12] rnd_var_lns (d=2.30e-01 s=77 t=0.10 p=0.33 stall=0 h=base) [hint]
+#51    107.20s best:1.03967969e+12 next:[421711,1.03967969e+12] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:1'770} gen{mvs:10 evals:104} comp{mvs:4 btracks:3} #w_updates:0 #perturb:0)
+#52    107.76s best:1.03967969e+12 next:[421711,1.03967969e+12] graph_arc_lns (d=8.55e-02 s=80 t=0.10 p=0.00 stall=1 h=base) [hint]
+#53    108.23s best:1.02979169e+12 next:[421711,1.02979169e+12] rnd_var_lns (d=3.11e-01 s=82 t=0.10 p=0.43 stall=0 h=base)
+#54    108.26s best:1.02609669e+12 next:[421711,1.02609669e+12] ls_restart_decay(batch:1 lin{mvs:3 evals:997} #w_updates:0 #perturb:0)
+#55    108.62s best:1.00599054e+12 next:[421711,1.00599054e+12] graph_var_lns (d=1.80e-01 s=85 t=0.10 p=0.38 stall=1 h=base)
+#56    110.24s best:1.00598254e+12 next:[421711,1.00598254e+12] ls_restart(batch:1 lin{mvs:6 evals:1'395} #w_updates:0 #perturb:0)
+#57    110.69s best:1.00597955e+12 next:[421711,1.00597955e+12] graph_var_lns (d=1.37e-01 s=91 t=0.10 p=0.33 stall=0 h=base)
+#58    111.04s best:1.00597955e+12 next:[421711,1.00597955e+12] graph_arc_lns (d=6.07e-02 s=92 t=0.10 p=0.00 stall=0 h=base)
+#59    111.05s best:1.00597955e+12 next:[421711,1.00597955e+12] ls_restart_decay_perturb(batch:1 lin{mvs:3 evals:926} #w_updates:0 #perturb:0)
+#60    111.26s best:1.00370255e+12 next:[421711,1.00370255e+12] rnd_cst_lns (d=8.55e-02 s=94 t=0.10 p=0.00 stall=0 h=base) [hint]
+#61    113.34s best:9.98669547e+11 next:[421711,9.98669547e+11] ls_restart(batch:1 lin{mvs:5 evals:1'316} #w_updates:0 #perturb:0)
+#62    113.35s best:9.98666547e+11 next:[421711,9.98666547e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:5'155} gen{mvs:47 evals:620} comp{mvs:9 btracks:19} #w_updates:0 #perturb:0)
+#63    113.75s best:9.98665649e+11 next:[421711,9.98665649e+11] rnd_cst_lns (d=1.20e-01 s=99 t=0.10 p=0.20 stall=0 h=base)
+#64    114.08s best:9.84799698e+11 next:[421711,9.84799698e+11] rnd_var_lns (d=3.15e-01 s=100 t=0.10 p=0.44 stall=1 h=base)
+#65    114.09s best:9.73487696e+11 next:[421711,9.73487696e+11] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:2'212} #w_updates:0 #perturb:0)
+#66    114.29s best:9.70644696e+11 next:[421711,9.70644696e+11] graph_arc_lns (d=4.41e-02 s=102 t=0.10 p=0.00 stall=0 h=base) [hint]
+#67    114.30s best:9.70642696e+11 next:[421711,9.70642696e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:4'768} gen{mvs:31 evals:317} comp{mvs:9 btracks:11} #w_updates:0 #perturb:0)
+#68    114.46s best:9.70640696e+11 next:[421711,9.70640696e+11] ls_restart_perturb(batch:1 lin{mvs:5 evals:995} #w_updates:1 #perturb:0)
+#69    114.75s best:9.7002879e+11 next:[421711,9.7002879e+11] graph_arc_lns (d=5.97e-02 s=106 t=0.10 p=0.14 stall=0 h=base)
+#70    114.90s best:9.6967579e+11 next:[421711,9.6967579e+11] rnd_var_lns (d=2.42e-01 s=107 t=0.10 p=0.40 stall=0 h=base) [hint]
+#71    115.13s best:9.69675788e+11 next:[421711,9.69675788e+11] graph_var_lns (d=1.36e-01 s=108 t=0.10 p=0.36 stall=1 h=base)
+#72    115.14s best:9.64111785e+11 next:[421711,9.64111785e+11] ls_restart_perturb(batch:1 lin{mvs:10 evals:1'890} #w_updates:0 #perturb:0)
+#73    115.37s best:9.64080785e+11 next:[421711,9.64080785e+11] rnd_cst_lns (d=8.74e-02 s=110 t=0.10 p=0.17 stall=0 h=base) [hint]
+#74    115.38s best:9.64018784e+11 next:[421711,9.64018784e+11] ls_restart_perturb(batch:1 lin{mvs:5 evals:1'334} #w_updates:0 #perturb:0)
+#75    116.35s best:9.57800788e+11 next:[421711,9.57800788e+11] rnd_var_lns (d=3.12e-01 s=113 t=0.10 p=0.45 stall=0 h=base)
+#76    116.36s best:9.52586786e+11 next:[421711,9.52586786e+11] ls_restart_perturb(batch:1 lin{mvs:7 evals:1'468} #w_updates:0 #perturb:0)
+#77    116.57s best:9.52586786e+11 next:[421711,9.52586786e+11] graph_arc_lns (d=4.47e-02 s=115 t=0.10 p=0.12 stall=0 h=base)
+#78    117.55s best:9.5258479e+11 next:[421711,9.5258479e+11] rnd_cst_lns (d=1.18e-01 s=117 t=0.10 p=0.29 stall=0 h=base)
+#79    118.57s best:9.5257779e+11 next:[421711,9.5257779e+11] ls_restart_perturb(batch:1 lin{mvs:6 evals:1'396} #w_updates:0 #perturb:0)
+#80    119.19s best:9.5251179e+11 next:[421711,9.5251179e+11] rnd_var_lns (d=2.44e-01 s=122 t=0.10 p=0.42 stall=0 h=base) [hint]
+#81    119.20s best:9.5251179e+11 next:[421711,9.5251179e+11] ls_restart_decay(batch:1 lin{mvs:3 evals:882} #w_updates:0 #perturb:0)
+#82    119.21s best:9.5250779e+11 next:[421711,9.5250779e+11] ls_restart_decay_perturb(batch:1 lin{mvs:7 evals:1'502} #w_updates:1 #perturb:0)
+#83    119.53s best:9.52505735e+11 next:[421711,9.52505735e+11] rnd_cst_lns (d=8.87e-02 s=125 t=0.10 p=0.25 stall=0 h=base)
+#84    119.95s best:9.2721175e+11 next:[421711,9.2721175e+11] rnd_var_lns (d=3.09e-01 s=126 t=0.10 p=0.46 stall=0 h=base)
+#85    119.96s best:8.9682275e+11 next:[421711,8.9682275e+11] ls_restart(batch:1 lin{mvs:10 evals:1'836} #w_updates:0 #perturb:0)
+#86    122.40s best:8.76756809e+11 next:[421711,8.76756809e+11] graph_arc_lns (d=4.53e-02 s=130 t=0.10 p=0.20 stall=1 h=base)
+#87    122.41s best:8.76202809e+11 next:[421711,8.76202809e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:895} gen{mvs:5 evals:0} comp{mvs:5 btracks:0} #w_updates:0 #perturb:0)
+#88    122.69s best:8.7555381e+11 next:[421711,8.7555381e+11] graph_var_lns (d=1.37e-01 s=132 t=0.10 p=0.38 stall=1 h=base)
+#89    122.70s best:8.7512281e+11 next:[421711,8.7512281e+11] ls_restart_perturb(batch:1 lin{mvs:3 evals:987} #w_updates:0 #perturb:0)
+#90    123.10s best:8.7285081e+11 next:[421711,8.7285081e+11] rnd_cst_lns (d=6.74e-02 s=134 t=0.10 p=0.22 stall=0 h=base)
+#91    123.11s best:8.6603481e+11 next:[421711,8.6603481e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:2'584} gen{mvs:23 evals:1} comp{mvs:9 btracks:7} #w_updates:0 #perturb:0)
+#92    123.12s best:8.6603181e+11 next:[421711,8.6603181e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'440} gen{mvs:54 evals:626} comp{mvs:8 btracks:23} #w_updates:0 #perturb:0)
+#93    123.35s best:8.66030805e+11 next:[421711,8.66030805e+11] rnd_var_lns (d=2.46e-01 s=137 t=0.10 p=0.43 stall=0 h=base) [hint]
+#94    123.85s best:8.6509781e+11 next:[421711,8.6509781e+11] graph_arc_lns (d=3.51e-02 s=139 t=0.10 p=0.18 stall=0 h=base)
+#95    123.86s best:8.6509581e+11 next:[421711,8.6509581e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:4'404} gen{mvs:31 evals:2'408} comp{mvs:15 btracks:8} #w_updates:0 #perturb:0)
+#96    125.13s best:8.6509481e+11 next:[421711,8.6509481e+11] rnd_cst_lns (d=5.18e-02 s=144 t=0.10 p=0.20 stall=0 h=base) [hint]
+#97    125.59s best:8.65092817e+11 next:[421711,8.65092817e+11] rnd_var_lns (d=3.07e-01 s=145 t=0.10 p=0.47 stall=0 h=base)
+#99    126.42s best:8.64501818e+11 next:[421711,8.64501818e+11] graph_arc_lns (d=2.75e-02 s=148 t=0.10 p=0.17 stall=0 h=base)
+#100   126.78s best:8.64501799e+11 next:[421711,8.64501799e+11] graph_var_lns (d=1.69e-01 s=149 t=0.10 p=0.44 stall=2 h=base)
+#101   126.79s best:8.64497799e+11 next:[421711,8.64497799e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:3'690} gen{mvs:34 evals:416} comp{mvs:8 btracks:13} #w_updates:0 #perturb:0)
+#102   127.00s best:8.64493799e+11 next:[421711,8.64493799e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:10'242} gen{mvs:89 evals:1'156} comp{mvs:15 btracks:37} #w_updates:0 #perturb:0)
+#103   127.30s best:8.64093811e+11 next:[421711,8.64093811e+11] graph_arc_lns (d=2.17e-02 s=154 t=0.10 p=0.15 stall=0 h=base)
+#104   127.63s best:8.63535811e+11 next:[421711,8.63535811e+11] rnd_cst_lns (d=8.53e-02 s=155 t=0.10 p=0.33 stall=1 h=base)
+#105   127.64s best:8.62419804e+11 next:[421711,8.62419804e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'526} gen{mvs:17 evals:2} comp{mvs:7 btracks:5} #w_updates:0 #perturb:0)
+#106   127.87s best:8.59356815e+11 next:[421711,8.59356815e+11] rnd_var_lns (d=2.47e-01 s=157 t=0.10 p=0.44 stall=0 h=base)
+#107   128.09s best:8.59356811e+11 next:[421711,8.59356811e+11] graph_var_lns (d=1.37e-01 s=158 t=0.10 p=0.41 stall=0 h=base)
+#108   128.60s best:8.57868811e+11 next:[421711,8.57868811e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'887} gen{mvs:10 evals:104} comp{mvs:4 btracks:3} #w_updates:0 #perturb:0)
+#109   128.61s best:8.57864811e+11 next:[421711,8.57864811e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:9'701} gen{mvs:107 evals:1'783} comp{mvs:11 btracks:48} #w_updates:0 #perturb:0)
+#110   129.09s best:8.57794812e+11 next:[421711,8.57794812e+11] rnd_var_lns (d=3.06e-01 s=163 t=0.10 p=0.47 stall=0 h=base)
+#111   129.41s best:8.57791811e+11 next:[421711,8.57791811e+11] rnd_cst_lns (d=6.73e-02 s=164 t=0.10 p=0.31 stall=0 h=base)
+#112   129.69s best:8.57791807e+11 next:[421711,8.57791807e+11] graph_var_lns (d=1.68e-01 s=165 t=0.10 p=0.44 stall=0 h=base)
+#113   129.70s best:8.57499802e+11 next:[421711,8.57499802e+11] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:2'068} #w_updates:0 #perturb:0)
+#114   129.81s best:8.574998e+11 next:[421711,8.574998e+11] graph_arc_lns (d=2.16e-02 s=167 t=0.10 p=0.20 stall=1 h=base) [hint]
+#115   130.83s best:8.57064802e+11 next:[421711,8.57064802e+11] graph_arc_lns (d=2.68e-02 s=170 t=0.10 p=0.25 stall=0 h=base)
+#116   132.29s best:8.57062802e+11 next:[421711,8.57062802e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'466} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#117   135.33s best:8.57062801e+11 next:[421711,8.57062801e+11] rnd_cst_lns (d=5.35e-02 s=174 t=0.10 p=0.29 stall=0 h=base) [hint]
+#118   135.92s best:8.57060801e+11 next:[421711,8.57060801e+11] rnd_var_lns (d=2.49e-01 s=176 t=0.10 p=0.44 stall=0 h=base) [hint]
+#119   135.94s best:8.57058801e+11 next:[421711,8.57058801e+11] ls_restart_decay(batch:1 lin{mvs:4 evals:1'133} #w_updates:0 #perturb:0)
+#120   135.94s best:8.57057801e+11 next:[421711,8.57057801e+11] ls_restart_decay_perturb(batch:1 lin{mvs:4 evals:1'088} #w_updates:1 #perturb:0)
+#121   136.22s best:8.56170804e+11 next:[421711,8.56170804e+11] graph_arc_lns (d=2.17e-02 s=179 t=0.10 p=0.24 stall=0 h=base)
+#122   136.95s best:8.37320881e+11 next:[421711,8.37320881e+11] rnd_var_lns (d=3.04e-01 s=181 t=0.10 p=0.47 stall=0 h=base)
+#123   136.96s best:8.07124873e+11 next:[421711,8.07124873e+11] ls_restart_decay(batch:1 lin{mvs:12 evals:2'225} #w_updates:0 #perturb:0)
+#124   136.97s best:8.07120873e+11 next:[421711,8.07120873e+11] ls_restart(batch:1 lin{mvs:22 evals:4'982} #w_updates:9 #perturb:0)
+#125   138.09s best:8.07116932e+11 next:[421711,8.07116932e+11] graph_var_lns (d=1.38e-01 s=187 t=0.10 p=0.43 stall=2 h=base)
+#126   138.11s best:8.07116932e+11 next:[421711,8.07116932e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:897} gen{mvs:6 evals:103} comp{mvs:2 btracks:2} #w_updates:0 #perturb:0)
+#127   139.21s best:8.07111911e+11 next:[421711,8.07111911e+11] rnd_var_lns (d=2.50e-01 s=191 t=0.10 p=0.45 stall=0 h=base) [hint]
+#128   139.22s best:8.06676911e+11 next:[421711,8.06676911e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'753} gen{mvs:25 evals:312} comp{mvs:9 btracks:8} #w_updates:0 #perturb:0)
+#129   139.23s best:8.06674911e+11 next:[421711,8.06674911e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:2'389} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#130   139.39s best:8.00893917e+11 next:[421711,8.00893917e+11] graph_arc_lns (d=2.63e-02 s=194 t=0.10 p=0.30 stall=2 h=base) [hint]
+#131   139.78s best:7.94769915e+11 next:[421711,7.94769915e+11] rnd_var_lns (d=3.03e-01 s=195 t=0.10 p=0.48 stall=0 h=base)
+#132   139.79s best:7.92012915e+11 next:[421711,7.92012915e+11] ls_restart_decay(batch:1 lin{mvs:4 evals:1'237} #w_updates:0 #perturb:0)
+#133   140.09s best:7.79955918e+11 next:[421711,7.79955918e+11] graph_var_lns (d=1.14e-01 s=197 t=0.10 p=0.41 stall=0 h=base)
+#134   140.36s best:7.79144922e+11 next:[421711,7.79144922e+11] graph_arc_lns (d=3.19e-02 s=198 t=0.10 p=0.33 stall=0 h=base)
+#135   140.38s best:7.77999918e+11 next:[421711,7.77999918e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:3'036} gen{mvs:24 evals:2} comp{mvs:8 btracks:8} #w_updates:0 #perturb:0)
+#136   140.84s best:7.77995918e+11 next:[421711,7.77995918e+11] ls_restart(batch:1 lin{mvs:7 evals:1'474} #w_updates:1 #perturb:0)
+#137   140.86s best:7.77995918e+11 next:[421711,7.77995918e+11] ls_restart_decay(batch:1 lin{mvs:2 evals:722} #w_updates:0 #perturb:0)
+#138   141.22s best:7.7799493e+11 next:[421711,7.7799493e+11] graph_var_lns (d=9.47e-02 s=203 t=0.10 p=0.39 stall=0 h=base)
+#139   141.53s best:7.7799393e+11 next:[421711,7.7799393e+11] ls_restart(batch:1 lin{mvs:10 evals:1'196} #w_updates:7 #perturb:0)
+#Bound 141.55s best:7.7799393e+11 next:[525613,7.7799393e+11] default_lp
+#140   142.31s best:7.77993928e+11 next:[525613,7.77993928e+11] graph_arc_lns (d=3.18e-02 s=208 t=0.10 p=0.35 stall=1 h=base) [hint]
+#141   142.32s best:7.77993926e+11 next:[525613,7.77993926e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:1'338} gen{mvs:7 evals:104} comp{mvs:3 btracks:2} #w_updates:0 #perturb:0)
+#142   144.05s best:7.72739929e+11 next:[525613,7.72739929e+11] rnd_var_lns (d=3.02e-01 s=211 t=0.10 p=0.48 stall=1 h=base) [hint]
+#143   144.50s best:7.72733979e+11 next:[525613,7.72733979e+11] ls_restart_decay(batch:1 lin{mvs:46 evals:4'503} #w_updates:21 #perturb:0)
+#144   145.05s best:7.72727979e+11 next:[525613,7.72727979e+11] ls_restart_perturb(batch:1 lin{mvs:17 evals:1'794} #w_updates:10 #perturb:0)
+#Bound 145.18s best:7.72727979e+11 next:[577505,7.72727979e+11] default_lp
+#145   145.37s best:7.72727979e+11 next:[577505,7.72727979e+11] graph_var_lns (d=7.89e-02 s=216 t=0.10 p=0.38 stall=0 h=base) [hint]
+#146   145.61s best:7.72725979e+11 next:[577505,7.72725979e+11] rnd_var_lns (d=2.52e-01 s=218 t=0.10 p=0.46 stall=0 h=base)
+#147   145.62s best:7.72717979e+11 next:[577505,7.72717979e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'036} gen{mvs:56 evals:311} comp{mvs:14 btracks:21} #w_updates:0 #perturb:0)
+#148   146.87s best:7.72714979e+11 next:[577505,7.72714979e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:5'285} gen{mvs:39 evals:526} comp{mvs:11 btracks:14} #w_updates:0 #perturb:0)
+#149   147.13s best:7.6797398e+11 next:[577505,7.6797398e+11] rnd_var_lns (d=3.01e-01 s=225 t=0.10 p=0.48 stall=0 h=base)
+#150   147.33s best:7.66780979e+11 next:[577505,7.66780979e+11] ls_restart(batch:1 lin{mvs:4 evals:1'233} #w_updates:0 #perturb:0)
+#151   147.47s best:7.66780929e+11 next:[577505,7.66780929e+11] graph_var_lns (d=7.87e-02 s=228 t=0.10 p=0.38 stall=1 h=base)
+#152   147.48s best:7.66780929e+11 next:[577505,7.66780929e+11] ls_restart(batch:1 lin{mvs:3 evals:979} #w_updates:0 #perturb:0)
+#153   148.08s best:7.64762006e+11 next:[577505,7.64762006e+11] rnd_var_lns (d=3.59e-01 s=231 t=0.10 p=0.50 stall=0 h=base)
+#98    126.13s best:8.65085816e+11 next:[421711,8.65085816e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:9'533} gen{mvs:119 evals:1'461} comp{mvs:33 btracks:43} #w_updates:1 #perturb:0)
+#99    126.42s best:8.64501818e+11 next:[421711,8.64501818e+11] graph_arc_lns (d=2.75e-02 s=148 t=0.10 p=0.17 stall=0 h=base)
+#100   126.78s best:8.64501799e+11 next:[421711,8.64501799e+11] graph_var_lns (d=1.69e-01 s=149 t=0.10 p=0.44 stall=2 h=base)
+#101   126.79s best:8.64497799e+11 next:[421711,8.64497799e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:3'690} gen{mvs:34 evals:416} comp{mvs:8 btracks:13} #w_updates:0 #perturb:0)
+#102   127.00s best:8.64493799e+11 next:[421711,8.64493799e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:10'242} gen{mvs:89 evals:1'156} comp{mvs:15 btracks:37} #w_updates:0 #perturb:0)
+#103   127.30s best:8.64093811e+11 next:[421711,8.64093811e+11] graph_arc_lns (d=2.17e-02 s=154 t=0.10 p=0.15 stall=0 h=base)
+#104   127.63s best:8.63535811e+11 next:[421711,8.63535811e+11] rnd_cst_lns (d=8.53e-02 s=155 t=0.10 p=0.33 stall=1 h=base)
+#105   127.64s best:8.62419804e+11 next:[421711,8.62419804e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'526} gen{mvs:17 evals:2} comp{mvs:7 btracks:5} #w_updates:0 #perturb:0)
+#106   127.87s best:8.59356815e+11 next:[421711,8.59356815e+11] rnd_var_lns (d=2.47e-01 s=157 t=0.10 p=0.44 stall=0 h=base)
+#107   128.09s best:8.59356811e+11 next:[421711,8.59356811e+11] graph_var_lns (d=1.37e-01 s=158 t=0.10 p=0.41 stall=0 h=base)
+#108   128.60s best:8.57868811e+11 next:[421711,8.57868811e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'887} gen{mvs:10 evals:104} comp{mvs:4 btracks:3} #w_updates:0 #perturb:0)
+#109   128.61s best:8.57864811e+11 next:[421711,8.57864811e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:9'701} gen{mvs:107 evals:1'783} comp{mvs:11 btracks:48} #w_updates:0 #perturb:0)
+#110   129.09s best:8.57794812e+11 next:[421711,8.57794812e+11] rnd_var_lns (d=3.06e-01 s=163 t=0.10 p=0.47 stall=0 h=base)
+#111   129.41s best:8.57791811e+11 next:[421711,8.57791811e+11] rnd_cst_lns (d=6.73e-02 s=164 t=0.10 p=0.31 stall=0 h=base)
+#112   129.69s best:8.57791807e+11 next:[421711,8.57791807e+11] graph_var_lns (d=1.68e-01 s=165 t=0.10 p=0.44 stall=0 h=base)
+#113   129.70s best:8.57499802e+11 next:[421711,8.57499802e+11] ls_restart_decay_perturb(batch:1 lin{mvs:11 evals:2'068} #w_updates:0 #perturb:0)
+#114   129.81s best:8.574998e+11 next:[421711,8.574998e+11] graph_arc_lns (d=2.16e-02 s=167 t=0.10 p=0.20 stall=1 h=base) [hint]
+#115   130.83s best:8.57064802e+11 next:[421711,8.57064802e+11] graph_arc_lns (d=2.68e-02 s=170 t=0.10 p=0.25 stall=0 h=base)
+#116   132.29s best:8.57062802e+11 next:[421711,8.57062802e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:2'466} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#117   135.33s best:8.57062801e+11 next:[421711,8.57062801e+11] rnd_cst_lns (d=5.35e-02 s=174 t=0.10 p=0.29 stall=0 h=base) [hint]
+#118   135.92s best:8.57060801e+11 next:[421711,8.57060801e+11] rnd_var_lns (d=2.49e-01 s=176 t=0.10 p=0.44 stall=0 h=base) [hint]
+#119   135.94s best:8.57058801e+11 next:[421711,8.57058801e+11] ls_restart_decay(batch:1 lin{mvs:4 evals:1'133} #w_updates:0 #perturb:0)
+#120   135.94s best:8.57057801e+11 next:[421711,8.57057801e+11] ls_restart_decay_perturb(batch:1 lin{mvs:4 evals:1'088} #w_updates:1 #perturb:0)
+#121   136.22s best:8.56170804e+11 next:[421711,8.56170804e+11] graph_arc_lns (d=2.17e-02 s=179 t=0.10 p=0.24 stall=0 h=base)
+#122   136.95s best:8.37320881e+11 next:[421711,8.37320881e+11] rnd_var_lns (d=3.04e-01 s=181 t=0.10 p=0.47 stall=0 h=base)
+#123   136.96s best:8.07124873e+11 next:[421711,8.07124873e+11] ls_restart_decay(batch:1 lin{mvs:12 evals:2'225} #w_updates:0 #perturb:0)
+#124   136.97s best:8.07120873e+11 next:[421711,8.07120873e+11] ls_restart(batch:1 lin{mvs:22 evals:4'982} #w_updates:9 #perturb:0)
+#125   138.09s best:8.07116932e+11 next:[421711,8.07116932e+11] graph_var_lns (d=1.38e-01 s=187 t=0.10 p=0.43 stall=2 h=base)
+#126   138.11s best:8.07116932e+11 next:[421711,8.07116932e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:897} gen{mvs:6 evals:103} comp{mvs:2 btracks:2} #w_updates:0 #perturb:0)
+#127   139.21s best:8.07111911e+11 next:[421711,8.07111911e+11] rnd_var_lns (d=2.50e-01 s=191 t=0.10 p=0.45 stall=0 h=base) [hint]
+#128   139.22s best:8.06676911e+11 next:[421711,8.06676911e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'753} gen{mvs:25 evals:312} comp{mvs:9 btracks:8} #w_updates:0 #perturb:0)
+#129   139.23s best:8.06674911e+11 next:[421711,8.06674911e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:2'389} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#130   139.39s best:8.00893917e+11 next:[421711,8.00893917e+11] graph_arc_lns (d=2.63e-02 s=194 t=0.10 p=0.30 stall=2 h=base) [hint]
+#131   139.78s best:7.94769915e+11 next:[421711,7.94769915e+11] rnd_var_lns (d=3.03e-01 s=195 t=0.10 p=0.48 stall=0 h=base)
+#132   139.79s best:7.92012915e+11 next:[421711,7.92012915e+11] ls_restart_decay(batch:1 lin{mvs:4 evals:1'237} #w_updates:0 #perturb:0)
+#133   140.09s best:7.79955918e+11 next:[421711,7.79955918e+11] graph_var_lns (d=1.14e-01 s=197 t=0.10 p=0.41 stall=0 h=base)
+#134   140.36s best:7.79144922e+11 next:[421711,7.79144922e+11] graph_arc_lns (d=3.19e-02 s=198 t=0.10 p=0.33 stall=0 h=base)
+#135   140.38s best:7.77999918e+11 next:[421711,7.77999918e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:3'036} gen{mvs:24 evals:2} comp{mvs:8 btracks:8} #w_updates:0 #perturb:0)
+#136   140.84s best:7.77995918e+11 next:[421711,7.77995918e+11] ls_restart(batch:1 lin{mvs:7 evals:1'474} #w_updates:1 #perturb:0)
+#137   140.86s best:7.77995918e+11 next:[421711,7.77995918e+11] ls_restart_decay(batch:1 lin{mvs:2 evals:722} #w_updates:0 #perturb:0)
+#138   141.22s best:7.7799493e+11 next:[421711,7.7799493e+11] graph_var_lns (d=9.47e-02 s=203 t=0.10 p=0.39 stall=0 h=base)
+#139   141.53s best:7.7799393e+11 next:[421711,7.7799393e+11] ls_restart(batch:1 lin{mvs:10 evals:1'196} #w_updates:7 #perturb:0)
+#Bound 141.55s best:7.7799393e+11 next:[525613,7.7799393e+11] default_lp
+#140   142.31s best:7.77993928e+11 next:[525613,7.77993928e+11] graph_arc_lns (d=3.18e-02 s=208 t=0.10 p=0.35 stall=1 h=base) [hint]
+#141   142.32s best:7.77993926e+11 next:[525613,7.77993926e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:1'338} gen{mvs:7 evals:104} comp{mvs:3 btracks:2} #w_updates:0 #perturb:0)
+#142   144.05s best:7.72739929e+11 next:[525613,7.72739929e+11] rnd_var_lns (d=3.02e-01 s=211 t=0.10 p=0.48 stall=1 h=base) [hint]
+#143   144.50s best:7.72733979e+11 next:[525613,7.72733979e+11] ls_restart_decay(batch:1 lin{mvs:46 evals:4'503} #w_updates:21 #perturb:0)
+#144   145.05s best:7.72727979e+11 next:[525613,7.72727979e+11] ls_restart_perturb(batch:1 lin{mvs:17 evals:1'794} #w_updates:10 #perturb:0)
+#Bound 145.18s best:7.72727979e+11 next:[577505,7.72727979e+11] default_lp
+#145   145.37s best:7.72727979e+11 next:[577505,7.72727979e+11] graph_var_lns (d=7.89e-02 s=216 t=0.10 p=0.38 stall=0 h=base) [hint]
+#146   145.61s best:7.72725979e+11 next:[577505,7.72725979e+11] rnd_var_lns (d=2.52e-01 s=218 t=0.10 p=0.46 stall=0 h=base)
+#147   145.62s best:7.72717979e+11 next:[577505,7.72717979e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:6'036} gen{mvs:56 evals:311} comp{mvs:14 btracks:21} #w_updates:0 #perturb:0)
+#148   146.87s best:7.72714979e+11 next:[577505,7.72714979e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:5'285} gen{mvs:39 evals:526} comp{mvs:11 btracks:14} #w_updates:0 #perturb:0)
+#149   147.13s best:7.6797398e+11 next:[577505,7.6797398e+11] rnd_var_lns (d=3.01e-01 s=225 t=0.10 p=0.48 stall=0 h=base)
+#150   147.33s best:7.66780979e+11 next:[577505,7.66780979e+11] ls_restart(batch:1 lin{mvs:4 evals:1'233} #w_updates:0 #perturb:0)
+#151   147.47s best:7.66780929e+11 next:[577505,7.66780929e+11] graph_var_lns (d=7.87e-02 s=228 t=0.10 p=0.38 stall=1 h=base)
+#152   147.48s best:7.66780929e+11 next:[577505,7.66780929e+11] ls_restart(batch:1 lin{mvs:3 evals:979} #w_updates:0 #perturb:0)
+#154   148.35s best:7.63923011e+11 next:[577505,7.63923011e+11] graph_arc_lns (d=3.80e-02 s=232 t=0.10 p=0.38 stall=2 h=base)
+#155   148.36s best:7.63923011e+11 next:[577505,7.63923011e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:3'293} gen{mvs:18 evals:104} comp{mvs:8 btracks:5} #w_updates:0 #perturb:0)
+#156   148.81s best:7.63919011e+11 next:[577505,7.63919011e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'622} gen{mvs:24 evals:211} comp{mvs:12 btracks:6} #w_updates:0 #perturb:0)
+#157   149.10s best:7.62941017e+11 next:[577505,7.62941017e+11] graph_var_lns (d=1.11e-01 s=236 t=0.10 p=0.43 stall=1 h=base)
+#158   149.41s best:7.5155204e+11 next:[577505,7.5155204e+11] graph_arc_lns (d=3.20e-02 s=238 t=0.10 p=0.37 stall=0 h=base)
+#159   149.91s best:7.5155004e+11 next:[577505,7.5155004e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:11'194} gen{mvs:72 evals:521} comp{mvs:16 btracks:28} #w_updates:0 #perturb:0)
+#160   150.35s best:7.49133075e+11 next:[577505,7.49133075e+11] rnd_var_lns (d=3.02e-01 s=242 t=0.10 p=0.48 stall=0 h=base)
+#161   150.73s best:7.43806074e+11 next:[577505,7.43806074e+11] graph_var_lns (d=9.38e-02 s=243 t=0.10 p=0.41 stall=0 h=base) [hint]
+#162   150.74s best:7.35689064e+11 next:[577505,7.35689064e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:2'554} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#163   153.14s best:7.35499108e+11 next:[577505,7.35499108e+11] rnd_cst_lns (d=6.69e-02 s=249 t=0.10 p=0.33 stall=0 h=base)
+#164   153.15s best:7.35499102e+11 next:[577505,7.35499102e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:3'017} gen{mvs:27 evals:104} comp{mvs:5 btracks:11} #w_updates:0 #perturb:0)
+#165   153.36s best:7.3549905e+11 next:[577505,7.3549905e+11] graph_arc_lns (d=3.19e-02 s=251 t=0.10 p=0.38 stall=1 h=base)
+#166   154.18s best:7.35111051e+11 next:[577505,7.35111051e+11] graph_var_lns (d=7.95e-02 s=253 t=0.10 p=0.40 stall=0 h=base)
+#167   154.19s best:7.35111051e+11 next:[577505,7.35111051e+11] ls_restart_perturb(batch:1 lin{mvs:4 evals:1'077} #w_updates:0 #perturb:0)
+#168   154.47s best:7.35111049e+11 next:[577505,7.35111049e+11] rnd_var_lns (d=2.55e-01 s=255 t=0.10 p=0.46 stall=0 h=base)
+#169   154.76s best:7.35032045e+11 next:[577505,7.35032045e+11] graph_arc_lns (d=3.76e-02 s=257 t=0.10 p=0.40 stall=0 h=base)
+#170   154.96s best:7.35032044e+11 next:[577505,7.35032044e+11] rnd_cst_lns (d=5.38e-02 s=258 t=0.10 p=0.31 stall=0 h=base) [hint]
+#171   154.97s best:7.31132044e+11 next:[577505,7.31132044e+11] ls_restart(batch:1 lin{mvs:5 evals:1'477} #w_updates:0 #perturb:0)
+#172   155.61s best:7.31126044e+11 next:[577505,7.31126044e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:16'200} gen{mvs:145 evals:2'259} comp{mvs:17 btracks:64} #w_updates:1 #perturb:0)
+#173   156.17s best:7.31120044e+11 next:[577505,7.31120044e+11] ls_restart(batch:1 lin{mvs:9 evals:1'728} #w_updates:2 #perturb:0)
+#174   156.40s best:7.31120043e+11 next:[577505,7.31120043e+11] graph_arc_lns (d=3.20e-02 s=266 t=0.10 p=0.39 stall=0 h=base) [hint]
+#175   157.01s best:7.27576057e+11 next:[577505,7.27576057e+11] graph_var_lns (d=7.93e-02 s=267 t=0.10 p=0.41 stall=1 h=base)
+#176   157.27s best:7.27576053e+11 next:[577505,7.27576053e+11] rnd_var_lns (d=2.54e-01 s=268 t=0.10 p=0.47 stall=1 h=base) [hint]
+#177   157.28s best:7.27573053e+11 next:[577505,7.27573053e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:5'890} gen{mvs:43 evals:415} comp{mvs:11 btracks:16} #w_updates:0 #perturb:0)
+#178   158.22s best:7.27573053e+11 next:[577505,7.27573053e+11] graph_arc_lns (d=3.75e-02 s=272 t=0.10 p=0.41 stall=0 h=base) [hint]
+#179   158.23s best:7.27573053e+11 next:[577505,7.27573053e+11] ls_restart_decay_perturb(batch:1 lin{mvs:3 evals:925} #w_updates:0 #perturb:0)
+#180   158.48s best:7.27049053e+11 next:[577505,7.27049053e+11] rnd_var_lns (d=2.99e-01 s=274 t=0.10 p=0.48 stall=0 h=base)
+#181   159.22s best:7.27049049e+11 next:[577505,7.27049049e+11] rnd_cst_lns (d=5.41e-02 s=276 t=0.10 p=0.33 stall=1 h=base) [hint]
+#182   159.23s best:7.26001049e+11 next:[577505,7.26001049e+11] ls_restart(batch:1 lin{mvs:4 evals:1'229} #w_updates:0 #perturb:0)
+#183   159.24s best:7.25985299e+11 next:[577505,7.25985299e+11] ls_restart_decay(batch:1 lin{mvs:78 evals:11'620} gen{mvs:27 evals:3'595} #w_updates:28 #perturb:0)
+#184   159.56s best:7.16086414e+11 next:[577505,7.16086414e+11] graph_arc_lns (d=3.20e-02 s=279 t=0.10 p=0.39 stall=0 h=base)
+#185   159.94s best:7.12908449e+11 next:[577505,7.12908449e+11] rnd_var_lns (d=3.51e-01 s=280 t=0.10 p=0.50 stall=0 h=base)
+#186   159.95s best:7.08320435e+11 next:[577505,7.08320435e+11] ls_restart_decay_perturb(batch:1 lin{mvs:7 evals:1'791} #w_updates:0 #perturb:0)
+#187   163.45s best:7.08319435e+11 next:[577505,7.08319435e+11] graph_arc_lns (d=2.74e-02 s=291 t=0.10 p=0.38 stall=0 h=base)
+#188   163.71s best:7.08319435e+11 next:[577505,7.08319435e+11] rnd_var_lns (d=2.99e-01 s=293 t=0.10 p=0.48 stall=0 h=base)
+#189   163.72s best:7.08315435e+11 next:[577505,7.08315435e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:9'303} gen{mvs:99 evals:1'474} comp{mvs:19 btracks:40} #w_updates:0 #perturb:0)
+#190   164.00s best:7.08315435e+11 next:[577505,7.08315435e+11] graph_var_lns (d=6.76e-02 s=295 t=0.10 p=0.40 stall=2 h=base)
+#191   165.13s best:7.08312434e+11 next:[577505,7.08312434e+11] rnd_var_lns (d=3.50e-01 s=299 t=0.10 p=0.50 stall=0 h=base)
+#192   165.14s best:7.08305433e+11 next:[577505,7.08305433e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:1'883} gen{mvs:10 evals:1} comp{mvs:10 btracks:0} #w_updates:0 #perturb:0)
+#193   165.77s best:2.02067879e+11 next:[577505,2.02067879e+11] routing_path_lns (d=2.30e-03 s=302 t=0.10 p=0.00 stall=0 h=routing)
+#194   165.93s best:2.02067879e+11 next:[577505,2.02067879e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'543} gen{mvs:13 evals:103} comp{mvs:7 btracks:3} #w_updates:0 #perturb:0)
+#195   166.75s best:2.02067879e+11 next:[577505,2.02067879e+11] graph_arc_lns (d=3.18e-02 s=310 t=0.10 p=0.41 stall=2 h=base)
+#196   167.38s best:2.02050879e+11 next:[577505,2.02050879e+11] rnd_cst_lns (d=4.42e-02 s=313 t=0.10 p=0.35 stall=4 h=base)
+#197   168.17s best:2.02033879e+11 next:[577505,2.02033879e+11] rnd_var_lns (d=3.00e-01 s=315 t=0.10 p=0.49 stall=0 h=base)
+#198   168.18s best:2.02016879e+11 next:[577505,2.02016879e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:784} gen{mvs:3 evals:2} comp{mvs:3 btracks:0} #w_updates:0 #perturb:0)
+#199   168.71s best:1.96266889e+11 next:[577505,1.96266889e+11] routing_path_lns (d=1.88e-03 s=317 t=0.10 p=0.00 stall=0 h=routing)
+#200   168.89s best:1.96261889e+11 next:[577505,1.96261889e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:9'686} gen{mvs:89 evals:1'252} comp{mvs:17 btracks:36} #w_updates:0 #perturb:0)
+#201   169.52s best:1.96261886e+11 next:[577505,1.96261886e+11] rnd_var_lns (d=3.49e-01 s=321 t=0.10 p=0.50 stall=0 h=base)
+#202   169.53s best:1.96261886e+11 next:[577505,1.96261886e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:2'086} gen{mvs:13 evals:6} comp{mvs:5 btracks:4} #w_updates:0 #perturb:0)
+#203   169.73s best:1.96261883e+11 next:[577505,1.96261883e+11] graph_arc_lns (d=3.17e-02 s=323 t=0.10 p=0.41 stall=1 h=base) [hint]
+#204   169.94s best:1.96261883e+11 next:[577505,1.96261883e+11] ls_restart_decay_perturb(batch:1 lin{mvs:4 evals:1'163} #w_updates:0 #perturb:0)
+#205   171.79s best:1.96261883e+11 next:[577505,1.96261883e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:12'077} gen{mvs:159 evals:2'597} comp{mvs:23 btracks:68} #w_updates:2 #perturb:0)
+#206   171.91s best:1.96261883e+11 next:[577505,1.96261883e+11] graph_arc_lns (d=3.67e-02 s=329 t=0.10 p=0.42 stall=0 h=base) [hint]
+#207   172.10s best:1.9626188e+11 next:[577505,1.9626188e+11] rnd_cst_lns (d=7.57e-02 s=330 t=0.10 p=0.42 stall=2 h=base) [hint]
+#208   172.53s best:1.95569935e+11 next:[577505,1.95569935e+11] graph_arc_lns (d=4.23e-02 s=333 t=0.10 p=0.44 stall=0 h=base)
+#209   173.02s best:1.82351021e+11 next:[577505,1.82351021e+11] routing_path_lns (d=1.54e-03 s=334 t=0.10 p=0.00 stall=0 h=routing)
+#153   148.08s best:7.64762006e+11 next:[577505,7.64762006e+11] rnd_var_lns (d=3.59e-01 s=231 t=0.10 p=0.50 stall=0 h=base)
+#154   148.35s best:7.63923011e+11 next:[577505,7.63923011e+11] graph_arc_lns (d=3.80e-02 s=232 t=0.10 p=0.38 stall=2 h=base)
+#155   148.36s best:7.63923011e+11 next:[577505,7.63923011e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:3'293} gen{mvs:18 evals:104} comp{mvs:8 btracks:5} #w_updates:0 #perturb:0)
+#156   148.81s best:7.63919011e+11 next:[577505,7.63919011e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:3'622} gen{mvs:24 evals:211} comp{mvs:12 btracks:6} #w_updates:0 #perturb:0)
+#157   149.10s best:7.62941017e+11 next:[577505,7.62941017e+11] graph_var_lns (d=1.11e-01 s=236 t=0.10 p=0.43 stall=1 h=base)
+#158   149.41s best:7.5155204e+11 next:[577505,7.5155204e+11] graph_arc_lns (d=3.20e-02 s=238 t=0.10 p=0.37 stall=0 h=base)
+#159   149.91s best:7.5155004e+11 next:[577505,7.5155004e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:11'194} gen{mvs:72 evals:521} comp{mvs:16 btracks:28} #w_updates:0 #perturb:0)
+#160   150.35s best:7.49133075e+11 next:[577505,7.49133075e+11] rnd_var_lns (d=3.02e-01 s=242 t=0.10 p=0.48 stall=0 h=base)
+#161   150.73s best:7.43806074e+11 next:[577505,7.43806074e+11] graph_var_lns (d=9.38e-02 s=243 t=0.10 p=0.41 stall=0 h=base) [hint]
+#162   150.74s best:7.35689064e+11 next:[577505,7.35689064e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:2'554} gen{mvs:12 evals:1} comp{mvs:12 btracks:0} #w_updates:0 #perturb:0)
+#163   153.14s best:7.35499108e+11 next:[577505,7.35499108e+11] rnd_cst_lns (d=6.69e-02 s=249 t=0.10 p=0.33 stall=0 h=base)
+#164   153.15s best:7.35499102e+11 next:[577505,7.35499102e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:3'017} gen{mvs:27 evals:104} comp{mvs:5 btracks:11} #w_updates:0 #perturb:0)
+#165   153.36s best:7.3549905e+11 next:[577505,7.3549905e+11] graph_arc_lns (d=3.19e-02 s=251 t=0.10 p=0.38 stall=1 h=base)
+#166   154.18s best:7.35111051e+11 next:[577505,7.35111051e+11] graph_var_lns (d=7.95e-02 s=253 t=0.10 p=0.40 stall=0 h=base)
+#167   154.19s best:7.35111051e+11 next:[577505,7.35111051e+11] ls_restart_perturb(batch:1 lin{mvs:4 evals:1'077} #w_updates:0 #perturb:0)
+#168   154.47s best:7.35111049e+11 next:[577505,7.35111049e+11] rnd_var_lns (d=2.55e-01 s=255 t=0.10 p=0.46 stall=0 h=base)
+#169   154.76s best:7.35032045e+11 next:[577505,7.35032045e+11] graph_arc_lns (d=3.76e-02 s=257 t=0.10 p=0.40 stall=0 h=base)
+#170   154.96s best:7.35032044e+11 next:[577505,7.35032044e+11] rnd_cst_lns (d=5.38e-02 s=258 t=0.10 p=0.31 stall=0 h=base) [hint]
+#171   154.97s best:7.31132044e+11 next:[577505,7.31132044e+11] ls_restart(batch:1 lin{mvs:5 evals:1'477} #w_updates:0 #perturb:0)
+#172   155.61s best:7.31126044e+11 next:[577505,7.31126044e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:16'200} gen{mvs:145 evals:2'259} comp{mvs:17 btracks:64} #w_updates:1 #perturb:0)
+#173   156.17s best:7.31120044e+11 next:[577505,7.31120044e+11] ls_restart(batch:1 lin{mvs:9 evals:1'728} #w_updates:2 #perturb:0)
+#174   156.40s best:7.31120043e+11 next:[577505,7.31120043e+11] graph_arc_lns (d=3.20e-02 s=266 t=0.10 p=0.39 stall=0 h=base) [hint]
+#175   157.01s best:7.27576057e+11 next:[577505,7.27576057e+11] graph_var_lns (d=7.93e-02 s=267 t=0.10 p=0.41 stall=1 h=base)
+#176   157.27s best:7.27576053e+11 next:[577505,7.27576053e+11] rnd_var_lns (d=2.54e-01 s=268 t=0.10 p=0.47 stall=1 h=base) [hint]
+#177   157.28s best:7.27573053e+11 next:[577505,7.27573053e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:5'890} gen{mvs:43 evals:415} comp{mvs:11 btracks:16} #w_updates:0 #perturb:0)
+#178   158.22s best:7.27573053e+11 next:[577505,7.27573053e+11] graph_arc_lns (d=3.75e-02 s=272 t=0.10 p=0.41 stall=0 h=base) [hint]
+#179   158.23s best:7.27573053e+11 next:[577505,7.27573053e+11] ls_restart_decay_perturb(batch:1 lin{mvs:3 evals:925} #w_updates:0 #perturb:0)
+#180   158.48s best:7.27049053e+11 next:[577505,7.27049053e+11] rnd_var_lns (d=2.99e-01 s=274 t=0.10 p=0.48 stall=0 h=base)
+#181   159.22s best:7.27049049e+11 next:[577505,7.27049049e+11] rnd_cst_lns (d=5.41e-02 s=276 t=0.10 p=0.33 stall=1 h=base) [hint]
+#182   159.23s best:7.26001049e+11 next:[577505,7.26001049e+11] ls_restart(batch:1 lin{mvs:4 evals:1'229} #w_updates:0 #perturb:0)
+#183   159.24s best:7.25985299e+11 next:[577505,7.25985299e+11] ls_restart_decay(batch:1 lin{mvs:78 evals:11'620} gen{mvs:27 evals:3'595} #w_updates:28 #perturb:0)
+#184   159.56s best:7.16086414e+11 next:[577505,7.16086414e+11] graph_arc_lns (d=3.20e-02 s=279 t=0.10 p=0.39 stall=0 h=base)
+#185   159.94s best:7.12908449e+11 next:[577505,7.12908449e+11] rnd_var_lns (d=3.51e-01 s=280 t=0.10 p=0.50 stall=0 h=base)
+#186   159.95s best:7.08320435e+11 next:[577505,7.08320435e+11] ls_restart_decay_perturb(batch:1 lin{mvs:7 evals:1'791} #w_updates:0 #perturb:0)
+#187   163.45s best:7.08319435e+11 next:[577505,7.08319435e+11] graph_arc_lns (d=2.74e-02 s=291 t=0.10 p=0.38 stall=0 h=base)
+#188   163.71s best:7.08319435e+11 next:[577505,7.08319435e+11] rnd_var_lns (d=2.99e-01 s=293 t=0.10 p=0.48 stall=0 h=base)
+#189   163.72s best:7.08315435e+11 next:[577505,7.08315435e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:9'303} gen{mvs:99 evals:1'474} comp{mvs:19 btracks:40} #w_updates:0 #perturb:0)
+#190   164.00s best:7.08315435e+11 next:[577505,7.08315435e+11] graph_var_lns (d=6.76e-02 s=295 t=0.10 p=0.40 stall=2 h=base)
+#191   165.13s best:7.08312434e+11 next:[577505,7.08312434e+11] rnd_var_lns (d=3.50e-01 s=299 t=0.10 p=0.50 stall=0 h=base)
+#192   165.14s best:7.08305433e+11 next:[577505,7.08305433e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:1'883} gen{mvs:10 evals:1} comp{mvs:10 btracks:0} #w_updates:0 #perturb:0)
+#193   165.77s best:2.02067879e+11 next:[577505,2.02067879e+11] routing_path_lns (d=2.30e-03 s=302 t=0.10 p=0.00 stall=0 h=routing)
+#194   165.93s best:2.02067879e+11 next:[577505,2.02067879e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'543} gen{mvs:13 evals:103} comp{mvs:7 btracks:3} #w_updates:0 #perturb:0)
+#195   166.75s best:2.02067879e+11 next:[577505,2.02067879e+11] graph_arc_lns (d=3.18e-02 s=310 t=0.10 p=0.41 stall=2 h=base)
+#196   167.38s best:2.02050879e+11 next:[577505,2.02050879e+11] rnd_cst_lns (d=4.42e-02 s=313 t=0.10 p=0.35 stall=4 h=base)
+#197   168.17s best:2.02033879e+11 next:[577505,2.02033879e+11] rnd_var_lns (d=3.00e-01 s=315 t=0.10 p=0.49 stall=0 h=base)
+#198   168.18s best:2.02016879e+11 next:[577505,2.02016879e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:784} gen{mvs:3 evals:2} comp{mvs:3 btracks:0} #w_updates:0 #perturb:0)
+#199   168.71s best:1.96266889e+11 next:[577505,1.96266889e+11] routing_path_lns (d=1.88e-03 s=317 t=0.10 p=0.00 stall=0 h=routing)
+#200   168.89s best:1.96261889e+11 next:[577505,1.96261889e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:9'686} gen{mvs:89 evals:1'252} comp{mvs:17 btracks:36} #w_updates:0 #perturb:0)
+#201   169.52s best:1.96261886e+11 next:[577505,1.96261886e+11] rnd_var_lns (d=3.49e-01 s=321 t=0.10 p=0.50 stall=0 h=base)
+#202   169.53s best:1.96261886e+11 next:[577505,1.96261886e+11] ls_restart_compound(batch:1 lin{mvs:0 evals:2'086} gen{mvs:13 evals:6} comp{mvs:5 btracks:4} #w_updates:0 #perturb:0)
+#203   169.73s best:1.96261883e+11 next:[577505,1.96261883e+11] graph_arc_lns (d=3.17e-02 s=323 t=0.10 p=0.41 stall=1 h=base) [hint]
+#204   169.94s best:1.96261883e+11 next:[577505,1.96261883e+11] ls_restart_decay_perturb(batch:1 lin{mvs:4 evals:1'163} #w_updates:0 #perturb:0)
+#205   171.79s best:1.96261883e+11 next:[577505,1.96261883e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:12'077} gen{mvs:159 evals:2'597} comp{mvs:23 btracks:68} #w_updates:2 #perturb:0)
+#206   171.91s best:1.96261883e+11 next:[577505,1.96261883e+11] graph_arc_lns (d=3.67e-02 s=329 t=0.10 p=0.42 stall=0 h=base) [hint]
+#207   172.10s best:1.9626188e+11 next:[577505,1.9626188e+11] rnd_cst_lns (d=7.57e-02 s=330 t=0.10 p=0.42 stall=2 h=base) [hint]
+#208   172.53s best:1.95569935e+11 next:[577505,1.95569935e+11] graph_arc_lns (d=4.23e-02 s=333 t=0.10 p=0.44 stall=0 h=base)
+#210   173.45s best:1.79033063e+11 next:[577505,1.79033063e+11] rnd_cst_lns (d=9.00e-02 s=336 t=0.10 p=0.44 stall=0 h=base)
+#211   173.93s best:1.79033054e+11 next:[577505,1.79033054e+11] rnd_var_lns (d=3.01e-01 s=338 t=0.10 p=0.49 stall=0 h=base)
+#212   173.94s best:1.75715e+11 next:[577505,1.75715e+11] ls_restart(batch:1 lin{mvs:15 evals:2'316} #w_updates:0 #perturb:0)
+#213   174.43s best:1.75713e+11 next:[577505,1.75713e+11] ls_restart_perturb(batch:1 lin{mvs:183 evals:17'852} #w_updates:101 #perturb:0)
+#214   175.27s best:1.75712993e+11 next:[577505,1.75712993e+11] rnd_var_lns (d=3.49e-01 s=345 t=0.10 p=0.50 stall=0 h=base)
+#215   175.28s best:1.75712993e+11 next:[577505,1.75712993e+11] ls_restart_decay_compound_perturb(batch:1 lin{mvs:0 evals:1'376} gen{mvs:7 evals:0} comp{mvs:7 btracks:0} #w_updates:0 #perturb:0)
+#216   175.52s best:1.75712991e+11 next:[577505,1.75712991e+11] rnd_cst_lns (d=7.59e-02 s=347 t=0.10 p=0.43 stall=0 h=base)
+#217   175.76s best:1.74797992e+11 next:[577505,1.74797992e+11] graph_var_lns (d=1.04e-01 s=348 t=0.10 p=0.45 stall=6 h=base)
+#218   176.10s best:1.74793942e+11 next:[577505,1.74793942e+11] graph_arc_lns (d=4.23e-02 s=349 t=0.10 p=0.44 stall=1 h=base)
+#219   176.64s best:1.17974998e+11 next:[577505,1.17974998e+11] routing_path_lns (d=1.27e-03 s=350 t=0.10 p=0.00 stall=0 h=routing)
+#220   176.65s best:1.17974998e+11 next:[577505,1.17974998e+11] ls_restart_decay(batch:1 lin{mvs:19 evals:2'593} #w_updates:0 #perturb:0)
+#221   177.61s best:1.17974998e+11 next:[577505,1.17974998e+11] rnd_cst_lns (d=8.97e-02 s=354 t=0.10 p=0.45 stall=0 h=base)
+#222   177.63s best:1.17974948e+11 next:[577505,1.17974948e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:10'091} gen{mvs:77 evals:994} comp{mvs:13 btracks:32} #w_updates:1 #perturb:0)
+#223   177.92s best:1.17405951e+11 next:[577505,1.17405951e+11] graph_var_lns (d=9.03e-02 s=356 t=0.10 p=0.44 stall=0 h=base)
+#224   178.42s best:1.17404951e+11 next:[577505,1.17404951e+11] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:31'347} gen{mvs:206 evals:1'379} comp{mvs:14 btracks:96} #w_updates:1 #perturb:0)
+#225   179.40s best:1.05363006e+11 next:[577505,1.05363006e+11] routing_path_lns (d=1.05e-03 s=364 t=0.10 p=0.00 stall=0 h=routing)
+#226   179.73s best:1.05200006e+11 next:[577505,1.05200006e+11] graph_arc_lns (d=4.22e-02 s=365 t=0.10 p=0.44 stall=1 h=base)
+#227   179.97s best:1.05200006e+11 next:[577505,1.05200006e+11] rnd_cst_lns (d=7.61e-02 s=366 t=0.10 p=0.43 stall=0 h=base)
+#228   183.16s best:1.05199997e+11 next:[577505,1.05199997e+11] graph_arc_lns (d=3.68e-02 s=376 t=0.10 p=0.43 stall=0 h=base)
+#229   183.17s best:1.05199997e+11 next:[577505,1.05199997e+11] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:1'911} gen{mvs:13 evals:105} comp{mvs:3 btracks:5} #w_updates:0 #perturb:0)
+#230   183.48s best:1.05199947e+11 next:[577505,1.05199947e+11] ls_restart_perturb(batch:1 lin{mvs:278 evals:30'678} #w_updates:163 #perturb:0)
+#231   184.04s best:9.94629842e+10 next:[577505,9.94629842e+10] routing_path_lns (d=8.75e-04 s=380 t=0.10 p=0.00 stall=0 h=routing)
+#232   184.43s best:9.94599795e+10 next:[577505,9.94599795e+10] rnd_var_lns (d=3.48e-01 s=381 t=0.10 p=0.50 stall=3 h=base)
+#233   184.44s best:9.94589795e+10 next:[577505,9.94589795e+10] ls_restart_compound_perturb(batch:1 lin{mvs:0 evals:4'602} gen{mvs:33 evals:310} comp{mvs:15 btracks:9} #w_updates:0 #perturb:0)
+#234   184.97s best:9.94589295e+10 next:[577505,9.94589295e+10] ls_restart_perturb(batch:1 lin{mvs:375 evals:39'913} #w_updates:219 #perturb:0)
+#235   186.22s best:9.94589295e+10 next:[577505,9.94589295e+10] rnd_cst_lns (d=8.93e-02 s=389 t=0.10 p=0.45 stall=2 h=base)
+#236   186.47s best:9.94569249e+10 next:[577505,9.94569249e+10] rnd_var_lns (d=3.02e-01 s=391 t=0.10 p=0.49 stall=0 h=base)
+#237   186.75s best:9.94349245e+10 next:[577505,9.94349245e+10] graph_var_lns (d=1.18e-01 s=392 t=0.10 p=0.47 stall=5 h=base)
+#238   186.76s best:9.94339245e+10 next:[577505,9.94339245e+10] ls_restart_perturb(batch:1 lin{mvs:3 evals:949} #w_updates:0 #perturb:0)
+#239   187.47s best:9.04919748e+10 next:[577505,9.04919748e+10] routing_path_lns (d=7.29e-04 s=395 t=0.10 p=0.00 stall=0 h=routing)
+#240   187.49s best:9.04919748e+10 next:[577505,9.04919748e+10] ls_restart(batch:1 lin{mvs:44 evals:4'238} #w_updates:29 #perturb:0)

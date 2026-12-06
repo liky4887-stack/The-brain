@@ -1,0 +1,857 @@
+
+Starting CP-SAT solver v9.12.4544
+Parameters: random_seed: 1 max_time_in_seconds: 29.978142928999659 log_search_progress: true num_workers: 2
+
+Initial optimization model '': (model_fingerprint: 0x583d7a06a540bb48)
+#Variables: 2'058 (#bools: 66 #ints: 132 in objective)
+  - 1'794 Booleans in [0,1]
+  - 12 in [0,24031]
+  - 12 in [0,25603]
+  - 12 in [0,30978]
+  - 12 in [0,31005]
+  - 12 in [0,32957]
+  - 12 in [0,33289]
+  - 12 in [0,41921]
+  - 12 in [0,42750]
+  - 12 in [0,47790]
+  - 12 in [0,50963]
+  - 12 in [0,56336]
+  - 132 in [0,1000000000]
+#kCircuit: 12
+#kLinear2: 396
+#kLinear3: 22
+#kLinearN: 146 (#enforced: 24) (#terms: 2'562)
+
+Starting presolve at 0.00s
+  4.45e-04s  0.00e+00d  [DetectDominanceRelations] 
+  6.31e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3 
+  3.30e-06s  0.00e+00d  [ExtractEncodingFromLinear] 
+  3.80e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  5.11e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'104 nodes and 10'316 arcs.
+[Symmetry] Symmetry computation done. time: 0.000714932 dtime: 0.00178941
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [2.9237e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [7.8616e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  6.98e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.22e-02s  9.52e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.51e-04s  7.29e-04d  [MaxClique] 
+  4.26e-04s  0.00e+00d  [DetectDominanceRelations] 
+  4.18e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  1.49e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  4.81e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.68e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.57e-05s  7.32e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=104 
+  1.26e-05s  0.00e+00d  [DetectDifferentVariables] 
+  7.54e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  4.88e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.44e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.67e-04s  7.95e-04d  [FindBigVerticalLinearOverlap] 
+  1.45e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.70e-05s  7.20e-07d  [MergeClauses] 
+  3.80e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.51e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.79e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.43e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.69e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  4.53e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'100 nodes and 10'308 arcs.
+[Symmetry] Symmetry computation done. time: 0.000557662 dtime: 0.00181526
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [2.3182e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [6.3696e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  6.58e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.14e-02s  9.51e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.04e-04s  7.29e-04d  [MaxClique] 
+  4.14e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.62e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.49e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  4.74e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.72e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.88e-05s  7.27e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=102 
+  1.21e-05s  0.00e+00d  [DetectDifferentVariables] 
+  8.52e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  5.04e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.61e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.61e-04s  7.93e-04d  [FindBigVerticalLinearOverlap] 
+  1.45e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.63e-05s  7.20e-07d  [MergeClauses] 
+  3.79e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.50e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.78e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.37e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.72e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  4.65e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'096 nodes and 10'300 arcs.
+[Symmetry] Symmetry computation done. time: 0.000522706 dtime: 0.0018117
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [3.0699e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [7.31e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  5.89e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.15e-02s  9.50e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.15e-04s  7.29e-04d  [MaxClique] 
+  3.91e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.66e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.48e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  8.20e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.84e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.75e-05s  7.27e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=100 
+  1.28e-05s  0.00e+00d  [DetectDifferentVariables] 
+  7.69e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  5.58e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.80e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.61e-04s  7.93e-04d  [FindBigVerticalLinearOverlap] 
+  1.46e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.69e-05s  7.20e-07d  [MergeClauses] 
+  3.84e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.44e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.69e-05s  0.00e+00d  [ExpandObjective] 
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 22'908 times.
+  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 1'722 times.
+  - rule 'TODO linear2: contains a Boolean.' was applied 264 times.
+  - rule 'bool_or: implications' was applied 132 times.
+  - rule 'bool_or: removed enforcement literal' was applied 12 times.
+  - rule 'deductions: 396 stored' was applied 1 time.
+  - rule 'dual: reduced domain' was applied 254 times.
+  - rule 'linear2: contains a Boolean.' was applied 264 times.
+  - rule 'linear: always true' was applied 38 times.
+  - rule 'linear: negative clause' was applied 132 times.
+  - rule 'linear: negative reified and' was applied 12 times.
+  - rule 'linear: positive clause' was applied 12 times.
+  - rule 'linear: reduced variable domains' was applied 12 times.
+  - rule 'linear: simplified rhs' was applied 401 times.
+  - rule 'linear: tightened into equality' was applied 7 times.
+  - rule 'linear: variable substitution 0' was applied 7 times.
+  - rule 'objective: variable not used elsewhere' was applied 38 times.
+  - rule 'presolve: 38 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: detect fully reified value encoding' was applied 132 times.
+  - rule 'variables: detect half reified value encoding' was applied 264 times.
+
+Presolved optimization model '': (model_fingerprint: 0xd417725ce3142ae2)
+#Variables: 2'013 (#bools: 66 #ints: 101 in objective)
+  - 1'794 Booleans in [0,1]
+  - 2 in [0,2390]
+  - 14 in [0,4340]
+  - 2 in [0,6770]
+  - 14 in [0,6890]
+  - 1 in [0,9630]
+  - 1 in [0,11930]
+  - 2 in [0,11970]
+  - 1 in [0,12280]
+  - 13 in [0,13060]
+  - 1 in [0,16670]
+  - 14 in [0,16840]
+  - 1 in [0,17360]
+  - 14 in [0,17740]
+  - 13 in [0,18050]
+  - 2 in [0,19470]
+  - 13 in [0,21870]
+  - 1 in [0,23650]
+  - 12 in [0,24028]
+  - 12 in [0,25600]
+  - 1 in [0,26120]
+  - 2 in [0,26500]
+  - 13 in [0,26840]
+  - 13 in [0,27060]
+  - 1 in [0,27560]
+  - 1 in [0,29310]
+  - 1 in [0,32330]
+  - 1 in [0,39060]
+  - 1 in [0,41340]
+  - 1 in [0,43740]
+  - 1 in [0,47740]
+  - 1 in [0,48056]
+  - 1 in [0,52240]
+  - 1 in [0,54120]
+  - 1 in [0,55120]
+  - 1 in [0,62010]
+  - 1 in [0,64190]
+  - 1 in [0,67360]
+  - 1 in [0,72200]
+  - 1 in [0,75790]
+  - 1 in [0,78360]
+  - 1 in [0,87480]
+  - 1 in [0,96112]
+  - 1 in [0,99670]
+  - 1 in [0,101040]
+  - 1 in [0,102400]
+  - 1 in [0,104480]
+  - 1 in [0,107360]
+  - 1 in [0,108240]
+  - 1 in [0,108300]
+  - 1 in [0,122790]
+  - 1 in [0,129950]
+  - 1 in [0,130600]
+  - 1 in [0,131220]
+  - 1 in [0,143660]
+  - 1 in [0,144168]
+  - 1 in [0,144400]
+  - 1 in [0,151560]
+  - 1 in [0,153600]
+  - 1 in [0,159660]
+  - 1 in [0,161040]
+  - 1 in [0,162360]
+  - 1 in [0,168220]
+  - 1 in [0,174960]
+  - 1 in [0,175554]
+  - 1 in [0,185240]
+  - 1 in [0,195140]
+  - 1 in [0,195250]
+  - 1 in [0,198550]
+  - 1 in [0,204800]
+  - 1 in [0,213780]
+  - 1 in [0,216480]
+  - 1 in [0,218700]
+  - 1 in [0,240570]
+  - 1 in [0,244030]
+  - 1 in [0,248930]
+  - 1 in [0,260970]
+  - 1 in [0,261836]
+  - 1 in [0,277890]
+  - 1 in [0,295240]
+  - 1 in [0,297660]
+#kBoolAnd: 132 (#enforced: 132) (#literals: 396)
+#kBoolOr: 12 (#literals: 144)
+#kCircuit: 12
+#kLinear1: 264 (#enforced: 264)
+#kLinear3: 4
+#kLinearN: 95 (#terms: 2'109)
+
+Starting CP-SAT solver v9.12.4544
+Parameters: random_seed: 1 max_time_in_seconds: 29.978142928999659 log_search_progress: true num_workers: 2
+
+Initial optimization model '': (model_fingerprint: 0x583d7a06a540bb48)
+#Variables: 2'058 (#bools: 66 #ints: 132 in objective)
+  - 1'794 Booleans in [0,1]
+  - 12 in [0,24031]
+  - 12 in [0,25603]
+  - 12 in [0,30978]
+  - 12 in [0,31005]
+  - 12 in [0,32957]
+  - 12 in [0,33289]
+  - 12 in [0,41921]
+  - 12 in [0,42750]
+  - 12 in [0,47790]
+  - 12 in [0,50963]
+  - 12 in [0,56336]
+  - 132 in [0,1000000000]
+#kCircuit: 12
+#kLinear2: 396
+#kLinear3: 22
+#kLinearN: 146 (#enforced: 24) (#terms: 2'562)
+
+Starting presolve at 0.00s
+  4.45e-04s  0.00e+00d  [DetectDominanceRelations] 
+  6.31e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=3 
+  3.30e-06s  0.00e+00d  [ExtractEncodingFromLinear] 
+  3.80e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  5.11e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'104 nodes and 10'316 arcs.
+[Symmetry] Symmetry computation done. time: 0.000714932 dtime: 0.00178941
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [2.9237e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [7.8616e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  6.98e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.22e-02s  9.52e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.51e-04s  7.29e-04d  [MaxClique] 
+  4.26e-04s  0.00e+00d  [DetectDominanceRelations] 
+  4.18e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  1.49e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  4.81e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.68e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.57e-05s  7.32e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=104 
+  1.26e-05s  0.00e+00d  [DetectDifferentVariables] 
+  7.54e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  4.88e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.44e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.67e-04s  7.95e-04d  [FindBigVerticalLinearOverlap] 
+  1.45e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.70e-05s  7.20e-07d  [MergeClauses] 
+  3.80e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.51e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.79e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.43e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.69e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  4.53e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'100 nodes and 10'308 arcs.
+[Symmetry] Symmetry computation done. time: 0.000557662 dtime: 0.00181526
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [2.3182e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [6.3696e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  6.58e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.14e-02s  9.51e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.04e-04s  7.29e-04d  [MaxClique] 
+  4.14e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.62e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.49e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  4.74e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.72e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.88e-05s  7.27e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=102 
+  1.21e-05s  0.00e+00d  [DetectDifferentVariables] 
+  8.52e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  5.04e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.61e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.61e-04s  7.93e-04d  [FindBigVerticalLinearOverlap] 
+  1.45e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.63e-05s  7.20e-07d  [MergeClauses] 
+  3.79e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.50e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.78e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.37e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.72e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  4.65e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 6'096 nodes and 10'300 arcs.
+[Symmetry] Symmetry computation done. time: 0.000522706 dtime: 0.0018117
+[SAT presolve] num removable Booleans: 0 / 1794
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [3.0699e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+[SAT presolve] [7.31e-05s] clauses:276 literals:672 vars:210 one_side_vars:66 simple_definition:144 singleton_clauses:0
+  5.89e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.15e-02s  9.50e-03d  [Probe] #probed=3'588 #new_binary_clauses=660 
+  2.15e-04s  7.29e-04d  [MaxClique] 
+  3.91e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.66e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.48e-04s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  8.20e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  3.84e-05s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] 
+  4.75e-05s  7.27e-06d  [DetectDominatedLinearConstraints] #relevant_constraints=100 
+  1.28e-05s  0.00e+00d  [DetectDifferentVariables] 
+  7.69e-05s  6.48e-06d  [ProcessSetPPC] #relevant_constraints=288 #num_inclusions=132 
+  5.58e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  9.80e-05s  2.20e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.61e-04s  7.93e-04d  [FindBigVerticalLinearOverlap] 
+  1.46e-04s  6.25e-04d  [FindBigHorizontalLinearOverlap] #linears=95 
+  2.69e-05s  7.20e-07d  [MergeClauses] 
+  3.84e-04s  0.00e+00d  [DetectDominanceRelations] 
+  2.44e-03s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  3.69e-05s  0.00e+00d  [ExpandObjective] 
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 22'908 times.
+  - rule 'TODO dual: only one unspecified blocking constraint?' was applied 1'722 times.
+  - rule 'TODO linear2: contains a Boolean.' was applied 264 times.
+  - rule 'bool_or: implications' was applied 132 times.
+  - rule 'bool_or: removed enforcement literal' was applied 12 times.
+  - rule 'deductions: 396 stored' was applied 1 time.
+  - rule 'dual: reduced domain' was applied 254 times.
+  - rule 'linear2: contains a Boolean.' was applied 264 times.
+  - rule 'linear: always true' was applied 38 times.
+  - rule 'linear: negative clause' was applied 132 times.
+  - rule 'linear: negative reified and' was applied 12 times.
+  - rule 'linear: positive clause' was applied 12 times.
+  - rule 'linear: reduced variable domains' was applied 12 times.
+  - rule 'linear: simplified rhs' was applied 401 times.
+  - rule 'linear: tightened into equality' was applied 7 times.
+  - rule 'linear: variable substitution 0' was applied 7 times.
+  - rule 'objective: variable not used elsewhere' was applied 38 times.
+  - rule 'presolve: 38 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'variables: detect fully reified value encoding' was applied 132 times.
+  - rule 'variables: detect half reified value encoding' was applied 264 times.
+
+[Symmetry] Graph for symmetry has 6'047 nodes and 10'292 arcs.
+[Symmetry] Symmetry computation done. time: 0.000499645 dtime: 0.00180549
+
+Preloading model.
+#Bound   0.08s best:inf   next:[0,4.12531385e+11] initial_domain
+#Model   0.08s var:2013/2013 constraints:519/519
+
+Starting search at 0.08s with 2 workers.
+1 full problem subsolver: [default_lp]
+1 first solution subsolver: [fj]
+12 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, routing_full_path_lns, routing_path_lns, routing_random_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1       0.08s best:2.20197462e+11 next:[0,2.20197462e+11] fj_restart(batch:1 lin{mvs:83 evals:1'328} #w_updates:7 #perturb:0)
+#2       0.09s best:2.06410578e+11 next:[0,2.06410578e+11] rnd_var_lns (d=5.00e-01 s=3 t=0.10 p=0.00 stall=0 h=base)
+#Bound   0.11s best:2.06410578e+11 next:[12169,2.06410578e+11] default_lp
+#3       0.17s best:2.05027612e+11 next:[12169,2.05027612e+11] graph_arc_lns (d=5.00e-01 s=6 t=0.10 p=0.00 stall=0 h=base)
+#4       0.18s best:1.77592562e+11 next:[12169,1.77592562e+11] graph_cst_lns (d=5.00e-01 s=7 t=0.10 p=0.00 stall=0 h=base)
+#5       0.18s best:1.63874562e+11 next:[12169,1.63874562e+11] graph_dec_lns (d=5.00e-01 s=8 t=0.10 p=0.00 stall=0 h=base) [hint]
+#6       0.30s best:3.1167693e+09 next:[12169,3.1167693e+09] default_lp (fixed_bools=0/1963)
+#7       0.39s best:1357814 next:[12169,1357813] default_lp (fixed_bools=2/2006)
+#8       0.54s best:1269982 next:[12169,1269981] default_lp (fixed_bools=9/2033)
+#9       0.63s best:1244775 next:[12169,1244774] default_lp (fixed_bools=9/2058)
+#10      0.67s best:1035661 next:[12169,1035660] routing_path_lns (d=5.00e-01 s=10 t=0.10 p=0.00 stall=0 h=routing)
+#Bound   0.85s best:1035661 next:[12192,1035660] default_lp
+#Bound   0.87s best:1035661 next:[12195,1035660] default_lp
+#Model   0.88s var:1985/2013 constraints:519/519
+#11      0.89s best:1028123 next:[12195,1028122] routing_full_path_lns (d=5.00e-01 s=11 t=0.10 p=0.00 stall=0 h=routing)
+#12      0.93s best:1024415 next:[12195,1024414] default_lp (fixed_bools=37/2089)
+#13      1.07s best:1022464 next:[12195,1022463] default_lp (fixed_bools=37/2105)
+#14      1.15s best:1019623 next:[12195,1019622] default_lp (fixed_bools=37/2117)
+#15      1.24s best:1009130 next:[12195,1009129] graph_cst_lns (d=7.07e-01 s=17 t=0.10 p=1.00 stall=0 h=base)
+#16      1.36s best:1002463 next:[12195,1002462] graph_dec_lns (d=7.07e-01 s=18 t=0.10 p=1.00 stall=0 h=base) [hint]
+#17      1.48s best:895047 next:[12195,895046] rins_pump_lns (d=5.00e-01 s=20 t=0.10 p=0.00 stall=0 h=base)
+#18      1.54s best:893258 next:[12195,893257] rins_pump_lns (d=2.93e-01 s=21 t=0.10 p=0.00 stall=0 h=base)
+#19      1.78s best:886754 next:[12195,886753] routing_path_lns (d=2.93e-01 s=23 t=0.10 p=0.00 stall=0 h=routing)
+#20      1.79s best:850742 next:[12195,850741] rins_pump_lns (d=1.86e-01 s=24 t=0.10 p=0.00 stall=0 h=base)
+#21      1.88s best:840117 next:[12195,840116] rnd_var_lns (d=8.14e-01 s=25 t=0.10 p=1.00 stall=1 h=base)
+#22      2.05s best:836613 next:[12195,836612] graph_var_lns (d=8.14e-01 s=27 t=0.10 p=1.00 stall=2 h=base)
+#23      2.83s best:833161 next:[12195,833160] routing_full_path_lns (d=7.07e-01 s=33 t=0.10 p=1.00 stall=0 h=routing)
+#24      2.84s best:783160 next:[12195,783159] rnd_var_lns (d=7.21e-01 s=35 t=0.10 p=0.67 stall=0 h=base)
+#25      3.74s best:755270 next:[12195,755269] graph_var_lns (d=9.14e-01 s=48 t=0.10 p=1.00 stall=1 h=base)
+#26      4.27s best:747140 next:[12195,747139] routing_path_lns (d=6.41e-01 s=56 t=0.10 p=0.67 stall=1 h=routing)
+#Bound   9.27s best:747140 next:[33105,747139] default_lp
+#27     10.30s best:730300 next:[33105,730299] routing_path_lns (d=3.42e-01 s=112 t=0.10 p=0.40 stall=1 h=routing)
+#28     11.97s best:722370 next:[33105,722369] rnd_var_lns (d=7.91e-01 s=129 t=0.10 p=0.58 stall=8 h=base)
+#29     12.53s best:720670 next:[33105,720669] rins_pump_lns (d=4.25e-01 s=137 t=0.10 p=0.50 stall=6 h=base)
+#30     15.11s best:711130 next:[33105,711129] routing_path_lns (d=6.09e-01 s=156 t=0.10 p=0.57 stall=1 h=routing)
+
+Task timing                        n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+             'default_lp':         1 [  29.90s,   29.90s]   29.90s   0.00ns   29.90s         1 [  27.36s,   27.36s]   27.36s   0.00ns   27.36s
+       'feasibility_pump':        29 [ 82.96us,  47.06ms]  36.30ms  10.00ms    1.05s        27 [ 22.92ms,  37.11ms]  27.30ms   2.77ms 736.97ms
+                     'fj':         1 [  1.37ms,   1.37ms]   1.37ms   0.00ns   1.37ms         1 [339.69us, 339.69us] 339.69us   0.00ns 339.69us
+          'graph_arc_lns':        27 [  4.22ms, 815.82ms] 106.50ms 153.31ms    2.88s        27 [  2.22us, 101.04ms]  55.69ms  46.34ms    1.50s
+          'graph_cst_lns':        29 [  5.21ms, 444.21ms]  96.14ms 102.67ms    2.79s        29 [  4.21us, 100.06ms]  50.30ms  48.30ms    1.46s
+          'graph_dec_lns':        29 [  3.84ms, 340.33ms]  79.50ms  82.77ms    2.31s        29 [190.00ns, 100.51ms]  47.04ms  48.43ms    1.36s
+          'graph_var_lns':        26 [  2.00ms, 569.41ms] 113.81ms 132.91ms    2.96s        26 [ 10.00ns, 100.07ms]  48.10ms  47.80ms    1.25s
+                     'ls':        29 [ 31.54ms,  77.56ms]  44.22ms  16.53ms    1.28s        29 [100.00ms, 100.95ms] 100.05ms 172.08us    2.90s
+              'rins/rens':        29 [371.89us, 170.85ms]  59.30ms  54.77ms    1.72s        22 [  3.67us, 100.37ms]  67.07ms  44.54ms    1.48s
+            'rnd_cst_lns':        29 [  4.46ms, 316.27ms]  95.22ms  90.24ms    2.76s        29 [  5.36us, 100.95ms]  49.79ms  48.73ms    1.44s
+            'rnd_var_lns':        28 [  4.73ms, 608.37ms] 105.92ms 136.69ms    2.97s        28 [  1.27us, 101.46ms]  46.04ms  47.75ms    1.29s
+  'routing_full_path_lns':        12 [119.24ms, 380.14ms] 271.12ms  84.22ms    3.25s        12 [ 18.29ms, 100.52ms]  66.45ms  31.19ms 797.45ms
+       'routing_path_lns':        12 [104.82ms, 450.77ms] 250.73ms  93.47ms    3.01s        12 [ 27.59ms, 100.20ms]  78.69ms  27.28ms 944.32ms
+     'routing_random_lns':        12 [ 30.67ms, 505.35ms] 242.69ms 120.34ms    2.91s        12 [  2.34ms, 100.31ms]  71.59ms  35.26ms 859.04ms
+
+Presolved optimization model '': (model_fingerprint: 0xd417725ce3142ae2)
+#Variables: 2'013 (#bools: 66 #ints: 101 in objective)
+  - 1'794 Booleans in [0,1]
+  - 2 in [0,2390]
+  - 14 in [0,4340]
+  - 2 in [0,6770]
+  - 14 in [0,6890]
+  - 1 in [0,9630]
+  - 1 in [0,11930]
+  - 2 in [0,11970]
+  - 1 in [0,12280]
+  - 13 in [0,13060]
+  - 1 in [0,16670]
+  - 14 in [0,16840]
+  - 1 in [0,17360]
+  - 14 in [0,17740]
+  - 13 in [0,18050]
+  - 2 in [0,19470]
+  - 13 in [0,21870]
+  - 1 in [0,23650]
+  - 12 in [0,24028]
+  - 12 in [0,25600]
+  - 1 in [0,26120]
+  - 2 in [0,26500]
+  - 13 in [0,26840]
+  - 13 in [0,27060]
+  - 1 in [0,27560]
+  - 1 in [0,29310]
+  - 1 in [0,32330]
+  - 1 in [0,39060]
+  - 1 in [0,41340]
+  - 1 in [0,43740]
+  - 1 in [0,47740]
+  - 1 in [0,48056]
+  - 1 in [0,52240]
+  - 1 in [0,54120]
+  - 1 in [0,55120]
+  - 1 in [0,62010]
+  - 1 in [0,64190]
+  - 1 in [0,67360]
+  - 1 in [0,72200]
+  - 1 in [0,75790]
+  - 1 in [0,78360]
+  - 1 in [0,87480]
+  - 1 in [0,96112]
+  - 1 in [0,99670]
+  - 1 in [0,101040]
+  - 1 in [0,102400]
+  - 1 in [0,104480]
+  - 1 in [0,107360]
+  - 1 in [0,108240]
+  - 1 in [0,108300]
+  - 1 in [0,122790]
+  - 1 in [0,129950]
+  - 1 in [0,130600]
+  - 1 in [0,131220]
+  - 1 in [0,143660]
+  - 1 in [0,144168]
+  - 1 in [0,144400]
+  - 1 in [0,151560]
+  - 1 in [0,153600]
+  - 1 in [0,159660]
+  - 1 in [0,161040]
+  - 1 in [0,162360]
+  - 1 in [0,168220]
+  - 1 in [0,174960]
+  - 1 in [0,175554]
+  - 1 in [0,185240]
+  - 1 in [0,195140]
+  - 1 in [0,195250]
+  - 1 in [0,198550]
+  - 1 in [0,204800]
+  - 1 in [0,213780]
+  - 1 in [0,216480]
+  - 1 in [0,218700]
+  - 1 in [0,240570]
+  - 1 in [0,244030]
+  - 1 in [0,248930]
+  - 1 in [0,260970]
+  - 1 in [0,261836]
+  - 1 in [0,277890]
+  - 1 in [0,295240]
+  - 1 in [0,297660]
+#kBoolAnd: 132 (#enforced: 132) (#literals: 396)
+#kBoolOr: 12 (#literals: 144)
+#kCircuit: 12
+#kLinear1: 264 (#enforced: 264)
+#kLinear3: 4
+#kLinearN: 95 (#terms: 2'109)
+[Symmetry] Graph for symmetry has 6'047 nodes and 10'292 arcs.
+[Symmetry] Symmetry computation done. time: 0.000499645 dtime: 0.00180549
+
+Preloading model.
+#Bound   0.08s best:inf   next:[0,4.12531385e+11] initial_domain
+#Model   0.08s var:2013/2013 constraints:519/519
+
+Starting search at 0.08s with 2 workers.
+1 full problem subsolver: [default_lp]
+1 first solution subsolver: [fj]
+12 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, routing_full_path_lns, routing_path_lns, routing_random_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1       0.08s best:2.20197462e+11 next:[0,2.20197462e+11] fj_restart(batch:1 lin{mvs:83 evals:1'328} #w_updates:7 #perturb:0)
+#2       0.09s best:2.06410578e+11 next:[0,2.06410578e+11] rnd_var_lns (d=5.00e-01 s=3 t=0.10 p=0.00 stall=0 h=base)
+#Bound   0.11s best:2.06410578e+11 next:[12169,2.06410578e+11] default_lp
+#3       0.17s best:2.05027612e+11 next:[12169,2.05027612e+11] graph_arc_lns (d=5.00e-01 s=6 t=0.10 p=0.00 stall=0 h=base)
+#4       0.18s best:1.77592562e+11 next:[12169,1.77592562e+11] graph_cst_lns (d=5.00e-01 s=7 t=0.10 p=0.00 stall=0 h=base)
+#5       0.18s best:1.63874562e+11 next:[12169,1.63874562e+11] graph_dec_lns (d=5.00e-01 s=8 t=0.10 p=0.00 stall=0 h=base) [hint]
+#6       0.30s best:3.1167693e+09 next:[12169,3.1167693e+09] default_lp (fixed_bools=0/1963)
+#7       0.39s best:1357814 next:[12169,1357813] default_lp (fixed_bools=2/2006)
+#8       0.54s best:1269982 next:[12169,1269981] default_lp (fixed_bools=9/2033)
+#9       0.63s best:1244775 next:[12169,1244774] default_lp (fixed_bools=9/2058)
+#10      0.67s best:1035661 next:[12169,1035660] routing_path_lns (d=5.00e-01 s=10 t=0.10 p=0.00 stall=0 h=routing)
+#Bound   0.85s best:1035661 next:[12192,1035660] default_lp
+#Bound   0.87s best:1035661 next:[12195,1035660] default_lp
+#Model   0.88s var:1985/2013 constraints:519/519
+#11      0.89s best:1028123 next:[12195,1028122] routing_full_path_lns (d=5.00e-01 s=11 t=0.10 p=0.00 stall=0 h=routing)
+#12      0.93s best:1024415 next:[12195,1024414] default_lp (fixed_bools=37/2089)
+#13      1.07s best:1022464 next:[12195,1022463] default_lp (fixed_bools=37/2105)
+#14      1.15s best:1019623 next:[12195,1019622] default_lp (fixed_bools=37/2117)
+#15      1.24s best:1009130 next:[12195,1009129] graph_cst_lns (d=7.07e-01 s=17 t=0.10 p=1.00 stall=0 h=base)
+#16      1.36s best:1002463 next:[12195,1002462] graph_dec_lns (d=7.07e-01 s=18 t=0.10 p=1.00 stall=0 h=base) [hint]
+#17      1.48s best:895047 next:[12195,895046] rins_pump_lns (d=5.00e-01 s=20 t=0.10 p=0.00 stall=0 h=base)
+#18      1.54s best:893258 next:[12195,893257] rins_pump_lns (d=2.93e-01 s=21 t=0.10 p=0.00 stall=0 h=base)
+#19      1.78s best:886754 next:[12195,886753] routing_path_lns (d=2.93e-01 s=23 t=0.10 p=0.00 stall=0 h=routing)
+#20      1.79s best:850742 next:[12195,850741] rins_pump_lns (d=1.86e-01 s=24 t=0.10 p=0.00 stall=0 h=base)
+#21      1.88s best:840117 next:[12195,840116] rnd_var_lns (d=8.14e-01 s=25 t=0.10 p=1.00 stall=1 h=base)
+#22      2.05s best:836613 next:[12195,836612] graph_var_lns (d=8.14e-01 s=27 t=0.10 p=1.00 stall=2 h=base)
+#23      2.83s best:833161 next:[12195,833160] routing_full_path_lns (d=7.07e-01 s=33 t=0.10 p=1.00 stall=0 h=routing)
+#24      2.84s best:783160 next:[12195,783159] rnd_var_lns (d=7.21e-01 s=35 t=0.10 p=0.67 stall=0 h=base)
+#25      3.74s best:755270 next:[12195,755269] graph_var_lns (d=9.14e-01 s=48 t=0.10 p=1.00 stall=1 h=base)
+#26      4.27s best:747140 next:[12195,747139] routing_path_lns (d=6.41e-01 s=56 t=0.10 p=0.67 stall=1 h=routing)
+#Bound   9.27s best:747140 next:[33105,747139] default_lp
+#27     10.30s best:730300 next:[33105,730299] routing_path_lns (d=3.42e-01 s=112 t=0.10 p=0.40 stall=1 h=routing)
+#28     11.97s best:722370 next:[33105,722369] rnd_var_lns (d=7.91e-01 s=129 t=0.10 p=0.58 stall=8 h=base)
+#29     12.53s best:720670 next:[33105,720669] rins_pump_lns (d=4.25e-01 s=137 t=0.10 p=0.50 stall=6 h=base)
+#30     15.11s best:711130 next:[33105,711129] routing_path_lns (d=6.09e-01 s=156 t=0.10 p=0.57 stall=1 h=routing)
+
+Search stats     Bools  Conflicts  Branches  Restarts  BoolPropag  IntegerPropag
+  'default_lp':  2'141     19'922   192'579    42'508  16'707'298      6'416'660
+
+SAT stats        ClassicMinim  LitRemoved  LitLearned  LitForgotten  Subsumed  MClauses  MDecisions  MLitTrue  MSubsumed  MLitRemoved  MReused
+  'default_lp':        17'797     319'908     971'241       300'929       244     8'749      94'970         0         52          378      192
+
+Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+  'default_lp':          1     790'367      4'459   29'758        1      201
+
+Lp dimension       Final dimension of first component
+  'default_lp':  617 rows, 1947 columns, 5261 entries
+
+Lp debug         CutPropag  CutEqPropag  Adjust  Overflow     Bad  BadScaling
+  'default_lp':          0            1  24'982         0  10'139           0
+
+Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strenghtened     Cuts/Call
+  'default_lp':        5'233       99      547     297        547     88           180  4'459/18'316
+
+Lp Cut            default_lp
+          CG_FF:         143
+           CG_K:         115
+           CG_R:          75
+          CG_RB:          84
+         CG_RBP:          59
+             IB:       3'351
+       MIR_1_FF:          23
+        MIR_1_K:          15
+       MIR_1_KL:           8
+       MIR_1_RB:          11
+      MIR_1_RBP:          12
+       MIR_2_FF:          56
+        MIR_2_K:          25
+       MIR_2_KL:           4
+        MIR_2_R:           9
+       MIR_2_RB:          12
+      MIR_2_RBP:          30
+       MIR_3_FF:          58
+        MIR_3_K:          21
+       MIR_3_KL:           2
+        MIR_3_R:          19
+       MIR_3_RB:          29
+      MIR_3_RBP:          27
+       MIR_4_FF:          36
+        MIR_4_K:          18
+       MIR_4_KL:           5
+        MIR_4_R:          11
+       MIR_4_RB:          11
+      MIR_4_RBP:          23
+       MIR_5_FF:          17
+        MIR_5_K:          18
+       MIR_5_KL:           1
+        MIR_5_R:           8
+       MIR_5_RB:          11
+      MIR_5_RBP:          17
+       MIR_6_FF:          13
+        MIR_6_K:           9
+       MIR_6_KL:           1
+        MIR_6_R:           6
+       MIR_6_RB:           4
+      MIR_6_RBP:           9
+   ZERO_HALF_FF:          31
+    ZERO_HALF_K:           5
+    ZERO_HALF_R:           6
+   ZERO_HALF_RB:           5
+  ZERO_HALF_RBP:           6
+
+LNS stats                   Improv/Calls  Closed  Difficulty  TimeLimit
+          'graph_arc_lns':          1/27     52%    6.20e-01       0.10
+          'graph_cst_lns':          3/29     52%    7.15e-01       0.10
+          'graph_dec_lns':          3/29     55%    7.62e-01       0.10
+          'graph_var_lns':          3/26     58%    9.24e-01       0.10
+              'rins/rens':         10/26     46%    3.05e-01       0.10
+            'rnd_cst_lns':          2/29     52%    6.99e-01       0.10
+            'rnd_var_lns':          4/28     57%    8.47e-01       0.10
+  'routing_full_path_lns':          2/12     58%    7.60e-01       0.10
+       'routing_path_lns':          5/12     58%    6.93e-01       0.10
+     'routing_random_lns':          1/12     50%    5.36e-01       0.10
+
+LS stats                                Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+                         'fj_restart':        1                  1        83         0              0          0              7          1'489
+                         'ls_restart':        1                  1    17'461         0              0          0         18'228        409'310
+                'ls_restart_compound':        4                  4         0    27'500          1'519     12'981            372        509'649
+        'ls_restart_compound_perturb':        6                  6         0    42'176          2'383     19'890            577        746'801
+                   'ls_restart_decay':        3                  3    35'395     3'960              0          0          2'061        956'132
+          'ls_restart_decay_compound':        7                  7         0    40'541          4'926     17'797            399        777'186
+  'ls_restart_decay_compound_perturb':        4                  4         0    22'616          2'548     10'024            218        421'521
+           'ls_restart_decay_perturb':        1                  1    17'998         0              0          0            843        427'363
+                 'ls_restart_perturb':        3                  3    50'150         0              0          0        124'385      1'218'324
+
+Solutions (30)              Num     Rank
+             'default_lp':    7   [6,14]
+             'fj_restart':    1    [1,1]
+          'graph_arc_lns':    1    [3,3]
+          'graph_cst_lns':    2   [4,15]
+          'graph_dec_lns':    2   [5,16]
+          'graph_var_lns':    2  [22,25]
+          'rins_pump_lns':    4  [17,29]
+            'rnd_var_lns':    4   [2,28]
+  'routing_full_path_lns':    2  [11,23]
+       'routing_path_lns':    5  [10,30]
+
+Objective bounds     Num
+      'default_lp':    4
+  'initial_domain':    1
+
+Solution repositories    Added  Queried  Synchro
+  'feasible solutions':    200      517      135
+   'fj solution hints':      0        0        0
+        'lp solutions':      0        0        0
+                'pump':    368       29
+
+Improving bounds shared    Num  Sym
+            'default_lp':   82    0
+
+Clauses shared    Num
+   'default_lp':    1
+
+CpSolverResponse summary:
+status: FEASIBLE
+objective: 711130
+best_bound: 33105
+integers: 2145
+booleans: 2141
+conflicts: 19922
+branches: 192579
+propagations: 16707298
+integer_propagations: 6416660
+restarts: 42508
+lp_iterations: 790367
+walltime: 29.9814
+usertime: 29.9814
+deterministic_time: 43.4188
+gap_integral: 584.702
+solution_fingerprint: 0xe6c74111c9b068fa
+
+Task timing                        n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+             'default_lp':         1 [  29.90s,   29.90s]   29.90s   0.00ns   29.90s         1 [  27.36s,   27.36s]   27.36s   0.00ns   27.36s
+       'feasibility_pump':        29 [ 82.96us,  47.06ms]  36.30ms  10.00ms    1.05s        27 [ 22.92ms,  37.11ms]  27.30ms   2.77ms 736.97ms
+                     'fj':         1 [  1.37ms,   1.37ms]   1.37ms   0.00ns   1.37ms         1 [339.69us, 339.69us] 339.69us   0.00ns 339.69us
+          'graph_arc_lns':        27 [  4.22ms, 815.82ms] 106.50ms 153.31ms    2.88s        27 [  2.22us, 101.04ms]  55.69ms  46.34ms    1.50s
+          'graph_cst_lns':        29 [  5.21ms, 444.21ms]  96.14ms 102.67ms    2.79s        29 [  4.21us, 100.06ms]  50.30ms  48.30ms    1.46s
+          'graph_dec_lns':        29 [  3.84ms, 340.33ms]  79.50ms  82.77ms    2.31s        29 [190.00ns, 100.51ms]  47.04ms  48.43ms    1.36s
+          'graph_var_lns':        26 [  2.00ms, 569.41ms] 113.81ms 132.91ms    2.96s        26 [ 10.00ns, 100.07ms]  48.10ms  47.80ms    1.25s
+                     'ls':        29 [ 31.54ms,  77.56ms]  44.22ms  16.53ms    1.28s        29 [100.00ms, 100.95ms] 100.05ms 172.08us    2.90s
+              'rins/rens':        29 [371.89us, 170.85ms]  59.30ms  54.77ms    1.72s        22 [  3.67us, 100.37ms]  67.07ms  44.54ms    1.48s
+            'rnd_cst_lns':        29 [  4.46ms, 316.27ms]  95.22ms  90.24ms    2.76s        29 [  5.36us, 100.95ms]  49.79ms  48.73ms    1.44s
+            'rnd_var_lns':        28 [  4.73ms, 608.37ms] 105.92ms 136.69ms    2.97s        28 [  1.27us, 101.46ms]  46.04ms  47.75ms    1.29s
+  'routing_full_path_lns':        12 [119.24ms, 380.14ms] 271.12ms  84.22ms    3.25s        12 [ 18.29ms, 100.52ms]  66.45ms  31.19ms 797.45ms
+       'routing_path_lns':        12 [104.82ms, 450.77ms] 250.73ms  93.47ms    3.01s        12 [ 27.59ms, 100.20ms]  78.69ms  27.28ms 944.32ms
+     'routing_random_lns':        12 [ 30.67ms, 505.35ms] 242.69ms 120.34ms    2.91s        12 [  2.34ms, 100.31ms]  71.59ms  35.26ms 859.04ms
+
+Search stats     Bools  Conflicts  Branches  Restarts  BoolPropag  IntegerPropag
+  'default_lp':  2'141     19'922   192'579    42'508  16'707'298      6'416'660
+
+SAT stats        ClassicMinim  LitRemoved  LitLearned  LitForgotten  Subsumed  MClauses  MDecisions  MLitTrue  MSubsumed  MLitRemoved  MReused
+  'default_lp':        17'797     319'908     971'241       300'929       244     8'749      94'970         0         52          378      192
+
+Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+  'default_lp':          1     790'367      4'459   29'758        1      201
+
+Lp dimension       Final dimension of first component
+  'default_lp':  617 rows, 1947 columns, 5261 entries
+
+Lp debug         CutPropag  CutEqPropag  Adjust  Overflow     Bad  BadScaling
+  'default_lp':          0            1  24'982         0  10'139           0
+
+Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strenghtened     Cuts/Call
+  'default_lp':        5'233       99      547     297        547     88           180  4'459/18'316
+
+Lp Cut            default_lp
+          CG_FF:         143
+           CG_K:         115
+           CG_R:          75
+          CG_RB:          84
+         CG_RBP:          59
+             IB:       3'351
+       MIR_1_FF:          23
+        MIR_1_K:          15
+       MIR_1_KL:           8
+       MIR_1_RB:          11
+      MIR_1_RBP:          12
+       MIR_2_FF:          56
+        MIR_2_K:          25
+       MIR_2_KL:           4
+        MIR_2_R:           9
+       MIR_2_RB:          12
+      MIR_2_RBP:          30
+       MIR_3_FF:          58
+        MIR_3_K:          21
+       MIR_3_KL:           2
+        MIR_3_R:          19
+       MIR_3_RB:          29
+      MIR_3_RBP:          27
+       MIR_4_FF:          36
+        MIR_4_K:          18
+       MIR_4_KL:           5
+        MIR_4_R:          11
+       MIR_4_RB:          11
+      MIR_4_RBP:          23
+       MIR_5_FF:          17
+        MIR_5_K:          18
+       MIR_5_KL:           1
+        MIR_5_R:           8
+       MIR_5_RB:          11
+      MIR_5_RBP:          17
+       MIR_6_FF:          13
+        MIR_6_K:           9
+       MIR_6_KL:           1
+        MIR_6_R:           6
+       MIR_6_RB:           4
+      MIR_6_RBP:           9
+   ZERO_HALF_FF:          31
+    ZERO_HALF_K:           5
+    ZERO_HALF_R:           6
+   ZERO_HALF_RB:           5
+  ZERO_HALF_RBP:           6
+
+LNS stats                   Improv/Calls  Closed  Difficulty  TimeLimit
+          'graph_arc_lns':          1/27     52%    6.20e-01       0.10
+          'graph_cst_lns':          3/29     52%    7.15e-01       0.10
+          'graph_dec_lns':          3/29     55%    7.62e-01       0.10
+          'graph_var_lns':          3/26     58%    9.24e-01       0.10
+              'rins/rens':         10/26     46%    3.05e-01       0.10
+            'rnd_cst_lns':          2/29     52%    6.99e-01       0.10
+            'rnd_var_lns':          4/28     57%    8.47e-01       0.10
+  'routing_full_path_lns':          2/12     58%    7.60e-01       0.10
+       'routing_path_lns':          5/12     58%    6.93e-01       0.10
+     'routing_random_lns':          1/12     50%    5.36e-01       0.10
+
+LS stats                                Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+                         'fj_restart':        1                  1        83         0              0          0              7          1'489
+                         'ls_restart':        1                  1    17'461         0              0          0         18'228        409'310
+                'ls_restart_compound':        4                  4         0    27'500          1'519     12'981            372        509'649
+        'ls_restart_compound_perturb':        6                  6         0    42'176          2'383     19'890            577        746'801
+                   'ls_restart_decay':        3                  3    35'395     3'960              0          0          2'061        956'132
+          'ls_restart_decay_compound':        7                  7         0    40'541          4'926     17'797            399        777'186
+  'ls_restart_decay_compound_perturb':        4                  4         0    22'616          2'548     10'024            218        421'521
+           'ls_restart_decay_perturb':        1                  1    17'998         0              0          0            843        427'363
+                 'ls_restart_perturb':        3                  3    50'150         0              0          0        124'385      1'218'324
+
+Solutions (30)              Num     Rank
+             'default_lp':    7   [6,14]
+             'fj_restart':    1    [1,1]
+          'graph_arc_lns':    1    [3,3]
+          'graph_cst_lns':    2   [4,15]
+          'graph_dec_lns':    2   [5,16]
+          'graph_var_lns':    2  [22,25]
+          'rins_pump_lns':    4  [17,29]
+            'rnd_var_lns':    4   [2,28]
+  'routing_full_path_lns':    2  [11,23]
+       'routing_path_lns':    5  [10,30]
+
+Objective bounds     Num
+      'default_lp':    4
+  'initial_domain':    1
+
+Solution repositories    Added  Queried  Synchro
+  'feasible solutions':    200      517      135
+   'fj solution hints':      0        0        0
+        'lp solutions':      0        0        0
+                'pump':    368       29
+
+Improving bounds shared    Num  Sym
+            'default_lp':   82    0
+
+Clauses shared    Num
+   'default_lp':    1
+
+CpSolverResponse summary:
+status: FEASIBLE
+objective: 711130
+best_bound: 33105
+integers: 2145
+booleans: 2141
+conflicts: 19922
+branches: 192579
+propagations: 16707298
+integer_propagations: 6416660
+restarts: 42508
+lp_iterations: 790367
+walltime: 29.9814
+usertime: 29.9814
+deterministic_time: 43.4188
+gap_integral: 584.702
+solution_fingerprint: 0xe6c74111c9b068fa
+
+ROW {"run": "S-103-B2-r2", "status": "FEASIBLE", "valid": true, "wall_s": 30.006761457000266}

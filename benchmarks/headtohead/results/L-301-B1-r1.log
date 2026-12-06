@@ -1,0 +1,29 @@
+Running HiGHS 1.9.0 (git hash: fa40bdf): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [3e-02, 6e+04]
+  Cost   [1e-03, 1e+03]
+  Bound  [1e+00, 6e+04]
+  RHS    [1e+00, 4e+04]
+Presolving model
+127324 rows, 127611 cols, 719446 nonzeros  0s
+127324 rows, 127611 cols, 719446 nonzeros  1s
+
+Solving MIP model with:
+   127324 rows
+   127611 cols (122430 binary, 0 integer, 371 implied int., 4810 continuous)
+   719446 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     2.5s
+ R       0       0         0   0.00%   858.515953      2721836885.434   100.00%        0      0      0      7824     5.7s
+         0       0         0   0.00%   1192.074786     2721836885.434   100.00%      565     76      0     13490    11.5s
+ C       0       0         0   0.00%   1261.67558      2575920526.68    100.00%      723     94      3     14878    14.9s
+         0       0         0   0.00%   1396.113762     2575920526.68    100.00%     1065    148      3     19599    20.1s
+         0       0         0   0.00%   1425.646927     2575920526.68    100.00%     1676    230      3     24859    26.0s
+         0       0         0   0.00%   1432.310926     2575920526.68    100.00%     2174    238      3     26927    31.4s

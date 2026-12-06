@@ -1,0 +1,259 @@
+{
+ "label": "SYNTHETIC",
+ "family_subset": [
+  "DAIRY",
+  "BAKERY"
+ ],
+ "instances": [
+  {
+   "class": "S",
+   "seed": 101,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 21,
+   "day_capacity_min": 1440,
+   "digest": "85799781a679839c58f66f5210113420b73ab58ba7d029d0d2e3cce887994f5a"
+  },
+  {
+   "class": "S",
+   "seed": 102,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 25,
+   "day_capacity_min": 1440,
+   "digest": "8ed1b59a8b2b3bc4e819097d0e5b5dddb315fb797f5bc31df64191aef8986cf0"
+  },
+  {
+   "class": "S",
+   "seed": 103,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 27,
+   "day_capacity_min": 1440,
+   "digest": "d12f042b510272a7ef3ed7d381e71c9c1053ddaf09a254a2e48f3fc2bd11b08b"
+  },
+  {
+   "class": "S",
+   "seed": 104,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 21,
+   "day_capacity_min": 1440,
+   "digest": "ecc027352e5b325a1a26a85b762dd3bcf4b0f140757320c6c5ac8ee2dcd3bed8"
+  },
+  {
+   "class": "S",
+   "seed": 105,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 16,
+   "day_capacity_min": 1440,
+   "digest": "901cd7d04d0b65f2cfdbf64ba5053f22a6f641a5d155ed8b6764663c6487e057"
+  },
+  {
+   "class": "S",
+   "seed": 106,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 31,
+   "day_capacity_min": 1440,
+   "digest": "775b1b94e76977fd496ab53f74e85b2d45b41845c8fa122c76d6c4d2115394fc"
+  },
+  {
+   "class": "S",
+   "seed": 107,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 22,
+   "day_capacity_min": 1440,
+   "digest": "0251af47fbfa82c3a7c220b0552bd68c19aa11ac8ab0a8edb437c91c6a3f42ce"
+  },
+  {
+   "class": "S",
+   "seed": 108,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 18,
+   "day_capacity_min": 1440,
+   "digest": "14e1334075338a268ac24e0453eb3723301aa485df45118c92e64d71910ba0ac"
+  },
+  {
+   "class": "S",
+   "seed": 109,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 22,
+   "day_capacity_min": 1440,
+   "digest": "4070cb75a513687a54fcc953c5b59475a6575f22aba80962f9b9f950446c26cf"
+  },
+  {
+   "class": "S",
+   "seed": 110,
+   "days": 6,
+   "lines": 2,
+   "skus": 12,
+   "orders": 19,
+   "day_capacity_min": 1440,
+   "digest": "d95b96ada64efc19e4e9f7bc9754c5cb7b7ef08223a68c85ef9926fc6854419d"
+  },
+  {
+   "class": "M",
+   "seed": 201,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 54,
+   "day_capacity_min": 1440,
+   "digest": "0f7131ae95462386a6f62bf334f8067853edcfb5c4148f5ece689d98fdcfc044"
+  },
+  {
+   "class": "M",
+   "seed": 202,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 55,
+   "day_capacity_min": 1440,
+   "digest": "3f1b7a5f416feaea3df4fa47e7cecfd3bd70a5e2531e030a4476fccb4276b0af"
+  },
+  {
+   "class": "M",
+   "seed": 203,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 45,
+   "day_capacity_min": 1440,
+   "digest": "5ee17d6d38fdf92d8b18ae6c3af6fe18651664acbb9ed9cc37272b701f5fcd74"
+  },
+  {
+   "class": "M",
+   "seed": 204,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 59,
+   "day_capacity_min": 1440,
+   "digest": "c7b6e818981be3f2b4f94e17747308c136563f26fe17b21ef02cc875cb979cde"
+  },
+  {
+   "class": "M",
+   "seed": 205,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 54,
+   "day_capacity_min": 1440,
+   "digest": "2a8a88b6ebe629b1d7df85a91128fa691236269cc0565049f1145d363fd7e660"
+  },
+  {
+   "class": "M",
+   "seed": 206,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 55,
+   "day_capacity_min": 1440,
+   "digest": "c6122974fa8fbb726b24a7c5075522d9438853f4a947c4004f2f4b8858a32648"
+  },
+  {
+   "class": "M",
+   "seed": 207,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 53,
+   "day_capacity_min": 1440,
+   "digest": "99f7cb1283c8e26d3ce9490c2eca9a4eb017cfcf11a2883d78e81cca874e46b0"
+  },
+  {
+   "class": "M",
+   "seed": 208,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 49,
+   "day_capacity_min": 1440,
+   "digest": "60db676cffed13a31ad90f5b298effa846c3aa4008512a6828168d103868c1f9"
+  },
+  {
+   "class": "M",
+   "seed": 209,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 49,
+   "day_capacity_min": 1440,
+   "digest": "f3be6107df495653c1d5fc904915de414b725c1f63fd3c61597418ea26ab3ffd"
+  },
+  {
+   "class": "M",
+   "seed": 210,
+   "days": 7,
+   "lines": 4,
+   "skus": 30,
+   "orders": 55,
+   "day_capacity_min": 1440,
+   "digest": "901b84b3a2b01dc31e58e0273d69b1e7a55d8d0764836963ca7ad6def1340d6f"
+  },
+  {
+   "class": "L",
+   "seed": 301,
+   "days": 7,
+   "lines": 6,
+   "skus": 60,
+   "orders": 108,
+   "day_capacity_min": 1440,
+   "digest": "b09dd7e80c0cadfb59338b6b9fe56e9e9228309873745f800812faffefbe593a"
+  },
+  {
+   "class": "L",
+   "seed": 302,
+   "days": 7,
+   "lines": 6,
+   "skus": 60,
+   "orders": 106,
+   "day_capacity_min": 1440,
+   "digest": "df8714eec6c044927732c2b06e490c1e4229a048e4d7344d0663123f4b471b74"
+  },
+  {
+   "class": "L",
+   "seed": 303,
+   "days": 7,
+   "lines": 6,
+   "skus": 60,
+   "orders": 116,
+   "day_capacity_min": 1440,
+   "digest": "c99f6c0bb90a56f7a2e05727053fa85070f643f79e190c13d411bdbc99e95290"
+  },
+  {
+   "class": "L",
+   "seed": 304,
+   "days": 7,
+   "lines": 6,
+   "skus": 60,
+   "orders": 99,
+   "day_capacity_min": 1440,
+   "digest": "91640d4de89eae1cf22efec2d8e6e7136cefd0976c90425fb420804790faeed5"
+  },
+  {
+   "class": "L",
+   "seed": 305,
+   "days": 7,
+   "lines": 6,
+   "skus": 60,
+   "orders": 101,
+   "day_capacity_min": 1440,
+   "digest": "454cf13dbe165f7612f15408e4f97f58aa5ae74e20811c0a641c76357c2367c9"
+  }
+ ]
+}

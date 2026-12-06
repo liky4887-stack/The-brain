@@ -1,0 +1,11 @@
+[  630.060869] Out of memory: Killed process 2422 (python3) total-vm:2388500kB, anon-rss:1846004kB, file-rss:4kB, shmem-rss:0kB, UID:1000 pgtables:4120kB oom_score_adj:100
+[ 1639.003863] Out of memory: Killed process 3083 (python3) total-vm:2328652kB, anon-rss:1844708kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4084kB oom_score_adj:100
+[ 2165.058943] Out of memory: Killed process 4042 (python3) total-vm:2300032kB, anon-rss:1844288kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4064kB oom_score_adj:100
+[ 2579.411474] Out of memory: Killed process 4638 (python3) total-vm:2257124kB, anon-rss:1844404kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4016kB oom_score_adj:100
+[ 3252.753970] Out of memory: Killed process 4926 (python3) total-vm:2409784kB, anon-rss:1842148kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4156kB oom_score_adj:100
+[ 3599.925795] Out of memory: Killed process 5257 (python3) total-vm:2296672kB, anon-rss:1842112kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4076kB oom_score_adj:100
+[ 6611.081756] Out of memory: Killed process 8787 (python3) total-vm:2573936kB, anon-rss:1843100kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4208kB oom_score_adj:100
+
+Mapping of the 7 kernel OOM kills (dmesg uptime stamp -> wall clock on the resume VM, EET) to rows, matched by the row's push time within 1 s:
+19:51:18 L-304-B1-r1 | 20:08:07 L-303-B1-r1 | 20:16:53 L-302-B1-r1 | 20:23:47 L-305-B1-r1 | 20:35:01 L-305-B2-r1 | 20:40:48 L-304-B1s-r1 | 21:30:59 L-302-B2-r1
+Exit -9 rows with NO dmesg evidence (earlier VMs, logs lost): L-302-B1s-r1, L-305-B1s-r1 -> "killed on this machine, cause not established". L-301-B1-r1 was the harness hard kill at budget+30 s.

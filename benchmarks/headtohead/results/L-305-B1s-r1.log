@@ -1,0 +1,36 @@
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [3e-02, 6e+04]
+  Cost   [1e-03, 1e+03]
+  Bound  [1e+00, 6e+04]
+  RHS    [1e+00, 4e+04]
+Presolving model
+118226 rows, 118499 cols, 664832 nonzeros  0s
+118226 rows, 118499 cols, 664832 nonzeros  1s
+
+Solving MIP model with:
+   118226 rows
+   118499 cols (113526 binary, 0 integer, 357 implied int., 4616 continuous)
+   664832 nonzeros
+MIP-Timing:           2 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     2.1s
+ R       0       0         0   0.00%   929.5366869     3068007772.507   100.00%        0      0      0      7280     4.3s
+ C       0       0         0   0.00%   1159.00762      2962280361.21    100.00%      568     82      2     12541    15.6s
+         0       0         0   0.00%   1274.107132     2962280361.21    100.00%     1085    153      2     16755    20.6s
+         0       0         0   0.00%   1289.221835     2962280361.21    100.00%     1594    193      2     20779    26.2s
+ L       0       0         0   0.00%   1291.764674     1608459278.896   100.00%     1863    194      2     21146    59.5s
+
+Symmetry detection completed in 2.0s
+Found 35 generator(s)
+
+        47       2         1   0.00%   1291.764674     1608459278.896   100.00%     1864    146     10    167952   186.2s
+        82       2         2   0.00%   1291.764674     1608459278.896   100.00%     1864    146     22    176808   197.1s
+       140     133         4   0.00%   1291.764674     1608459278.896   100.00%     1866    146     25    207251   232.9s
