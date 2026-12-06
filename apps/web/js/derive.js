@@ -1,0 +1,101 @@
+// Pure derivations from payloads the backend already returns. No network, no DOM.
+// Nothing here invents a number: each value comes from a payload field, and
+// anything the backend does not provide is reported as "not computed" or "not checked".
+
+export function modelSummary(factory, session) {
+  if (!factory) return null;
+  const dem = factory.demands.rows;
+  const items = new Set(dem.map((d) => d.item));
+  const due = dem.map((d) => d.due).sort();
+  return {
+    source: factory.source, synthetic: !!factory.synthetic,
+    counts: [["Items", factory.items.total], ["Lines (resources)", factory.resources.total],
+      ["Orders (demands)", factory.demands.total], ["Items with demand", items.size],
+      ["Inventory rows", factory.inventory.total]],
+    firstDue: due.length ? due[0] : null, lastDue: due.length ? due[due.length - 1] : null,
+    shown: factory.demands.shown < factory.demands.total
+      ? "Order dates cover only the first rows shown by the server." : "",
+    quality: session && session.data_quality_score != null ? session.data_quality_score : null,
+    importFindings: session ? session.findings.length : 0,
+  };
+}
+
+export function lineLoads(plan) {
+  const cap = plan.capacity_minutes_per_line_day;
+  const chg = {}; const lots = {};
+  for (const a of plan.assignments) {
+    chg[a.line] = (chg[a.line] || 0) + (a.changeover_from_prev_min || 0);
+    lots[a.line] = (lots[a.line] || 0) + 1;
+  }
+  const out = [];
+  for (const [line, days] of Object.entries(plan.line_day_load_minutes || {})) {
+    const vals = Object.entries(days).map(([d, m]) => [Number(d), m]);
+    const total = vals.reduce((s, [, m]) => s + m, 0);
+    const peak = vals.reduce((p, v) => (v[1] > p[1] ? v : p), [0, 0]);
+    out.push({ line, days: vals.length, totalMin: total, avgPct: vals.length ? total / (vals.length * cap) * 100 : 0,
+      peakPct: peak[1] / cap * 100, peakDay: peak[0], changeoverMin: chg[line] || 0, lots: lots[line] || 0 });
+  }
+  return out.sort((a, b) => a.line.localeCompare(b.line));
+}
+
+export function certification(plan) {
+  const s = plan.solver || {};
+  const loads = lineLoads(plan);
+  const peak = loads.reduce((m, l) => Math.max(m, l.peakPct), 0);
+  const rows = [
+    ["Solver bucket status", s.bucket_status == null ? "(none returned)" : String(s.bucket_status), "as returned by the solver"],
+    ["Sequencing status", s.sequencing_status == null ? "(none returned)" : String(s.sequencing_status), "as returned by the solver"],
+    ["Consistency check", s.status_consistency == null ? "not reported" : String(s.status_consistency), "engine status_consistency"],
+    ["Gap computed from the returned plan", "not computed", "the window result does not carry the dual bound"],
+    ["Independent validator", plan.problems.length ? `${plan.problems.length} finding(s)` : "no findings", "recomputed from records and assignments"],
+    ["Late SKUs", String(plan.late.total_late_skus), "recomputed late-order report"],
+    ["Highest line-day load", `${peak.toFixed(1)} % of the capacity input`, "validator line-day minutes"],
+    ["Material / BOM check", "not checked", "opt-in BOM linking is off in this tool"],
+    ["Line downtime", "not supported", "the engine has no downtime input"],
+  ];
+  return { rows, validatorClean: plan.problems.length === 0,
+    note: "This table lists checks that were run and their results. It is not a proof of optimality." };
+}
+
+export function needsYou(plan, session) {
+  const out = [];
+  const s = plan.solver || {};
+  plan.problems.forEach((p) => out.push({ level: "high", text: `Validator finding: ${p}` }));
+  if (s.status_consistency === "optimal-inconsistent")
+    out.push({ level: "high", text: "Solver says optimal but returned a plan worse than its own bound. Treat as not proven optimal." });
+  if (s.sequencing_status && s.sequencing_status !== "ok")
+    out.push({ level: "high", text: `Sequencing level reported: ${s.sequencing_status}.` });
+  plan.late.late_skus.forEach((l) => out.push({ level: "high", text: `${l.sku} is late from day ${l.day}, short by ${Math.round(l.shortfall_units).toLocaleString("en-US")} units.` }));
+  const raw = s.bucket_status == null ? "" : String(s.bucket_status).toLowerCase();
+  if (raw && !raw.includes("optimal")) out.push({ level: "medium", text: `Bucket status is "${s.bucket_status}": not proven optimal.` });
+  lineLoads(plan).filter((l) => l.peakPct >= 95).forEach((l) =>
+    out.push({ level: "medium", text: `${l.line} reaches ${l.peakPct.toFixed(0)} % of capacity on day ${l.peakDay}.` }));
+  if (session) session.findings.filter((f) => f.severity !== "info").slice(0, 5).forEach((f) =>
+    out.push({ level: "medium", text: `Import ${f.severity}: ${f.table} ${f.detail}` }));
+  const rank = { high: 0, medium: 1 };
+  return out.sort((a, b) => rank[a.level] - rank[b.level]);
+}
+
+export function ganttModel(tl) {
+  const cap = tl.capacity_minutes_per_line_day;
+  const lines = [...new Set(tl.blocks.map((b) => b.line))].sort();
+  const days = tl.blocks.reduce((m, b) => Math.max(m, b.day + 1), 0);
+  const bars = tl.blocks.map((b) => ({ line: b.line, sku: b.sku, qty: b.qty, day: b.day, pos: b.pos,
+    chgStart: b.day * cap + b.start_min - b.changeover_min, runStart: b.day * cap + b.start_min,
+    end: b.day * cap + b.end_min, changeoverMin: b.changeover_min }));
+  return { lines, days, cap, bars, total: days * cap };
+}
+
+// Client-side look at one CSV file's text BEFORE import. It only warns; the server
+// stays the judge. Nothing is rewritten.
+export function inspectCsvText(name, text) {
+  const w = [];
+  const body = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  if (!body.trim()) return [`${name}: the file is empty.`];
+  if (text.includes("\ufffd")) w.push(`${name}: contains replacement characters, so some bytes are not valid UTF-8 (save the file as UTF-8). Names with those characters would be imported as they are.`);
+  const lines = body.split(/\r?\n/).filter((l) => l.trim() !== "");
+  const head = lines[0];
+  if (!head.includes(",") && (head.includes(";") || head.includes("\t"))) w.push(`${name}: the header uses ${head.includes(";") ? "semicolons" : "tabs"}, but the importer reads commas. Re-save as comma-separated.`);
+  if (lines.length === 1) w.push(`${name}: header only, no data rows.`);
+  return w;
+}
