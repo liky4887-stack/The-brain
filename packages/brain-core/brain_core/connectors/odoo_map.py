@@ -1,7 +1,8 @@
 """Odoo 17.0 layout -> canonical ingest tables (shared by the CSV and the
 external-API adapters).
 
-The field names below are grounded in Odoo's public 17.0 source (links in
+The field names below were READ from Odoo's public 17.0 source, not verified
+against a running Odoo and not checked on any other version (links in
 docs/G9-ODOO-CONNECTOR.md):
 
 - sale.order:        commitment_date, date_order, name
@@ -35,7 +36,8 @@ from __future__ import annotations
 
 from ..ingest import Finding
 
-# model -> fields read, in the Odoo 17.0 layout (grounded, see module docstring)
+# model -> fields read, in the Odoo 17.0 layout (read from source, not run
+# against a live Odoo; see module docstring)
 MODEL_FIELDS: dict[str, list[str]] = {
     "stock.location": ["complete_name", "name", "usage"],
     "product.product": ["name", "default_code", "standard_price", "uom_id"],
@@ -54,9 +56,9 @@ MODEL_FILES: dict[str, str] = {
 }
 
 # The API source reads only confirmed sale lines (Odoo states: a quotation
-# is draft/sent, a confirmed order is sale/done). A CSV export carries
+# is draft/sent, a confirmed order is sale; 17.0 has no done state). A CSV export carries
 # whatever rows the caller exported; no state filtering is possible there.
-SALE_LINE_DOMAIN = [("order_id.state", "in", ("sale", "done"))]
+SALE_LINE_DOMAIN = [("order_id.state", "in", ("sale",))]
 
 
 def _num(raw: str, model: str, row: int, col: str,

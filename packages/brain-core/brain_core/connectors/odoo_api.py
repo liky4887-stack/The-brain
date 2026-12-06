@@ -9,8 +9,8 @@ dependency. The API key is passed by the caller and never stored here.
 
 The write-back sink creates DRAFT manufacturing orders (mrp.production)
 with product, quantity and planned start date only; workcenter sequencing
-is NOT written (mrp.production carries no direct workcenter field in the
-grounded 17.0 model). Products are resolved by default_code or name; an
+is NOT written (workcenters sit on work orders, workorder_ids, which this
+sink does not create). Products are resolved by default_code or name; an
 unresolved product refuses the whole push (PushRefused, nothing half-sent
 is guaranteed only for the first failure: created ids before the failure
 are listed in the exception message).
@@ -135,7 +135,7 @@ class OdooXmlrpcSink:
                 mo_id = models.execute_kw(
                     self.db, uid, self.api_key, "mrp.production", "create",
                     [{"product_id": ids[0], "product_qty": ln.quantity,
-                      "date_planned_start": f"{ln.start_date} 00:00:00"}])
+                      "date_start": f"{ln.start_date} 00:00:00"}])
             except xmlrpc.client.Error as e:
                 raise PushRefused(
                     f"Odoo fault after {len(created)} created "

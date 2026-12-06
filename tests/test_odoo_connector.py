@@ -1,6 +1,6 @@
 """G9 Odoo-layout adapters (docs/G9-ODOO-CONNECTOR.md).
 
-Synthetic rows in the grounded Odoo 17.0 layout only. The XML-RPC adapter
+Synthetic rows in the Odoo 17.0 layout (read from source) only. The XML-RPC adapter
 runs against a local stdlib mock server on 127.0.0.1. No live Odoo is
 contacted; both adapters are needs_account = True (not tested live)."""
 
@@ -199,7 +199,7 @@ def test_odoo_xmlrpc_sink_creates_draft_mos():
         receipt = sink.push(lines)
         assert receipt.lines_sent == 2
         assert state["created"][0]["product_qty"] == 20.0
-        assert state["created"][0]["date_planned_start"] == "2026-01-09 00:00:00"
+        assert state["created"][0]["date_start"] == "2026-01-09 00:00:00"
         # an unknown product refuses the push; the already-created id is named
         with pytest.raises(PushRefused) as e:
             sink.push([PlanLine("YG-1KG", "Line A", "2026-01-09", 1.0, 0),
