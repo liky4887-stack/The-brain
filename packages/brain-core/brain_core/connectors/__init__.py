@@ -7,6 +7,8 @@ from .base import (PlanLine, PushReceipt, PushRefused, Sink, Source,
                    plan_lines, push_plan)
 from .csv_dir import CsvDirSink, CsvDirSource
 from .json_tables import JsonTablesSource
+from .masterdata import (MasterDataError, MasterDataSink, MasterDataSource,
+                         MasterDataStore)
 from .odoo_api import OdooXmlrpcSink, OdooXmlrpcSource
 from .odoo_csv import OdooCsvSource
 from .rest import RestSink, RestSource
@@ -14,4 +16,5 @@ from .rest import RestSink, RestSource
 __all__ = ["PlanLine", "PushReceipt", "PushRefused", "Sink", "Source",
            "plan_lines", "push_plan", "CsvDirSink", "CsvDirSource",
            "JsonTablesSource", "RestSink", "RestSource",
-           "OdooCsvSource", "OdooXmlrpcSink", "OdooXmlrpcSource"]
+           "MasterDataError", "MasterDataSink", "MasterDataSource",
+           "MasterDataStore", "OdooCsvSource", "OdooXmlrpcSink", "OdooXmlrpcSource"]
