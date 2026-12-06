@@ -172,14 +172,16 @@ def main(kind, rid, outdir):
                         os.remove(p)
         else:
             got = False
-            for v in range(10, 0, -1):
+            for v in range(1, 7):
                 p = os.path.join(tmp, f"{rid}.zip")
                 try:
                     get(f"https://data.mendeley.com/public-api/zip/{rid}/download/{v}", p)
-                    res["mendeley_version_downloaded"] = v
+                    if not zipfile.is_zipfile(p):
+                        res["errors"].append({"version": v, "error": "response is not a zip (bytes=%d)" % os.path.getsize(p)})
+                        continue
+                    res.setdefault("mendeley_versions_downloaded", []).append(v)
                     handle_file(f"{rid}-v{v}.zip", p, res["files"], f"https://data.mendeley.com/public-api/zip/{rid}/download/{v}")
                     got = True
-                    break
                 except Exception as ex:
                     res["errors"].append({"version": v, "error": repr(ex)[:200]})
                 finally:
