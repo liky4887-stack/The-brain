@@ -1,0 +1,69 @@
+Running HiGHS 1.9.0 (git hash: fa40bdf): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [3e-02, 6e+04]
+  Cost   [1e-03, 1e+03]
+  Bound  [1e+00, 6e+04]
+  RHS    [1e+00, 4e+04]
+Presolving model
+27058 rows, 27205 cols, 148286 nonzeros  0s
+27058 rows, 27205 cols, 148286 nonzeros  0s
+
+Solving MIP model with:
+   27058 rows
+   27205 cols (25172 binary, 0 integer, 203 implied int., 1830 continuous)
+   148286 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.3s
+         0       0         0   0.00%   343.7099765     inf                  inf        0      0      0      2621     0.5s
+ R       0       0         0   0.00%   409.2857181     1474091255.228   100.00%       85      8      0      2806     0.6s
+ C       0       0         0   0.00%   529.2111502     1451840361.7     100.00%      322     33      3      3496     1.6s
+ L       0       0         0   0.00%   665.8659676     304465148.2239   100.00%      753     81      3      6912     8.0s
+ L       0       0         0   0.00%   665.8659676     86020889.89296   100.00%      753     81      3     12011    12.4s
+
+Symmetry detection completed in 0.2s
+Found 21 generator(s)
+
+ L       0       0         0   0.00%   665.8659676     76035050.15928   100.00%      530     65      3     16956    16.8s
+        14       0         1   0.01%   665.8659676     76035050.15928   100.00%      531     65      5    128062    41.3s
+ L     101      67        17   0.01%   688.6259676     70269891.81451   100.00%      504     68     59    134465    50.7s
+       204     127        38   3.92%   688.6259676     70269891.81451   100.00%      518     69    159    159220    63.1s
+       344     200        58   3.93%   688.6259676     70269891.81451   100.00%      547     73    227    171714    68.1s
+       472     258        92   3.93%   709.8948411     70269891.81451   100.00%      583    134    462    182229    73.1s
+       665     321       153   3.93%   709.8948411     70269891.81451   100.00%      732     91    961    188098    78.4s
+       838     382       218   3.93%   709.8948411     70269891.81451   100.00%      824    124   1454    195233    83.5s
+      1001     412       270   3.93%   709.8948411     70269891.81451   100.00%      896     78   1823    202603    88.5s
+ L    1009     442       271   3.93%   709.8948411     58665579.71796   100.00%      937    105   1854    203197   102.3s
+      1158     498       309   3.93%   709.8948411     58665579.71796   100.00%      936    114   2087    236806   107.7s
+      1335     576       347   3.93%   709.8948411     58665579.71796   100.00%     1339    175   2313    256003   115.8s
+      1415     643       366   3.93%   709.8948411     58665579.71796   100.00%     1414    185   2394    263593   119.9s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      58665579.718
+  Dual bound        709.894841104
+  Gap               100% (tolerance: 0.01%)
+  P-D integral      119.259272295
+  Solution status   feasible
+                    58665579.718 (objective)
+                    0 (bound viol.)
+                    3.33066907388e-16 (int. viol.)
+                    0 (row viol.)
+  Timing            119.88 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 12
+  Nodes             1415
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     263593 (total)
+                    138370 (strong br.)
+                    10108 (separation)
+                    48476 (heuristics)
+ROW {"run": "M-202-B1-r1", "status": "Time limit reached", "valid": true, "wall_s": 120.05898189500294}

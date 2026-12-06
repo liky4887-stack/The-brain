@@ -1,0 +1,59 @@
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [3e-02, 5e+04]
+  Cost   [1e-03, 1e+03]
+  Bound  [1e+00, 5e+04]
+  RHS    [1e+00, 3e+04]
+Presolving model
+1768 rows, 1804 cols, 8520 nonzeros  0s
+1768 rows, 1804 cols, 8520 nonzeros  0s
+
+Solving MIP model with:
+   1768 rows
+   1804 cols (1440 binary, 0 integer, 60 implied int., 304 continuous)
+   8520 nonzeros
+MIP-Timing:       0.012 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+ R       0       0         0   0.00%   150.009857      327870150        100.00%        0      0      0       304     0.0s
+ C       0       0         0   0.00%   200.2839808     247830256.56     100.00%       67     18      5       400     0.1s
+ L       0       0         0   0.00%   329.9510942     625.2             47.22%      289     49      5       971     0.5s
+ L       0       0         0   0.00%   329.9510942     596.44            44.68%      289     49      5      1911     0.8s
+
+Symmetry detection completed in 0.0s
+Found 6 generator(s)
+
+ L       0       0         0   0.00%   329.9510942     596.44            44.68%      244     29      5      3091     1.2s
+       137       6        62  55.08%   360.5451767     596.44            39.55%      381     40   2165     86521     6.2s
+       332       0       156 100.00%   596.44          596.44             0.00%      464     62   3211    108301     8.8s
+
+Solving report
+  Status            Optimal
+  Primal bound      596.44
+  Dual bound        596.44
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      3.82605030704
+  Solution status   feasible
+                    596.44 (objective)
+                    0 (bound viol.)
+                    3.77475828373e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            8.81 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 6
+  Nodes             332
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     108301 (total)
+                    84227 (strong br.)
+                    1461 (separation)
+                    7759 (heuristics)
+ROW {"run": "S-108-B1s-r3", "status": "scipy status=0: Optimization terminated successfully. (HiGHS Status 7: Optimal)", "valid": true, "wall_s": 8.864811774999907}

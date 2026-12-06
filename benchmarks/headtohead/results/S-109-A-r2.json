@@ -1,0 +1,97 @@
+{
+ "run": "S-109-A-r2",
+ "system": "A",
+ "cls": "S",
+ "seed": 109,
+ "rep": 2,
+ "budget_s": 30.0,
+ "instance_digest": "4070cb75a513687a54fcc953c5b59475a6575f22aba80962f9b9f950446c26cf",
+ "harness_sha": "ad5411fd1993cc488d229137a3f72141a5540ff0",
+ "env": {
+  "highspy": "1.9.0",
+  "ortools": "9.12.4544",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "python": "3.10.12",
+  "os": "Linux x86_64",
+  "cpu_count": 2,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_mb": 1982
+ },
+ "machine": "2 vCPU sandbox (env.json)",
+ "label": "SYNTHETIC",
+ "error": null,
+ "wall_s": 0.6266459710000163,
+ "peak_rss_mb": 144.8203125,
+ "over_budget": false,
+ "status": "bucket=Optimization terminated successfully. (HiGHS Status 7: Optimal); seq=ok",
+ "solver_gap": 0.0,
+ "threads": "product default (recorded as found)",
+ "solve_kwargs": {},
+ "time_split_s": [
+  24.0,
+  6.0
+ ],
+ "has_plan": true,
+ "valid": true,
+ "validator_problems": [],
+ "n_problems": 0,
+ "kpis": {
+  "proxy_cost": 9193767.218000034,
+  "setups": 14,
+  "changeover_minutes": 150.0,
+  "backlog_unit_days": 9193.000000000033,
+  "early_unit_days": 67218.0,
+  "backlog_units_end": 3.2741809263825417e-11
+ },
+ "crosscheck": {
+  "kpi_rows": [
+   {
+    "kpi": "changeover_minutes",
+    "replay": 150.0,
+    "validator": 150.0,
+    "match": true
+   },
+   {
+    "kpi": "setups",
+    "replay": 14,
+    "validator": 14,
+    "match": true
+   },
+   {
+    "kpi": "assignments",
+    "replay": 19,
+    "validator": 19,
+    "match": true
+   },
+   {
+    "kpi": "production_minutes",
+    "replay": 8639.698766666665,
+    "validator": 8639.698766666663,
+    "match": true
+   },
+   {
+    "kpi": "backlog_unit_days",
+    "replay": 9193.000000000033,
+    "validator": 9193.000000000033,
+    "match": true
+   },
+   {
+    "kpi": "early_unit_days",
+    "replay": 67218.0,
+    "validator": 67218.0,
+    "match": true
+   },
+   {
+    "kpi": "backlog_units_end",
+    "replay": 3.2741809263825417e-11,
+    "validator": 3.2741809263825417e-11,
+    "match": true
+   }
+  ],
+  "kpis_all_match": true,
+  "problem_verdict_agrees": true,
+  "replay_findings": 0,
+  "validator_problems": 0
+ }
+}
