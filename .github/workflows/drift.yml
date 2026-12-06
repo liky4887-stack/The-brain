@@ -1,0 +1,42 @@
+name: drift
+# Diagnostic only (owner approved 2026-12-07): run3 planner code vs current planner code, same inputs.
+on:
+  push:
+    branches: ["research/drift-check"]
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        inst: [MODEL001, MODEL002, MODEL003]
+        chg: ["0.15", "0.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ee1ab1a
+          path: old
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544" "highspy==1.9.0" "openpyxl==3.1.5"
+      - run: |
+          mkdir -p out
+          curl -sSL -o out/data.xlsx "https://data.mendeley.com/public-files/datasets/wt4s58xwj3/files/ff281dbf-063e-4ded-8867-3c3f054bb3d9/file_downloaded"
+          sha256sum out/data.xlsx
+          echo "current=$(git rev-parse HEAD) old=$(git -C old rev-parse HEAD)"
+      - env:
+          BRAIN_LINKING_M: v2
+        run: |
+          python bench/drift/drift_run.py old/packages/brain-core out/data.xlsx ${{ matrix.inst }} ${{ matrix.chg }} out/old.json
+          python bench/drift/drift_run.py packages/brain-core out/data.xlsx ${{ matrix.inst }} ${{ matrix.chg }} out/new.json
+          python bench/drift/compare.py out/old.json out/new.json out/drift-${{ matrix.inst }}-${{ matrix.chg }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-${{ matrix.inst }}-${{ matrix.chg }}
+          path: out/*.json
