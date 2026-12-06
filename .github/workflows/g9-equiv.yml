@@ -35,3 +35,51 @@ jobs:
         with:
           name: g9eq-${{ matrix.inst }}-${{ matrix.chg }}
           path: out/${{ matrix.inst }}-${{ matrix.chg }}.json
+  d2-cable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544" "highspy==1.9.0" "openpyxl==3.1.5"
+      - run: |
+          mkdir -p out
+          curl -sSL -o out/cable.zip "https://data.mendeley.com/public-api/zip/kg63y3j7pd/download/1"
+          unzip -qo out/cable.zip -d out
+          sha256sum "out/Instance data.xlsx"
+      - name: cable equivalence (recorded class, 60 s per window, M default as recorded)
+        env:
+          PYTHONPATH: packages/brain-core
+        run: python bench/g9_equiv/cable_equiv.py "out/Instance data.xlsx" out/cable-equiv.json 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g9eq-cable
+          path: out/cable-equiv*.json
+  d3-clm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "ortools==9.12.4544" "highspy==1.9.0" "openpyxl==3.1.5"
+      - run: |
+          mkdir -p out
+          curl -sSL -o out/CLM-${{ matrix.n }}.txt "https://raw.githubusercontent.com/jmcolmenar/CLSP/main/instances/CLM-${{ matrix.n }}.txt"
+      - name: car-seat equivalence (v2 protocol; origin of instances unconfirmed)
+        env:
+          PYTHONPATH: packages/brain-core
+        run: python bench/g9_equiv/clm_equiv.py out/CLM-${{ matrix.n }}.txt out/clm-${{ matrix.n }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g9eq-clm-${{ matrix.n }}
+          path: out/clm-${{ matrix.n }}.json
