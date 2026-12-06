@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: ee1ab1a
+          ref: ee1ab1a88b781e504bead713597656b33166b813
           path: old
       - uses: actions/setup-python@v5
         with:
