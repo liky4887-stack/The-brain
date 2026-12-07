@@ -47,6 +47,16 @@ E1 = Zenodo 18146866, REAL-RAW, 56 days, md5 matches the pinned d9c095d5eba8706a
 
 G1 = Zenodo 15282334 (redirects to 15282335), CC BY 4.0, 20 instances parsed (20). Structural profile only; no engine run and no verdict - the frozen spec defines no engine mapping or criteria for G1, and inventing one would be a new experiment needing its own spec.
 
+## W1-FOLLOW-UP-1 - KILL ("engine genuinely weaker"). Explains the original KILL, never cancels it.
+
+Owner-approved 2026-12-07 03:06 EET on the exact criteria text (docs head 99c04a6; spec draft docs/w1-followup-1-spec-DRAFT.md). Measured, run 47726907607, 3 repeats bit-identical, same data/prep/engine as the frozen W1 run (recomputed summary matches the original exactly: median MASE 0.0136 vs 0.0082, 25/119, same zip md5).
+
+- Split: drift ratio d = train mean / test mean, sort (d desc, product id asc); collapsed half = 60 series, stable half = 59 (median d = 96.4).
+- STABLE half: median MASE engine 0.8245 vs baseline 0.6959 - the engine loses on the series whose demand did NOT collapse.
+- COLLAPSED half: median MASE engine 0.00537 vs baseline 0.00402.
+- Excess error e = max(0, MASE_engine - MASE_baseline); E = 7.366e12 (sum over 119), E_collapsed = 2.834e10, share = 0.0038 - the excess error is in the stable series, not the collapsed ones.
+- Verdict per the pre-fixed criteria (engine worse on stable half): KILL "engine genuinely weaker". The February collapse does NOT explain the loss.
+
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
 2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
