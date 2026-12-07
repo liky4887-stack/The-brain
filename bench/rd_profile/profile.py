@@ -90,7 +90,7 @@ def t1(out):
     raw = get(url); md5 = hashlib.md5(raw).hexdigest()
     with tempfile.TemporaryDirectory() as td:
         open(f"{td}/d.rar", "wb").write(raw)
-        subprocess.run(["bash", "-c", f"cd {td} && (7z x -y d.rar >/dev/null 2>&1 || unrar x -o+ d.rar >/dev/null 2>&1 || bsdtar -xf d.rar)"], check=True)
+        subprocess.run(["bash", "-c", f"cd {td} && (bsdtar -xf d.rar 2>/dev/null || unar -quiet -force-overwrite d.rar >/dev/null 2>&1 || 7zz x -y d.rar >/dev/null 2>&1)"], check=True)
         listing = subprocess.run(["find", td, "-type", "f", "-printf", "%P %s\n"], capture_output=True, text=True).stdout
         frames = {}
         for root, _, fs in os.walk(td):
@@ -98,14 +98,16 @@ def t1(out):
                 if f.endswith(".csv"):
                     frames[os.path.join(root, f).replace(td + "/", "")] = pd.read_csv(os.path.join(root, f))
     summ = {"md5_ok": md5 == "64008b541a8207b2ad04d985bfc6d7aa", "md5": md5, "files": listing.strip().splitlines()}
-    jobs = [k for k in frames if "jobs" in k.lower() or "job" in frames[k].columns[0].lower()]
     real = None
     for k, d in frames.items():
-        if "jobs" in k.lower() and len(d) == 100:
+        if "i100_f5_k10" in k and "jobs" in k.lower():
             real = (k, d); break
     if real is None:
         for k, d in frames.items():
-            if len(d) == 100: real = (k, d); break
+            if "i100_f5_k10" in k: real = (k, d); break
+    if real is None:
+        for k, d in frames.items():
+            if "jobs" in k.lower() and len(d) == 100: real = (k, d); break
     if real:
         k, d = real
         duc = [c for c in d.columns if "due" in c.lower()]; wc = [c for c in d.columns if "weight" in c.lower()]; fc = [c for c in d.columns if "famil" in c.lower()]
@@ -113,10 +115,16 @@ def t1(out):
                                  "due_date_range": [str(d[duc[0]].min()), str(d[duc[0]].max())] if duc else None,
                                  "weight_stats": {"min": float(d[wc[0]].min()), "median": float(d[wc[0]].median()), "max": float(d[wc[0]].max())} if wc else None,
                                  "n_families": int(d[fc[0]].nunique()) if fc else None}
-    su = [k for k in frames if "setup" in k.lower()]
+    su = [k for k in frames if "setup" in k.lower() and "i100_f5_k10" in k] or [k for k in frames if "setup" in k.lower()]
     if su:
-        s = frames[su[0]].select_dtypes("number").values
-        summ["setup_matrix"] = {"shape": list(s.shape), "asymmetry_share": float(np.mean(~np.isclose(s, s.T))) if s.shape[0] == s.shape[1] else None, "zero_share": float(np.mean(s == 0))}
+        sdf = frames[su[0]]
+        cols = [c.lower() for c in sdf.columns]
+        if set(["j1", "j2"]) <= set(cols):  # long format -> square matrix
+            vc = sdf.columns[2]
+            m = sdf.pivot(index=sdf.columns[0], columns=sdf.columns[1], values=vc).values
+        else:
+            m = sdf.select_dtypes("number").values
+        summ["setup_matrix"] = {"file": su[0], "shape": list(m.shape), "asymmetry_share": float(np.mean(~np.isclose(m, m.T))) if m.shape[0] == m.shape[1] else None, "zero_share": float(np.mean(m == 0)), "distinct_values": int(len(np.unique(m)))}
     json.dump(summ, open(out, "w"), indent=1, default=str); print(json.dumps(summ, default=str)[:1800])
 
 def l1(out):

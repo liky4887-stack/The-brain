@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: sudo apt-get install -y -qq p7zip-full unrar-free >/dev/null 2>&1 || true
+      - run: sudo apt-get install -y -qq libarchive-tools unar p7zip-full >/dev/null 2>&1 || true
       - run: python -m pip install --quiet "numpy==2.2.6" "pandas==2.2.3" "openpyxl==3.1.5"
       - run: |
           mkdir -p out
