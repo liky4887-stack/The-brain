@@ -47,6 +47,10 @@ E1 = Zenodo 18146866, REAL-RAW, 56 days, md5 matches the pinned d9c095d5eba8706a
 
 G1 = Zenodo 15282334 (redirects to 15282335), CC BY 4.0, 20 instances parsed (20). Structural profile only; no engine run and no verdict - the frozen spec defines no engine mapping or criteria for G1, and inventing one would be a new experiment needing its own spec.
 
+## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
+
+2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
+
 ## Not tested
 
 Sequencing, priority, shared pools, multi-plant scale, lead-time variability, BOM change over time, cross-case coupling, any "whole system" claim on real data.
