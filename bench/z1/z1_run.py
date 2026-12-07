@@ -331,10 +331,14 @@ def engine(inst):
     x = {}
     drop = {}
     for c in comps:
-        model.add(start[c] + dur[c] <= inst.H)  # end within horizon (hard in the evaluator)
         for m in inst.elig[c]:
             x[c, m] = model.new_bool_var(f"x_{c}_{m}")
         drop[c] = model.new_bool_var(f"drop_{c}")
+        # end within horizon (hard in the evaluator) only when the component is actually
+        # produced; a dropped component has no interval, so the constraint must not apply
+        # (fix 2026-12-07: unconditional form made the whole model INFEASIBLE whenever one
+        # component's duration exceeded H, e.g. Lp0099 with qty up to 25,552 x 65 s)
+        model.add(start[c] + dur[c] <= inst.H).only_enforce_if(drop[c].Not())
         model.add_exactly_one([x[c, m] for m in inst.elig[c]] + [drop[c]])
     crane_ivs = []
     w = inst.w
@@ -349,6 +353,14 @@ def engine(inst):
         nid = {c: i + 1 for i, c in enumerate(nodes)}  # 0 = source (CP-SAT circuit needs int nodes)
         SRC = 0
         arcs = []
+        # SRC needs its own self-loop: without it the circuit must pass through SRC, which
+        # forces >= 1 job on every machine that has any eligible component (fix 2026-12-07:
+        # this made the model INFEASIBLE whenever machines outnumbered distinct producible
+        # components, e.g. all 7M Oct epochs >= day 20, max matching 6 < 7 machines)
+        none_m = model.new_bool_var(f"none_{m}")
+        model.add(sum(x[c, m] for c in nodes) == 0).only_enforce_if(none_m)
+        model.add(sum(x[c, m] for c in nodes) >= 1).only_enforce_if(none_m.Not())
+        arcs.append((SRC, SRC, none_m))
         ini = inst.m_init[m]["comp"]; rel = int(round(inst.m_init[m]["release"]))
         for c in nodes:
             lit = model.new_bool_var(f"self_{c}_{m}")
