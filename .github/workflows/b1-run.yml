@@ -1,0 +1,63 @@
+name: b1-run
+
+# B1 benchmark run per docs/b1-benchmark-spec.md (frozen criteria, approved
+# 2026-12-07). Dispatch-only: one tier per dispatch, all shards of both
+# families. Instance files are downloaded to a temp dir inside the job and
+# never committed (license rule). References come only from the frozen
+# bench/b1/reference_table.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "time limit tier in seconds (60 or 600)"
+        required: true
+        type: choice
+        options: ["60", "600"]
+
+permissions:
+  contents: read
+
+jobs:
+  run-b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "ortools==9.12.4544" "pyvrp==0.11.1" "pydantic>=2"
+      - name: B family shard
+        env:
+          PYTHONPATH: packages/brain-core:bench
+        run: python -m b1.run --family B --tier ${{ inputs.tier }} --shard ${{ matrix.shard }}/40 --out b1-B-${{ inputs.tier }}-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b1-B-${{ inputs.tier }}
+          path: b1-B-${{ inputs.tier }}-${{ matrix.shard }}.json
+  run-d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "ortools==9.12.4544" "pyvrp==0.11.1" "pydantic>=2"
+      - name: D family shard
+        env:
+          PYTHONPATH: packages/brain-core:bench
+        run: python -m b1.run --family D --tier ${{ inputs.tier }} --shard ${{ matrix.shard }}/12 --out b1-D-${{ inputs.tier }}-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b1-D-${{ inputs.tier }}
+          path: b1-D-${{ inputs.tier }}-${{ matrix.shard }}.json
