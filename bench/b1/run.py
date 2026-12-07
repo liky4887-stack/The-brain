@@ -14,11 +14,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import os
 import sys
-import tempfile
 import time
 import urllib.request
 
