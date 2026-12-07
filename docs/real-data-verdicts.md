@@ -96,6 +96,22 @@ Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/478277445
 
 Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
 
+## Z1-RUN-3 - verdict after fix 3 (ceil release) - UNDECIDED / KILL / UNDECIDED; verdicts do not agree. Z1-RUN-1 and Z1-RUN-2 KILLs stand; this run replaces neither. Spec docs/z1-run-3-spec.md (criteria frozen before the run, identical to 4.6); harness fix/z1-circuit-drop head 9147efb (fixes 1-3 of docs/z1-noschedule-diagnosis-2026-12-07.md plus 4 harness tests).
+
+Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/47838836941, head 296fb48396b4fc7e0b9bb2f79792f05766206b1c, all 9 run jobs + verdict job SUCCESS. Verdict artifacts z1-verdicts (verdict-r1/2/3.json, repeats.json). Label: REAL-PART-MODIFIED, value-scaling UNKNOWN; crane INFERRED-STANDARD.
+
+- Fix-3 target cleared: runs with engine constraint violations 0 in all 3 repeats - the release-rounding violation cell of RUN-2 (16M Oct epoch 0, 0.4 s rounding artifact) is gone.
+- Engine failures: 0 / 8 / 0 of 204. All 8 r2 failures are UNKNOWN (30 s time limit) on the largest 16M cells - the same flaky time-limit class as RUN-2 r3 (6 failures), not infeasibility.
+- Verdicts per the frozen criteria: r1 UNDECIDED (wins 101/204 = 49.5%, need 75%; median reduction 0.073%; chg 842.0 vs B2 996.0 within 110%), r2 KILL (engine failed to return a schedule in 8 runs), r3 UNDECIDED (wins 99/204 = 48.5%; median reduction 0.068%; chg 834.0 vs B2 996.0 within 110%). Verdicts do not agree across repeats; recorded as-is.
+- Where the engine returned: wins/worse/ties 101/47/56 (r1), 95/47/54 (r2), 99/48/57 (r3); win share 0.495 / 0.466 / 0.485; sign-test p (optimistic) 1.1e-5 / 6.9e-5 / 3.1e-5. Median relative reduction vs B1: 0.073% / 0.173% / 0.068% (far under the 10% CONFIRM bar). Changeover minutes, engine median 842.0 / 809.5 / 834.0 vs B2 median 996.0 / 956.0 / 996.0 (within 110% in all repeats).
+- zero_b1_engine_positive: 0. Dropped zero-margin/over-horizon demand components (disclosed in spec): 2476 / 2117 / 2521 total.
+- Determinism disclosure: repeats NOT bit-identical on recorded metrics (time-limited CP-SAT), and unlike runs 1-2 the verdicts do NOT agree across repeats (UNDECIDED / KILL / UNDECIDED); recorded as-is.
+- Comparison across the three runs (all stand as recorded): RUN-1 = 39/44/44 failures, KILL x3 (encoding bugs: over-horizon unconditional end<=H, missing SRC self-loop, fractional releases); RUN-2 = 0/0/6 failures + 1 release-rounding violation cell, KILL x3 (fixes 1-2); RUN-3 = 0/8/0 failures, 0 violations, UNDECIDED/KILL/UNDECIDED (fixes 1-3). Every deterministic encoding failure found in the diagnosis is gone; the only remaining KILL trigger is the 30 s solver time limit flaking on the largest 16M scope (6-8 of 204 runs).
+- Interpretation (labelled interpretation, not a verdict): with all encoding bugs fixed the engine is statistically ahead of B1 on weighted tardiness (p ~ 1e-5 in its favor) but with a median effect of ~0.1%, far under the 10% CONFIRM bar, and it beats B2 on changeovers in all repeats. Whether a repeat reads KILL or UNDECIDED now hinges only on solver time budget on the largest scope, not on correctness.
+
+Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
+
+
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
 2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
