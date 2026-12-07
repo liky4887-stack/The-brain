@@ -361,7 +361,12 @@ def engine(inst):
         model.add(sum(x[c, m] for c in nodes) == 0).only_enforce_if(none_m)
         model.add(sum(x[c, m] for c in nodes) >= 1).only_enforce_if(none_m.Not())
         arcs.append((SRC, SRC, none_m))
-        ini = inst.m_init[m]["comp"]; rel = int(round(inst.m_init[m]["release"]))
+        ini = inst.m_init[m]["comp"]
+        # ceil, not round: the evaluator compares starts against the RAW float release
+        # (M002 Oct = 43862.4 s), so a rounded-down int start is fractionally early and is a
+        # hard violation there (Z1-RUN-2, 16M Oct epoch 0, all 3 repeats). int starts must be
+        # >= the float release. Setups/crane/durations are integral in this dataset (checked).
+        rel = math.ceil(inst.m_init[m]["release"] - 1e-9)
         for c in nodes:
             lit = model.new_bool_var(f"self_{c}_{m}")
             model.add(lit + x[c, m] == 1)

@@ -89,3 +89,22 @@ def test_normal_instance_schedules_everything():
     assert sorted(j["component"] for j in jobs) == ["A", "B", "C"]
     ev = evaluate(inst, jobs)
     assert ev["hard_violations"] == [], ev["hard_violations"]
+
+
+def test_fractional_machine_release_is_ceiled():
+    # M002 Oct in the real data has release 43862.4 s; rounding down put an
+    # integer start 0.4 s before release and the evaluator flagged it
+    # (Z1-RUN-2, 16M Oct epoch 0). int starts must be >= the float release.
+    inst = make_inst(
+        jobs={"A": 1.0},
+        cycle={"A": 10.0},
+        elig={"A": ["M1"]},
+        machines=["M1"],
+    )
+    inst.m_init["M1"] = {"comp": None, "release": 100.4}
+    jobs, status = engine(inst)
+    assert status == "OPTIMAL", status
+    assert jobs[0]["start"] >= 100.4, jobs
+    assert jobs[0]["start"] == 101.0, jobs
+    ev = evaluate(inst, jobs)
+    assert ev["hard_violations"] == [], ev["hard_violations"]
