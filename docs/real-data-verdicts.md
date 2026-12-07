@@ -67,6 +67,20 @@ Owner-approved 2026-12-07 13:29 EET as drafted (spec docs/w1-stable-half-diagnos
 - Chosen members across the 59 x 28 origins: seasonal-naive 564 (34%), HW grid variants 1,087, sn_drift 1 - and still the selector loses: the loss is in WHEN it picks what, not in the zoo lacking a good member.
 - Interpretation (labelled interpretation, not a new verdict): the per-origin selector misfires often enough that a fixed member would have been better; the follow-up KILL ("engine genuinely weaker") stands and is now explained at mechanism level.
 
+
+## Z1 - real-data verdict run 1 - KILL on all 3 repeats. Per frozen criteria 4.6 (research report section 4.6, frozen before the run; owner approval 2026-12-07 13:29 EET conditional on non-templated changeover matrices - gate passed: 33 distinct changeover_time / 98 distinct changeover_cost off-diagonal values).
+
+Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/47815588479, head 5c3b505a1b63d6e1eeee22f025331a22c58419e2, all 9 run jobs + verdict job SUCCESS. Verdict artifacts z1-verdicts (verdict-r1/2/3.json, repeats.json). Label carried by the harness: REAL-PART-MODIFIED, value-scaling UNKNOWN; crane figures INFERRED-STANDARD (5 distinct values).
+
+- Verdicts: r1 KILL, r2 KILL, r3 KILL (agree). Reason each repeat: engine failed to return a schedule in 39, 44 and 44 of 204 runs (19-22%); the frozen failure criterion kills regardless of the win numbers.
+- Where the engine did return: wins 87 / worse 23 / ties 55 (r1), 83/21/56 (r2), 80/21/59 (r3); win share 0.426 / 0.407 / 0.392; sign-test p (optimistic) 6.0e-10 / 6.7e-10 / 2.7e-9 - when it answers, it beats the baselines decisively.
+- Median relative reduction vs B1: 1.74% / 1.57% / 1.02%. Changeover minutes, engine median 945.0 / 895.5 / 950.0 vs B2 median 841.0 / 826.0 / 826.0 (within 110% only in r2).
+- Runs with engine constraint violations: 0 (all repeats). zero_b1_engine_positive: 0. Dropped zero-margin demand components (priced at produce-at-H, disclosed): 952 / 866 / 826 total.
+- Determinism disclosure: repeats are NOT bit-identical on recorded metrics (per-run dropped counts and CP-SAT statuses differ slightly; workers=1, seed=42, but time-limited search is not timing-deterministic). Verdicts agree across repeats; recorded as-is.
+- Interpretation (labelled interpretation, not a new verdict): the KILL is a robustness/timeout failure, not a quality failure - on runs where it returned, the engine beat the frozen baselines with overwhelming sign-test support.
+
+Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
+
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
 2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
