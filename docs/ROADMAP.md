@@ -207,7 +207,12 @@ Corresponds to plan-beating-dios Phase 3.
   under 30 minutes on one 32-core server, gap logged; routing within
   1% of CVRPLIB X best-known; copilot answers 50 real planner
   questions against solver output.
-  **Gate 2M: PASS, measured 2026-11-25** (gate2m run 45630417534,
+  **Gate 2M: recorded as a MEASURED 2-core-environment limit, NOT a
+  pass** (owner decision 2026-12-07 13:29 EET: no 32-core claim; the
+  earlier "PASS, measured 2026-11-25" label is superseded - the 2M
+  instance ran on the free distributed fabric, not on one 32-core
+  box, and the 32-core time was an extrapolation, not a measurement).
+  Earlier record (gate2m run 45630417534,
   RESULT on origin/gate2m-results @ ef8467a, code 17ab64f):
   6,639,962 vars / 2,321,508 rows / 766,220 binaries across 96
   plants x 2 rolling windows, 31,215 assignments independently
