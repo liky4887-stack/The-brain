@@ -81,6 +81,21 @@ Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/478155884
 
 Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
 
+
+## Z1-RUN-2 - verdict on the fixed harness - KILL on all 3 repeats. Z1-RUN-1 KILL stands; this run does not replace it. Spec docs/z1-run-2-spec.md (criteria frozen before the run, identical to 4.6); harness fix/z1-circuit-drop head 6a159ad (fixes 1-2 of docs/z1-noschedule-diagnosis-2026-12-07.md).
+
+Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/47827744598, head 6a159adc2b1eb31f0f267388caaff6c371102264, all 9 run jobs + verdict job SUCCESS. Label: REAL-PART-MODIFIED, value-scaling UNKNOWN; crane INFERRED-STANDARD.
+
+- Engine failures: 0 / 0 / 6 of 204 (run 1: 39 / 44 / 44). All 39 deterministic INFEASIBLE cells of run 1 are gone. The 6 r3 failures are UNKNOWN (30 s time limit) on the largest 16M cells; the same cells returned schedules in r1/r2, so they are flaky time-limit failures, not infeasibility.
+- KILL reasons: r1 and r2 - hard-constraint violations in 1 run; r3 - engine failed to return a schedule in 6 runs. The violating cell is the SAME one in all 3 repeats: 16M Oct epoch 0, "machine overlap/release M002 Lp0041 start 43862 < busy-until 43862".
+- Root cause of the violation (measured, disclosed): harness rounds the machine release to int (int(round(earliest_release_time))) while the evaluator compares against the raw float. M002 Oct release = 43862.4 s, so an engine start at integer 43862.0 is 0.4 s early. A model-vs-evaluator rounding mismatch, not a scheduling-quality result. Fix 3 (ceil release) follows under Z1-RUN-3 spec; this KILL stands as recorded.
+- Where the engine returned: wins/worse/ties 102/49/53 (r1), 100/48/56 (r2), 93/50/55 (r3); win share 0.500 / 0.490 / 0.456; sign-test p (optimistic) 1.9e-5 / 2.3e-5 / 4.1e-4. Median relative reduction vs B1: 0.31% / 0.13% / 0.06% (far under the 10% CONFIRM bar). Changeover minutes, engine median 825.5 / 834.0 / 824.5 vs B2 median 996.0 / 996.0 / 982.5 (within 110% in all repeats - the chg criterion now passes).
+- zero_b1_engine_positive: 0. Dropped zero-margin/over-horizon demand components (disclosed in spec): 2499 / 2487 / 2241 total (run 1: 952 / 866 / 826; higher because over-horizon components now drop instead of failing the whole model).
+- Determinism disclosure (same as run 1): repeats NOT bit-identical on recorded metrics (time-limited CP-SAT); verdicts agree KILL x3.
+- Interpretation (labelled interpretation, not a verdict): with the encoding bugs fixed the engine nearly matches B1 on weighted tardiness (p ~ 1e-5 in its favor but median effect ~0.1-0.3%) and beats B2 on changeovers; the CONFIRM bar (75% wins AND >= 10% median reduction) is far away. The remaining KILL triggers are one rounding artifact (fix 3) and 30 s time limits on the largest scope.
+
+Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
+
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
 2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
