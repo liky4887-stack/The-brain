@@ -44,6 +44,7 @@ jobs:
           pattern: z1-*
           merge-multiple: true
       - run: |
+          mkdir -p out
           echo "sha=$(git rev-parse HEAD)"
           for r in 1 2 3; do
             python bench/z1/z1_verdict.py out/verdict-r$r.json z1-4M-r$r.json z1-7M-r$r.json z1-16M-r$r.json
