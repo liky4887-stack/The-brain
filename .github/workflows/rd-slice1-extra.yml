@@ -1,0 +1,30 @@
+name: rd-slice1-extra
+# RD-SLICE-1 forecast cases (W1, M1). Owner-approved frozen criteria 2026-12-07. Data downloaded, never committed.
+on:
+  push:
+    branches: ["research/rd-slice-1-extra"]
+permissions:
+  contents: read
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pydantic==2.11.7" "pandas==2.2.3" "openpyxl==3.1.5"
+      - run: |
+          mkdir -p out
+          echo "sha=$(git rev-parse HEAD)"
+          python bench/rd_slice1/rd1_extra.py out/rd1-extra-r${{ matrix.repeat }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rd1-extra-r${{ matrix.repeat }}
+          path: out/*.json
