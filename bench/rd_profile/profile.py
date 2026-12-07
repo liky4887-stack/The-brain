@@ -90,7 +90,20 @@ def t1(out):
     raw = get(url); md5 = hashlib.md5(raw).hexdigest()
     with tempfile.TemporaryDirectory() as td:
         open(f"{td}/d.rar", "wb").write(raw)
-        subprocess.run(["bash", "-c", f"cd {td} && (bsdtar -xf d.rar 2>/dev/null || unar -quiet -force-overwrite d.rar >/dev/null 2>&1 || 7zz x -y d.rar >/dev/null 2>&1)"], check=True)
+        r = subprocess.run(["bash", "-c", f"cd {td} && (bsdtar -xf d.rar 2>/dev/null || unar -quiet -force-overwrite d.rar >/dev/null 2>&1 || 7zz x -y d.rar >/dev/null 2>&1)"])
+        if r.returncode != 0:
+            try:
+                import libarchive
+                with libarchive.file_reader(os.path.join(td, "d.rar")) as es:
+                    for e in es:
+                        p = os.path.join(td, e.pathname)
+                        if e.isdir or e.pathname.endswith("/"):
+                            os.makedirs(p, exist_ok=True); continue
+                        os.makedirs(os.path.dirname(p), exist_ok=True)
+                        with open(p, "wb") as of:
+                            for blk in e.get_blocks(): of.write(blk)
+            except Exception as e:
+                raise RuntimeError(f"no rar extractor available (cli exit {r.returncode}, libarchive: {e})")
         listing = subprocess.run(["find", td, "-type", "f", "-printf", "%P %s\n"], capture_output=True, text=True).stdout
         frames = {}
         for root, _, fs in os.walk(td):
@@ -145,7 +158,15 @@ def l1(out):
                 if not b: break
                 h.update(b); f.write(b)
         md5 = h.hexdigest()
-        for ev, el in ET.iterparse(fp, events=("end",)):
+        src = fp
+        with open(fp, "rb") as chk:
+            magic = chk.read(2)
+        if magic == b"\x1f\x8b":  # BPI files ship as .xes.gz
+            import gzip, shutil
+            gz = fp + ".gz"; os.rename(fp, gz)
+            with gzip.open(gz, "rb") as g, open(fp, "wb") as f:
+                shutil.copyfileobj(g, f, 1 << 22)
+        for ev, el in ET.iterparse(src, events=("end",)):
             tag = el.tag.split("}")[-1]
             if tag == "trace":
                 ntr += 1; vend = None; create = None; gr = None
