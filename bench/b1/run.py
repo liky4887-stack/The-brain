@@ -91,6 +91,19 @@ def gap_of(obj, ref):
     return (obj - ref) / ref
 
 
+def crash_entry(rec, family, tier, exc, wall):  # POST-HOC, see docstring
+    """An engine exception is a recorded FAIL for that instance (validator_valid
+    False), not a reason to lose the rest of the shard. Added after B1 60s run
+    47894257693 shard D6 aborted on an engine ValueError (POST-HOC)."""
+    return {"name": rec["name"], "family": family, "tier_s": tier, "ref": rec["ref"],
+            "ref_status": rec["status"], "engine_status": "ENGINE_EXCEPTION",
+            "engine_objective": None, "engine_exception": f"{type(exc).__name__}: {exc}",
+            "lb": None, "lb_note": "engine entry point exposes no lower bound (spec 4.6)",
+            "wall_time_s": round(wall, 3), "validator_valid": False,
+            "validator_objective": None, "validator_error": "engine raised before returning a schedule",
+            "objective_match": False, "gap": None}
+
+
 def run_b(tier, instances, table_md5):
     wt_data = {}
     for n in (40, 50, 100):
@@ -109,7 +122,11 @@ def run_b(tier, instances, table_md5):
                                  weight=float(w[j]), deadline=None) for j in range(n)],
         )
         t0 = time.monotonic()
-        res = solve_cpsat(problem, time_limit_s=float(tier))
+        try:
+            res = solve_cpsat(problem, time_limit_s=float(tier))
+        except Exception as exc:  # POST-HOC harness change: record, never abort the shard
+            results.append(crash_entry(rec, "B", tier, exc, time.monotonic() - t0))
+            continue
         wall = time.monotonic() - t0
         entry = {"name": rec["name"], "family": "B", "tier_s": tier, "ref": rec["ref"],
                  "ref_status": rec["status"], "engine_status": str(res.status),
@@ -145,7 +162,11 @@ def run_d(tier, instances, table_md5):
         routes = tuple(tuple((f"M{r[2 * k]}", r[2 * k + 1]) for k in range(nm)) for r in rows)
         inst = JobShopInstance(routes=routes)
         t0 = time.monotonic()
-        res = solve_jobshop(inst, time_limit_s=float(tier), workers=8, seed=42)
+        try:
+            res = solve_jobshop(inst, time_limit_s=float(tier), workers=8, seed=42)
+        except Exception as exc:  # POST-HOC harness change: record, never abort the shard
+            results.append(crash_entry(rec, "D", tier, exc, time.monotonic() - t0))
+            continue
         wall = time.monotonic() - t0
         entry = {"name": rec["name"], "family": "D", "tier_s": tier, "ref": rec["ref"],
                  "ref_status": rec["status"], "engine_status": res.status,
