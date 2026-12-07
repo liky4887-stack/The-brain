@@ -158,15 +158,21 @@ def l1(out):
                 if not b: break
                 h.update(b); f.write(b)
         md5 = h.hexdigest()
-        src = fp
         with open(fp, "rb") as chk:
-            magic = chk.read(2)
-        if magic == b"\x1f\x8b":  # BPI files ship as .xes.gz
+            magic = chk.read(4)
+        if magic[:2] == b"PK":  # 4tu ships a zip wrapping the .xes
+            import zipfile
+            with zipfile.ZipFile(fp) as z:
+                names = [n for n in z.namelist() if n.lower().endswith(".xes")]
+                with z.open(names[0]) as zi, open(fp + ".x", "wb") as f:
+                    import shutil; shutil.copyfileobj(zi, f, 1 << 22)
+            os.replace(fp + ".x", fp)
+        elif magic[:2] == b"\x1f\x8b":
             import gzip, shutil
             gz = fp + ".gz"; os.rename(fp, gz)
             with gzip.open(gz, "rb") as g, open(fp, "wb") as f:
                 shutil.copyfileobj(g, f, 1 << 22)
-        for ev, el in ET.iterparse(src, events=("end",)):
+        for ev, el in ET.iterparse(fp, events=("end",)):
             tag = el.tag.split("}")[-1]
             if tag == "trace":
                 ntr += 1; vend = None; create = None; gr = None
