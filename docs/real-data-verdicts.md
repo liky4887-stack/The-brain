@@ -130,7 +130,7 @@ Authority: the owner's WhatsApp voice messages of 2026-12-07 20:23-20:25 EET ("t
 
 Wording allowed: the engine matched the proven optimum on 178 of 239 B instances (maximum gap 3.63% on the rest) and on 53 of 55 D instances that returned (maximum gap 1.37%). Not allowed: "100% accurate", or any claim for instances with BEST-KNOWN references.
 
-Not tested (B1): families A, C, E (NOT-APPLICABLE), family F (NOT-TESTED-LICENSE); the engine's own lower bound (spec 4.6: the engine exposes none); instances above B50 against proven optima; time limits other than 60 s and 600 s; other seeds and worker counts (all 600 s runs used seed 42 and 8 workers); any cause for the orb07 crash.
+Not tested (B1): families A, C, E (NOT-APPLICABLE), family F (NOT-TESTED-LICENSE); the engine's own lower bound (spec 4.6: the engine exposes none); instances above B50 against proven optima; time limits other than 60 s and 600 s; other seeds and worker counts (D ran with seed 42 and 8 workers; B ran on the solver library defaults because the entry point exposes no override); any cause for the orb07 crash.
 
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
