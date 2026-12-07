@@ -1,0 +1,3023 @@
+{
+ "frozen": "2026-12-07, committed before any B1 run; after this, no reference may change",
+ "families": {
+  "B": {
+   "license": "MIT (OR-Library legal page; mirror cicirello/scheduling-benchmarks md5 LICENSE d3b8b8ffed3ea2ea4bd7ab7889d683f1)",
+   "source_urls": {
+    "wt40": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/wt40.txt",
+    "wt50": ".../wt50.txt",
+    "wt100": ".../wt100.txt",
+    "wtopt40": "mirror cicirello/scheduling-benchmarks wt/wtopt40.txt",
+    "wtopt50": "mirror wt/wtopt50.txt",
+    "wtbest100b": "OR-Library files/wtbest100b.txt"
+   },
+   "md5": {
+    "wt40": "0a190b559f2790ec456df96a842289a0",
+    "wt50": "4eef807688a09d4f164bec73219e1f67",
+    "wt100": "3e17c08ccb6408bce4b20e2437496698",
+    "wtopt40": "101a8f27ad96b8eb72e4de633cd9fbad",
+    "wtopt50": "763cc2a495de73cc7c87b10e7064e8ca",
+    "wtbest100b": "0b5954642e5e42cd00b2f61739387723"
+   },
+   "proof_source": "Crauwels, Potts & Van Wassenhove (1998), INFORMS J. Computing 10, 341-350 (values in wtopt40/wtopt50; unsolved listed in OR-Library doc)",
+   "instances": [
+    {
+     "name": "wt40-1",
+     "n": 40,
+     "ref": 913,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-2",
+     "n": 40,
+     "ref": 1225,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-3",
+     "n": 40,
+     "ref": 537,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-4",
+     "n": 40,
+     "ref": 2094,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-5",
+     "n": 40,
+     "ref": 990,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-6",
+     "n": 40,
+     "ref": 6955,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-7",
+     "n": 40,
+     "ref": 6324,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-8",
+     "n": 40,
+     "ref": 6865,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-9",
+     "n": 40,
+     "ref": 16225,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-10",
+     "n": 40,
+     "ref": 9737,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-11",
+     "n": 40,
+     "ref": 17465,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-12",
+     "n": 40,
+     "ref": 19312,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-13",
+     "n": 40,
+     "ref": 29256,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-14",
+     "n": 40,
+     "ref": 14377,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-15",
+     "n": 40,
+     "ref": 26914,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-16",
+     "n": 40,
+     "ref": 72317,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-17",
+     "n": 40,
+     "ref": 78623,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-18",
+     "n": 40,
+     "ref": 74310,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-19",
+     "n": 40,
+     "ref": 77122,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt40-20",
+     "n": 40,
+     "ref": 63229,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-21",
+     "n": 40,
+     "ref": 77774,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-22",
+     "n": 40,
+     "ref": 100484,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-23",
+     "n": 40,
+     "ref": 135618,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-24",
+     "n": 40,
+     "ref": 119947,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-25",
+     "n": 40,
+     "ref": 128747,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-26",
+     "n": 40,
+     "ref": 108,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-27",
+     "n": 40,
+     "ref": 64,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-28",
+     "n": 40,
+     "ref": 15,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-29",
+     "n": 40,
+     "ref": 47,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-30",
+     "n": 40,
+     "ref": 98,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-31",
+     "n": 40,
+     "ref": 6575,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-32",
+     "n": 40,
+     "ref": 4098,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-33",
+     "n": 40,
+     "ref": 5468,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-34",
+     "n": 40,
+     "ref": 2648,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-35",
+     "n": 40,
+     "ref": 5290,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-36",
+     "n": 40,
+     "ref": 19732,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-37",
+     "n": 40,
+     "ref": 17349,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-38",
+     "n": 40,
+     "ref": 24499,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-39",
+     "n": 40,
+     "ref": 19008,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-40",
+     "n": 40,
+     "ref": 19611,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-41",
+     "n": 40,
+     "ref": 57640,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-42",
+     "n": 40,
+     "ref": 81462,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-43",
+     "n": 40,
+     "ref": 65134,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-44",
+     "n": 40,
+     "ref": 78139,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-45",
+     "n": 40,
+     "ref": 66579,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-46",
+     "n": 40,
+     "ref": 64451,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-47",
+     "n": 40,
+     "ref": 113999,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-48",
+     "n": 40,
+     "ref": 74323,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-49",
+     "n": 40,
+     "ref": 110295,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-50",
+     "n": 40,
+     "ref": 95616,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-51",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-52",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-53",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-54",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-55",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-56",
+     "n": 40,
+     "ref": 2099,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-57",
+     "n": 40,
+     "ref": 2260,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-58",
+     "n": 40,
+     "ref": 4936,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-59",
+     "n": 40,
+     "ref": 3784,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-60",
+     "n": 40,
+     "ref": 3289,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-61",
+     "n": 40,
+     "ref": 20281,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-62",
+     "n": 40,
+     "ref": 13403,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-63",
+     "n": 40,
+     "ref": 19771,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-64",
+     "n": 40,
+     "ref": 24346,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-65",
+     "n": 40,
+     "ref": 14905,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-66",
+     "n": 40,
+     "ref": 65386,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-67",
+     "n": 40,
+     "ref": 65756,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-68",
+     "n": 40,
+     "ref": 78451,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-69",
+     "n": 40,
+     "ref": 81627,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-70",
+     "n": 40,
+     "ref": 68242,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-71",
+     "n": 40,
+     "ref": 90486,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-72",
+     "n": 40,
+     "ref": 115249,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-73",
+     "n": 40,
+     "ref": 68529,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-74",
+     "n": 40,
+     "ref": 79006,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-75",
+     "n": 40,
+     "ref": 98110,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-76",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-77",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-78",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-79",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-80",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-81",
+     "n": 40,
+     "ref": 684,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-82",
+     "n": 40,
+     "ref": 172,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-83",
+     "n": 40,
+     "ref": 798,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-84",
+     "n": 40,
+     "ref": 617,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-85",
+     "n": 40,
+     "ref": 776,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-86",
+     "n": 40,
+     "ref": 10262,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-87",
+     "n": 40,
+     "ref": 18646,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-88",
+     "n": 40,
+     "ref": 10021,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-89",
+     "n": 40,
+     "ref": 25881,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-90",
+     "n": 40,
+     "ref": 8159,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-91",
+     "n": 40,
+     "ref": 47683,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-92",
+     "n": 40,
+     "ref": 43004,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-93",
+     "n": 40,
+     "ref": 55730,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-94",
+     "n": 40,
+     "ref": 59494,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-95",
+     "n": 40,
+     "ref": 42688,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-96",
+     "n": 40,
+     "ref": 126048,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-97",
+     "n": 40,
+     "ref": 114686,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-98",
+     "n": 40,
+     "ref": 112102,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-99",
+     "n": 40,
+     "ref": 98206,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-100",
+     "n": 40,
+     "ref": 157296,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-101",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-102",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-103",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-104",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-105",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-106",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-107",
+     "n": 40,
+     "ref": 516,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-108",
+     "n": 40,
+     "ref": 3354,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-109",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-110",
+     "n": 40,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-111",
+     "n": 40,
+     "ref": 31478,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-112",
+     "n": 40,
+     "ref": 21169,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-113",
+     "n": 40,
+     "ref": 27077,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-114",
+     "n": 40,
+     "ref": 19648,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-115",
+     "n": 40,
+     "ref": 13774,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-116",
+     "n": 40,
+     "ref": 46770,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-117",
+     "n": 40,
+     "ref": 50364,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-118",
+     "n": 40,
+     "ref": 25460,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-119",
+     "n": 40,
+     "ref": 66707,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-120",
+     "n": 40,
+     "ref": 69019,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-121",
+     "n": 40,
+     "ref": 122266,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-122",
+     "n": 40,
+     "ref": 82456,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-123",
+     "n": 40,
+     "ref": 75118,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-124",
+     "n": 40,
+     "ref": 73041,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt40-125",
+     "n": 40,
+     "ref": 104531,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-1",
+     "n": 50,
+     "ref": 2134,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-2",
+     "n": 50,
+     "ref": 1996,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-3",
+     "n": 50,
+     "ref": 2583,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-4",
+     "n": 50,
+     "ref": 2691,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-5",
+     "n": 50,
+     "ref": 1518,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-6",
+     "n": 50,
+     "ref": 26276,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-7",
+     "n": 50,
+     "ref": 11403,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-8",
+     "n": 50,
+     "ref": 8499,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-9",
+     "n": 50,
+     "ref": 9884,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-10",
+     "n": 50,
+     "ref": 10655,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-11",
+     "n": 50,
+     "ref": 43504,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-12",
+     "n": 50,
+     "ref": 36378,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-13",
+     "n": 50,
+     "ref": 45383,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-14",
+     "n": 50,
+     "ref": 51785,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-15",
+     "n": 50,
+     "ref": 38934,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-16",
+     "n": 50,
+     "ref": 87902,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-17",
+     "n": 50,
+     "ref": 84260,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-18",
+     "n": 50,
+     "ref": 104795,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-19",
+     "n": 50,
+     "ref": 89299,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-20",
+     "n": 50,
+     "ref": 72316,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-21",
+     "n": 50,
+     "ref": 214546,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-22",
+     "n": 50,
+     "ref": 150800,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-23",
+     "n": 50,
+     "ref": 224025,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-24",
+     "n": 50,
+     "ref": 116015,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-25",
+     "n": 50,
+     "ref": 240179,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-26",
+     "n": 50,
+     "ref": 2,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-27",
+     "n": 50,
+     "ref": 4,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-28",
+     "n": 50,
+     "ref": 755,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-29",
+     "n": 50,
+     "ref": 99,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-30",
+     "n": 50,
+     "ref": 22,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-31",
+     "n": 50,
+     "ref": 9934,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-32",
+     "n": 50,
+     "ref": 7178,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-33",
+     "n": 50,
+     "ref": 4674,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-34",
+     "n": 50,
+     "ref": 4017,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-35",
+     "n": 50,
+     "ref": 6459,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-36",
+     "n": 50,
+     "ref": 34892,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-37",
+     "n": 50,
+     "ref": 22739,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-38",
+     "n": 50,
+     "ref": 29467,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-39",
+     "n": 50,
+     "ref": 49352,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-40",
+     "n": 50,
+     "ref": 26423,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-41",
+     "n": 50,
+     "ref": 71111,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-42",
+     "n": 50,
+     "ref": 90163,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-43",
+     "n": 50,
+     "ref": 84126,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-44",
+     "n": 50,
+     "ref": 123893,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-45",
+     "n": 50,
+     "ref": 79883,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-46",
+     "n": 50,
+     "ref": 157505,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-47",
+     "n": 50,
+     "ref": 133289,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-48",
+     "n": 50,
+     "ref": 191099,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-49",
+     "n": 50,
+     "ref": 150279,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-50",
+     "n": 50,
+     "ref": 198076,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-51",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-52",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-53",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-54",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-55",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-56",
+     "n": 50,
+     "ref": 1258,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-57",
+     "n": 50,
+     "ref": 3679,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-58",
+     "n": 50,
+     "ref": 2522,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-59",
+     "n": 50,
+     "ref": 3770,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-60",
+     "n": 50,
+     "ref": 5904,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-61",
+     "n": 50,
+     "ref": 25212,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-62",
+     "n": 50,
+     "ref": 17337,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-63",
+     "n": 50,
+     "ref": 30729,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-64",
+     "n": 50,
+     "ref": 18082,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-65",
+     "n": 50,
+     "ref": 25028,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-66",
+     "n": 50,
+     "ref": 76878,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-67",
+     "n": 50,
+     "ref": 85413,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-68",
+     "n": 50,
+     "ref": 92756,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-69",
+     "n": 50,
+     "ref": 77930,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-70",
+     "n": 50,
+     "ref": 74750,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-71",
+     "n": 50,
+     "ref": 150580,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-72",
+     "n": 50,
+     "ref": 131680,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-73",
+     "n": 50,
+     "ref": 98494,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-74",
+     "n": 50,
+     "ref": 135394,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-75",
+     "n": 50,
+     "ref": 135677,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-76",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-77",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-78",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-79",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-80",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-81",
+     "n": 50,
+     "ref": 816,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-82",
+     "n": 50,
+     "ref": 4879,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-83",
+     "n": 50,
+     "ref": 973,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-84",
+     "n": 50,
+     "ref": 508,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-85",
+     "n": 50,
+     "ref": 3780,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-86",
+     "n": 50,
+     "ref": 20751,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-87",
+     "n": 50,
+     "ref": 36053,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-88",
+     "n": 50,
+     "ref": 28268,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-89",
+     "n": 50,
+     "ref": 28846,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-90",
+     "n": 50,
+     "ref": 15451,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-91",
+     "n": 50,
+     "ref": 89298,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-92",
+     "n": 50,
+     "ref": 66340,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-93",
+     "n": 50,
+     "ref": 61060,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-94",
+     "n": 50,
+     "ref": 42453,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-95",
+     "n": 50,
+     "ref": 56522,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-96",
+     "n": 50,
+     "ref": 177909,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-97",
+     "n": 50,
+     "ref": 139591,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-98",
+     "n": 50,
+     "ref": 148906,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-99",
+     "n": 50,
+     "ref": 179264,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-100",
+     "n": 50,
+     "ref": 120108,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-101",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-102",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-103",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-104",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-105",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-106",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-107",
+     "n": 50,
+     "ref": 1717,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-108",
+     "n": 50,
+     "ref": 0,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-109",
+     "n": 50,
+     "ref": 6185,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-110",
+     "n": 50,
+     "ref": 1295,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-111",
+     "n": 50,
+     "ref": 27310,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt50-112",
+     "n": 50,
+     "ref": 15867,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-113",
+     "n": 50,
+     "ref": 35106,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-114",
+     "n": 50,
+     "ref": 15467,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-115",
+     "n": 50,
+     "ref": 10574,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-116",
+     "n": 50,
+     "ref": 35727,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-117",
+     "n": 50,
+     "ref": 71922,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-118",
+     "n": 50,
+     "ref": 65433,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-119",
+     "n": 50,
+     "ref": 106043,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-120",
+     "n": 50,
+     "ref": 101665,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-121",
+     "n": 50,
+     "ref": 78315,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-122",
+     "n": 50,
+     "ref": 119925,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-123",
+     "n": 50,
+     "ref": 101157,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-124",
+     "n": 50,
+     "ref": 139488,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt50-125",
+     "n": 50,
+     "ref": 110392,
+     "status": "OPTIMAL"
+    },
+    {
+     "name": "wt100-1",
+     "n": 100,
+     "ref": 5988,
+     "ref_a": 5988,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-2",
+     "n": 100,
+     "ref": 6170,
+     "ref_a": 6170,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-3",
+     "n": 100,
+     "ref": 4267,
+     "ref_a": 4267,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-4",
+     "n": 100,
+     "ref": 5011,
+     "ref_a": 5011,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-5",
+     "n": 100,
+     "ref": 5283,
+     "ref_a": 5283,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-6",
+     "n": 100,
+     "ref": 58258,
+     "ref_a": 58258,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-7",
+     "n": 100,
+     "ref": 50972,
+     "ref_a": 50972,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-8",
+     "n": 100,
+     "ref": 59434,
+     "ref_a": 59434,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-9",
+     "n": 100,
+     "ref": 40978,
+     "ref_a": 40978,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-10",
+     "n": 100,
+     "ref": 53208,
+     "ref_a": 53208,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-11",
+     "n": 100,
+     "ref": 181649,
+     "ref_a": 181649,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-12",
+     "n": 100,
+     "ref": 234179,
+     "ref_a": 234179,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-13",
+     "n": 100,
+     "ref": 178840,
+     "ref_a": 178840,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-14",
+     "n": 100,
+     "ref": 157476,
+     "ref_a": 157476,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-15",
+     "n": 100,
+     "ref": 172995,
+     "ref_a": 172995,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-16",
+     "n": 100,
+     "ref": 407703,
+     "ref_a": 407703,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-17",
+     "n": 100,
+     "ref": 332804,
+     "ref_a": 332804,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-18",
+     "n": 100,
+     "ref": 544838,
+     "ref_a": 544838,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-19",
+     "n": 100,
+     "ref": 477684,
+     "ref_a": 477684,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-20",
+     "n": 100,
+     "ref": 406094,
+     "ref_a": 406094,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-21",
+     "n": 100,
+     "ref": 898925,
+     "ref_a": 898925,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-22",
+     "n": 100,
+     "ref": 556873,
+     "ref_a": 556873,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-23",
+     "n": 100,
+     "ref": 539716,
+     "ref_a": 539716,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-24",
+     "n": 100,
+     "ref": 744287,
+     "ref_a": 744287,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-25",
+     "n": 100,
+     "ref": 585306,
+     "ref_a": 585306,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-26",
+     "n": 100,
+     "ref": 8,
+     "ref_a": 8,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-27",
+     "n": 100,
+     "ref": 718,
+     "ref_a": 718,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-28",
+     "n": 100,
+     "ref": 27,
+     "ref_a": 27,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-29",
+     "n": 100,
+     "ref": 480,
+     "ref_a": 480,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-30",
+     "n": 100,
+     "ref": 50,
+     "ref_a": 50,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-31",
+     "n": 100,
+     "ref": 24202,
+     "ref_a": 24202,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-32",
+     "n": 100,
+     "ref": 25469,
+     "ref_a": 25469,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-33",
+     "n": 100,
+     "ref": 32964,
+     "ref_a": 32964,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-34",
+     "n": 100,
+     "ref": 22215,
+     "ref_a": 22215,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-35",
+     "n": 100,
+     "ref": 19114,
+     "ref_a": 19114,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-36",
+     "n": 100,
+     "ref": 108293,
+     "ref_a": 108293,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-37",
+     "n": 100,
+     "ref": 181850,
+     "ref_a": 181850,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-38",
+     "n": 100,
+     "ref": 90440,
+     "ref_a": 90440,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-39",
+     "n": 100,
+     "ref": 151701,
+     "ref_a": 151701,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-40",
+     "n": 100,
+     "ref": 129728,
+     "ref_a": 129728,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-41",
+     "n": 100,
+     "ref": 462324,
+     "ref_a": 462324,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-42",
+     "n": 100,
+     "ref": 425875,
+     "ref_a": 425875,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-43",
+     "n": 100,
+     "ref": 320537,
+     "ref_a": 320537,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-44",
+     "n": 100,
+     "ref": 360193,
+     "ref_a": 360193,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-45",
+     "n": 100,
+     "ref": 306040,
+     "ref_a": 306040,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-46",
+     "n": 100,
+     "ref": 829828,
+     "ref_a": 829828,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-47",
+     "n": 100,
+     "ref": 623356,
+     "ref_a": 623356,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-48",
+     "n": 100,
+     "ref": 748988,
+     "ref_a": 748988,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-49",
+     "n": 100,
+     "ref": 656693,
+     "ref_a": 656693,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-50",
+     "n": 100,
+     "ref": 599269,
+     "ref_a": 599269,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-51",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-52",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-53",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-54",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-55",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-56",
+     "n": 100,
+     "ref": 9046,
+     "ref_a": 9046,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-57",
+     "n": 100,
+     "ref": 11539,
+     "ref_a": 11539,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-58",
+     "n": 100,
+     "ref": 16313,
+     "ref_a": 16313,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-59",
+     "n": 100,
+     "ref": 7965,
+     "ref_a": 7965,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-60",
+     "n": 100,
+     "ref": 19912,
+     "ref_a": 19912,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-61",
+     "n": 100,
+     "ref": 86793,
+     "ref_a": 86793,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-62",
+     "n": 100,
+     "ref": 87067,
+     "ref_a": 87067,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-63",
+     "n": 100,
+     "ref": 96563,
+     "ref_a": 96563,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-64",
+     "n": 100,
+     "ref": 100788,
+     "ref_a": 100788,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-65",
+     "n": 100,
+     "ref": 56510,
+     "ref_a": 56510,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-66",
+     "n": 100,
+     "ref": 243872,
+     "ref_a": 243872,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-67",
+     "n": 100,
+     "ref": 401023,
+     "ref_a": 401023,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-68",
+     "n": 100,
+     "ref": 399085,
+     "ref_a": 399085,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-69",
+     "n": 100,
+     "ref": 309232,
+     "ref_a": 309232,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-70",
+     "n": 100,
+     "ref": 222684,
+     "ref_a": 222684,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-71",
+     "n": 100,
+     "ref": 640816,
+     "ref_a": 640816,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-72",
+     "n": 100,
+     "ref": 611362,
+     "ref_a": 611362,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-73",
+     "n": 100,
+     "ref": 623429,
+     "ref_a": 623429,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-74",
+     "n": 100,
+     "ref": 584628,
+     "ref_a": 584628,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-75",
+     "n": 100,
+     "ref": 575274,
+     "ref_a": 575274,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-76",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-77",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-78",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-79",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-80",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-81",
+     "n": 100,
+     "ref": 1400,
+     "ref_a": 1400,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-82",
+     "n": 100,
+     "ref": 317,
+     "ref_a": 317,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-83",
+     "n": 100,
+     "ref": 1146,
+     "ref_a": 1146,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-84",
+     "n": 100,
+     "ref": 136,
+     "ref_a": 136,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-85",
+     "n": 100,
+     "ref": 284,
+     "ref_a": 284,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-86",
+     "n": 100,
+     "ref": 66850,
+     "ref_a": 66850,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-87",
+     "n": 100,
+     "ref": 84229,
+     "ref_a": 84229,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-88",
+     "n": 100,
+     "ref": 55544,
+     "ref_a": 55544,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-89",
+     "n": 100,
+     "ref": 54612,
+     "ref_a": 54612,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-90",
+     "n": 100,
+     "ref": 75061,
+     "ref_a": 75061,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-91",
+     "n": 100,
+     "ref": 248699,
+     "ref_a": 248699,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-92",
+     "n": 100,
+     "ref": 311022,
+     "ref_a": 311022,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-93",
+     "n": 100,
+     "ref": 326258,
+     "ref_a": 326258,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-94",
+     "n": 100,
+     "ref": 273993,
+     "ref_a": 273993,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-95",
+     "n": 100,
+     "ref": 316870,
+     "ref_a": 316870,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-96",
+     "n": 100,
+     "ref": 495516,
+     "ref_a": 495516,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-97",
+     "n": 100,
+     "ref": 636903,
+     "ref_a": 636903,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-98",
+     "n": 100,
+     "ref": 680082,
+     "ref_a": 680082,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-99",
+     "n": 100,
+     "ref": 622464,
+     "ref_a": 622464,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-100",
+     "n": 100,
+     "ref": 449545,
+     "ref_a": 449545,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-101",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-102",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-103",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-104",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-105",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-106",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-107",
+     "n": 100,
+     "ref": 1193,
+     "ref_a": 1193,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-108",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-109",
+     "n": 100,
+     "ref": 232,
+     "ref_a": 232,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-110",
+     "n": 100,
+     "ref": 0,
+     "ref_a": 0,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-111",
+     "n": 100,
+     "ref": 159123,
+     "ref_a": 159138,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-112",
+     "n": 100,
+     "ref": 174367,
+     "ref_a": 174377,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-113",
+     "n": 100,
+     "ref": 91169,
+     "ref_a": 91171,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-114",
+     "n": 100,
+     "ref": 168266,
+     "ref_a": 168297,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-115",
+     "n": 100,
+     "ref": 70190,
+     "ref_a": 70190,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-116",
+     "n": 100,
+     "ref": 370614,
+     "ref_a": 370631,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-117",
+     "n": 100,
+     "ref": 324437,
+     "ref_a": 324437,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-118",
+     "n": 100,
+     "ref": 246237,
+     "ref_a": 246243,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-119",
+     "n": 100,
+     "ref": 293571,
+     "ref_a": 293576,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-120",
+     "n": 100,
+     "ref": 267316,
+     "ref_a": 267326,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-121",
+     "n": 100,
+     "ref": 471214,
+     "ref_a": 471214,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-122",
+     "n": 100,
+     "ref": 570459,
+     "ref_a": 570459,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-123",
+     "n": 100,
+     "ref": 397029,
+     "ref_a": 397029,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-124",
+     "n": 100,
+     "ref": 431115,
+     "ref_a": 431115,
+     "status": "BEST-KNOWN"
+    },
+    {
+     "name": "wt100-125",
+     "n": 100,
+     "ref": 560754,
+     "ref_a": 560754,
+     "status": "BEST-KNOWN"
+    }
+   ]
+  },
+  "D": {
+   "license": "instances MIT (OR-Library jobshop1, md5 827426b651ad5c76eedb55b152677a25)",
+   "value_source_1": "tamy0612/JSPLIB instances.json (no license: reference numbers only)",
+   "value_source_2": "Pabloo22/job_shop_lib benchmark_instances.json (MIT), metadata cites original papers",
+   "instances": [
+    {
+     "name": "abz5",
+     "ref": 1234,
+     "status": "OPTIMAL",
+     "sources": [
+      1234,
+      1234
+     ]
+    },
+    {
+     "name": "abz6",
+     "ref": 943,
+     "status": "OPTIMAL",
+     "sources": [
+      943,
+      943
+     ]
+    },
+    {
+     "name": "abz7",
+     "ref": 656,
+     "status": "OPTIMAL",
+     "sources": [
+      656,
+      656
+     ]
+    },
+    {
+     "name": "abz8",
+     "ref": 665,
+     "lb": 645,
+     "status": "BEST-KNOWN",
+     "sources": [
+      665,
+      665
+     ]
+    },
+    {
+     "name": "ft06",
+     "ref": 55,
+     "status": "OPTIMAL",
+     "sources": [
+      55,
+      55
+     ]
+    },
+    {
+     "name": "ft10",
+     "ref": 930,
+     "status": "OPTIMAL",
+     "sources": [
+      930,
+      930
+     ]
+    },
+    {
+     "name": "ft20",
+     "ref": 1165,
+     "status": "OPTIMAL",
+     "sources": [
+      1165,
+      1165
+     ]
+    },
+    {
+     "name": "la01",
+     "ref": 666,
+     "status": "OPTIMAL",
+     "sources": [
+      666,
+      666
+     ]
+    },
+    {
+     "name": "la02",
+     "ref": 655,
+     "status": "OPTIMAL",
+     "sources": [
+      655,
+      655
+     ]
+    },
+    {
+     "name": "la03",
+     "ref": 597,
+     "status": "OPTIMAL",
+     "sources": [
+      597,
+      597
+     ]
+    },
+    {
+     "name": "la04",
+     "ref": 590,
+     "status": "OPTIMAL",
+     "sources": [
+      590,
+      590
+     ]
+    },
+    {
+     "name": "la05",
+     "ref": 593,
+     "status": "OPTIMAL",
+     "sources": [
+      593,
+      593
+     ]
+    },
+    {
+     "name": "la06",
+     "ref": 926,
+     "status": "OPTIMAL",
+     "sources": [
+      926,
+      926
+     ]
+    },
+    {
+     "name": "la07",
+     "ref": 890,
+     "status": "OPTIMAL",
+     "sources": [
+      890,
+      890
+     ]
+    },
+    {
+     "name": "la08",
+     "ref": 863,
+     "status": "OPTIMAL",
+     "sources": [
+      863,
+      863
+     ]
+    },
+    {
+     "name": "la09",
+     "ref": 951,
+     "status": "OPTIMAL",
+     "sources": [
+      951,
+      951
+     ]
+    },
+    {
+     "name": "la10",
+     "ref": 958,
+     "status": "OPTIMAL",
+     "sources": [
+      958,
+      958
+     ]
+    },
+    {
+     "name": "la11",
+     "ref": 1222,
+     "status": "OPTIMAL",
+     "sources": [
+      1222,
+      1222
+     ]
+    },
+    {
+     "name": "la12",
+     "ref": 1039,
+     "status": "OPTIMAL",
+     "sources": [
+      1039,
+      1039
+     ]
+    },
+    {
+     "name": "la13",
+     "ref": 1150,
+     "status": "OPTIMAL",
+     "sources": [
+      1150,
+      1150
+     ]
+    },
+    {
+     "name": "la14",
+     "ref": 1292,
+     "status": "OPTIMAL",
+     "sources": [
+      1292,
+      1292
+     ]
+    },
+    {
+     "name": "la15",
+     "ref": 1207,
+     "status": "OPTIMAL",
+     "sources": [
+      1207,
+      1207
+     ]
+    },
+    {
+     "name": "la16",
+     "ref": 945,
+     "status": "OPTIMAL",
+     "sources": [
+      945,
+      945
+     ]
+    },
+    {
+     "name": "la17",
+     "ref": 784,
+     "status": "OPTIMAL",
+     "sources": [
+      784,
+      784
+     ]
+    },
+    {
+     "name": "la18",
+     "ref": 848,
+     "status": "OPTIMAL",
+     "sources": [
+      848,
+      848
+     ]
+    },
+    {
+     "name": "la19",
+     "ref": 842,
+     "status": "OPTIMAL",
+     "sources": [
+      842,
+      842
+     ]
+    },
+    {
+     "name": "la20",
+     "ref": 902,
+     "status": "OPTIMAL",
+     "sources": [
+      902,
+      902
+     ]
+    },
+    {
+     "name": "la21",
+     "ref": 1046,
+     "status": "OPTIMAL",
+     "sources": [
+      1046,
+      1046
+     ]
+    },
+    {
+     "name": "la22",
+     "ref": 927,
+     "status": "OPTIMAL",
+     "sources": [
+      927,
+      927
+     ]
+    },
+    {
+     "name": "la23",
+     "ref": 1032,
+     "status": "OPTIMAL",
+     "sources": [
+      1032,
+      1032
+     ]
+    },
+    {
+     "name": "la24",
+     "ref": 935,
+     "status": "OPTIMAL",
+     "sources": [
+      935,
+      935
+     ]
+    },
+    {
+     "name": "la25",
+     "ref": 977,
+     "status": "OPTIMAL",
+     "sources": [
+      977,
+      977
+     ]
+    },
+    {
+     "name": "la26",
+     "ref": 1218,
+     "status": "OPTIMAL",
+     "sources": [
+      1218,
+      1218
+     ]
+    },
+    {
+     "name": "la27",
+     "ref": 1235,
+     "status": "OPTIMAL",
+     "sources": [
+      1235,
+      1235
+     ]
+    },
+    {
+     "name": "la28",
+     "ref": 1216,
+     "status": "OPTIMAL",
+     "sources": [
+      1216,
+      1216
+     ]
+    },
+    {
+     "name": "la29",
+     "ref": 1152,
+     "status": "OPTIMAL",
+     "sources": [
+      1152,
+      1152
+     ]
+    },
+    {
+     "name": "la30",
+     "ref": 1355,
+     "status": "OPTIMAL",
+     "sources": [
+      1355,
+      1355
+     ]
+    },
+    {
+     "name": "la31",
+     "ref": 1784,
+     "status": "OPTIMAL",
+     "sources": [
+      1784,
+      1784
+     ]
+    },
+    {
+     "name": "la32",
+     "ref": 1850,
+     "status": "OPTIMAL",
+     "sources": [
+      1850,
+      1850
+     ]
+    },
+    {
+     "name": "la33",
+     "ref": 1719,
+     "status": "OPTIMAL",
+     "sources": [
+      1719,
+      1719
+     ]
+    },
+    {
+     "name": "la34",
+     "ref": 1721,
+     "status": "OPTIMAL",
+     "sources": [
+      1721,
+      1721
+     ]
+    },
+    {
+     "name": "la35",
+     "ref": 1888,
+     "status": "OPTIMAL",
+     "sources": [
+      1888,
+      1888
+     ]
+    },
+    {
+     "name": "la36",
+     "ref": 1268,
+     "status": "OPTIMAL",
+     "sources": [
+      1268,
+      1268
+     ]
+    },
+    {
+     "name": "la37",
+     "ref": 1397,
+     "status": "OPTIMAL",
+     "sources": [
+      1397,
+      1397
+     ]
+    },
+    {
+     "name": "la38",
+     "ref": 1196,
+     "status": "OPTIMAL",
+     "sources": [
+      1196,
+      1196
+     ]
+    },
+    {
+     "name": "la39",
+     "ref": 1233,
+     "status": "OPTIMAL",
+     "sources": [
+      1233,
+      1233
+     ]
+    },
+    {
+     "name": "la40",
+     "ref": 1222,
+     "status": "OPTIMAL",
+     "sources": [
+      1222,
+      1222
+     ]
+    },
+    {
+     "name": "orb01",
+     "ref": 1059,
+     "status": "OPTIMAL",
+     "sources": [
+      1059,
+      1059
+     ]
+    },
+    {
+     "name": "orb02",
+     "ref": 888,
+     "status": "OPTIMAL",
+     "sources": [
+      888,
+      888
+     ]
+    },
+    {
+     "name": "orb03",
+     "ref": 1005,
+     "status": "OPTIMAL",
+     "sources": [
+      1005,
+      1005
+     ]
+    },
+    {
+     "name": "orb04",
+     "ref": 1005,
+     "status": "OPTIMAL",
+     "sources": [
+      1005,
+      1005
+     ]
+    },
+    {
+     "name": "orb05",
+     "ref": 887,
+     "status": "OPTIMAL",
+     "sources": [
+      887,
+      887
+     ]
+    },
+    {
+     "name": "orb06",
+     "ref": 1010,
+     "status": "OPTIMAL",
+     "sources": [
+      1010,
+      1010
+     ]
+    },
+    {
+     "name": "orb07",
+     "ref": 397,
+     "status": "OPTIMAL",
+     "sources": [
+      397,
+      397
+     ]
+    },
+    {
+     "name": "orb08",
+     "ref": 899,
+     "status": "OPTIMAL",
+     "sources": [
+      899,
+      899
+     ]
+    },
+    {
+     "name": "orb09",
+     "ref": 934,
+     "status": "OPTIMAL",
+     "sources": [
+      934,
+      934
+     ]
+    },
+    {
+     "name": "orb10",
+     "ref": 944,
+     "status": "OPTIMAL",
+     "sources": [
+      944,
+      944
+     ]
+    }
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "name": "abz9",
+   "family": "D",
+   "reason": "sources disagree: JSPLIB bounds ub 679 lb 661 (unproven) vs job_shop_lib optimum 678 (proven); dropped per the reference rule"
+  },
+  {
+   "name": "e-la22",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [880, 880] vs Behnke&Geiger [832, 882, 887]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "e-la24",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [908, 908] vs Behnke&Geiger [881, 909, 913]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "e-la25",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [936, 936] vs Behnke&Geiger [894, 941, 955]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "e-la34",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1599, 1599] vs Behnke&Geiger [1592, 1604, 1609]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "e-la38",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1141, 1141] vs Behnke&Geiger [1019, 1144, 1146]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "e-la40",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1144, 1144] vs Behnke&Geiger [1034, 1150, 1174]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la02",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [529, 529] vs Behnke&Geiger [529, 530, 534]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la24",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [775, 804] vs Behnke&Geiger [775, 808, 818]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la27",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1085, 1090] vs Behnke&Geiger [1085, 1091, 1101]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la36",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1023, 1023] vs Behnke&Geiger [1016, 1030, 1034]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la38",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [954, 954] vs Behnke&Geiger [943, 962, 973]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "r-la39",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [1011, 1011] vs Behnke&Geiger [966, 1024, 1018]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  },
+  {
+   "name": "mk10",
+   "family": "E",
+   "reason": "sources disagree: fjsp-instances.json [175, 197] vs Behnke&Geiger [165, 197, 214]; dropped per the reference rule (family E not run anyway: NOT-APPLICABLE)"
+  }
+ ],
+ "not_run": {
+  "A": {
+   "reason": "NOT-APPLICABLE: no engine path. The Z1 harness circuit is an open path from a fixed initial state with a free return arc (and a drop option); ATSP needs a closed tour. cvrp path is symmetric/coords-based. Engine not adapted, per spec.",
+   "values_second_source": "Reinelt TSPLIB95 doc Table 2 (marks optimal) + Oncan/Altinel/Laporte 2009 C&OR Table 2 agree with ATSP-BEST page for all 8 frozen instances; ftv47=1776",
+   "atsp_values": {
+    "br17": 39,
+    "ft53": 6905,
+    "ft70": 38673,
+    "ftv33": 1286,
+    "ftv35": 1473,
+    "ftv38": 1530,
+    "ftv44": 1613,
+    "ftv47": 1776
+   }
+  },
+  "C": {
+   "reason": "NOT-APPLICABLE: no engine path. solve_cpsat (weighted tardiness) has no sequence-dependent setups; the Z1 harness has setups but a weighted-completion objective with no due dates. Engine not adapted, per spec.",
+   "best_known_values_source": "Cicirello tech report (wtsbenchmarks.pdf) table + FLAIRS 2010 Table 4 updates; 120 instances, BEST-KNOWN only"
+  },
+  "E": {
+   "reason": "NOT-APPLICABLE: no engine path. brain_core.jobshop JobShopInstance has fixed routes (classic JSP); FJSP needs per-operation machine alternatives. Engine not adapted, per spec.",
+   "crosscheck": "135 instances cross-checked vs Behnke & Geiger 2012 (accepted source): 73 OPTIMAL two-source, rest BEST-KNOWN; 13 with disagreeing values dropped per the reference rule"
+  },
+  "F": {
+   "reason": "NOT-TESTED-LICENSE: lemoine-or repo keeps upstream data licenses (NOASSERTION, not verified accepted); suerie.de testsets page states no license (unlicensed = excluded). Mendeley tm5kj48jfg is CC BY 4.0 (accepted) but the spec requires each license verified accepted and forbids swapping the set.",
+   "mendeley": "CC BY 4.0 verified on the dataset page"
+  }
+ }
+}
