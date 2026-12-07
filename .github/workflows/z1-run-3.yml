@@ -1,0 +1,70 @@
+name: z1-run-3
+# Z1 verdict run, approved under owner delegation 2026-12-07 (spec docs/z1-run-3-spec.md, frozen before the run; Z1-RUN-1 and Z1-RUN-2 KILLs stand). Harness: fix/z1-circuit-drop (over-horizon drop + circuit SRC self-loop + ceil-release fixes).
+# Frozen criteria identical to REPORT 4 section 4.6. 3 repeats x 3 scopes, same SHA, verdict per repeat, agreement required.
+on:
+  push:
+    branches: ["research/z1-run-3"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: ["4M", "7M", "16M"]
+        repeat: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "pandas==2.2.3" "ortools==9.12.4544"
+      - run: |
+          mkdir -p out
+          echo "sha=$(git rev-parse HEAD)"
+          python bench/z1/z1_run.py ${{ matrix.scope }} out/z1-${{ matrix.scope }}-r${{ matrix.repeat }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z1-${{ matrix.scope }}-r${{ matrix.repeat }}
+          path: out/*.json
+  verdict:
+    needs: run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: z1-*
+          merge-multiple: true
+      - run: |
+          mkdir -p out
+          echo "sha=$(git rev-parse HEAD)"
+          for r in 1 2 3; do
+            python bench/z1/z1_verdict.py out/verdict-r$r.json z1-4M-r$r.json z1-7M-r$r.json z1-16M-r$r.json
+          done
+          python - <<'PY'
+          import json, hashlib
+          runs = {}
+          for r in (1, 2, 3):
+              for sc in ("4M", "7M", "16M"):
+                  d = json.load(open(f"z1-{sc}-r{r}.json"))["runs"]
+                  runs[(sc, r)] = hashlib.sha256(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()
+          ident = all(runs[(sc, 1)] == runs[(sc, r)] for sc in ("4M", "7M", "16M") for r in (2, 3))
+          vs = {r: json.load(open(f"out/verdict-r{r}.json"))["verdict"] for r in (1, 2, 3)}
+          agree = len(set(vs.values())) == 1
+          json.dump({"repeats_bit_identical_on_recorded_metrics": ident, "verdicts_per_repeat": vs,
+                     "verdicts_agree": agree}, open("out/repeats.json", "w"), indent=1)
+          print("repeats identical:", ident, "verdicts:", vs)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z1-verdicts
+          path: out/*.json
