@@ -1,0 +1,52 @@
+# RD-SLICE-1 real-data verdicts
+
+Date: 2026-12-07. Criteria frozen by the owner 2026-12-07 (explicit موافق 1:15 AM). Every deviation from the frozen spec is a dated pre-run amendment, recorded in the runner file headers (bench/rd_slice1/). Same-SHA CI, 3 repeats per case, bit-identical repeats. Data downloaded from Zenodo, never committed. Labels: REAL-RAW = 0% modified (our parsing logged, not modification).
+
+## W1 - Wangsa Gelato - FORECAST: KILL. ROP: UNDECIDED.
+
+W1 = Wangsa Gelato ORIGINAL export, REAL-RAW 0% modified, one gelato maker, SO 2025-07-07..2026-02-28, MO only 2026-01-01..03-31, test window 28 days, BOM not stable (14 changing pairs, 122/202 products with month-varying component sets), lead time constant 1 day, single anonymized customer.
+
+Forecast (measured, run 47715619503, 3 repeats identical):
+- n series 119 of 250 products in SO (entry rule: >=20 sales days in train), zero-scale excluded 0; train 209 days, test 28 days.
+- Median MASE engine 0.0136 vs baseline 0.0082; engine better on 25 of 119.
+- Verdict per frozen rule (worse on W1 = KILL): KILL.
+- Drift diagnostic (never changes a verdict): median train mean 10.52 vs test mean 0.21 (demand collapsed in the test month), zero-share 0.79/0.79, median KS 0.063.
+
+ROP (measured, run 47716159116, 3 repeats identical; amendment 1 in bench/rd_slice1/rd1_rop.py fixed order-up-to rule, 'safe' = start-of-day on-hand >= trigger level, engine trigger = Jan-trained forecast mean + safety stock):
+- 119 components x 28 days = 3332 component-days; stock unit strings parsed to base units, 97.1% equal to Clean within its 2-decimal rounding (cross-check, separately reported).
+- Shortfall rate engine 0.00000 (0 days) vs fixed rule 0.00030 (1 days); overstock engine 1,929,378 vs fixed 85,767 units.
+- Verdict per frozen rule (CONFIRM needs shortfall not higher AND overstock lower): UNDECIDED (shortfall lower, overstock ~22x higher).
+
+## M1 - MEVGAL - FORECAST: UNDECIDED.
+
+M1 = Zenodo 7853252 Product_Sales_Dataset.zip, REAL-RAW, products 1-7, 2020-2022, daily_unit_sales. Measured, run 47715619503, 3 repeats identical.
+- 7 series, 3 excluded (zero train scale: products 3, 4, 5 - constant train), 4 compared.
+- Engine better on 4 of 4 compared products (median MASE engine 0.997 vs baseline 1.121).
+- Verdict per frozen rule (CONFIRM needs engine better on >=5 of 7; KILL needs worse on >=4 of 7): UNDECIDED (4 of 4 compared better, but only 4 comparable).
+- Product 5/2022: 88 null Year cells rebuilt by row position (logged). Negatives kept: train 16, test 2.
+
+## D1 - blow-molding downtime - EXPLORATORY: Contradicted.
+
+D1 = Zenodo 17116973, REAL-RAW, 2,146 events, 135 orders. Measured, run RUN_EXTRA, 3 repeats identical.
+- 94 train / 41 test orders; 2 test orders excluded (cause unseen in train), 39 compared.
+- MAE engine 549.7 vs baseline (train median per cause) 424.5 -> Contradicted (engine above baseline). Exploratory: never CONFIRM.
+
+## C1 - heavy clay downtime - EXPLORATORY: Contradicted.
+
+C1 = Zenodo 17855209, REAL-RAW, 65 pre-LSS shift days, 635 events. Measured, run RUN_EXTRA, 3 repeats identical.
+- 7 product series, 45 train / 20 held-out pre-LSS days (amendment 2: spec fixes no C1 split, D1-style split used).
+- Mean series MAE engine 0.276 vs baseline 0.207 h/day -> Contradicted.
+- Post-LSS reported separately, never pooled, no verdict: 43 days, total unplanned 68.7 h. 2,482 blank rows dropped (logged).
+
+## E1 - hourly production - DESCRIPTIVE ONLY (no verdict per frozen rule).
+
+E1 = Zenodo 18146866, REAL-RAW, 56 days, md5 matches the pinned d9c095d5eba8706ac7dda92af63f5c35. Measured, run RUN_EXTRA.
+- Daily gallons: engine MAE 454.2 vs baseline (train median) 347.5, 39 train / 17 test days. No verdict.
+
+## G1 - meat processing benchmark - BENCHMARK-VARIANT, structural only.
+
+G1 = Zenodo 15282334 (redirects to 15282335), CC BY 4.0, 20 instances parsed (20). Structural profile only; no engine run and no verdict - the frozen spec defines no engine mapping or criteria for G1, and inventing one would be a new experiment needing its own spec.
+
+## Not tested
+
+Sequencing, priority, shared pools, multi-plant scale, lead-time variability, BOM change over time, cross-case coupling, any "whole system" claim on real data.
