@@ -112,6 +112,26 @@ Measured, run https://github.com/liky4887-stack/The-brain/actions/runs/478388369
 Not tested (frozen list): food or beverage sequencing; processing-time variability; lead-time variability; comparison with what the plant actually did (no executed schedule); real stock-outs; BOM change over time.
 
 
+## B1 - open benchmark (job shop, Taillard-style B instances and D-small) - B CORRECT: PASS. D CORRECT: KILL (one engine crash, orb07). B ACCURATE: KILL. D ACCURATE: UNDECIDED. Frozen spec docs/b1-benchmark-spec.md (merged 2971eb4); criteria 4.4 fixed before any number was seen.
+
+Measured. Engine commit e2b6081. Harness 33c7fc0 (the 600 s run). Raw data (private): repo liky4887-stack/monolith-results, commit 4841b09.
+
+- 60 s tier, run https://github.com/liky4887-stack/The-brain/actions/runs/47894257693 (on e2b6081): B CORRECT PASS, n=375. D PASS but INCOMPLETE, n=52 of 57, because shard D6 crashed before the harness change below. Both verdicts stand as recorded.
+- 600 s tier, run https://github.com/liky4887-stack/The-brain/actions/runs/47908879947 (on main 33c7fc0), all 52 jobs succeeded. A green job means the job ran, not that the verdict passed.
+- B, 375 instances: 0 invalid schedules, 0 objectives below an OPTIMAL reference. CORRECT = PASS. On the 239 OPTIMAL-reference instances the engine matched the proven optimum on 178 of 239 (74.5%); median gap 0.0%, maximum gap 3.63% on the rest. By size: B40 matched 106 of 124 (85.5%), B50 matched 72 of 115 (62.6%). Frozen rule (match rate below 80%): ACCURATE = KILL. Engine returned OPTIMAL on 89 of 375, FEASIBLE on 286. The 136 BEST-KNOWN instances carry no verdict (median gap 0.41%, 90th percentile 2.89%, maximum 25.6%).
+- D, 57 instances: engine matched the proven optimum on 53 of 55 OPTIMAL-reference instances that returned a schedule; the other two were la29 (gap 0.69%) and abz7 (gap 1.37%). Maximum gap 1.37%. One instance, orb07, crashed (below). The one BEST-KNOWN instance, abz8, had gap 2.26% (no verdict). ACCURATE = UNDECIDED (match rate 96.4% of the 55 that returned, maximum gap above the 1% CONFIRM bar; counting orb07 as a miss gives 53 of 56 = 94.6%, also UNDECIDED).
+- D CORRECT = KILL on the frozen rule "zero invalid schedules": orb07 is recorded as invalid because the engine raised before returning a schedule.
+
+Open engine finding (not diagnosed): on orb07 the engine raises `ValueError: overlap on machine M0` from `brain_core.jobshop.cpsat_solver.validate_schedule`, called inside `solve_jobshop`. It happened in the 60 s CI run (shard D6) and again in the 600 s CI run (shard D6, after 1.96 s, seed 42, 8 workers). A local rerun of the 60 s shard on a 2-CPU sandbox with the fixed harness did not crash, so the trigger may depend on worker count or timing. This is an engine finding. It is not a harness bug and not an instance bug.
+
+POST-HOC: the harness change in bench/b1/run.py (merged --no-ff as 33c7fc0; same-SHA green CI on da38a38: https://github.com/liky4887-stack/The-brain/actions/runs/47907272557 and https://github.com/liky4887-stack/The-brain/actions/runs/47907272376) was made after the 60 s crash. It records an engine exception per instance as ENGINE_EXCEPTION with validator_valid false, so it FAILs under the existing criteria. Criteria, engine and solver are untouched.
+
+Authority: the owner's WhatsApp voice messages of 2026-12-07 20:23-20:25 EET ("test accuracy on open benchmarks with real numbers", "do all the missing things", "choose, go ahead, fix it and continue") and the 13:29 EET delegation. The spec file's "you decide" quote is a paraphrase of that delegation, not a verbatim quote.
+
+Wording allowed: the engine matched the proven optimum on 178 of 239 B instances (maximum gap 3.63% on the rest) and on 53 of 55 D instances that returned (maximum gap 1.37%). Not allowed: "100% accurate", or any claim for instances with BEST-KNOWN references.
+
+Not tested (B1): families A, C, E (NOT-APPLICABLE), family F (NOT-TESTED-LICENSE); the engine's own lower bound (spec 4.6: the engine exposes none); instances above B50 against proven optima; time limits other than 60 s and 600 s; other seeds and worker counts (all 600 s runs used seed 42 and 8 workers); any cause for the orb07 crash.
+
 ## Disclosed pre-CI fix (owner instruction 5, 2026-12-07 03:01 EET)
 
 2026-12-07 01:22-01:24 EET, before any CI run of the ROP script: local development runs of bench/rd_slice1/rd1_rop.py showed astronomically high engine overstock (1.8e15 units). Cause found: MO Components/Real Quantity is recorded in grams/ml/pcs while stock parses to kg/L/pcs - a unit mismatch of 1000x on mass items. Fixed by converting MO use to base units with the same parser as the stock strings (validated against the Clean file, 97.1% match within its rounding). All reported ROP numbers are from CI after this fix; no CI run ever carried the bug.
