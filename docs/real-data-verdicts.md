@@ -27,20 +27,20 @@ M1 = Zenodo 7853252 Product_Sales_Dataset.zip, REAL-RAW, products 1-7, 2020-2022
 
 ## D1 - blow-molding downtime - EXPLORATORY: Contradicted.
 
-D1 = Zenodo 17116973, REAL-RAW, 2,146 events, 135 orders. Measured, run RUN_EXTRA, 3 repeats identical.
+D1 = Zenodo 17116973, REAL-RAW, 2,146 events, 135 orders. Measured, run 47720162089, 3 repeats identical.
 - 94 train / 41 test orders; 2 test orders excluded (cause unseen in train), 39 compared.
 - MAE engine 549.7 vs baseline (train median per cause) 424.5 -> Contradicted (engine above baseline). Exploratory: never CONFIRM.
 
 ## C1 - heavy clay downtime - EXPLORATORY: Contradicted.
 
-C1 = Zenodo 17855209, REAL-RAW, 65 pre-LSS shift days, 635 events. Measured, run RUN_EXTRA, 3 repeats identical.
+C1 = Zenodo 17855209, REAL-RAW, 65 pre-LSS shift days, 635 events. Measured, run 47720162089, 3 repeats identical.
 - 7 product series, 45 train / 20 held-out pre-LSS days (amendment 2: spec fixes no C1 split, D1-style split used).
 - Mean series MAE engine 0.276 vs baseline 0.207 h/day -> Contradicted.
 - Post-LSS reported separately, never pooled, no verdict: 43 days, total unplanned 68.7 h. 2,482 blank rows dropped (logged).
 
 ## E1 - hourly production - DESCRIPTIVE ONLY (no verdict per frozen rule).
 
-E1 = Zenodo 18146866, REAL-RAW, 56 days, md5 matches the pinned d9c095d5eba8706ac7dda92af63f5c35. Measured, run RUN_EXTRA.
+E1 = Zenodo 18146866, REAL-RAW, 56 days, md5 matches the pinned d9c095d5eba8706ac7dda92af63f5c35. Measured, run 47720162089.
 - Daily gallons: engine MAE 454.2 vs baseline (train median) 347.5, 39 train / 17 test days. No verdict.
 
 ## G1 - meat processing benchmark - BENCHMARK-VARIANT, structural only.
