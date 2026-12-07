@@ -85,6 +85,7 @@ def main():
     # fixed members on the stable half only (spec scope)
     for r in stable:
         tr = np.array(r.pop("tr"), dtype=float); te = np.array(r.pop("te"), dtype=float)
+        r["n_test"] = len(te)
         sc = float(np.mean(np.abs(tr[7:] - tr[:-7])))
         r["fixed_mase"] = {}; r["per_origin_err"] = {"selector": []}
         sel_pred = []
@@ -112,7 +113,7 @@ def main():
         share_fix = sum(r["e"] for r in win_series) / E_stable
         nonbest_n = nonbest_d = 0
         for r in win_series:
-            for i in range(len(r["te"])):
+            for i in range(r["n_test"]):
                 best_fixed = min(r["per_origin_err"][f][i] for f in FIXED)
                 nonbest_d += 1
                 if r["per_origin_err"]["selector"][i] > best_fixed:
