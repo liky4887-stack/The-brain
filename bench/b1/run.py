@@ -91,7 +91,7 @@ def gap_of(obj, ref):
     return (obj - ref) / ref
 
 
-def crash_entry(rec, family, tier, exc, wall):
+def crash_entry(rec, family, tier, exc, wall):  # POST-HOC, see docstring
     """An engine exception is a recorded FAIL for that instance (validator_valid
     False), not a reason to lose the rest of the shard. Added after B1 60s run
     47894257693 shard D6 aborted on an engine ValueError (POST-HOC)."""
