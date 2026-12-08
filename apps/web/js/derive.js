@@ -132,7 +132,7 @@ export function versionRecord(plan, n, atIso) {
     lots: plan.assignments.length,
     setups: k.setups ?? null,
     changeover_minutes: k.changeover_minutes ?? null,
-    backlog_units_end: k.backlog_units_end ?? null,
+    backlog_units_end: typeof k.backlog_units_end === "number" ? Math.round(k.backlog_units_end * 1e6) / 1e6 : null,
     findings: plan.problems.length };
 }
 
