@@ -6,7 +6,13 @@ const [base, port, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let target;
-for (let i = 0; i < 50 && !target; i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch { await sleep(200); } }
+// Wait for Chrome to expose a page target. Sleep on every miss: before, a /json answer with no page yet
+// skipped the sleep, the 50 tries ran back to back, and target was undefined (CI flake, run 48106409741).
+for (let i = 0; i < 100 && !target; i++) {
+  try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch { /* chrome not listening yet */ }
+  if (!target) await sleep(200);
+}
+if (!target) throw new Error(`no Chrome page target on port ${port} after 20s`);
 const ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
 let id = 0; const pending = new Map(); const errors = [];
 ws.onmessage = (m) => { const d = JSON.parse(m.data);
