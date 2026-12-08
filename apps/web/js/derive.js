@@ -163,3 +163,45 @@ export function buildCloseoutCertificate({ plan, session, auditEntries, generate
       note: "Entries as recorded in the hash-chained audit trail; the chain can be verified on the Audit trail page." },
   };
 }
+
+// --- Scenario comparison (what-if) ---
+// Compares two plan version records made in this browser session. Every number
+// comes from the records; the delta column is subtraction over returned fields.
+const COMPARE_METRICS = [
+  ["lots", "Lots"], ["setups", "Setups"], ["changeover_minutes", "Changeover min"],
+  ["backlog_units_end", "Backlog units (end)"], ["findings", "Validator findings"],
+];
+export function versionCompare(a, b) {
+  const settings = [["days", "Horizon days"], ["cap_min", "Capacity min/line-day"], ["horizon_start", "Horizon start"]]
+    .map(([k, label]) => [label, a[k] ?? "not computed", b[k] ?? "not computed", a[k] === b[k] ? "same" : "differs"]);
+  const metrics = COMPARE_METRICS.map(([k, label]) => {
+    const va = a[k], vb = b[k];
+    const num = typeof va === "number" && typeof vb === "number";
+    return [label, va ?? "not computed", vb ?? "not computed", num ? Math.round((vb - va) * 1e6) / 1e6 : "not computed"];
+  });
+  return { settings, metrics,
+    note: "Two plans made in this browser session, compared on the numbers the engine returned. Nothing was re-run or recomputed beyond subtracting the returned figures." };
+}
+
+// Schedule adherence from the replan form: units actually produced for days
+// before as_of_day, against what the plan had for those days. Both numbers
+// come from the user's own typed actuals and the returned plan.
+export function adherence(plan, actualsText, asOfDay) {
+  const planned = {};
+  for (const a of plan.assignments) if (a.day < asOfDay) planned[a.sku + "|" + a.day] = (planned[a.sku + "|" + a.day] || 0) + a.qty;
+  const actual = {};
+  for (const line of (actualsText || "").split("\n")) {
+    const parts = line.split(",").map((x) => x.trim());
+    if (parts.length !== 3 || parts.some((x) => !x)) continue;
+    const [sku, day, qty] = [parts[0], Number(parts[1]), Number(parts[2])];
+    if (Number.isNaN(day) || Number.isNaN(qty)) continue;
+    if (day < asOfDay) actual[sku + "|" + day] = (actual[sku + "|" + day] || 0) + qty;
+  }
+  const keys = new Set([...Object.keys(planned), ...Object.keys(actual)]);
+  let pSum = 0, aSum = 0, matched = 0;
+  for (const k of keys) { const p = planned[k] || 0, a = actual[k] || 0; pSum += p; aSum += a; if (a >= p && p > 0) matched += 1; }
+  if (!keys.size) return null;
+  return { planned_units: pSum, actual_units: aSum,
+    pct: pSum > 0 ? Math.round(aSum / pSum * 1000) / 10 : null,
+    lots_matched: matched, lots_total: keys.size };
+}

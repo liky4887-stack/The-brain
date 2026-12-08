@@ -42,7 +42,7 @@ export async function start(rootEl) {
       ctx.factory = null;
       if (s.ok && s.data.loaded) { const f = await api.factory(); if (f.ok) ctx.factory = f.data; }
       const p = s.ok && s.data.has_plan ? await api.getPlan() : null;
-      store.set({ plan: p && p.ok ? p.data : null, replanResult: null });
+      store.set({ plan: p && p.ok ? p.data : null, replanResult: null, replanActualsText: null, replanAsOf: null });
     },
     go(tab) { if (PAGES.includes(tab)) store.set({ tab, flow: null }); else store.set({ flow: tab }); },
     closeFlow() { store.set({ flow: null }); } };
