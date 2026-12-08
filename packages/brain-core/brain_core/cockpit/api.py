@@ -31,7 +31,8 @@ from ..rolling.why_late import why_late
 
 
 def demand_reports(factory: Factory, plan: WindowPlan, cap_min: float,
-                   chg_allowance: float = DEFAULT_CHG_ALLOWANCE
+                   chg_allowance: float = DEFAULT_CHG_ALLOWANCE,
+                   inv0: dict | None = None
                    ) -> list[dict]:
     """F4 (docs/COMPETITOR-COMPARISON.md section 18.4): per-demand
     lateness cause for every demand in the shipped plan, from why_late
@@ -39,13 +40,14 @@ def demand_reports(factory: Factory, plan: WindowPlan, cap_min: float,
     codes are measured facts about the plan; `capacity_free_before_due`
     and `eligible_lines_full` judge line fullness against
     cap_min * (1 - chg_allowance), so pass the allowance the solve used
-    when it differs from the default."""
+    when it differs from the default. Opening stock must be passed as
+    inv0 or demands covered by it are reported as not produced."""
     qty: dict = {}
     for a in plan.assignments:
         key = (a.sku, a.day, a.line)
         qty[key] = qty.get(key, 0.0) + a.qty
     reps = why_late(factory, plan.horizon_start, plan.days, qty,
-                    cap_min, chg_allowance)
+                    cap_min, chg_allowance, inv0=inv0)
     return [{"demand": r.demand, "item": r.item, "due_day": r.due_day,
              "quantity": r.quantity, "covered_day": r.covered_day,
              "late_days": r.late_days, "reason": r.reason,
@@ -54,7 +56,8 @@ def demand_reports(factory: Factory, plan: WindowPlan, cap_min: float,
 
 def plan_to_dict(factory: Factory, plan: WindowPlan,
                  cap_min: float,
-                 chg_allowance: float = DEFAULT_CHG_ALLOWANCE) -> dict:
+                 chg_allowance: float = DEFAULT_CHG_ALLOWANCE,
+                 inv0: dict | None = None) -> dict:
     """The full plan payload: assignments, KPIs, problems, per-line-day
     loads, per-demand lateness reports. All numbers recomputed by the
     independent validator."""
@@ -96,7 +99,8 @@ def plan_to_dict(factory: Factory, plan: WindowPlan,
                                   sorted(loads.items())},
         "capacity_minutes_per_line_day": cap_min,
         "kpis": kpis,
-        "demands": demand_reports(factory, plan, cap_min, chg_allowance),
+        "demands": demand_reports(factory, plan, cap_min, chg_allowance,
+                                  inv0=inv0),
         "problems": sorted(set(plan.problems) | set(v_problems)),
     }
 
