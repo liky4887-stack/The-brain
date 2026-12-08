@@ -44,3 +44,22 @@ jobs:
           PYTHONPATH: packages/brain-core
         run: |
           python -m pytest tests -q -m "not benchmark" -n auto --dist loadfile --timeout=600 -o timeout_method=thread -x
+
+  web-tests:
+    # D3 (audit 2026-12-08): the web JS unit tests and the headless-Chrome
+    # e2e ran nowhere in CI. Additive job; engine workflows untouched.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install --quiet -r config/ci-requirements.txt
+      - name: web JS unit tests (46)
+        run: node --test apps/web/tests/*.test.mjs
+      - name: web e2e, headless Chrome (55 checks)
+        run: sh apps/web/e2e/run.sh /tmp/web-e2e
