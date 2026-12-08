@@ -99,3 +99,67 @@ export function inspectCsvText(name, text) {
   if (lines.length === 1) w.push(`${name}: header only, no data rows.`);
   return w;
 }
+
+// --- Plan close-out (the planning flow's wrap-up) ---
+// The close-out is recorded through the existing audited decisions path
+// (POST /api/decisions): a typed decision whose "finding" is the whole plan,
+// identified by this canonical text. Same plan -> same text; a new plan or a
+// replan produces a different text and needs its own close-out.
+export function closeoutFinding(plan) {
+  const r = plan.request || {};
+  return (`Whole plan close-out: ${plan.assignments.length} lots, ` +
+    `${plan.problems.length} validator findings, horizon ` +
+    `${String(r.horizon_start || "").slice(0, 10) || "?"} +${r.days} days, cap ${r.cap_min} min`).slice(0, 500);
+}
+
+// Latest close-out decision entry for exactly this plan (entries are oldest
+// first, so the last match wins), or null when none is recorded.
+export function closeoutState(entries, plan) {
+  const f = closeoutFinding(plan);
+  let last = null;
+  for (const e of entries || []) if (e.kind === "decision" && e.finding === f) last = e;
+  return last;
+}
+
+// One record per plan made in this browser session. Client-side only: the
+// server keeps only the latest plan, and this list is not persisted.
+export function versionRecord(plan, n, atIso) {
+  const k = plan.kpis || {};
+  const r = plan.request || {};
+  return { n, at: atIso,
+    days: r.days ?? null, cap_min: r.cap_min ?? null,
+    horizon_start: String(r.horizon_start || "").slice(0, 10),
+    lots: plan.assignments.length,
+    setups: k.setups ?? null,
+    changeover_minutes: k.changeover_minutes ?? null,
+    backlog_units_end: k.backlog_units_end ?? null,
+    findings: plan.problems.length };
+}
+
+// Close-out certificate: a download that gathers what the engine returned for
+// this plan plus its audit entries. Every value is a payload field; anything
+// the engine did not return is the text "not computed", never a new number.
+export function buildCloseoutCertificate({ plan, session, auditEntries, generatedAt }) {
+  const r = plan.request || {};
+  const entries = auditEntries || [];
+  return {
+    certificate: "The Brain - plan close-out",
+    generated_at: `${generatedAt} (browser clock)`,
+    tool_note: "Local single-user tool. No login: actor labels are typed, not verified. " +
+      "Every value below is a field the local engine returned; this document recomputes nothing.",
+    data: session ? { source: session.source ?? null, synthetic: !!session.synthetic,
+      import_findings: (session.findings || []).length } : "not computed",
+    plan_request: { days: r.days ?? null, cap_min: r.cap_min ?? null,
+      horizon_start: r.horizon_start ?? null, bucket_time_s: r.bucket_time_s ?? null,
+      seq_time_s: r.seq_time_s ?? null, chg_allowance: r.chg_allowance ?? null },
+    kpis: plan.kpis || {},
+    solver: plan.solver || "not computed",
+    model_size: (plan.solver && plan.solver.model_size) || "not computed",
+    validator_findings: plan.problems,
+    late_skus: (plan.late && plan.late.late_skus) || [],
+    closeout_finding: closeoutFinding(plan),
+    audit: { entries,
+      head_hash: entries.length ? entries[entries.length - 1].hash : null,
+      note: "Entries as recorded in the hash-chained audit trail; the chain can be verified on the Audit trail page." },
+  };
+}
