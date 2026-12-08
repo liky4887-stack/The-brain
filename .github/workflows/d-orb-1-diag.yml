@@ -7,6 +7,9 @@ name: d-orb-1-diag
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/d-orb-1-diag]
+    paths: ['.github/workflows/d-orb-1-diag.yml']
 
 permissions:
   contents: read
