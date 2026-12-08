@@ -163,3 +163,40 @@ def test_disjunctive_cycle_detection():
     # The feasible orientation: both machines run in parallel, makespan 6.
     g, _ = makespan(inst, {"1": [(0, 0), (1, 1)], "2": [(1, 0), (0, 1)]})
     assert g == 6
+
+
+# --- validate_schedule: zero-duration operations (orb07 regression,
+# D-ORB-1 crash "overlap on machine M0", workers=8). orb07 contains one
+# zero-duration operation; CP-SAT no_overlap legally places it at the
+# same point as another operation on its machine (an empty interval
+# overlaps nothing), and the old start-sorted adjacent check flagged the
+# pair as an overlap whenever the positive op sorted first.
+
+from brain_core.jobshop.cpsat_solver import validate_schedule
+
+
+def test_validate_zero_duration_op_sharing_start_point():
+    # Job 0: ("M0", 5). Job 1: ("M1", 3) then ("M0", 0) - a zero-duration
+    # op on M0, last in its route (highest op index, like orb07's).
+    inst = JobShopInstance(routes=(
+        (("M0", 5),),
+        (("M1", 3), ("M0", 0)),
+    ))
+    ops = inst.operations()
+    # Feasible: job0's M0 op runs [3, 8); job1's M1 op [0, 3); the
+    # zero-duration op sits at t=3, the same point as job0's M0 start.
+    starts = (3, 0, 3)
+    validate_schedule(inst, ops, starts)  # must not raise
+    # A zero-duration op at a point inside another op's window also
+    # overlaps nothing (it occupies no time).
+    validate_schedule(inst, ops, (3, 0, 4))  # must not raise
+
+
+def test_validate_still_rejects_genuine_overlap():
+    inst = JobShopInstance(routes=(
+        (("M0", 5),),
+        (("M0", 4),),
+    ))
+    ops = inst.operations()
+    with pytest.raises(ValueError, match="overlap on machine M0"):
+        validate_schedule(inst, ops, (0, 3))

@@ -93,7 +93,12 @@ def validate_schedule(instance: JobShopInstance,
         triples.sort(key=lambda t: t[0])
         for (s1, j1, p1), (s2, j2, p2) in zip(triples, triples[1:]):
             dur1 = _duration(instance, j1, p1)
-            if s1 + dur1 > s2:
+            dur2 = _duration(instance, j2, p2)
+            # half-open intervals [s, s+d): a zero-duration operation
+            # occupies no time and overlaps nothing, so it may share
+            # a time point with another operation (CP-SAT no_overlap
+            # allows this).
+            if dur1 > 0 and dur2 > 0 and s1 + dur1 > s2:
                 raise ValueError(f"overlap on machine {machine}")
     # precedence check against the returned starts
     for j, route in enumerate(instance.routes):
