@@ -5,7 +5,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packages" / "brain-core"))
 
+from brain_core.cockpit.api import demand_reports
 from brain_core.rolling import solve_buckets
+from brain_core.rolling.two_level import WindowPlan
 from brain_core.rolling.why_late import why_late
 from tests.test_priority_maxlateness import CAP, CHG, H0, dem, factory
 
@@ -50,3 +52,15 @@ def test_fifo_split_between_demands_of_one_sku():
     assert out["D1"].reason == "on_time"
     # D2 is due on day index 1 and is covered on day 2: one day late
     assert out["D2"].covered_day == 2 and out["D2"].late_days == 1
+
+
+def test_cockpit_demand_reports_use_opening_stock():
+    f = factory([dem("D1", "A", 1, 50)], skus=("A",))
+    plan = WindowPlan(horizon_start=H0, days=3, assignments=[],
+                      bucket=None, seq_status="ok")
+    reps = {r["demand"]: r for r in demand_reports(f, plan, CAP, CHG)}
+    assert reps["D1"]["reason"] == "not_produced_in_window"
+    covered = {r["demand"]: r for r in
+               demand_reports(f, plan, CAP, CHG, inv0={"A": 50.0})}
+    assert covered["D1"]["reason"] == "on_time"
+    assert covered["D1"]["covered_day"] == 0
