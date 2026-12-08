@@ -85,7 +85,9 @@ flagged at the point of use instead of being silently borrowed.
   soundness-tested against brute-force permutation search in
   tests/test_edge_finding.py - the brute force caught a min/max extremum
   bug before merge. Not-first/not-last, timetable and energy reasoning
-  are documented in the skill but deliberately not yet implemented.
+  ARE implemented (propagation/edge_finding.py, timetable.py, energy.py,
+  soundness-tested in tests/test_edge_finding.py); the BOOKS.md entry was
+  stale, corrected 2026-12-08.
 
 - Pinedo, Planning and Scheduling in Manufacturing and Services
   (Springer). Received 2026-11-25 as a 499-page digital PDF (text layer

@@ -16,8 +16,8 @@ docs/HANDOFF.md and docs/COMPETITOR-COMPARISON.md section 17.
 
 Not built yet (stated plainly): live ERP/MES connections (connector
 contract and local adapters exist, mock-tested only), a licence file, and any
-run on real customer data. A local planner web UI exists on branch
-`feat/g9-web` (docs/G9-WEB.md; not merged; `apps/api` is still a placeholder). One anonymised
+run on real customer data. A local planner web UI exists on main
+(`brain_core/web` + `apps/web`; docs/G9-WEB.md, docs/G9-WEB-PREMIUM.md; `apps/api` is still a placeholder). One anonymised
 real-derived smoke run exists (docs/REAL-DATA-DISCOVERY.md, limited
 validation).
 
