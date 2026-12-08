@@ -94,5 +94,18 @@ export function renderOverview(root, ctx) {
     el("span", { class: "hint" }, "No costs, prices or baseline plan are loaded, so no saving is claimed."));
   root.append(saving, hero, el("h3", {}, "Key figures from the plan"), grid, el("h3", {}, "Not computed (no data)"), slots,
     el("h3", {}, "Validation and solver certification"), solverRuns(p), el("h3", {}, "Decisions"), needsYouList(p, st.session), el("h3", {}, "Line map"), lineMap(p),
+    versionsSection(st.planVersions || []),
     el("p", { class: "hint" }, "Every figure on this page is recomputed from the plan returned by the server. Measures the data cannot support (OEE, on-time-in-full against real shipments, savings in money, forecast accuracy) are not shown."));
+}
+
+// Plans made in this browser session (recorded when each plan returned).
+// The server keeps only the latest plan; this list is not persisted.
+function versionsSection(versions) {
+  const sec = el("section", { "aria-label": "Plans made this session" }, el("h3", {}, "Plans made this session"));
+  if (!versions.length) { sec.append(el("p", { class: "hint" }, "Only the current plan is known. Each plan you make is listed here with its settings and key figures.")); return sec; }
+  sec.append(table(["#", "Made at (browser)", "Days", "Cap min", "Lots", "Setups", "Changeover min", "Backlog end", "Findings"],
+    versions.map((v) => [v.n, (v.at || "").replace("T", " ").slice(0, 19), v.days ?? "–", v.cap_min ?? "–", v.lots,
+      v.setups ?? "–", v.changeover_minutes ?? "–", v.backlog_units_end ?? "–", v.findings]), "Plan versions", true),
+    el("p", { class: "hint" }, "This browser session only; the server keeps just the latest plan, and this list resets when the page reloads. The current plan is the last row."));
+  return sec;
 }
