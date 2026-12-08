@@ -64,7 +64,7 @@
     "step": 7
    },
    "fix": "import sys added; _checkpoint lifted to module level and exercised by a direct regression test (negative control: removing the import makes the test error)",
-   "fix_commit": "(this commit)",
+   "fix_commit": "2e4b75e81a640def4cdf2ca51b2b7143120cc1b4",
    "last_seen": {
     "run_id": "45852637645",
     "sha": "366983699cd63f68bd533726856f00d9d63dae94",
@@ -72,7 +72,8 @@
    },
    "root_cause": "measured from job logs (solve(6) id 140023017284): NameError at solve_shard.py _checkpoint 'argv': sys.argv; the argv provenance field was added in 2b1b853 without the import; no test exercised the checkpoint path (execute() defaults checkpoint=None)",
    "signature": "e1945e36a495",
-   "title": "solve_shard checkpoint payload references sys.argv but solve_shard.py never imports sys: every solve job NameErrors at its first checkpoint, minutes in; the canary (--dry-run) never reaches the checkpoint path, so it passes green"
+   "title": "solve_shard checkpoint payload references sys.argv but solve_shard.py never imports sys: every solve job NameErrors at its first checkpoint, minutes in; the canary (--dry-run) never reaches the checkpoint path, so it passes green",
+   "status": "fixed"
   },
   "ec7d0c9923f8": {
    "attempts": 0,

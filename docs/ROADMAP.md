@@ -18,7 +18,7 @@ representation), two independent solver adapters (CP-SAT interval
 model, Li linear-ordering model) that cross-validate each other,
 `validation/` (independent plan validator), `exhaustive.py`
 (brute-force optimality baseline), locked golden scenarios with
-explicit exhaustive-vs-solver-locked status. 149 tests, all passing.
+explicit exhaustive-vs-solver-locked status. 885 tests collected as of 2026-12-08 (866 CI-gate + 19 benchmark), all passing.
 
 ### The book-derived library (20 skills, docs/skills/)
 

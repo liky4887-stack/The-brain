@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --quiet -r config/ci-requirements.txt mypy==2.4.1
-      - name: mypy reports zero errors (82 lines are SUPPRESSED with type ignore, a recorded debt, see docs/TYPING-TIGHTENING.md)
+      - name: mypy reports zero errors (68 lines are SUPPRESSED with type ignore, a recorded debt, see docs/TYPING-TIGHTENING.md)
         run: mypy packages --ignore-missing-imports
       - name: every NEW type ignore needs a written reason
         run: python verify/check_type_ignore.py
