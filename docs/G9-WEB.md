@@ -55,7 +55,7 @@ FEASIBLE or a time-limit stop show as "Not proven optimal"; an
 - `PYTHONPATH=packages/brain-core pytest tests/test_web_api.py tests/test_web_frontend.py -q`
   (validation, HTTP success and error paths, 409 preconditions, replan flow,
   export gate, capability/control binding, no-innerHTML guard, runs the JS tests).
-- `node --test apps/web/tests/*.test.mjs` (30 tests: validation, status
+- `node --test apps/web/tests/*.test.mjs` (46 tests as of 2026-12-08: validation, status
   mapping, API error/timeout handling, control gating).
 - `sh apps/web/e2e/run.sh /tmp/out` from the repo root: starts the server and
   headless Chrome, drives the real UI (22 checks: tabs by keyboard, validation
