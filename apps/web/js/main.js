@@ -35,7 +35,7 @@ function brandMark() {
 }
 
 export async function start(rootEl) {
-  const api = makeApi(); const store = createStore({ capabilities: [], session: null, plan: null, replanResult: null, tab: "overview", flow: null });
+  const api = makeApi(); const store = createStore({ capabilities: [], session: null, plan: null, replanResult: null, planVersions: [], tab: "overview", flow: null });
   const ctx = { api, store, factory: null,
     async refresh() {
       const s = await api.session(); if (s.ok) store.set({ session: s.data });
