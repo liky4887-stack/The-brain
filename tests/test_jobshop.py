@@ -200,3 +200,18 @@ def test_validate_still_rejects_genuine_overlap():
     ops = inst.operations()
     with pytest.raises(ValueError, match="overlap on machine M0"):
         validate_schedule(inst, ops, (0, 3))
+
+
+def test_validate_zero_op_cannot_hide_genuine_overlap():
+    # A zero-duration op sitting between two positive ops in start order
+    # must not mask their genuine overlap: M0 has job0 [0,10), a zero op
+    # at 5, and job2 [8,13) - job0 and job2 really overlap, so the
+    # validator must raise (the zero op is dropped from the check).
+    inst = JobShopInstance(routes=(
+        (("M0", 10),),
+        (("M0", 0),),
+        (("M0", 8),),
+    ))
+    ops = inst.operations()
+    with pytest.raises(ValueError, match="overlap on machine M0"):
+        validate_schedule(inst, ops, (0, 5, 8))

@@ -90,15 +90,18 @@ def validate_schedule(instance: JobShopInstance,
     # explicit overlap check (the graph would catch it as a cycle only
     # in the reversed direction; make it direct):
     for machine, triples in by_machine.items():
-        triples.sort(key=lambda t: t[0])
-        for (s1, j1, p1), (s2, j2, p2) in zip(triples, triples[1:]):
+        # overlap check considers only positive-duration ops: a
+        # zero-duration op occupies no time (half-open [s, s+d)) and
+        # overlaps nothing, so CP-SAT no_overlap may place it at any
+        # point - and keeping it in the sorted list would let it sit
+        # between two genuinely overlapping positive ops and hide the
+        # overlap from the adjacent-pair check.
+        positive = [t for t in triples
+                    if _duration(instance, t[1], t[2]) > 0]
+        positive.sort(key=lambda t: t[0])
+        for (s1, j1, p1), (s2, j2, p2) in zip(positive, positive[1:]):
             dur1 = _duration(instance, j1, p1)
-            dur2 = _duration(instance, j2, p2)
-            # half-open intervals [s, s+d): a zero-duration operation
-            # occupies no time and overlaps nothing, so it may share
-            # a time point with another operation (CP-SAT no_overlap
-            # allows this).
-            if dur1 > 0 and dur2 > 0 and s1 + dur1 > s2:
+            if s1 + dur1 > s2:
                 raise ValueError(f"overlap on machine {machine}")
     # precedence check against the returned starts
     for j, route in enumerate(instance.routes):
