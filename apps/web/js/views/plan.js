@@ -2,6 +2,7 @@ import { el, svgEl, clear } from "../dom.js";
 import { controlState, CONTROLS } from "../features.js";
 import { describeSolver, describeGap } from "../status.js";
 import { validatePlanForm } from "../validate.js";
+import { closeoutState, versionRecord } from "../derive.js";
 import { summaryCard, certTable, needsYouList, ganttChart, lineMap } from "./parts.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 
@@ -75,7 +76,9 @@ export function renderPlan(root, ctx, part = "make") {
     clear(msg).append(loading("Solving… this can take up to the time limits you set."));
     const r = await api.plan(v.value); btn.disabled = false; clear(msg);
     if (!r.ok) { showFieldErrors(form, r.error.fields); msg.append(errorBox(r.error)); return; }
-    store.set({ plan: r.data, replanResult: null });
+    const cur = store.get();
+    store.set({ plan: r.data, replanResult: null,
+      planVersions: [...(cur.planVersions || []), versionRecord(r.data, (cur.planVersions || []).length + 1, new Date().toISOString())] });
   });
   if (part === "make" || part === "model") root.append(form, msg);
   const p = st.plan;
@@ -91,6 +94,15 @@ export function renderPlan(root, ctx, part = "make") {
       ms ? el("div", { class: "summary-grid" }, [["decision variables", ms.variables], ["integer (setup) variables", ms.integer_variables], ["constraints", ms.constraints]].map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))) : null,
       el("p", { class: "hint" }, ms ? `Measured on the ${ms.level} as built for this plan (${sess.synthetic ? "SYNTHETIC data" : "loaded data"}). The sequencing models are not counted. Rule counts: not computed (the engine does not return them).` : "Decision variables, constraints and rules: not computed (no model size was returned for this plan)."))); }
   root.append(needsYouList(p, sess), certTable(p), solverBlock(p.solver));
+  if (part === "model") {
+    const cs = el("p", { class: "hint" }, "Close-out: reading the audit trail…");
+    ctx.api.audit().then((r) => {
+      const c = r.ok && closeoutState(r.data.entries, p);
+      cs.textContent = c ? `Close-out: ${c.decision} recorded (entry ${c.seq}).` : "Close-out: not recorded yet for this plan. The close-out is the last guided step.";
+    });
+    root.append(el("section", { class: "card", "aria-label": "Wrap-up" }, el("h3", {}, "Wrap-up"), cs,
+      el("button", { type: "button", class: "secondary", onclick: () => ctx.go("live") }, "Go to the close-out step")));
+  }
   if (ctx.factory) root.append(summaryCard(ctx.factory, sess));
   // validator
   root.append(el("h3", {}, "Independent validator"),
