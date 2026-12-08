@@ -1,0 +1,36 @@
+name: d-orb-1-diag
+
+# D-ORB-1 diagnostic per docs/d-orb-1-spec.md (owner-approved 2026-12-08).
+# Dispatch-only. Repeats orb01-orb10 x 20 at workers 1 and 8 to localize
+# the orb07 crash from the B1 D-family run. Downloads jobshop1.txt at run
+# time, never commits it (license rule). No engine/default/limit change.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        instance: [orb01, orb02, orb03, orb04, orb05, orb06, orb07, orb08, orb09, orb10]
+        workers: [1, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet "numpy==2.2.6" "scipy==1.15.3" "ortools==9.12.4544" "pyvrp==0.11.1" "pydantic>=2"
+      - name: D-ORB-1 ${{ matrix.instance }} workers=${{ matrix.workers }}
+        env:
+          PYTHONPATH: packages/brain-core:bench
+        run: python -m b1.orb_diag --instance ${{ matrix.instance }} --workers ${{ matrix.workers }} --reps 20 --tier 60 --out dorb1-${{ matrix.instance }}-w${{ matrix.workers }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dorb1-${{ matrix.instance }}-w${{ matrix.workers }}
+          path: dorb1-${{ matrix.instance }}-w${{ matrix.workers }}.json
