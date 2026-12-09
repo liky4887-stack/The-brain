@@ -524,10 +524,10 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                           sum(dem[s]) if s in active_set
                           else req_bom.get(s, 0.0),
                           line_cap=cap_eff_l or None)
-            req = (sum(dem[s]) if s in active_set
-                   else req_bom.get(s, 0.0))
+            req_dl = (sum(dem[s]) if s in active_set
+                      else req_bom.get(s, 0.0))
             for l in sku[s][1]:
-                U = min(cap_eff_l.get(l, cap_eff) * sku[s][0], req + 1.0)
+                U = min(cap_eff_l.get(l, cap_eff) * sku[s][0], req_dl + 1.0)
                 if U < M - 1e-9:
                     for t in range(days):
                         if (s, t, l) in xidx:
