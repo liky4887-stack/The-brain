@@ -503,6 +503,37 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
             ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
             ent.append((yidx[(s, t)], -M))
             add_row(ent, "L", 0.0, "setup linking (includes line capacity)")
+    # P1-2 (spec p1-specs-2026-12-08.md, env BRAIN_DISAGG_LINKING=1, default
+    # off = bit-identical): disaggregated per-line setup linking
+    # x[s,t,l] <= U[s,l] * y[s,t], U[s,l] = min(line-day capacity of l in
+    # units of s, total requirement of s + 1). Valid for every
+    # integer-feasible point (implied by the line-day capacity rows and
+    # the aggregate linking row); it only cuts fractional LP points. No
+    # new binaries. Rows are added only where U < M (otherwise the
+    # aggregate row dominates). Refused with linking-M v3, whose w <= y
+    # rows already disaggregate the linking, so the two never stack
+    # silently.
+    import os
+    if os.environ.get("BRAIN_DISAGG_LINKING", "0") == "1":
+        if v3:
+            raise ValueError("BRAIN_DISAGG_LINKING=1 with BRAIN_LINKING_M=v3: "
+                             "v3 already disaggregates setup linking via "
+                             "w <= y; use one or the other")
+        for s in planned:
+            M = linking_m(sku[s], cap_eff,
+                          sum(dem[s]) if s in active_set
+                          else req_bom.get(s, 0.0),
+                          line_cap=cap_eff_l or None)
+            req_dl = (sum(dem[s]) if s in active_set
+                      else req_bom.get(s, 0.0))
+            for l in sku[s][1]:
+                U = min(cap_eff_l.get(l, cap_eff) * sku[s][0], req_dl + 1.0)
+                if U < M - 1e-9:
+                    for t in range(days):
+                        if (s, t, l) in xidx:
+                            add_row([(xidx[(s, t, l)], 1.0),
+                                     (yidx[(s, t)], -U)], "L", 0.0,
+                                    "disaggregated per-line setup linking")
     if v3:
         for s in active:
             for u in range(days):
