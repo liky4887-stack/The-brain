@@ -1,7 +1,7 @@
 import { el } from "../dom.js";
 import { fmt, table, disabledControl } from "./common.js";
 import { controlState, CONTROLS } from "../features.js";
-import { modelSummary } from "../derive.js";
+import { modelSummary, closeoutFinding, closeoutState, buildCloseoutCertificate } from "../derive.js";
 
 // Header-by-header check of a chosen CSV against the server's schema. Pure: text in, rows out.
 export function mappingRows(fileName, text, spec) {
@@ -94,5 +94,49 @@ export function liveView(root, ctx) {
       .map(([n, v]) => el("div", {}, el("b", {}, fmt(v)), el("span", {}, n)))),
     el("p", { class: "hint" }, "Live here means a plan exists in this session and was checked. No connector is streaming data."),
     el("button", { type: "button", id: "open-dash", onclick: () => ctx.go("overview") }, "Open the dashboard"),
-    el("button", { type: "button", class: "secondary", onclick: () => ctx.go("scheduling") }, "Open the scheduling view")));
+    el("button", { type: "button", class: "secondary", onclick: () => ctx.go("scheduling") }, "Open the scheduling view")),
+  closeoutSection(plan, ctx));
+}
+
+// The flow's wrap-up: a recorded close-out decision on the whole plan, plus the
+// downloadable close-out certificate. Records through the same audited decisions
+// path as the Interventions page; it changes no plan and calls no solver.
+export function closeoutSection(plan, ctx) {
+  const status = el("p", { class: "hint", "aria-live": "polite" }, "Reading the audit trail…");
+  const stateLine = el("p", { class: "hint" });
+  const actor = el("input", { type: "text", maxlength: 80, "aria-label": "Who is closing out (typed label)", placeholder: "Your name (typed, not verified)" });
+  const note = el("input", { type: "text", maxlength: 1000, "aria-label": "Close-out note", placeholder: "Note (optional)" });
+  const certBtn = el("button", { type: "button", class: "secondary", disabled: true }, "Download close-out certificate (JSON)");
+  const sec = el("section", { class: "card", "aria-label": "Close out this plan" },
+    el("h3", {}, "Close out this plan"),
+    el("p", { class: "hint" }, "The wrap-up of the planning flow: approve, reject or defer the whole plan. This writes one entry to the hash-chained audit trail and changes nothing in the plan. A new plan or a replan needs its own close-out."),
+    stateLine, el("div", { class: "row" }, actor, note), status, certBtn,
+    el("p", { class: "hint" }, "The certificate gathers only what the engine returned for this plan plus its audit entries. It recomputes nothing."));
+  const refresh = () => ctx.api.audit().then((r) => {
+    if (!r.ok) { status.textContent = "Audit trail not readable: " + ((r.error && r.error.message) || "unknown error"); return; }
+    status.textContent = "";
+    const c = closeoutState(r.data.entries, plan);
+    stateLine.textContent = c
+      ? `Close-out recorded: ${c.decision} (entry ${c.seq}, ${(c.at || "").replace("T", " ").slice(0, 19)} UTC, by ${c.actor || "untyped"})${c.note ? ` - note: ${c.note}` : ""}. Records only: the plan is unchanged.`
+      : "No close-out recorded for this plan yet.";
+    certBtn.disabled = false;
+    certBtn.onclick = () => {
+      const cert = buildCloseoutCertificate({ plan, session: ctx.store.get().session,
+        auditEntries: r.data.entries, generatedAt: new Date().toISOString() });
+      const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(cert, null, 1)], { type: "application/json" })), download: "closeout-certificate.json" }, "closeout-certificate.json");
+      document.body.append(a); a.click(); a.remove();
+    };
+  });
+  const btns = ["approve", "reject", "defer"].map((d) => el("button", { type: "button", class: d === "approve" ? "" : "secondary",
+    onclick: async () => {
+      btns.forEach((b) => { b.disabled = true; });
+      const r = await ctx.api.decide({ finding: closeoutFinding(plan), decision: d, note: note.value, actor: actor.value });
+      btns.forEach((b) => { b.disabled = false; });
+      status.textContent = r.ok ? `Recorded entry ${r.data.seq}: ${d}. The plan is unchanged.`
+        : ((r.error && r.error.message) || "Not recorded.") + Object.entries((r.error && r.error.fields) || {}).map(([k, v]) => ` ${k}: ${v}`).join("");
+      if (r.ok) refresh();
+    } }, d[0].toUpperCase() + d.slice(1)));
+  sec.insertBefore(el("div", { class: "row", id: "closeout-btns" }, ...btns), status);
+  refresh();
+  return sec;
 }

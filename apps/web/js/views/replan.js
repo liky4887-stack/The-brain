@@ -3,6 +3,7 @@ import { controlState, CONTROLS } from "../features.js";
 import { validateReplanForm } from "../validate.js";
 import { notice, loading, errorBox, empty, field, readForm, showFieldErrors, table, disabledControl, fmt } from "./common.js";
 import { solverBlock } from "./plan.js";
+import { adherence } from "../derive.js";
 
 const ctl = (id) => CONTROLS.find((c) => c.id === id);
 
@@ -31,11 +32,16 @@ export function renderReplan(root, ctx) {
     clear(msg).append(loading("Replanning…"));
     const r = await api.replan(v.value); clear(msg);
     if (!r.ok) { showFieldErrors(form, r.error.fields); msg.append(errorBox(r.error)); return; }
-    store.set({ replanResult: r.data }); renderReplan(root, ctx);
+    store.set({ replanResult: r.data, replanActualsText: form.querySelector("#f-actuals").value, replanAsOf: Number(form.querySelector("#f-as_of_day").value) || 2 });
+    renderReplan(root, ctx);
   });
   root.append(form, msg);
   const r = st.replanResult; if (!r) { root.append(empty("No replan yet.")); return; }
   root.append(solverBlock(r.solver, "Replan solver status"));
+  const adh = adherence(st.plan, st.replanActualsText || "", st.replanAsOf || 2);
+  if (adh) root.append(el("p", { class: "hint" },
+    `Schedule adherence from the actuals you entered: ${fmt(adh.actual_units, 0)} of ${fmt(adh.planned_units, 0)} planned units for days before day ${st.replanAsOf || 2}` +
+    (adh.pct === null ? " (no planned units in those days)." : ` (${adh.pct}%). ${adh.lots_matched} of ${adh.lots_total} planned sku-day lots met or exceeded. Measured on your typed actuals, not on live line data.`)));
   const o = r.outcome_with_replan, k = r.outcome_keep_old_plan;
   root.append(table(["Measure", "With replan", "Keeping the old plan"],
     [["Backlog units at end", fmt(o.backlog_units_end), fmt(k.backlog_units_end)], ["Backlog unit-days", fmt(o.backlog_unit_days), fmt(k.backlog_unit_days)], ["Early unit-days", fmt(o.early_unit_days), fmt(k.early_unit_days)]],

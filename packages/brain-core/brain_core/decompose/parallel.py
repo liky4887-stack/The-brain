@@ -127,7 +127,10 @@ def solve_decomposed(factory: Factory, horizon_start, days: int,
                         "merged:" + ",".join(p.seq_status
                                              for p, _ in solved),
                         problems=cell_problems)
-    problems, kpis = validate_window_plan(factory, merged, cap_min)
+    problems, kpis = validate_window_plan(
+        factory, merged, cap_min,
+        inv0=solve_kw.get("inv0"),
+        day0=solve_kw.get("window_start_day", 0))
     merged.problems = cell_problems + problems
     return DecomposedResult(
         plan=merged, cells=len(part.cells),

@@ -6,7 +6,13 @@ const [base, port, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let target;
-for (let i = 0; i < 50 && !target; i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch { await sleep(200); } }
+// Wait for Chrome to expose a page target. Sleep on every miss: before, a /json answer with no page yet
+// skipped the sleep, the 50 tries ran back to back, and target was undefined (CI flake, run 48106409741).
+for (let i = 0; i < 100 && !target; i++) {
+  try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch { /* chrome not listening yet */ }
+  if (!target) await sleep(200);
+}
+if (!target) throw new Error(`no Chrome page target on port ${port} after 20s`);
 const ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
 let id = 0; const pending = new Map(); const errors = [];
 ws.onmessage = (m) => { const d = JSON.parse(m.data);
@@ -79,7 +85,23 @@ await shot("09-modeling", false);
 await click("#model-next"); await waitFor(`!!document.querySelector('#open-dash')`);
 check("live step shows the is-live card with Open the dashboard", await ev(`document.body.innerText.includes('Your plan is live')`));
 await shot("10-live", false);
-await click("#open-dash"); await sleep(1200); check("dashboard opened after the flow", await ev(`!!document.querySelector('.ov-card') && !document.querySelector('.flow-card')`)); await shot("07-overview"); await click("#tab-scheduling"); await waitFor(`!!document.querySelector('svg[aria-label^="Gantt chart"]')`);
+check("close-out panel present on the live step", await ev(`document.body.innerText.includes('Close out this plan') && document.body.innerText.includes('No close-out recorded for this plan yet')`));
+await ev(`(()=>{const i=document.querySelector('section[aria-label="Close out this plan"] input');i.value='e2e';return true})()`);
+check("approve click found the close-out button", await ev(`(()=>{const b=document.querySelector('#closeout-btns button');if(!b)return false;b.click();return true})()`));
+await waitFor(`document.body.innerText.includes('Close-out recorded: approve')`);
+check("close-out approve records and shows state", await ev(`document.body.innerText.includes('Close-out recorded: approve') && document.body.innerText.includes('e2e')`));
+check("certificate download button enabled after audit read", await ev(`(()=>{const b=[...document.querySelectorAll('#flow-body button')].find(x=>x.textContent.includes('close-out certificate'));return !!b&&!b.disabled})()`));
+await shot("10-live-closed", false);
+// second plan (different settings) so the overview can compare two versions
+await click("#flow-step-model"); await waitFor(`!!document.querySelector('#f-days')`);
+await setVal("#f-days", "7"); await clickText("Make plan"); await waitFor(`document.querySelectorAll('.kpi').length===6`);
+await click("#model-next"); await waitFor(`!!document.querySelector('#open-dash')`);
+await waitFor(`document.body.innerText.includes('No close-out recorded for this plan yet')`);
+check("second plan recorded as its own version", true);
+await click("#open-dash"); await sleep(1200); check("dashboard opened after the flow", await ev(`!!document.querySelector('.ov-card') && !document.querySelector('.flow-card')`)); await shot("07-overview");
+check("compare block offers the two plan versions", await ev(`(()=>{const s=document.querySelector('div[aria-label="Compare two plans"]');return !!s&&s.querySelectorAll('select').length===2})()`));
+check("compare shows a settings diff for days 6 vs 7", await ev(`(()=>{const s=document.querySelector('div[aria-label="Compare two plans"]');return s&&s.innerText.includes('6')&&s.innerText.includes('7')})()`));
+await shot("07-overview-compare"); await click("#tab-scheduling"); await waitFor(`!!document.querySelector('svg[aria-label^="Gantt chart"]')`);
 check("Gantt banner states not a full plan, no BOM, shifts or downtime", await ev(`(()=>{const b=document.querySelector('[data-gantt-banner]');const g=document.querySelector('svg[aria-label^="Gantt chart"]');return !!b&&b.innerText.includes('Not a full plan')&&b.innerText.includes('BOM')&&b.innerText.includes('shifts')&&b.innerText.includes('downtime')&&(b.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)>0})()`));
 check("Excel export control is present and enabled", await ev(`[...document.querySelectorAll('#panel button, #flow-body button')].some(b=>b.textContent.includes('Excel')&&!b.disabled)`));
 check("lots table present", await ev(`!!document.querySelector('table caption') && [...document.querySelectorAll('caption')].some(c=>c.textContent==='Planned lots')`));
