@@ -591,6 +591,61 @@ def build_bucket_mip(factory: Factory, horizon_start: datetime, days: int,
                 add_row(ent_s, "G", target + ss_min[s],
                         "safety-stock shortfall")
 
+    # P1-1 (spec p1-specs-2026-12-08.md, env BRAIN_INV_STATE=1, default off
+    # = bit-identical): inventory-state reformulation + (l,S)-style cover
+    # rows. The earliness slack e[s,t] IS the closing stock and the
+    # lateness slack lo[s,t] the cumulative shortfall; the reformulation
+    # ties them with per-day balance rows
+    #   sum_l x[s,t,l] + e[s,t-1] - lo[s,t-1] + lo[s,t] - e[s,t] = dem[s,t]
+    # (t=0: inv0[s] stands in for e[s,-1]). Exact re-expression: every
+    # original optimum has a tight-slack representative satisfying the
+    # balance (both slacks cost > 0; a slack-inflated optimum is never
+    # unique in x), and every solution of the tightened model is feasible
+    # in the original. Cover rows (valid at every integer-feasible point):
+    #   sum_l x[s,t,l] - R_t * y[s,t] - lo[s,t-1] <= 0,  t >= 1
+    # with R_t = remaining demand from day t to the window end
+    # (T_end - T_{t-1}, T the cumulative demand net of inv0): production
+    # on day t serves (a) shortfall outstanding at t-1, at most
+    # lo[s,t-1] since coverage forces lo >= true shortfall, and (b)
+    # demand due day t or later, at most R_t. In fractional solutions
+    # without shortfall this caps late-day production by the remaining
+    # demand per setup instead of the full-horizon M. Rows are added only
+    # where R_t < M (else the aggregate linking row dominates). Static
+    # rows, not solver-callback cuts: the HiGHS wrapper builds the model
+    # once and has no lazy-constraint surface; the family is small (one
+    # per SKU-day). Refused with linking-M v3 (no lo/e variables exist
+    # there; v3 is itself the extended reformulation).
+    import os
+    if os.environ.get("BRAIN_INV_STATE", "0") == "1":
+        if v3:
+            raise ValueError("BRAIN_INV_STATE=1 with BRAIN_LINKING_M=v3: "
+                             "v3 replaces the coverage rows; use one or "
+                             "the other")
+        for s in active:
+            T = []
+            cum = 0.0
+            for u in range(days):
+                cum += dem[s][u]
+                T.append(cum - inv0.get(s, 0.0))
+            M = linking_m(sku[s], cap_eff, sum(dem[s]),
+                          line_cap=cap_eff_l or None)
+            for t in range(days):
+                ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
+                if t > 0:
+                    ent.append((eidx[(s, t - 1)], 1.0))
+                    ent.append((loidx[(s, t - 1)], -1.0))
+                ent.append((loidx[(s, t)], 1.0))
+                ent.append((eidx[(s, t)], -1.0))
+                add_row(ent, "E",
+                        dem[s][t] - (inv0.get(s, 0.0) if t == 0 else 0.0),
+                        "P1-1 inventory balance")
+            for t in range(1, days):
+                R = T[days - 1] - T[t - 1]
+                if 1e-9 < R < M - 1e-9:
+                    ent = [(xidx[(s, t, l)], 1.0) for l in sku[s][1]]
+                    ent.append((yidx[(s, t)], -R))
+                    ent.append((loidx[(s, t - 1)], -1.0))
+                    add_row(ent, "L", 0.0, "P1-1 (l,S) cover")
     # shelf-life stock bound (opt-in; shelf_days None = bit-identical).
     # Stock at the end of day t must be consumable within the shelf life:
     # e[s,t] >= stock(s,t) (e is minimized, so equality at the optimum

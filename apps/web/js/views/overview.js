@@ -1,6 +1,6 @@
 import { el, svgEl, clear } from "../dom.js";
 import { describeSolver } from "../status.js";
-import { modelSummary, lineLoads } from "../derive.js";
+import { modelSummary, lineLoads, versionCompare } from "../derive.js";
 import { empty, fmt, table } from "./common.js";
 import { needsYouList, lineMap } from "./parts.js";
 
@@ -94,5 +94,44 @@ export function renderOverview(root, ctx) {
     el("span", { class: "hint" }, "No costs, prices or baseline plan are loaded, so no saving is claimed."));
   root.append(saving, hero, el("h3", {}, "Key figures from the plan"), grid, el("h3", {}, "Not computed (no data)"), slots,
     el("h3", {}, "Validation and solver certification"), solverRuns(p), el("h3", {}, "Decisions"), needsYouList(p, st.session), el("h3", {}, "Line map"), lineMap(p),
+    versionsSection(st.planVersions || []),
     el("p", { class: "hint" }, "Every figure on this page is recomputed from the plan returned by the server. Measures the data cannot support (OEE, on-time-in-full against real shipments, savings in money, forecast accuracy) are not shown."));
+}
+
+// Plans made in this browser session (recorded when each plan returned).
+// The server keeps only the latest plan; this list is not persisted.
+function versionsSection(versions) {
+  const sec = el("section", { "aria-label": "Plans made this session" }, el("h3", {}, "Plans made this session"));
+  if (!versions.length) { sec.append(el("p", { class: "hint" }, "Only the current plan is known. Each plan you make is listed here with its settings and key figures.")); return sec; }
+  sec.append(table(["#", "Made at (browser)", "Days", "Cap min", "Lots", "Setups", "Changeover min", "Backlog end", "Findings"],
+    versions.map((v) => [v.n, (v.at || "").replace("T", " ").slice(0, 19), v.days ?? "–", v.cap_min ?? "–", v.lots,
+      v.setups ?? "–", v.changeover_minutes ?? "–", v.backlog_units_end ?? "–", v.findings]), "Plan versions", true),
+    el("p", { class: "hint" }, "This browser session only; the server keeps just the latest plan, and this list resets when the page reloads. The current plan is the last row."));
+  if (versions.length >= 2) sec.append(compareBlock(versions));
+  return sec;
+}
+
+// What-if comparison of two session plans. Numbers from the version records
+// only; the delta column is subtraction over returned fields.
+function compareBlock(versions) {
+  const pick = (label, sel) => el("label", {}, label + " ",
+    el("select", { "aria-label": label }, versions.map((v) =>
+      el("option", { value: String(v.n), selected: v.n === sel ? "" : null }, `Plan ${v.n} (${(v.at || "").slice(5, 16)}, ${v.lots} lots)`))));
+  let an = versions[versions.length - 2].n, bn = versions[versions.length - 1].n;
+  const out = el("div", {});
+  const draw = () => {
+    const a = versions.find((v) => v.n === an), b = versions.find((v) => v.n === bn);
+    const c = versionCompare(a, b);
+    out.replaceChildren(
+      el("h4", {}, `Plan ${a.n} against plan ${b.n}`),
+      table(["Setting", `Plan ${a.n}`, `Plan ${b.n}`, ""], c.settings, "Settings compared", true),
+      table(["Measure", `Plan ${a.n}`, `Plan ${b.n}`, "B minus A"], c.metrics, "Measures compared", true),
+      el("p", { class: "hint" }, c.note));
+  };
+  const sa = pick("Plan A", an), sb = pick("Plan B", bn);
+  sa.querySelector("select").onchange = (e) => { an = Number(e.target.value); draw(); };
+  sb.querySelector("select").onchange = (e) => { bn = Number(e.target.value); draw(); };
+  draw();
+  return el("div", { class: "card", "aria-label": "Compare two plans" },
+    el("h4", {}, "Compare two plans (what-if)"), el("div", { class: "row" }, sa, sb), out);
 }

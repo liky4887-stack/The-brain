@@ -35,14 +35,14 @@ function brandMark() {
 }
 
 export async function start(rootEl) {
-  const api = makeApi(); const store = createStore({ capabilities: [], session: null, plan: null, replanResult: null, tab: "overview", flow: null });
+  const api = makeApi(); const store = createStore({ capabilities: [], session: null, plan: null, replanResult: null, planVersions: [], tab: "overview", flow: null });
   const ctx = { api, store, factory: null,
     async refresh() {
       const s = await api.session(); if (s.ok) store.set({ session: s.data });
       ctx.factory = null;
       if (s.ok && s.data.loaded) { const f = await api.factory(); if (f.ok) ctx.factory = f.data; }
       const p = s.ok && s.data.has_plan ? await api.getPlan() : null;
-      store.set({ plan: p && p.ok ? p.data : null, replanResult: null });
+      store.set({ plan: p && p.ok ? p.data : null, replanResult: null, replanActualsText: null, replanAsOf: null });
     },
     go(tab) { if (PAGES.includes(tab)) store.set({ tab, flow: null }); else store.set({ flow: tab }); },
     closeFlow() { store.set({ flow: null }); } };
