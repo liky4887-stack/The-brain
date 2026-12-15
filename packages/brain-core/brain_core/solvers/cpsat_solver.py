@@ -18,12 +18,67 @@ Honesty rules:
 """
 from __future__ import annotations
 
+import math
+import os
+
 from ortools.sat.python import cp_model
 
 from ..problem import SchedulingProblem
 from .result import Assignment, SolveResult, SolveStatus
 
 WEIGHT_SCALE = 1000  # weights rounded to 3 decimals; documented in model spec
+
+
+def bounds_diagnostics(solver: cp_model.CpSolver, problem: SchedulingProblem,
+                       objective: float, status_code) -> dict:
+    """Opt-in bound/gap payload for solver_diagnostics.
+
+    Empty dict unless BRAIN_RESULT_BOUNDS=1 AND every validity
+    condition holds - fail closed: no payload is ever emitted for a
+    status or model domain where the number could mislead.
+
+    Validity conditions:
+    - status OPTIMAL or FEASIBLE (a finite best bound and an objective
+      exist); INFEASIBLE/UNKNOWN/ERROR get nothing.
+    - model domain where CP-SAT's bound is valid for the RECOMPUTED
+      objective: every weight >= 0 (objective bounded below by 0, so
+      the zero clip is sound) and every due_date >= 0 (tardiness
+      end - due_i <= horizon, so the tardy-var domain [0, horizon]
+      does not restrict the model). Negative due dates / weights are
+      the pre-existing defects in docs/DEFECTS.md rows 20-21.
+    - CP-SAT's best bound is finite.
+
+    Why the bound is valid for the recomputed objective, not just the
+    internal one: CP-SAT minimizes S = sum_i round(w_i*K)*T_i with
+    K = WEIGHT_SCALE, so the rounded weights w~_i = round(w_i*K)/K obey
+    |w~_i - w_i| <= 0.5/K. For any solution, sum w_i T_i >= sum w~_i T_i
+    - (0.5/K) * sum T_i, and with due_i >= 0, sum T_i <= n*horizon.
+    CP-SAT's best bound B is a lower bound on min S, hence
+
+        true optimum >= B/K - 0.5 * n * horizon / K,
+
+    reported clipped at 0 (valid because weights >= 0 makes the
+    objective non-negative). gap = (objective - dual_bound) /
+    max(1, |objective|), the same convention as the HiGHS
+    gap-from-solution check in highs_mip.py.
+    """
+    if os.environ.get("BRAIN_RESULT_BOUNDS") != "1":
+        return {}
+    if status_code not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return {}
+    if any(o.weight < 0 for o in problem.orders):
+        return {}
+    if any(o.due_date < 0 for o in problem.orders):
+        return {}
+    internal_bound = solver.best_objective_bound
+    if not math.isfinite(internal_bound):
+        return {}
+    n = len(problem.orders)
+    horizon = max(problem.horizon, 1)
+    margin = 0.5 * n * horizon / WEIGHT_SCALE
+    dual_bound = max(0.0, internal_bound / WEIGHT_SCALE - margin)
+    gap = (objective - dual_bound) / max(1.0, abs(objective))
+    return {"dual_bound": dual_bound, "optimality_gap": gap}
 
 
 def solve_cpsat(problem: SchedulingProblem, time_limit_s: float = 10.0) -> SolveResult:
@@ -75,6 +130,7 @@ def solve_cpsat(problem: SchedulingProblem, time_limit_s: float = 10.0) -> Solve
             objective += order.weight * max(0, a.end - order.due_date)
         status = SolveStatus.OPTIMAL if status_code == cp_model.OPTIMAL else SolveStatus.FEASIBLE
         warnings = [] if status == SolveStatus.OPTIMAL else ["time limit reached; optimality unproven"]
+        diagnostics.update(bounds_diagnostics(solver, problem, objective, status_code))
         return SolveResult(
             status=status,
             objective=objective,

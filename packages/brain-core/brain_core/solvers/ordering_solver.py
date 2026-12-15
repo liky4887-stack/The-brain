@@ -26,7 +26,7 @@ from __future__ import annotations
 from ortools.sat.python import cp_model
 
 from ..problem import SchedulingProblem
-from .cpsat_solver import WEIGHT_SCALE, _by_order
+from .cpsat_solver import WEIGHT_SCALE, _by_order, bounds_diagnostics
 from .result import Assignment, SolveResult, SolveStatus
 
 
@@ -96,6 +96,7 @@ def solve_ordering(problem: SchedulingProblem, time_limit_s: float = 10.0) -> So
             objective += order.weight * max(0, a.end - order.due_date)
         status = SolveStatus.OPTIMAL if status_code == cp_model.OPTIMAL else SolveStatus.FEASIBLE
         warnings = [] if status == SolveStatus.OPTIMAL else ["time limit reached; optimality unproven"]
+        diagnostics.update(bounds_diagnostics(solver, problem, objective, status_code))
         return SolveResult(status=status, objective=objective, assignments=assignments,
                            solve_time_ms=solve_time_ms, warnings=warnings,
                            solver_diagnostics=diagnostics)
