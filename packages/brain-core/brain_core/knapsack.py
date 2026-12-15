@@ -13,7 +13,10 @@ capacity must be Python integers (bool rejected). All arithmetic stays
 in int, so the result is exact for inputs of any size - no float
 conversion anywhere, no epsilon comparisons, no coercion of floats
 (including integral-valued floats, infinities or NaN). Inputs outside
-this domain raise ValueError.
+this domain raise ValueError. NumPy integer arrays are out of scope
+(np.int64 is not a Python int): convert losslessly with .tolist().
+Floats are never silently rounded into the domain; callers wanting
+scaled reals must scale to integers themselves and say so.
 
 Cost: O(n*C) time. Memory: the value row is O(C); reconstruction keeps
 an n x (C+1) decision table, so peak allocation is Theta(n*C) entries -
