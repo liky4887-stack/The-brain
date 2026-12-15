@@ -126,6 +126,90 @@ def test_degenerate_basis_pins_range_at_zero():
     assert F(-2) >= F(-1) + F(-1) * 1
 
 
+def test_ge_row_locked():
+    # min x s.t. x >= 3 -> z = 3 at x = 3, sp = dz/db = +1.
+    # Basis {x}: row (x - s = 3), B = [1], y = c_B B^{-1} = 1, no flip.
+    # v(b) = B^{-1} = (1): inc unbounded, dec = x_B/1 = 3.
+    # Objective row (1, -1): nonbasic s has cbar = 0 - y*(-1) = 1 and
+    # T[row, s] = -1 < 0 -> obj dec = 1/1 = 1 (c may drop to 0), inc none.
+    rep = analyze_sensitivity([1], [[1]], [3], [">="])
+    assert rep.status == "optimal"
+    assert rep.objective == F(3)
+    assert rep.x == [F(3)]
+    assert rep.shadow_prices == [F(1)]
+    assert rep.reduced_costs == [F(0)]
+    assert rep.rhs_increase == [None]
+    assert rep.rhs_decrease == [F(3)]
+    assert rep.obj_increase == [None]
+    assert rep.obj_decrease == [F(1)]
+    assert rep.duality_gap == F(0)
+    assert solve_lp([1], [[1]], [4], [">="]).objective == F(4)
+    assert solve_lp([1], [[1]], [2], [">="]).objective == F(2)
+
+
+def test_flipped_le_row_locked():
+    # min -x s.t. -x <= -5 (i.e. x >= 5) AND x <= 10: bounded, z = -10
+    # at x = 10. Row 1 flips (b < 0): solver row x >= 5, w = 5.
+    # Final basis {s1', x}: x_B = (5, 10); y = (0, -1) from B' y = c_B;
+    # sp1 = kappa*y1 = -1*0 = 0 (z is flat in b1 while x hits the
+    # x <= 10 cap), sp2 = y2 = -1 (z = -b2 exactly).
+    # B^{-1} = [[-1, 1], [0, 1]]; v1 = kappa1*col1 = (1, 0) ->
+    #   inc none, dec = 5/1 = 5 (b1 = -10 puts s1' at 0; below, infeasible)
+    # v2 = col2 = (1, 1) -> inc none, dec = min(5/1, 10/1) = 5.
+    c, A, b, s = [-1, 0], [[-1, 0], [1, 0]], [-5, 10], ["<=", "<="]
+    rep = analyze_sensitivity(c, A, b, s)
+    assert rep.status == "optimal"
+    assert rep.objective == F(-10)
+    assert rep.x == [F(10), F(0)]     # x2 is free and uncosted
+    assert rep.shadow_prices == [F(0), F(-1)]
+    assert rep.duality_gap == F(0)
+    assert rep.degenerate is False
+    assert rep.rhs_increase == [None, None]
+    assert rep.rhs_decrease == [F(5), F(5)]
+    # equality inside the ranges, exact:
+    assert solve_lp(c, A, [-4, 10], s).objective == F(-10)      # b1 +1
+    assert solve_lp(c, A, [-9, 10], s).objective == F(-10)      # b1 -4
+    assert solve_lp(c, A, [-5, 12], s).objective == F(-12)      # b2 +2
+    assert solve_lp(c, A, [-5, 6], s).objective == F(-6)        # b2 -4
+    # past the b1 decrease range the basis leaves but the inequality holds
+    assert solve_lp(c, A, [-11, 10], s).status == LPStatus.INFEASIBLE
+
+
+def test_flipped_eq_row_locked():
+    # min x s.t. -x == -5 -> x = 5, z = 5. Row flips (b < 0), kappa = -1,
+    # solver row x = 5, B = [1], y = 1, sp = kappa*y = -1 (z = -b).
+    # v = kappa*B^{-1} = -1: inc = x_B/1 = 5, dec none.
+    rep = analyze_sensitivity([1], [[-1]], [-5], ["=="])
+    assert rep.status == "optimal"
+    assert rep.objective == F(5)
+    assert rep.x == [F(5)]
+    assert rep.shadow_prices == [F(-1)]
+    assert rep.rhs_increase == [F(5)]
+    assert rep.rhs_decrease == [None]
+    assert rep.duality_gap == F(0)
+    assert solve_lp([1], [[-1]], [-4], ["=="]).objective == F(4)
+    assert solve_lp([1], [[-1]], [-6], ["=="]).objective == F(6)
+
+
+def test_flipped_ge_row_zero_shadow_price():
+    # min x s.t. x >= -3: x >= 0 binds, z = 0, flat in b1 until b1 = 0.
+    # Row flips to -x <= 3 with slack basic, y = 0 -> sp = 0.
+    # v = kappa*1 = -1: inc = 3/1 = 3 (b1 = 0 reaches x >= 0 boundary),
+    # dec none.
+    rep = analyze_sensitivity([1], [[1]], [-3], [">="])
+    assert rep.status == "optimal"
+    assert rep.objective == F(0)
+    assert rep.x == [F(0)]
+    assert rep.shadow_prices == [F(0)]
+    assert rep.rhs_increase == [F(3)]
+    assert rep.rhs_decrease == [None]
+    assert rep.degenerate is False
+    # inside the range: z stays 0 (equality with sp = 0)
+    assert solve_lp([1], [[1]], [-1], [">="]).objective == F(0)
+    # past the range: x >= 1 starts binding, inequality takes over
+    assert solve_lp([1], [[1]], [1], [">="]).objective == F(1)
+
+
 def test_infeasible_and_unbounded_report_no_numbers():
     rep = analyze_sensitivity([1], [[1], [1]], [1, 3], ["<=", ">="])
     assert rep.status == "infeasible"
@@ -137,18 +221,29 @@ def test_infeasible_and_unbounded_report_no_numbers():
 
 
 def _random_feasible_lp(rng):
-    """Random small LP, feasible by construction (origin or x0 works)."""
+    """Random small LP, feasible at a known x0.
+
+    All three senses occur, and the right-hand side is frequently
+    NEGATIVE (the slack offset can push it there), so the solver's
+    row-flip path - and the sensitivity module's kappa sign mapping
+    for flipped rows - are exercised on every seed.
+    """
     m = rng.randint(1, 4)
     n = rng.randint(1, 5)
     A, b, senses = [], [], []
     x0 = [rng.randint(0, 4) for _ in range(n)]
     for _ in range(m):
         row = [rng.randint(-3, 5) for _ in range(n)]
-        kind = rng.choice(["<=", "<=", "=="])
+        at_x0 = sum(row[j] * x0[j] for j in range(n))
+        kind = rng.choice(["<=", ">=", "=="])
         if kind == "<=":
-            rhs = sum(max(0, row[j]) * x0[j] for j in range(n)) + rng.randint(1, 5)
+            # satisfied at x0 (nonneg offset); negative when at_x0 < 0
+            rhs = at_x0 + rng.randint(0, 5)
+        elif kind == ">=":
+            # satisfied at x0 (nonneg offset downwards)
+            rhs = at_x0 - rng.randint(0, 5)
         else:
-            rhs = sum(row[j] * x0[j] for j in range(n)) + rng.randint(0, 3)
+            rhs = at_x0          # exactly satisfied at x0
         A.append(row)
         b.append(rhs)
         senses.append(kind)

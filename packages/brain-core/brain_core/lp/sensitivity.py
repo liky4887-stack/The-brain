@@ -66,15 +66,22 @@ shadow prices are therefore exact subgradients,
 
     z(b') >= z(b) + sp'(b' - b)   for every b',
 
-with equality while b' stays inside the reported right-hand side
-ranges, and the reported x is an exact supergradient of z in c,
+with equality for any SINGLE-constraint perturbation that stays
+inside that constraint's reported range (the ranges are computed one
+constraint at a time with the others held fixed; they are not a joint
+polytope, so simultaneous multi-constraint moves inside the
+individual ranges are only covered by the inequality). The reported x
+is an exact supergradient of z in c,
 
     z(c') <= z(c) + x'(c' - c)    for every c',
 
-with equality inside the reported objective ranges. Both are asserted
-with Fractions on random LPs (inside the ranges: re-solve equality;
+with equality for any single-cost-component perturbation inside its
+reported objective range (same one-at-a-time qualification). Both are
+asserted with Fractions on random LPs covering all three senses and
+negative right-hand sides (inside the ranges: re-solve equality;
 outside: the inequality). Wyndor's shadow prices and ranges are
-hand-locked.
+hand-locked, as are the row-flip cases (a flipped <=, a flipped ==
+and a flipped >= with zero shadow price).
 
 Honesty: shadow prices from a degenerate basis are one of several
 valid dual solutions; ranges collapse to 0 on the pinned side rather
