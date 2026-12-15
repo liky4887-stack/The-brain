@@ -11,10 +11,12 @@ Oracles:
    the test itself.
 """
 
+import math
 import random
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from statistics import NormalDist
 
 import pytest
 
@@ -85,7 +87,6 @@ def test_normal_cdf_feed_back():
         co = rng.uniform(0.5, 20)
         plan = solve_newsvendor_normal(mu, sigma, cu, co)
         ratio = cu / (cu + co)
-        import math
         cdf = 0.5 * (1.0 + math.erf((plan.quantity - mu)
                                     / (sigma * math.sqrt(2.0))))
         assert abs(cdf - ratio) < 1e-9, (mu, sigma, cu, co, cdf, ratio)
@@ -159,3 +160,39 @@ def test_bad_inputs_raise():
         solve_newsvendor_normal(0, 0, 1, 1)
     with pytest.raises(NewsvendorError):
         expected_newsvendor_cost(1, [1, 2], [1], 1, 1)
+
+
+@pytest.mark.parametrize("cu, co, direction", [(1e-20, 1.0, -1), (1.0, 1e-20, 1)])
+def test_normal_tail_quantile_and_loss(cu, co, direction):
+    # Invert the lower tail independently, reflecting for upper-tail orders.
+    # Using 1 - p would round to 1 at this probability.
+    z = direction * -NormalDist().inv_cdf(1e-20)
+    plan = solve_newsvendor_normal(0.0, 1.0, cu, co)
+    assert plan.quantity == pytest.approx(z, rel=0, abs=1e-12)
+    # At the interior optimum the linear loss terms cancel by the
+    # first-order condition, leaving (Cu + Co) * phi(z).
+    cost = (cu + co) * math.exp(-z * z / 2) / math.sqrt(2 * math.pi)
+    assert plan.expected_cost == pytest.approx(cost, rel=1e-12, abs=0)
+
+
+def test_normal_equal_costs_with_overflowing_sum():
+    plan = solve_newsvendor_normal(0.0, 1.0, 1e308, 1e308)
+    assert plan.quantity == 0.0
+    assert plan.critical_fractile == 0.5
+    assert plan.expected_cost == pytest.approx(1e308 * math.sqrt(2 / math.pi))
+
+
+def test_normal_small_sigma_solves_in_standard_coordinates():
+    sigma = 1e-15
+    plan = solve_newsvendor_normal(0.0, sigma, 1.0, 3.0)
+    assert plan.quantity / sigma == pytest.approx(NormalDist().inv_cdf(0.25),
+                                                   rel=0, abs=1e-12)
+
+
+@pytest.mark.parametrize("cu, co, bound", [(0.0, 1.0, -12.0), (1.0, 0.0, 12.0),
+                                           (1e-40, 1.0, -12.0), (1.0, 1e-40, 12.0)])
+def test_normal_documents_and_honors_the_clip(cu, co, bound):
+    plan = solve_newsvendor_normal(0.0, 1.0, cu, co)
+    assert plan.quantity == bound
+    # At the finite clip the Gaussian still has positive tail loss.
+    assert plan.expected_cost > 0
