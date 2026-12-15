@@ -60,7 +60,7 @@ details it leaves open, fixed here BEFORE the run):
     engine > 0 count as not-lower; runs with B1 = engine = 0 are excluded from the median and counted.
 Usage: python z1_run.py {4M|7M|16M} OUT.json [--epochs N] [--only-epoch SEC]
 """
-import hashlib, io, json, math, os, re, sys, urllib.request, zipfile
+import hashlib, io, json, math, re, sys, urllib.request, zipfile
 import numpy as np, pandas as pd
 
 UA = {"User-Agent": "curl/8.5.0"}
