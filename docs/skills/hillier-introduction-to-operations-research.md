@@ -32,20 +32,25 @@ ch.6 (duality and sensitivity) for framing.
 - Duality (ch.6): every LP has a dual; shadow prices are the dual
   solution; the primal and dual optimal values agree (strong duality).
   Sensitivity analysis reads what changes in the data do to the optimal
-  basis. Not implemented; the simplex tableau already carries the
-  information when it is needed.
+  basis. Implemented 2026-12-15 as
+  packages/brain-core/brain_core/lp/sensitivity.py (Code section below).
 
 ## Rest of the book (structure read, not deep-read - do not cite details)
 
 Ch.1-2 the OR approach; ch.3 LP modeling and the Wyndor example; ch.5
 simplex theory (revised simplex, fundamental insight); ch.7 dual simplex,
 parametric LP, upper bounds, interior point; ch.8 transportation and
-assignment; ch.9 network optimization (shortest path, min cost flow,
-max flow); ch.10 PERT/CPM (overlaps Pinedo ch.4); ch.11 dynamic
-programming; ch.12 integer programming (branch and bound, branch and
-cut); ch.13 nonlinear programming; ch.14 game theory; ch.15 decision
-analysis; ch.16 Markov chains; ch.17-18 queueing; ch.19 inventory;
-ch.20-22 simulation, Markov decision processes, reliability.
+assignment (structure read; the assignment algorithm in this repo is
+Kuhn 1955, not the book's treatment); ch.9 network optimization
+(shortest path, min cost flow, max flow); ch.10 PERT/CPM (overlaps
+Pinedo ch.4); ch.11 dynamic programming; ch.12 integer programming
+(branch and bound, branch and cut); ch.13 nonlinear programming;
+ch.14 game theory; ch.15 decision analysis; ch.16 Markov chains;
+ch.17-18 queueing; ch.19 inventory - structure read, with sec. 19.3
+(basic EOQ, EOQ with planned shortages) and 19.6 (stochastic
+single-period model) read from the chapter text for the 2026-12-15
+implementations (eoq.py, newsvendor.py); ch.20-22 simulation, Markov
+decision processes, reliability.
 
 ## Cross-book synthesis
 
@@ -65,3 +70,23 @@ infeasible / unbounded. tests/test_simplex.py: Wyndor locked; 120 random
 LPs cross-checked against brute-force enumeration of all basic solutions;
 constructed infeasible, unbounded, degenerate and equality-only cases.
 Nothing beyond these tests is claimed.
+
+packages/brain-core/brain_core/lp/sensitivity.py (2026-12-15):
+shadow prices sp_i = kappa_i y_i with y = c_B' B^{-1} solved exactly,
+reduced costs from row 0, RHS ranges from x_B + delta*kappa*B^{-1}e_i
+>= 0, objective-coefficient ranges from repricing row 0, strong-duality
+identity sum b_i sp_i == z. tests/test_sensitivity.py: Wyndor shadow
+prices and all six RHS ranges hand-locked; degenerate basis pinning a
+range at 0; equality-row shadow prices; and on 60 random LPs the exact
+perturbation identities (re-solved inside every reported range, convex
+inequality outside it) plus independent reduced-cost recomputation.
+Nothing beyond these tests is claimed.
+
+packages/brain-core/brain_core/lotsizing/eoq.py and newsvendor.py
+(2026-12-15): sec. 19.3 closed forms (Q* = sqrt(2Ka/h); planned
+shortages Q* = sqrt(2Ka(h+p)/(hp)), S* = Qh/(h+p)) and sec. 19.6
+critical fractile Cu/(Cu+Co) for discrete, uniform and normal demand.
+tests/test_eoq.py: grid search, equal-split identity, sqrt scaling,
+convexity, p -> inf limit. tests/test_newsvendor.py: exact-Fraction
+brute force over every support point, uniform grid, normal CDF
+feed-back, hand-locked examples. Nothing beyond these tests is claimed.

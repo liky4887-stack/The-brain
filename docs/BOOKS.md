@@ -113,6 +113,46 @@ flagged at the point of use instead of being silently borrowed.
   enumeration on 120 random LPs plus the locked Wyndor example - the
   brute force caught a missing negative-right-hand-side normalization
   (sec. 4.6) before merge. This gives The-brain in-house LP relaxations.
+  Ch.6 (duality and sensitivity) is implemented as well:
+  packages/brain-core/brain_core/lp/sensitivity.py reads shadow
+  prices, reduced costs and the allowable right-hand-side /
+  objective-coefficient ranges off the exact tableau (y = c_B' B^{-1}
+  in Fractions). tests/test_sensitivity.py validates it by strong
+  duality (gap exactly 0), by the duality-derived perturbation
+  identities (z convex in b: z(b') >= z(b) + sp'(b'-b), with equality
+  re-solved inside every reported range; z concave in c with the
+  matching supergradient identity), and by locked Wyndor shadow prices
+  (0, -3/2, -1) with hand-derived ranges. Sec. 19.3 (basic EOQ and
+  EOQ with planned shortages) and sec. 19.6 (stochastic single-period
+  model / critical fractile) are implemented in
+  packages/brain-core/brain_core/lotsizing/eoq.py and newsvendor.py,
+  validated in tests/test_eoq.py and tests/test_newsvendor.py against
+  dense grid search, the equal-split identity, exact sqrt scaling,
+  brute-force enumeration of every support point (exact Fractions) and
+  normal-CDF feed-back on the quantile. Ch.8's assignment problem is
+  implemented from Kuhn 1955 instead (see the entry below), not from
+  the book's own treatment.
+
+- Kuhn, "The Hungarian method for the assignment problem", Naval
+  Research Logistics Quarterly 2 (1955) 83-97 (with Tucker, same
+  volume, 157-163), and Johnson, "Optimum production schedules", same
+  journal 2 (1954) 113-119: classic open literature, used as the
+  primary sources for two standing gaps. Kuhn's method (potentials,
+  O(n^3 m) augmentation, exact for int/float/Fraction costs) is
+  packages/brain-core/brain_core/network/assignment.py;
+  tests/test_assignment.py checks 90 seeded random square and
+  rectangular matrices against scipy's linear_sum_assignment, 30 small
+  matrices against brute-force permutations, and the
+  total == dual_value certificate on every instance (weak duality can
+  only close at optimality). Johnson's rule for the two-machine flow
+  shop is packages/brain-core/brain_core/jobshop/flowshop.py;
+  tests/test_flowshop.py checks 60 seeded random instances (n <= 7)
+  against brute-force n! enumeration plus a hand-enumerated 3-job
+  example (optimum 9). The first implementation filled the M2 tail in
+  selection order (10 instead of 9 on the hand example, 56 instead of
+  49 on a random instance) - the brute force caught it, and the tail
+  now fills from the end, which is what makes the scan equivalent to
+  Johnson's partition theorem.
 
 - Ahuja, Magnanti & Orlin, Network Flows: Theory, Algorithms, and
   Applications (Prentice Hall 1993). Received 2026-11-25 as an 863-page
