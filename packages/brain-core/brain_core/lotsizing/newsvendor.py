@@ -22,7 +22,7 @@ Implemented here, all with the exact formula above:
 - discrete demand from explicit (value, probability) pairs: the
   optimum is found by scanning support points in order;
 - continuous uniform: Q* = lo + ratio * (hi - lo) (closed form);
-- continuous normal: Q* by bisection on math.erf (the CDF), no
+- continuous normal: Q* by bisection on math.erfc (the smaller tail), no
   scipy and no erf-inverse needed.
 
 Honesty: every discrete optimum is brute-force checked by evaluating
@@ -125,8 +125,8 @@ def solve_newsvendor_uniform(lo, hi, underage_cost,
     return NewsvendorPlan(quantity=Q, critical_fractile=ratio, expected_cost=G)
 
 
-def _normal_cdf(x, mu, sigma) -> float:
-    return 0.5 * (1.0 + math.erf((x - mu) / (sigma * math.sqrt(2.0))))
+def _standard_normal_tail(distance: float) -> float:
+    return 0.5 * math.erfc(distance / math.sqrt(2.0))
 
 
 def normal_cdf(x: float) -> float:
@@ -157,33 +157,50 @@ def normal_quantile(p: float) -> float:
 
 def solve_newsvendor_normal(mu, sigma, underage_cost,
                             overage_cost) -> NewsvendorPlan:
-    """Normal[mu, sigma]: Q* by bisection on the exact erf CDF.
+    """Normal[mu, sigma]: invert the smaller tail in standard units.
 
-    The quantile is clipped to mu +/- 12 sigma: ratios at or beyond
-    the 12-sigma tail (Cu = 0 or Co = 0, where the true optimizer is
-    infinite) return that finite bound instead of inf.
+    The quantile is clipped to mu +/- 12 sigma, including when a cost
+    is zero and the unconstrained solution is infinite. The returned
+    critical fractile may round to 1 even when the search uses a
+    nonzero upper-tail probability.
     """
     if sigma <= 0:
         raise NewsvendorError("sigma must be positive")
-    ratio = critical_fractile(underage_cost, overage_cost)
-    lo = mu - 12.0 * sigma
-    hi = mu + 12.0 * sigma
-    for _ in range(200):
-        mid = 0.5 * (lo + hi)
-        if _normal_cdf(mid, mu, sigma) < ratio:
-            lo = mid
-        else:
-            hi = mid
-        if hi - lo < 1e-13 * max(1.0, abs(mu), sigma):
-            break
-    Q = 0.5 * (lo + hi)
-    # G via the normal loss functions:
-    # E[(D-Q)+] = sigma phi(z) - (Q-mu)(1-Phi(z)), E[(Q-D)+] = E[(D-Q)+] + Q - mu
+    if underage_cost < 0 or overage_cost < 0:
+        raise NewsvendorError("costs must be nonnegative")
+    larger_cost = max(underage_cost, overage_cost)
+    if larger_cost == 0:
+        raise NewsvendorError("underage and overage cannot both be 0")
+
+    upper = underage_cost > overage_cost
+    # Scale before adding: the sum of two finite costs can overflow.
+    relative_cost = min(underage_cost, overage_cost) / larger_cost
+    tail_target = relative_cost / (1 + relative_cost)
+    ratio = 1 / (1 + relative_cost) if upper else tail_target
+    if tail_target == 0.5:
+        distance = 0.0
+    elif tail_target <= _standard_normal_tail(12.0):
+        distance = 12.0
+    else:
+        lo, hi = 0.0, 12.0
+        # Reduction to standard units keeps accuracy independent of sigma.
+        for _ in range(48):
+            mid = (lo + hi) / 2.0
+            if _standard_normal_tail(mid) > tail_target:
+                lo = mid
+            else:
+                hi = mid
+        distance = (lo + hi) / 2.0
+
+    Q = mu + sigma * (distance if upper else -distance)
+    # Compute loss at the returned quantity, accounting for round-off
+    # when converting back from standard units. Use the smaller loss
+    # directly; subtracting the larger loss would erase the small one.
     z = (Q - mu) / sigma
-    phi = math.exp(-0.5 * z * z) / math.sqrt(2.0 * math.pi)
-    Phi = _normal_cdf(Q, mu, sigma)
-    loss_up = sigma * phi - (Q - mu) * (1.0 - Phi)   # E[(D - Q)+]
-    loss_over = loss_up + (Q - mu)                    # E[(Q - D)+]
-    G = overage_cost * loss_over + underage_cost * loss_up
-    return NewsvendorPlan(quantity=Q, critical_fractile=ratio,
-                          expected_cost=G)
+    distance = abs(z)
+    phi = math.exp(-0.5 * distance * distance) / math.sqrt(2.0 * math.pi)
+    small_loss = phi - distance * _standard_normal_tail(distance)
+    large_loss = small_loss + distance
+    loss_over, loss_under = (large_loss, small_loss) if z >= 0 else (small_loss, large_loss)
+    G = overage_cost * (sigma * loss_over) + underage_cost * (sigma * loss_under)
+    return NewsvendorPlan(quantity=Q, critical_fractile=ratio, expected_cost=G)

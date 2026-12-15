@@ -215,55 +215,92 @@ def test_gate_scale_window_under_15_minutes():
     assert "gap_vs_bucket_relaxation" in plan.kpis
 
 
-def test_day_exact_unknown_escalates_then_reports_undecided():
-    """A day solve that cannot decide inside the limit must escalate
-    (limit x4 per attempt) and, failing all attempts, report UNKNOWN
-    honestly as 'undecided, not disproven' - never as infeasible."""
-    from brain_core.rolling.two_level import solve_day_exact
-    from brain_core.synthetic import FnbParams, generate_fnb_factory
+def _tiny_budget_day():
     p = generate_fnb_factory(FnbParams(seed=3, n_lines=3, n_skus=40,
                                        days=2, active_fraction=0.9,
                                        utilization=0.5, n_raw_materials=5,
-                                       families=("DAIRY", "BAKERY",
-                                                 "SAUCE")))
-    sku0 = next(op.item for op in p.factory.operations if op.item)
-    chunks = [(sku0, 100.0)]
-    asg, problems = solve_day_exact(p.factory, chunks, 0,
-                                    p.day_capacity_minutes,
-                                    time_limit_s=0.0001,
-                                    unknown_attempts=2,
-                                    fixed={})  # fixed != None: skips the
-                                    # fix-and-optimize fallback so this
-                                    # test keeps covering the honest
-                                    # UNKNOWN report itself
-    # 0.1ms cannot decide any model: both attempts UNKNOWN
+                                       families=("DAIRY", "BAKERY", "SAUCE")))
+    sku = next(op.item for op in p.factory.operations if op.item)
+    return p.factory, sku, p.day_capacity_minutes
+
+
+def _assert_day_undecided(asg, problems):
     assert asg == []
-    assert problems and "undecided, not disproven" in problems[0]
+    assert len(problems) == 1
+    assert "UNKNOWN" in problems[0]
+    assert "undecided, not disproven" in problems[0]
     assert "INFEASIBLE" not in problems[0]
 
 
-def test_day_exact_unknown_fix_and_optimize_fallback():
-    '''When escalation ends UNKNOWN, the fallback pins the hint line
-    choice for the largest half of the chunks and re-solves the rest
-    exactly. The assignment stays valid and the restriction is
-    reported through notes (never silently).'''
-    from brain_core.rolling.two_level import solve_day_exact
-    from brain_core.synthetic import FnbParams, generate_fnb_factory
-    p = generate_fnb_factory(FnbParams(seed=3, n_lines=3, n_skus=40,
-                                       days=2, active_fraction=0.9,
-                                       utilization=0.5, n_raw_materials=5,
-                                       families=("DAIRY", "BAKERY",
-                                                 "SAUCE")))
-    sku0 = next(op.item for op in p.factory.operations if op.item)
-    chunks = [(sku0, 100.0)]
-    notes = []
-    asg, problems = solve_day_exact(p.factory, chunks, 0,
-                                    p.day_capacity_minutes,
-                                    time_limit_s=0.0001,
-                                    unknown_attempts=2,
-                                    notes=notes)
+def _assert_day_assignment(asg, problems, factory, sku):
     assert not problems, problems
     assert sum(a.qty for a in asg) == 100.0
+    eligible = {load.resource for op in factory.operations if op.item == sku
+                for load in op.loads}
+    assert all(a.day == 0 and a.sku == sku and a.line in eligible for a in asg)
+
+
+def test_day_exact_unknown_escalates_then_reports_undecided(monkeypatch):
+    """Force UNKNOWN at the solver boundary, not via CPU speed."""
+    from ortools.sat.python import cp_model
+
+    from brain_core.rolling.two_level import solve_day_exact
+
+    attempts = []
+
+    def undecided(solver, model):
+        attempts.append(solver.parameters.max_time_in_seconds)
+        return cp_model.UNKNOWN
+
+    monkeypatch.setattr(cp_model.CpSolver, "solve", undecided)
+    factory, sku, capacity = _tiny_budget_day()
+    asg, problems = solve_day_exact(factory, [(sku, 100.0)], 0, capacity,
+                                    time_limit_s=0.0001, unknown_attempts=2,
+                                    fixed={})  # no fix-and-optimize fallback
+    assert attempts == pytest.approx([0.0001, 0.0004])
+    _assert_day_undecided(asg, problems)
+
+
+def test_day_exact_real_solver_with_tiny_budget():
+    """Real CP-SAT may solve this small day even at a sub-ms limit."""
+    from brain_core.rolling.two_level import solve_day_exact
+
+    factory, sku, capacity = _tiny_budget_day()
+    asg, problems = solve_day_exact(factory, [(sku, 100.0)], 0, capacity,
+                                    time_limit_s=0.0001, unknown_attempts=2,
+                                    fixed={})
+    if problems:
+        _assert_day_undecided(asg, problems)
+    else:
+        _assert_day_assignment(asg, problems, factory, sku)
+
+
+def test_day_exact_unknown_fix_and_optimize_fallback(monkeypatch):
+    """Force escalation to end UNKNOWN, then solve the pinned model for real."""
+    from ortools.sat.python import cp_model
+
+    from brain_core.rolling.two_level import solve_day_exact
+
+    real_solve = cp_model.CpSolver.solve
+    attempts = []
+    models = []
+
+    def undecided_twice(solver, model):
+        attempts.append(solver.parameters.max_time_in_seconds)
+        models.append(model)
+        if len(attempts) <= 2:
+            return cp_model.UNKNOWN
+        return real_solve(solver, model)
+
+    monkeypatch.setattr(cp_model.CpSolver, "solve", undecided_twice)
+    factory, sku, capacity = _tiny_budget_day()
+    notes = []
+    asg, problems = solve_day_exact(factory, [(sku, 100.0)], 0, capacity,
+                                    time_limit_s=0.0001, unknown_attempts=2,
+                                    notes=notes)
+    assert attempts == pytest.approx([0.0001, 0.0004, 60.0])
+    assert models[0] is models[1] and models[1] is not models[2]
+    _assert_day_assignment(asg, problems, factory, sku)
     assert any("fixed-prefix restriction" in n for n in notes)
 
 
