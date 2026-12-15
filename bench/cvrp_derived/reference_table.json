@@ -1,0 +1,258 @@
+{
+ "frozen": "2026-12-16, committed with the fixtures; no reference may change after this",
+ "kind": "DERIVED fixtures - not published instances, not published-instance BKS, not a competitive benchmark; measurements are claims about these labeled derived subsets only",
+ "attribution": "Derived from OR-Library (J E Beasley), http://people.brunel.ac.uk/~mastjjb/jeb/orlib/ - original instance data from N. Christofides, A. Mingozzi, P. Toth (1979), ch. 11 of Christofides, Mingozzi, Toth and Sandi (eds), Combinatorial Optimization, Wiley. OR-Library material is under the MIT licence (legal page: http://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html, verified live 2026-12-16), which permits use, copy, modify, merge, publish, distribute, sublicense and sell; this notice retains the attribution the licence requires.",
+ "source": {
+  "file": "vrpnc1.txt",
+  "url": "http://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/vrpnc1.txt",
+  "md5": "bb599063e9b8699c28c54af6a461eae1",
+  "header": "50 customers, capacity 160, max route time 999999 (non-binding), drop time 0 - capacity-only instance",
+  "header_verified": "2026-12-16"
+ },
+ "derivation": "depot from source line 2; customers = the K highest-demand customers of the 50, ties broken by file order (source_indices_0based records them, line 3 = index 0); capacity from the source header; distances EUC_2D rounded to nearest integer (TSPLIB), exactly brain_core.routing.dist_matrix; optimum proven by complete subset-TSP (Held-Karp) + set-partition DP (bench/cvrp_derived/oracle.py), no PyVRP involved, covering every feasible solution including interior-customer optima; certificate routes frozen and re-validated in tests",
+ "rules": {
+  "distance": "EUC_2D nint, brain_core.routing.dist_matrix (unchanged)",
+  "objective": "total route distance recomputed from returned routes on that matrix, never solver internals",
+  "vehicles": "free; solve_cvrp called without max_vehicles",
+  "time_limit_s_per_seed": 2,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "validation": "every solver output independently validated: customers served exactly once, route loads <= capacity, cost equals recomputation",
+  "gap": "(cost - proven_optimum) / proven_optimum, measured, never asserted; the proven optimum is a quality oracle for the heuristic solver, not an equality guarantee",
+  "verdict": "PASS requires all runs validated, best-seed gap == 0 (fixture attained the proven optimum), worst-seed gap <= 0.05; anything incomplete or invalid is NOT VALID"
+ },
+ "fixtures": [
+  {
+   "name": "derived-vrpnc1-top6",
+   "K": 6,
+   "capacity": 160,
+   "depot": [
+    30,
+    40
+   ],
+   "customers": [
+    [
+     17,
+     33,
+     41
+    ],
+    [
+     49,
+     49,
+     30
+    ],
+    [
+     31,
+     32,
+     29
+    ],
+    [
+     57,
+     58,
+     28
+    ],
+    [
+     7,
+     38,
+     28
+    ],
+    [
+     10,
+     17,
+     27
+    ]
+   ],
+   "source_indices_0based": [
+    17,
+    1,
+    11,
+    19,
+    24,
+    40
+   ],
+   "proven_optimum": 146,
+   "optimum_certificate_routes": [
+    [
+     1,
+     5,
+     6,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "name": "derived-vrpnc1-top8",
+   "K": 8,
+   "capacity": 160,
+   "depot": [
+    30,
+    40
+   ],
+   "customers": [
+    [
+     17,
+     33,
+     41
+    ],
+    [
+     49,
+     49,
+     30
+    ],
+    [
+     31,
+     32,
+     29
+    ],
+    [
+     57,
+     58,
+     28
+    ],
+    [
+     7,
+     38,
+     28
+    ],
+    [
+     10,
+     17,
+     27
+    ],
+    [
+     61,
+     33,
+     26
+    ],
+    [
+     25,
+     32,
+     25
+    ]
+   ],
+   "source_indices_0based": [
+    17,
+    1,
+    11,
+    19,
+    24,
+    40,
+    33,
+    46
+   ],
+   "proven_optimum": 172,
+   "optimum_certificate_routes": [
+    [
+     1,
+     5,
+     6,
+     8,
+     3
+    ],
+    [
+     2,
+     4,
+     7
+    ]
+   ]
+  },
+  {
+   "name": "derived-vrpnc1-top10",
+   "K": 10,
+   "capacity": 160,
+   "depot": [
+    30,
+    40
+   ],
+   "customers": [
+    [
+     17,
+     33,
+     41
+    ],
+    [
+     49,
+     49,
+     30
+    ],
+    [
+     31,
+     32,
+     29
+    ],
+    [
+     57,
+     58,
+     28
+    ],
+    [
+     7,
+     38,
+     28
+    ],
+    [
+     10,
+     17,
+     27
+    ],
+    [
+     61,
+     33,
+     26
+    ],
+    [
+     25,
+     32,
+     25
+    ],
+    [
+     31,
+     62,
+     23
+    ],
+    [
+     5,
+     25,
+     23
+    ]
+   ],
+   "source_indices_0based": [
+    17,
+    1,
+    11,
+    19,
+    24,
+    40,
+    33,
+    46,
+    7,
+    12
+   ],
+   "proven_optimum": 196,
+   "optimum_certificate_routes": [
+    [
+     1,
+     5,
+     10,
+     6,
+     8
+    ],
+    [
+     3,
+     7,
+     2,
+     4,
+     9
+    ]
+   ]
+  }
+ ],
+ "license_text": "OR-Library legal page (http://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html, verified live 2026-12-16) states all OR-Library material is under the MIT licence, reproduced verbatim from that page:\n\nCopyright (c) (2010) (J E Beasley} Permission is hereby granted, free\nof charge, to any person obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the Software\nwithout restriction, including without limitation the rights to use, copy,\nmodify, merge, publish, distribute, sublicense, and/or sell copies of the\nSoftware, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions: The above copyright notice and\nthis permission notice shall be included in all copies or substantial portions\nof the Software.  \n\n THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\nIN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,\nDAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\nARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE."
+}
