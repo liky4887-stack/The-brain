@@ -129,9 +129,28 @@ flagged at the point of use instead of being silently borrowed.
   validated in tests/test_eoq.py and tests/test_newsvendor.py against
   dense grid search, the equal-split identity, exact sqrt scaling,
   brute-force enumeration of every support point (exact Fractions) and
-  normal-CDF feed-back on the quantile. Ch.8's assignment problem is
-  implemented from Kuhn 1955 instead (see the entry below), not from
-  the book's own treatment.
+  normal-CDF feed-back on the quantile. Sec. 19.5 (stochastic
+  continuous-review (R,Q) model: reorder point = expected lead-time
+  demand + safety stock, service-level options) is implemented in
+  packages/brain-core/brain_core/lotsizing/safety_stock.py with the
+  standard normal approximation sigma_LT = sqrt(L*sigma_D^2 +
+  D^2*sigma_L^2), z = Phi^-1(SL) on the newsvendor's exact erf
+  bisection (flagged as standard public literature per the public-docs
+  rule; the (R,Q) policy framing is the book's); validated in
+  tests/test_safety_stock.py against the published lecture example
+  (D=44.6, sigma=32.1, L=2, SL=0.97 -> SS ~ 85.3, ROP ~ 175), the
+  Phi/quantile round trip and the exact sqrt(L) reduction at
+  sigma_L = 0. Sec. 8.1's transportation formulation (min sum c_ij x_ij
+  subject to supply/demand balances) is implemented in
+  packages/brain-core/brain_core/network/procurement.py (multi-vendor
+  allocation with shared capacity and exact capacity shadow prices
+  from ch.6's sensitivity machinery), validated in
+  tests/test_procurement.py: a hand-locked greedy example, cap+1
+  exact re-solves confirming every price, random instances against an
+  inline greedy oracle and scipy.linprog, and integral allocations on
+  integer data (network matrix is totally unimodular). Ch.8's
+  assignment problem is implemented from Kuhn 1955 instead (see the
+  entry below), not from the book's own treatment.
 
 - Kuhn, "The Hungarian method for the assignment problem", Naval
   Research Logistics Quarterly 2 (1955) 83-97 (with Tucker, same
@@ -153,6 +172,30 @@ flagged at the point of use instead of being silently borrowed.
   49 on a random instance) - the brute force caught it, and the tail
   now fills from the end, which is what makes the scan equivalent to
   Johnson's partition theorem.
+
+- Croston, "Forecasting and stock control for intermittent demands",
+  Operational Research Quarterly 23(3), 1972; Syntetos & Boylan, "The
+  accuracy of intermittent demand estimates", International Journal of
+  Forecasting 21(2), 2005; Teunter, Syntetos & Babai, "Intermittent
+  demand: Linking forecasting to inventory obsolescence", EJOR
+  211(3), 2011; and Erlang, "The theory of probabilities and telephone
+  conversations", Nyt Tidsskrift for Matematik B20, 1917: classic open
+  literature used as primary sources (formulas cross-checked against
+  multiple independent public sources during the build). Croston's
+  z/p recursion, the SBA correction (1 - alpha/2) and TSB's
+  per-period probability decay are
+  packages/brain-core/brain_core/forecast/intermittent.py, validated
+  in tests/test_intermittent.py against a hand-run worked example
+  (z = 14.25, p = 3.1), the SBA identity, exact geometric decay on an
+  zero tail (with Croston frozen beside it - the obsolescence defect),
+  the ADI/CV^2 cut-offs (1.32/0.49) on hand-checked quadrants, and 20
+  seeded random series against inline re-implementations. Erlang's
+  delay formula is packages/brain-core/brain_core/staffing/erlang.py,
+  validated in tests/test_erlang.py against the exact 4/9 lock
+  (a=2, c=3), the c=1 identity P = utilization, an independent
+  birth-death balance recursion (exact Fractions), a seeded
+  discrete-event M/M/c simulation (within Monte-Carlo tolerance), and
+  a brute-force minimality check on the staffing level.
 
 - Ahuja, Magnanti & Orlin, Network Flows: Theory, Algorithms, and
   Applications (Prentice Hall 1993). Received 2026-11-25 as an 863-page

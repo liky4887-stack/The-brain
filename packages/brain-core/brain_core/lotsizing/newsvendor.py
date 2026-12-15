@@ -129,6 +129,32 @@ def _normal_cdf(x, mu, sigma) -> float:
     return 0.5 * (1.0 + math.erf((x - mu) / (sigma * math.sqrt(2.0))))
 
 
+def normal_cdf(x: float) -> float:
+    """Standard normal CDF Phi(x) via math.erf (shared helper)."""
+    return _normal_cdf(x, 0.0, 1.0)
+
+
+def normal_quantile(p: float) -> float:
+    """Phi^-1(p) by bisection on the exact erf CDF (shared helper).
+
+    Valid for 0 < p < 1; clipped to +/- 8.0 where the CDF is already
+    1e-15 from 0/1. Used by safety stock (z = Phi^-1(service level))
+    with the same machinery as the normal newsvendor quantile.
+    """
+    if not 0.0 < p < 1.0:
+        raise ValueError("p must lie strictly between 0 and 1")
+    lo, hi = -8.0, 8.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if normal_cdf(mid) < p:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo < 1e-14:
+            break
+    return 0.5 * (lo + hi)
+
+
 def solve_newsvendor_normal(mu, sigma, underage_cost,
                             overage_cost) -> NewsvendorPlan:
     """Normal[mu, sigma]: Q* by bisection on the exact erf CDF.
