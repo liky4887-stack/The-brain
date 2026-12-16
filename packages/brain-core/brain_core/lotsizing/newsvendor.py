@@ -130,8 +130,15 @@ def _standard_normal_tail(distance: float) -> float:
 
 
 def normal_cdf(x: float) -> float:
-    """Standard normal CDF Phi(x) via math.erf (shared helper)."""
-    return _normal_cdf(x, 0.0, 1.0)
+    """Standard normal CDF Phi(x) (shared helper).
+
+    Evaluated through the erfc tail on whichever side is smaller, so
+    both tails keep full precision (the same machinery the normal
+    newsvendor uses).
+    """
+    if x >= 0.0:
+        return 1.0 - _standard_normal_tail(x)
+    return _standard_normal_tail(-x)
 
 
 def normal_quantile(p: float) -> float:
