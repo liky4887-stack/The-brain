@@ -74,7 +74,13 @@ def erlang_c(offered_load: Number, servers: int) -> Union[Fraction, float]:
             term *= a / (k + 1)
         # term is now a^c / c!
         tail = term * (servers / (servers - a))
-        return tail / (total + tail)
+        if math.isfinite(total) and math.isfinite(tail):
+            return tail / (total + tail)
+        # High offered loads overflow the direct terms (a^k/k! grows
+        # until k ~ a, peaking near e^a); recompute in log space. The
+        # direct path above is untouched, so every finite result it
+        # already produced is preserved bit-for-bit.
+        return _erlang_c_logspace(a, servers)
     # exact path: a is int or Fraction
     if Fraction(a) >= servers:
         return Fraction(1)
@@ -86,6 +92,23 @@ def erlang_c(offered_load: Number, servers: int) -> Union[Fraction, float]:
     # f_term is now a^c / c!
     f_tail = f_term * Fraction(servers) / (Fraction(servers) - Fraction(a))
     return f_tail / (f_total + f_tail)
+
+
+def _erlang_c_logspace(a: float, servers: int) -> float:
+    """Erlang-C via log-gamma terms: log(a^k/k!) = k*log(a) - lgamma(k+1).
+
+    All terms are normalized by the largest log-term before
+    exponentiating, so no intermediate overflows regardless of load.
+    Caller guarantees 0 < a < servers.
+    """
+    log_a = math.log(a)
+    c = servers
+    log_terms = [k * log_a - math.lgamma(k + 1) for k in range(c)]
+    tail_log = c * log_a - math.lgamma(c + 1) + math.log(c) - math.log(c - a)
+    m = max(max(log_terms), tail_log)
+    total = sum(math.exp(t - m) for t in log_terms)
+    tail = math.exp(tail_log - m)
+    return tail / (total + tail)
 
 
 def staffing_level(offered_load: Number, target_wait: float,
