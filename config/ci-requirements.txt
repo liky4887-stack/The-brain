@@ -6,6 +6,11 @@ pydantic==2.11.7
 ortools==9.12.4544
 highspy==1.9.0
 pyvrp==0.11.3
+# property-based testing (test-only; no runtime dependency)
+hypothesis==6.168.5
+sortedcontainers==2.4.0  # hypothesis's only unconditional dependency
+# (exceptiongroup is required by hypothesis only on python < 3.11; CI runs
+#  3.11 so it is never installed there, and the lock format has no markers)
 # test runner (pinned: an unpinned runner is drift too)
 pytest==9.2.0
 pytest-xdist==3.8.0
