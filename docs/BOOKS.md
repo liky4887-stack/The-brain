@@ -197,6 +197,31 @@ flagged at the point of use instead of being silently borrowed.
   discrete-event M/M/c simulation (within Monte-Carlo tolerance), and
   a brute-force minimality check on the staffing level.
 
+- Bertsimas & Sim, "The price of robustness", Operations Research
+  52(1), 2004; Haimes, Lasdon & Wismer, "On a bicriterion formulation
+  of the problems of integrated system identification and system
+  optimization", IEEE Trans. Systems, Man, and Cybernetics 1(3), 1971;
+  and Kleywegt, Shapiro & Homem-de-Mello, "The sample average
+  approximation method for stochastic discrete optimization", SIAM J.
+  Optimization 12(2), 2002: classic open literature used as primary
+  sources. The budget-of-uncertainty robust counterpart is
+  packages/brain-core/brain_core/lp/robust.py (exact-Fraction simplex;
+  validated in tests/test_robust.py against scenario-set enumeration -
+  every deviation subset written as a nominal row - a direct
+  worst-case re-check of the returned x, the Gamma = 0 / Gamma >= n
+  endpoints (nominal / Soyster) as exact equalities, monotonicity, a
+  hand-locked -16/5 example including the fractional-Gamma -32/9, and
+  a lock where the robust problem is infeasible while the nominal one
+  is feasible; Hypothesis property layer included). The
+  epsilon-constraint sweep is packages/brain-core/brain_core/lp/
+  epsilon.py (validated against the vertex-enumeration brute force in
+  tests/test_simplex.py, a locked front, and a weighted-sum
+  supported-point cross-check). Two-stage SAA is
+  packages/brain-core/brain_core/stochastic/saa.py (validated by the
+  T = 0 split identity locked at objective 4, exact recomputation
+  from the returned vectors, scipy.linprog cross-checks on coupled
+  instances, and the normal-approximation CI formula).
+
 - Ahuja, Magnanti & Orlin, Network Flows: Theory, Algorithms, and
   Applications (Prentice Hall 1993). Received 2026-11-25 as an 863-page
   scan with a CVISION OCR text layer. Per the OCR gate, the algorithm
