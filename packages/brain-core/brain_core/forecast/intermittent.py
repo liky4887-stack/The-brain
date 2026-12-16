@@ -27,9 +27,13 @@ Oracles (tests/test_intermittent.py):
   then z = 14.25, p = 3.1 -> 4.5968.
 - SBA == (1 - alpha/2) * croston exactly (identity).
 - Zero periods leave the Croston state unchanged (property); the TSB
-  forecast on an all-zero tail equals d_hat * (1-alpha)^k exactly
-  (hand-computable); on the same tail Croston's forecast is frozen
-  (the obsolescence defect TSB fixes).
+  forecast on an all-zero tail of k periods equals
+  d_hat * z0 * (1-alpha)^k exactly (hand-computable), where z0 is the
+  occurrence estimate z_hat at the start of the tail; for a single
+  initial nonzero before the tail, z0 == alpha (the alpha
+  initialization), giving d_hat * alpha * (1-alpha)^k. On the same
+  tail Croston's forecast is frozen (the obsolescence defect TSB
+  fixes).
 - ADI = 2.5 and CV^2 = 8/75 hand-locked on [5, 0, 0, 7, 0, 3, 0, 0]
   (population CV), plus the four-quadrant classification.
 - Random intermittent series: the module's recursion vs an inline
@@ -155,8 +159,10 @@ def tsb(series: Sequence[Number], alpha: float = 0.1) -> TsbResult:
     """Teunter-Syntetos-Babai: d_hat smoothed on nonzero periods only,
     z_hat (probability of demand this period) updated EVERY period;
     forecast = d_hat * z_hat, so an all-zero tail decays geometrically.
-    States initialize at the first period (z_hat = 1 if demand occurs
-    there, else z_hat = 0 and d_hat waits for the first nonzero)."""
+    States initialize at zero: the first nonzero demand sets d_hat to
+    that demand and smooths z_hat from 0 toward 1 at rate alpha (so
+    z_hat == alpha after the first demand, not 1); before the first
+    nonzero period there is nothing to decay from."""
     _check_alpha(alpha)
     values = _check_series(series)
     d_hat = 0.0
